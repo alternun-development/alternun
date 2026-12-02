@@ -471,7 +471,7 @@ describe('card template details', () => {
     expect(art.presetBack(undefined)).toBeNull();
   });
 
-  it('bundles a color and a grey medal, the front and the hotel mark of each Viajero del Gaira', () => {
+  it('bundles the medal, the finished front (color and grey) and the back of each Viajero del Gaira', () => {
     for (const preset of [
       'gaira_taybo_beach',
       'gaira_villa_roca',
@@ -483,9 +483,10 @@ describe('card template details', () => {
       expect(color).toBeTruthy();
       expect(gray).toBeTruthy();
       expect(gray).not.toBe(color);
-      expect(art.presetArt(preset)?.front).toBeTruthy();
-      expect(art.presetArt(preset)?.frontInk).toBe('light');
-      expect(art.presetArt(preset)?.partnerMark?.light).toBeTruthy();
+      expect(art.presetArt(preset)?.frontCard).toBeTruthy();
+      expect(art.presetArt(preset)?.frontCardGray).toBeTruthy();
+      expect(art.presetArt(preset)?.frontCardGray).not.toBe(art.presetArt(preset)?.frontCard);
+      expect(art.presetArt(preset)?.partnerMark?.dark).toBeTruthy();
       expect(art.presetBack(preset)).toBeTruthy();
     }
   });

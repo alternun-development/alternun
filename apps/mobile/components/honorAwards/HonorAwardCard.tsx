@@ -53,6 +53,24 @@ export default function HonorAwardCard({
     );
   }
 
+  const finished = side === 'front' ? presetArt(recipe.artPreset)?.frontCard : undefined;
+  if (finished) {
+    // A finished front from the design file; its grey file shows a mission not held yet.
+    const grayCard = presetArt(recipe.artPreset)?.frontCardGray;
+    return (
+      <View
+        style={[styles.card, frame, grayscale && !grayCard ? GRAY_FILTER : null]}
+        testID='honor-card-front-art'
+      >
+        <Image
+          source={grayscale && grayCard ? grayCard : finished}
+          style={styles.fill}
+          resizeMode='cover'
+        />
+      </View>
+    );
+  }
+
   if (side === 'front') {
     const art = presetArt(recipe.artPreset);
     const light = art?.frontInk === 'light';

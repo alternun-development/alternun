@@ -76,6 +76,10 @@ export interface HonorPresetArt {
   front?: ImageSourcePropType;
   /** Text color on that front: white and mint over a dark background. */
   frontInk?: 'light';
+  /** A finished card front from the design file (title, medal and ally mark drawn in). */
+  frontCard?: ImageSourcePropType;
+  /** The same finished front with the medal in grey, for a mission not held yet. */
+  frontCardGray?: ImageSourcePropType;
   /** The ally's mark drawn on the card: ink for the foil, white for dark backgrounds. */
   partnerMark?: { dark: ImageSourcePropType; light: ImageSourcePropType };
 }

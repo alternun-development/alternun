@@ -483,6 +483,25 @@ describe('Swing Golf cards (V4 designs)', () => {
     }
   });
 
+  it('a finished design front shows as is, and in its grey file for a mission not held yet', () => {
+    const gaira = { ...torneo, recipe: { ...torneo.recipe, artPreset: 'gaira_taybo_beach' } };
+    const source = (tree) =>
+      tree.root
+        .findAll((node) => node.props.testID === 'honor-card-front-art')[0]
+        .findAll((node) => node.type === 'Image')[0].props.source;
+    const held = render(gaira, 'front');
+    const color = source(held);
+    expect(texts(held)).toEqual([]);
+    act(() => held.unmount());
+    let locked;
+    act(() => {
+      locked = renderer.create(<HonorAwardCard award={gaira} side='front' width={316} grayscale />);
+    });
+    expect(source(locked)).toBeTruthy();
+    expect(source(locked)).not.toBe(color);
+    act(() => locked.unmount());
+  });
+
   it('a finished front image turns grey for a mission not held yet', () => {
     const withFront = {
       ...torneo,
