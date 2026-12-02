@@ -5,7 +5,7 @@ import HonorAwardEmblem from './HonorAwardEmblem';
 import HonorAwardPartnerMark from './HonorAwardPartnerMark';
 import HonorAwardStamp from './HonorAwardStamp';
 import { HONOR_AIRS_LOGO, HONOR_FOIL, presetArt, presetBack } from './honorAwardArt';
-import { formatObtainedDate, HONOR_CARD_COLORS, honorText } from './honorAwardTheme';
+import { formatObtainedDate, GRAY_FILTER, HONOR_CARD_COLORS, honorText } from './honorAwardTheme';
 import type { HonorAwardCardProps } from './honorAwards.types';
 
 const NAVY = '#34377d';
@@ -45,8 +45,9 @@ export default function HonorAwardCard({
   const missionLabel = honorText(t, 'profile.honorAwards.missionLabel', 'Misión:').toUpperCase();
 
   if (side === 'front' && recipe.frontImageUrl) {
+    // A finished front image has no grey file: a mission not held yet uses the grey filter.
     return (
-      <View style={[styles.card, frame]}>
+      <View style={[styles.card, frame, grayscale ? GRAY_FILTER : null]}>
         <Image source={{ uri: recipe.frontImageUrl }} style={StyleSheet.absoluteFill} />
       </View>
     );

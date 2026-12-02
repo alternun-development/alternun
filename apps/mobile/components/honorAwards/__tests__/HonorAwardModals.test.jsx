@@ -467,6 +467,25 @@ describe('Swing Golf cards (V4 designs)', () => {
     act(() => tree.unmount());
   });
 
+  it('a finished front image turns grey for a mission not held yet', () => {
+    const withFront = {
+      ...torneo,
+      recipe: { ...torneo.recipe, frontImageUrl: 'https://cdn/front.png' },
+    };
+    const style = (tree) => StyleSheet.flatten(tree.toJSON().props.style);
+    const held = render(withFront, 'front');
+    expect(style(held).filter).toBeUndefined();
+    act(() => held.unmount());
+    let locked;
+    act(() => {
+      locked = renderer.create(
+        <HonorAwardCard award={withFront} side='front' width={316} grayscale />
+      );
+    });
+    expect(style(locked).filter).toBe('grayscale(1)');
+    act(() => locked.unmount());
+  });
+
   it('community front: grass, white text and the community event line', () => {
     const tree = render(comunidad, 'front');
     expect(texts(tree)).toEqual(

@@ -11,7 +11,7 @@ import Svg, {
   Stop,
   Text as SvgText,
 } from 'react-native-svg';
-import { HONOR_TIER_PALETTES } from './honorAwardTheme';
+import { GRAY_FILTER, HONOR_TIER_PALETTES } from './honorAwardTheme';
 import HonorAwardCrest, { isHonorArtPreset } from './HonorAwardCrest';
 import { presetBadge } from './honorAwardArt';
 import type { HonorAwardEmblemProps } from './honorAwards.types';
@@ -27,7 +27,6 @@ const AIRS_TEAL = '#004646';
 /** The leaf of the Airs logo (AIRS-logo-dark.svg, 256 × 256). */
 const AIRS_MARK =
   'm83.9 182.72c0 0-27.78-4.74-6.15-33.89l70.88-79.57c9.9-10.14 30.49-9.47 31.85 3.35l1.39 70.41c0.53 27 5.91 40.77-10.81 40.59z';
-const GRAY_FILTER = { filter: 'grayscale(1)', opacity: 0.85 } as const;
 const CUP = 'M28 18 H72 V40 C72 56 62 66 50 66 C38 66 28 56 28 40 Z';
 
 function Laurel({ side, color }: { side: 'left' | 'right'; color: string }): React.JSX.Element {

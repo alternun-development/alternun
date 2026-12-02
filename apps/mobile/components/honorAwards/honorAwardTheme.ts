@@ -195,3 +195,6 @@ export function honorHowToEarn(t: Translate, item: HonorAwardCatalogItem): strin
   );
   return lead ? `${lead} ${steps}` : steps;
 }
+
+/** Grey for art without bundled grey files: platform filter (web, Android), faded elsewhere. */
+export const GRAY_FILTER = { filter: 'grayscale(1)', opacity: 0.85 } as const;
