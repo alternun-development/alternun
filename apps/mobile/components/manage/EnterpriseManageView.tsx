@@ -115,6 +115,18 @@ export function EnterpriseManageView({
               <ArrowLeft size={18} color={palette.primaryDeep} />
             </Pressable>
           }
+          actions={
+            overview && state !== 'denied' ? (
+              <View style={styles.roles}>
+                <RoleChips
+                  roles={overview.roles}
+                  accent={palette.primary}
+                  muted={palette.muted}
+                  align='flex-end'
+                />
+              </View>
+            ) : undefined
+          }
         />
 
         {state === 'loading' && !overview ? (
@@ -142,13 +154,6 @@ export function EnterpriseManageView({
 
         {overview && state !== 'denied' ? (
           <>
-            <RoleChips
-              roles={overview.roles}
-              accent={palette.primary}
-              muted={palette.muted}
-              align='flex-start'
-            />
-
             <View
               accessibilityRole='tablist'
               style={[
@@ -239,6 +244,8 @@ export function EnterpriseManageView({
 const styles = StyleSheet.create({
   root: { flex: 1 },
   content: { paddingHorizontal: 16, paddingTop: 12, paddingBottom: 120, gap: 16 },
+  // The role badge sits at the top right of the header; long role lists wrap under it.
+  roles: { maxWidth: 220, alignItems: 'flex-end' },
   back: {
     width: HEADER_BUTTON_SIZE,
     height: HEADER_BUTTON_SIZE,

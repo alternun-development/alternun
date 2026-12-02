@@ -172,6 +172,22 @@ describe('ProjectManageView', () => {
     expect(c.updateProject).not.toHaveBeenCalled();
   });
 
+  it('shows the role badge at the top right of the header', async () => {
+    const r = await render(
+      <ProjectManageView
+        client={client(overview(['project_moderator'], {}))}
+        palette={palette}
+        t={t}
+        onBack={jest.fn()}
+        canPickFiles
+      />
+    );
+    const heading = byId(r, 'project-manage-heading')[0];
+    expect(
+      heading.findAll((n) => n.props.testID === 'role-chip-project_moderator').length
+    ).toBeGreaterThan(0);
+  });
+
   it('lets a project admin save info and manage the team', async () => {
     const c = client(
       overview(['partner_operator'], {
