@@ -31,6 +31,8 @@ export interface EnterpriseManageCapabilities {
   clients: boolean;
   editClients: boolean;
   assignAirs: boolean;
+  /** Emails the enterprise's activity report. */
+  report: boolean;
 }
 
 export interface EnterpriseManageOverview {

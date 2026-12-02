@@ -3,6 +3,27 @@
 
 export type ActivityReportPeriod = 7 | 30 | 90;
 
+export type ActivityReportScopeKind = 'platform' | 'enterprise' | 'project';
+
+export type ActivityReportScope = {
+  kind: ActivityReportScopeKind;
+  id: string | null;
+  name: string | null;
+};
+
+/** An enterprise or project the report can be limited to. */
+export type ActivityReportScopeOption = {
+  kind: 'enterprise' | 'project';
+  id: string;
+  name: string;
+  parent: string | null;
+};
+
+/** What the console asks for: the platform, or one enterprise or project. */
+export type ActivityReportScopeChoice =
+  | { kind: 'platform' }
+  | { kind: 'enterprise' | 'project'; id: string };
+
 export type ActivityReportAmount = {
   key: string;
   count: number;
@@ -10,8 +31,9 @@ export type ActivityReportAmount = {
 };
 
 export type ActivityReportTotals = {
-  people: number;
-  peopleRecent: number;
+  /** Null outside the platform report. */
+  people: number | null;
+  peopleRecent: number | null;
   airsIssued: number;
   airsIssuedRecent: number;
   airsBySource: ActivityReportAmount[];
@@ -74,6 +96,7 @@ export type ActivityReport = {
   since: string;
   periodDays: ActivityReportPeriod;
   production: boolean;
+  scope: ActivityReportScope;
   totals: ActivityReportTotals;
   projects: ActivityReportProject[];
   enterprises: ActivityReportEnterprise[];

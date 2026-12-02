@@ -5,19 +5,26 @@ import {
   activityReportMaxRecipients,
   activityReportPeriods,
   activityReportRecipientsPath,
+  activityReportScopesPath,
   activityReportSendPath,
   activityReportUrl,
   airsReportStatusLabel,
   airsSourceLabel,
   formatCount,
   parseEmailList,
+  parseScopeValue,
   reportRecipients,
+  scopeBody,
+  scopeOptionLabel,
+  scopeValue,
   withRecent,
 } from '../../marketplace/activity-reports';
 import type {
   ActivityReport,
   ActivityReportPeriod,
   ActivityReportRecipient,
+  ActivityReportScopeChoice,
+  ActivityReportScopeOption,
   ActivityReportSendResult,
 } from '../../marketplace/activity-reports.types';
 import { marketplaceCopy, marketplaceErrorMessage } from '../../marketplace/copy';
@@ -69,7 +76,11 @@ function ReportView({ report }: ReportViewProps): JSX.Element {
   const columns = copy.columns;
   return (
     <>
-      <p>{copy.generatedAt(formatDateTime(report.generatedAt))}</p>
+      {report.scope.name ? <h3>{report.scope.name}</h3> : null}
+      <p>
+        {copy.generatedAt(formatDateTime(report.generatedAt))}
+        {copy.scopeNotes[report.scope.kind] ? ` · ${copy.scopeNotes[report.scope.kind]}` : ''}
+      </p>
       {report.production ? null : <p className='error-text'>{copy.testnet}</p>}
       <div className='metric-row'>
         {activityReportKpis(report).map((kpi) => (
@@ -80,15 +91,19 @@ function ReportView({ report }: ReportViewProps): JSX.Element {
         ))}
       </div>
 
-      <h3>{copy.airsBySource}</h3>
-      <SimpleTable
-        headers={[columns.source, columns.entries, columns.airs]}
-        rows={report.totals.airsBySource.map((item) => [
-          airsSourceLabel(item.key),
-          formatCount(item.count),
-          formatCount(item.airs),
-        ])}
-      />
+      {report.scope.kind === 'platform' ? (
+        <>
+          <h3>{copy.airsBySource}</h3>
+          <SimpleTable
+            headers={[columns.source, columns.entries, columns.airs]}
+            rows={report.totals.airsBySource.map((item) => [
+              airsSourceLabel(item.key),
+              formatCount(item.count),
+              formatCount(item.airs),
+            ])}
+          />
+        </>
+      ) : null}
 
       <h3>{copy.airsReportsByStatus}</h3>
       <SimpleTable
@@ -122,47 +137,65 @@ function ReportView({ report }: ReportViewProps): JSX.Element {
         ])}
       />
 
-      <h3>{copy.enterprisesTitle(report.enterprises.length)}</h3>
-      <SimpleTable
-        headers={[
-          columns.enterprise,
-          columns.clients,
-          columns.honorsGiven,
-          columns.airsThroughHonors,
-          columns.codes,
-          columns.team,
-        ]}
-        rows={report.enterprises.map((enterprise) => [
-          enterprise.parent ? copy.subBrandOf(enterprise.name, enterprise.parent) : enterprise.name,
-          withRecent(enterprise.clients, enterprise.clientsRecent),
-          withRecent(enterprise.honorsGiven, enterprise.honorsGivenRecent),
-          formatCount(enterprise.airsThroughHonors),
-          `${formatCount(enterprise.codesRedeemed)} / ${formatCount(enterprise.codesCreated)}`,
-          formatCount(enterprise.team),
-        ])}
-      />
+      {report.scope.kind === 'project' ? null : (
+        <>
+          <h3>{copy.enterprisesTitle(report.enterprises.length)}</h3>
+          <SimpleTable
+            headers={[
+              columns.enterprise,
+              columns.clients,
+              columns.honorsGiven,
+              columns.airsThroughHonors,
+              columns.codes,
+              columns.team,
+            ]}
+            rows={report.enterprises.map((enterprise) => [
+              enterprise.parent
+                ? copy.subBrandOf(enterprise.name, enterprise.parent)
+                : enterprise.name,
+              withRecent(enterprise.clients, enterprise.clientsRecent),
+              withRecent(enterprise.honorsGiven, enterprise.honorsGivenRecent),
+              formatCount(enterprise.airsThroughHonors),
+              `${formatCount(enterprise.codesRedeemed)} / ${formatCount(enterprise.codesCreated)}`,
+              formatCount(enterprise.team),
+            ])}
+          />
+        </>
+      )}
     </>
   );
 }
 
 export function ReportsPage(): JSX.Element {
   const [days, setDays] = useState<ActivityReportPeriod>(30);
+  const [scope, setScope] = useState<ActivityReportScopeChoice>({ kind: 'platform' });
+  const [scopeOptions, setScopeOptions] = useState<ActivityReportScopeOption[]>([]);
   const [report, setReport] = useState<ReportState>({ kind: 'loading' });
   const [recipients, setRecipients] = useState<RecipientsState>({ kind: 'loading' });
   const [chosenAdmins, setChosenAdmins] = useState<string[]>([]);
   const [extraText, setExtraText] = useState('');
   const [send, setSend] = useState<SendState>({ kind: 'idle' });
 
-  const loadReport = useCallback((period: ActivityReportPeriod) => {
-    setReport({ kind: 'loading' });
-    requestMarketplace<ActivityReport>(activityReportUrl(period))
-      .then((data) => setReport({ kind: 'success', data }))
-      .catch((error: unknown) => setReport({ kind: 'error', error }));
-  }, []);
+  const loadReport = useCallback(
+    (period: ActivityReportPeriod, chosen: ActivityReportScopeChoice) => {
+      setReport({ kind: 'loading' });
+      requestMarketplace<ActivityReport>(activityReportUrl(period, chosen))
+        .then((data) => setReport({ kind: 'success', data }))
+        .catch((error: unknown) => setReport({ kind: 'error', error }));
+    },
+    []
+  );
 
   useEffect(() => {
-    loadReport(days);
-  }, [days, loadReport]);
+    loadReport(days, scope);
+  }, [days, scope, loadReport]);
+
+  useEffect(() => {
+    // Without the list the report still works for the whole platform.
+    requestMarketplace<ActivityReportScopeOption[]>(activityReportScopesPath)
+      .then(setScopeOptions)
+      .catch(() => setScopeOptions([]));
+  }, []);
 
   useEffect(() => {
     requestMarketplace<ActivityReportRecipient[]>(activityReportRecipientsPath)
@@ -187,7 +220,7 @@ export function ReportsPage(): JSX.Element {
     try {
       const result = await requestMarketplace<ActivityReportSendResult>(activityReportSendPath, {
         method: 'POST',
-        body: { days, adminEmails: chosenAdmins, extraEmails: extra.emails },
+        body: { days, ...scopeBody(scope), adminEmails: chosenAdmins, extraEmails: extra.emails },
       });
       setSend({ kind: 'done', result });
     } catch (error) {
@@ -204,6 +237,29 @@ export function ReportsPage(): JSX.Element {
 
       <section className='panel'>
         <div className='marketplace-form-grid'>
+          <label>
+            <span>{copy.scope}</span>
+            <select
+              value={scopeValue(scope)}
+              onChange={(event) => setScope(parseScopeValue(event.target.value))}
+            >
+              <option value='platform'>{copy.scopePlatform}</option>
+              {(['enterprise', 'project'] as const).map((kind) => (
+                <optgroup
+                  key={kind}
+                  label={kind === 'enterprise' ? copy.scopeEnterprises : copy.scopeProjects}
+                >
+                  {scopeOptions
+                    .filter((option) => option.kind === kind)
+                    .map((option) => (
+                      <option key={option.id} value={`${kind}:${option.id}`}>
+                        {scopeOptionLabel(option)}
+                      </option>
+                    ))}
+                </optgroup>
+              ))}
+            </select>
+          </label>
           <label>
             <span>{copy.period}</span>
             <select

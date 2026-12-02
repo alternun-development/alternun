@@ -85,6 +85,8 @@ function client(extra: Partial<EnterpriseManageClient> = {}): EnterpriseManageCl
     addTeamMember: jest.fn(async () => undefined),
     revokeTeamMember: jest.fn(async () => undefined),
     listClientList: jest.fn(async () => []),
+    getReport: jest.fn(),
+    sendReport: jest.fn(async () => ({ sent: [], failed: [] })),
     ...extra,
   };
 }
@@ -129,6 +131,16 @@ describe('EnterpriseManageView', () => {
     expect(
       enterpriseTabs({ editInfo: true, images: false, products: false, team: false }, false, true)
     ).toEqual(['info', 'honors']);
+  });
+
+  it('adds the report tab at the end for those who can send it', () => {
+    expect(
+      enterpriseTabs(
+        { editInfo: true, images: false, products: false, team: false, report: true },
+        false,
+        true
+      )
+    ).toEqual(['info', 'honors', 'report']);
   });
 
   it('shows the denied state for people without access', async () => {

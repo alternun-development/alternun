@@ -1,5 +1,5 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
-import type { AdminPrincipal } from '../../common/admin-auth/admin-auth.guard';
+import { hasPermission, type AdminPrincipal } from '../../common/admin-auth/admin-auth.guard';
 import { renderActivityReportEmail } from './activity-report-email';
 import { ActivityReportRepository } from './activity-report.repository';
 import type {
@@ -10,8 +10,13 @@ import type {
   ActivityReportPeriod,
   ActivityReportProject,
   ActivityReportRecipient,
+  ActivityReportScope,
+  ActivityReportScopeInput,
+  ActivityReportScopeKind,
+  ActivityReportScopeOption,
   ActivityReportSendInput,
   ActivityReportSendResult,
+  EnterpriseReportSendInput,
 } from './activity-report.types';
 import { hidesTestnetOnly } from './marketplace-visibility';
 import { MarketplaceApiError, marketplaceError } from './marketplace.errors';
@@ -23,6 +28,8 @@ export const ACTIVITY_REPORT_MAX_RECIPIENTS = 20;
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const EMAIL_PATTERN = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const SCOPE_KINDS: readonly ActivityReportScopeKind[] = ['platform', 'enterprise', 'project'];
 
 type Row = Record<string, unknown>;
 
@@ -61,6 +68,19 @@ export function activityReportRecipients(
   return emails;
 }
 
+/** One enterprise or one project (the project wins when both come), or the whole platform. */
+export function activityReportScope(
+  input: ActivityReportScopeInput = {}
+): ActivityReportScopeInput {
+  for (const id of [input.enterpriseId, input.projectId]) {
+    if (id !== undefined && id !== null && id !== '' && !UUID_PATTERN.test(String(id))) {
+      marketplaceError('ACTIVITY_REPORT_SCOPE_INVALID', 'Choose an enterprise or a project.');
+    }
+  }
+  if (input.projectId) return { projectId: input.projectId };
+  return input.enterpriseId ? { enterpriseId: input.enterpriseId } : {};
+}
+
 function num(value: unknown): number {
   const parsed = Number(value);
   return Number.isFinite(parsed) ? parsed : 0;
@@ -72,6 +92,18 @@ function text(value: unknown): string {
 
 function textOrNull(value: unknown): string | null {
   return typeof value === 'string' && value.trim() ? value : null;
+}
+
+function numOrNull(value: unknown): number | null {
+  return value === null || value === undefined ? null : num(value);
+}
+
+function mapScope(value: unknown): ActivityReportScope {
+  const row = (value && typeof value === 'object' ? value : {}) as Row;
+  const kind = SCOPE_KINDS.includes(row.kind as ActivityReportScopeKind)
+    ? (row.kind as ActivityReportScopeKind)
+    : 'platform';
+  return { kind, id: textOrNull(row.id), name: textOrNull(row.name) };
 }
 
 function rows(value: unknown): Row[] {
@@ -145,9 +177,10 @@ export function mapActivityReport(
     since: text(raw.since),
     periodDays,
     production,
+    scope: mapScope(raw.scope),
     totals: {
-      people: num(t.people),
-      peopleRecent: num(t.peopleRecent),
+      people: numOrNull(t.people),
+      peopleRecent: numOrNull(t.peopleRecent),
       airsIssued: num(t.airsIssued),
       airsIssuedRecent: num(t.airsIssuedRecent),
       airsBySource: amounts(t.airsBySource, 'source', 'entries'),
@@ -171,7 +204,11 @@ export function mapActivityReport(
   };
 }
 
-/** Activity report of the marketplace for Alternun admins: shown in the console, sent by email. */
+/**
+ * Activity report of the marketplace. Alternun admins see and send it from the console for the
+ * whole platform, one enterprise or one project; enterprise admins send their own enterprise's
+ * report from the app.
+ */
 @Injectable()
 export class ActivityReportService {
   private readonly logger = new Logger(ActivityReportService.name);
@@ -183,21 +220,31 @@ export class ActivityReportService {
 
   async preview(
     daysInput?: unknown,
+    scopeInput: ActivityReportScopeInput = {},
     env: Record<string, string | undefined> = process.env,
     now: Date = new Date()
   ): Promise<ActivityReport> {
     const days = activityReportPeriod(daysInput);
+    const scope = activityReportScope(scopeInput);
     // Production leaves out the projects and enterprises kept for testnet.
     const production = hidesTestnetOnly(env);
     const since = new Date(now.getTime() - days * DAY_MS).toISOString();
-    const raw = await this.repository.report(since, !production);
+    const raw = await this.repository.report(since, !production, scope);
+    if (!raw) marketplaceError(scope.projectId ? 'PROJECT_NOT_FOUND' : 'ENTERPRISE_NOT_FOUND');
     return mapActivityReport(raw, days, production);
+  }
+
+  scopes(
+    env: Record<string, string | undefined> = process.env
+  ): Promise<ActivityReportScopeOption[]> {
+    return this.repository.scopes(!hidesTestnetOnly(env));
   }
 
   recipients(): Promise<ActivityReportRecipient[]> {
     return this.repository.admins();
   }
 
+  /** Console: any scope, to the chosen admins and typed emails. */
   async send(
     principal: AdminPrincipal,
     input: ActivityReportSendInput,
@@ -205,7 +252,49 @@ export class ActivityReportService {
     env: Record<string, string | undefined> = process.env
   ): Promise<ActivityReportSendResult> {
     const recipients = activityReportRecipients(input.adminEmails, input.extraEmails);
-    const report = await this.preview(input.days, env);
+    const report = await this.preview(
+      input.days,
+      { enterpriseId: input.enterpriseId, projectId: input.projectId },
+      env
+    );
+    return this.deliver(principal, report, recipients, requestId, env);
+  }
+
+  /** App: an enterprise admin's own enterprise, with its sub-brands and the projects it owns. */
+  async enterpriseReport(
+    principal: AdminPrincipal,
+    enterpriseId: string,
+    daysInput?: unknown,
+    env: Record<string, string | undefined> = process.env
+  ): Promise<ActivityReport> {
+    if (!hasPermission(principal, 'enterprise_reports:send')) {
+      marketplaceError('ENTERPRISE_SCOPE_DENIED');
+    }
+    return this.preview(daysInput, { enterpriseId }, env);
+  }
+
+  async sendEnterpriseReport(
+    principal: AdminPrincipal,
+    enterpriseId: string,
+    input: EnterpriseReportSendInput,
+    requestId?: string,
+    env: Record<string, string | undefined> = process.env
+  ): Promise<ActivityReportSendResult> {
+    if (!hasPermission(principal, 'enterprise_reports:send')) {
+      marketplaceError('ENTERPRISE_SCOPE_DENIED');
+    }
+    const recipients = activityReportRecipients([], input.emails);
+    const report = await this.preview(input.days, { enterpriseId }, env);
+    return this.deliver(principal, report, recipients, requestId, env);
+  }
+
+  private async deliver(
+    principal: AdminPrincipal,
+    report: ActivityReport,
+    recipients: string[],
+    requestId: string | undefined,
+    env: Record<string, string | undefined>
+  ): Promise<ActivityReportSendResult> {
     const email = renderActivityReportEmail(report);
     const sent: string[] = [];
     const failed: string[] = [];
@@ -225,6 +314,7 @@ export class ActivityReportService {
     }
     await this.repository.auditSent(
       actorFromPrincipal(principal),
+      report.scope,
       { days: report.periodDays, recipients, sent: sent.length, failed: failed.length },
       requestId
     );

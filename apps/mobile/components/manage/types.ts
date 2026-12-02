@@ -83,7 +83,14 @@ export interface ManageTeamSectionProps {
   t: Translate;
 }
 
-export type EnterpriseManageTab = 'info' | 'images' | 'products' | 'team' | 'clients' | 'honors';
+export type EnterpriseManageTab =
+  | 'info'
+  | 'images'
+  | 'products'
+  | 'team'
+  | 'clients'
+  | 'honors'
+  | 'report';
 
 export interface ClientPageSummaryProps {
   idPrefix: string;
@@ -95,12 +102,15 @@ export interface ClientPageSummaryProps {
   t: Translate;
 }
 
-/** The two views of an enterprise's "Clients" tab. */
-export type EnterpriseClientsView = 'list' | 'projects';
-
 export interface EnterpriseClientListProps {
   load: () => Promise<EnterpriseClient[]>;
   enterpriseName: string;
+  palette: DetailPalette;
+  t: Translate;
+}
+
+export interface EnterpriseReportSectionProps {
+  client: Pick<EnterpriseManageClient, 'getReport' | 'sendReport' | 'listTeam'>;
   palette: DetailPalette;
   t: Translate;
 }

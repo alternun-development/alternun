@@ -37,6 +37,8 @@ export interface EnterpriseManageCapabilities {
   clients?: boolean;
   editClients?: boolean;
   assignAirs?: boolean;
+  /** Emails the enterprise's activity report. */
+  report?: boolean;
 }
 
 export interface ManagedEnterprise {
@@ -101,6 +103,38 @@ export interface EnterpriseClient {
   interactions: number;
 }
 
+export type EnterpriseReportPeriod = 7 | 30 | 90;
+
+/** Activity of the enterprise, its sub-brands and the projects it owns; counts only. */
+export interface EnterpriseReport {
+  generatedAt: string;
+  periodDays: EnterpriseReportPeriod;
+  /** False on testnet. */
+  production: boolean;
+  scope: { kind: string; id: string | null; name: string | null };
+  totals: {
+    airsIssued: number;
+    airsIssuedRecent: number;
+    medalsAwarded: number;
+    medalsAwardedRecent: number;
+    enterpriseClients: number;
+    projectClients: number;
+    invitationsPending: number;
+    codesCreated: number;
+    codesRedeemed: number;
+    honorsPending: number;
+    projects: number;
+    projectsPublished: number;
+    enterprises: number;
+    subBrands: number;
+  };
+}
+
+export interface EnterpriseReportSendResult {
+  sent: string[];
+  failed: string[];
+}
+
 export interface EnterpriseManageClient {
   overview(): Promise<EnterpriseManageOverview>;
   updateEnterprise(patch: Record<string, unknown>): Promise<ManagedEnterprise>;
@@ -121,6 +155,9 @@ export interface EnterpriseManageClient {
   revokeTeamMember(membershipId: string, reason: string): Promise<void>;
   /** The people the enterprise and its sub-brands served, most recent first. */
   listClientList(): Promise<EnterpriseClient[]>;
+  getReport(days: EnterpriseReportPeriod): Promise<EnterpriseReport>;
+  /** Emails the report to each address, one email per person. */
+  sendReport(days: EnterpriseReportPeriod, emails: string[]): Promise<EnterpriseReportSendResult>;
 }
 
 export function createEnterpriseManageClient(
@@ -242,6 +279,12 @@ export function createEnterpriseManageClient(
       }),
     listClientList: async () =>
       (await request<{ clients?: EnterpriseClient[] }>('/client-list')).clients ?? [],
+    getReport: (days) => request<EnterpriseReport>(`/report?days=${days}`),
+    sendReport: (days, emails) =>
+      request<EnterpriseReportSendResult>('/report/send', {
+        method: 'POST',
+        body: { days, emails },
+      }),
   };
 }
 

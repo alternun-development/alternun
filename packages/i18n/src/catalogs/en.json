@@ -1307,7 +1307,8 @@
           "products": "Products and Airs",
           "team": "Team",
           "clients": "Clients",
-          "honors": "Awards"
+          "honors": "Awards",
+          "report": "Report"
         },
         "info": {
           "name": "Name",
@@ -1340,10 +1341,6 @@
           "intro": "Claim the awards your organization received; claimed awards show on its public page."
         },
         "clients": {
-          "views": {
-            "list": "Client list",
-            "projects": "By project"
-          },
           "intro": "People {{name}} and its brands served: desk medals, redeemed codes and clients its team added.",
           "search": "Search by name, email or venue",
           "venueLabel": "Venue",
@@ -1360,6 +1357,45 @@
           "seen_one": "1 record · {{first}}",
           "seen_other": "{{count}} records · first {{first}} · last {{last}}",
           "error": "We could not load the clients."
+        },
+        "report": {
+          "intro": "Email the activity of the enterprise, its sub-brands and the projects it owns. Numbers only, no personal data.",
+          "period": "Highlight the last",
+          "periodOption": "{{days}} days",
+          "loading": "Loading the report…",
+          "testnet": "Testnet data: these are not production numbers.",
+          "detail": "The email also has the detail by project and by venue. In brackets, what the period added.",
+          "kpis": {
+            "airs": "Airs awarded",
+            "medals": "Medals awarded",
+            "clients": "Clients (unique people)",
+            "projectClients": "Project clients",
+            "invitations": "Invitations pending",
+            "codes": "Codes redeemed / created",
+            "honors": "Awards waiting to be claimed",
+            "projects": "Projects published / total"
+          },
+          "sendTitle": "Send by email",
+          "team": "Your team",
+          "noTeam": "Your team has no emails yet.",
+          "extra": "Other emails",
+          "extraHint": "Separate emails with commas or new lines.",
+          "invalid": "Check these emails: {{emails}}",
+          "tooMany": "Send it to {{max}} people at most.",
+          "choose": "Choose who gets it",
+          "send_one": "Send to 1 person",
+          "send_other": "Send to {{count}} people",
+          "sending": "Sending…",
+          "sent_one": "Report sent to 1 person.",
+          "sent_other": "Report sent to {{count}} people.",
+          "failed": "It could not be sent to: {{emails}}",
+          "errors": {
+            "load": "We couldn't load the report. Try again.",
+            "send": "We couldn't send the report. Try again.",
+            "ACTIVITY_REPORT_EMAIL_UNAVAILABLE": "Email is not available right now. Try again later.",
+            "ACTIVITY_REPORT_EMAIL_INVALID": "One of the emails is not valid.",
+            "ACTIVITY_REPORT_TOO_MANY_RECIPIENTS": "Send it to 20 people at most."
+          }
         }
       },
       "title": "Manage project",

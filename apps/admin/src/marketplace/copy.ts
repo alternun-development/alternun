@@ -970,6 +970,15 @@ export const marketplaceCopy = {
     heading: 'Activity report',
     intro:
       'Totals up to today for the whole platform, each project and each enterprise. In brackets, what the chosen period added. Counts only: no personal data.',
+    scope: 'Report on',
+    scopePlatform: 'The whole platform',
+    scopeEnterprises: 'Enterprises',
+    scopeProjects: 'Projects',
+    scopeNotes: {
+      platform: '',
+      enterprise: 'The enterprise, its sub-brands and the projects it owns.',
+      project: 'This project only.',
+    } as Record<string, string>,
     period: 'Highlight the last',
     periodOption: (days: number) => `${days} days`,
     generatedAt: (date: string) => `Data as of ${date}`,

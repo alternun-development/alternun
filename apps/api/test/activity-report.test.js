@@ -7,6 +7,7 @@ const {
   ActivityReportService,
   activityReportPeriod,
   activityReportRecipients,
+  activityReportScope,
   mapActivityReport,
 } = require('../src/modules/marketplace/activity-report.service.ts');
 const {
@@ -88,15 +89,19 @@ function repository(overrides = {}) {
   const calls = { report: [], audit: [] };
   return {
     calls,
-    async report(since, includeTestnet) {
-      calls.report.push({ since, includeTestnet });
+    async report(since, includeTestnet, scope) {
+      calls.report.push({ since, includeTestnet, scope });
       return raw();
+    },
+    async scopes(includeTestnet) {
+      calls.scopes = includeTestnet;
+      return [{ kind: 'enterprise', id: 'e-1', name: 'Hoteles Taybo', parent: null }];
     },
     async admins() {
       return [{ email: 'ana@alternun.io', role: 'platform_owner' }];
     },
-    async auditSent(actor, metadata) {
-      calls.audit.push({ actor, metadata });
+    async auditSent(actor, scope, metadata) {
+      calls.audit.push({ actor, scope, metadata });
     },
     ...overrides,
   };
@@ -107,6 +112,25 @@ test('only Alternun admins can see and send the activity report', () => {
     hasPermission({ ...PRINCIPAL, roles: [role] }, 'reports:send')
   );
   assert.deepEqual([...allowed].sort(), ['internal_admin', 'platform_owner']);
+  // Each enterprise's admins send their own report from the app.
+  const enterprise = ADMIN_ROLES.filter((role) =>
+    hasPermission({ ...PRINCIPAL, roles: [role] }, 'enterprise_reports:send')
+  );
+  assert.deepEqual([...enterprise].sort(), [
+    'internal_admin',
+    'partner_operator',
+    'platform_owner',
+  ]);
+});
+
+test('the report covers one enterprise or one project, or the whole platform', () => {
+  const id = '10000000-0000-4000-8000-000000000001';
+  assert.deepEqual(activityReportScope(), {});
+  assert.deepEqual(activityReportScope({ enterpriseId: id }), { enterpriseId: id });
+  assert.deepEqual(activityReportScope({ enterpriseId: id, projectId: id }), { projectId: id });
+  assert.throws(() => activityReportScope({ enterpriseId: 'x' }), {
+    code: 'ACTIVITY_REPORT_SCOPE_INVALID',
+  });
 });
 
 test('the period is 30 days by default and only 7, 30 or 90', () => {
@@ -148,7 +172,7 @@ test('the raw report is read as numbers and lists, whatever the database returns
   assert.deepEqual(report.projects[0].allies, ['Swing Golf']);
   assert.equal(report.projects[0].comments, 0);
   assert.deepEqual(report.enterprises, []);
-  assert.equal(mapActivityReport({}, 7, false).totals.people, 0);
+  assert.equal(mapActivityReport({}, 7, false).totals.people, null);
 });
 
 test('the email is in Spanish, escapes names and marks testnet data', () => {
@@ -177,14 +201,18 @@ test('production leaves testnet rows out; testnet keeps them', async () => {
   const repo = repository();
   const service = new ActivityReportService(repo, async () => ({ sent: true, skipped: false }));
   const now = new Date('2026-12-02T15:00:00Z');
-  const prod = await service.preview('7', { APP_STAGE: 'production' }, now);
+  const prod = await service.preview('7', {}, { APP_STAGE: 'production' }, now);
   assert.equal(prod.production, true);
+  assert.deepEqual(prod.scope, { kind: 'platform', id: null, name: null });
   assert.deepEqual(repo.calls.report[0], {
     since: '2026-11-25T15:00:00.000Z',
     includeTestnet: false,
+    scope: {},
   });
-  await service.preview(undefined, { APP_STAGE: 'dev' }, now);
+  await service.preview(undefined, {}, { APP_STAGE: 'dev' }, now);
   assert.equal(repo.calls.report[1].includeTestnet, true);
+  await service.scopes({ APP_STAGE: 'production' });
+  assert.equal(repo.calls.scopes, false);
   assert.deepEqual(await service.recipients(), [
     { email: 'ana@alternun.io', role: 'platform_owner' },
   ]);
@@ -212,6 +240,7 @@ test('each recipient gets their own email; failures are listed and the send is a
   assert.ok(sentTo.every((s) => s.subject.startsWith('Reporte de actividad de Airs')));
   assert.deepEqual(repo.calls.audit[0], {
     actor: { issuer: 'https://sso.test', subject: 'owner-1', roles: ['platform_owner'] },
+    scope: { kind: 'platform', id: null, name: null },
     metadata: {
       days: 7,
       recipients: ['ana@alternun.io', 'down@x.co', 'bounce@x.co'],
@@ -236,5 +265,92 @@ test('without email configured nothing is sent and the admin is told', async () 
   assert.equal(repo.calls.audit.length, 0);
   await assert.rejects(service.send(PRINCIPAL, {}), {
     code: 'ACTIVITY_REPORT_RECIPIENTS_REQUIRED',
+  });
+});
+
+const TAYBO = '20000000-0000-4000-8000-000000000001';
+
+function scoped(kind, name) {
+  return raw({
+    scope: { kind, id: TAYBO, name },
+    totals: { ...raw().totals, people: null, peopleRecent: null, airsBySource: [] },
+    enterprises: kind === 'project' ? [] : raw().enterprises,
+  });
+}
+
+test('an enterprise or project report names it and leaves platform numbers out', () => {
+  const enterprise = renderActivityReportEmail(
+    mapActivityReport(scoped('enterprise', 'Hoteles Taybo'), 30, true)
+  );
+  assert.equal(
+    enterprise.subject,
+    'Reporte de actividad de Hoteles Taybo en Airs · 2 de diciembre de 2026'
+  );
+  assert.match(enterprise.text, /sus sub-marcas y los proyectos de los que es titular/);
+  assert.doesNotMatch(enterprise.text, /Personas registradas/);
+  assert.doesNotMatch(enterprise.text, /por origen/);
+  assert.match(enterprise.text, /Empresas \(1\)/);
+  assert.match(enterprise.text, /- Empresa \(más sub-marcas\): 3 \(\+4\)/);
+
+  const project = renderActivityReportEmail(
+    mapActivityReport(scoped('project', 'Fundación Batis'), 30, true)
+  );
+  assert.match(project.subject, /^Reporte de actividad de Fundación Batis en Airs/);
+  assert.match(project.text, /Incluye solo este proyecto/);
+  assert.doesNotMatch(project.text, /Empresas \(/);
+  assert.doesNotMatch(project.text, /Códigos canjeados/);
+
+  // An ally that owns no project gets no empty projects table.
+  const ally = renderActivityReportEmail(
+    mapActivityReport({ ...scoped('enterprise', 'Swing Golf'), projects: [] }, 30, true)
+  );
+  assert.doesNotMatch(ally.text, /Proyectos \(0\)/);
+});
+
+test('an unknown enterprise or project is not found', async () => {
+  const service = new ActivityReportService(repository({ report: async () => null }), async () => ({
+    sent: true,
+    skipped: false,
+  }));
+  await assert.rejects(service.preview(30, { enterpriseId: TAYBO }), {
+    code: 'ENTERPRISE_NOT_FOUND',
+  });
+  await assert.rejects(service.preview(30, { projectId: TAYBO }), { code: 'PROJECT_NOT_FOUND' });
+});
+
+test("enterprise admins see and send only their own enterprise's report", async () => {
+  const repo = repository({
+    async report(since, includeTestnet, scope) {
+      repo.calls.report.push({ since, includeTestnet, scope });
+      return scoped('enterprise', 'Hoteles Taybo');
+    },
+  });
+  const subjects = [];
+  const service = new ActivityReportService(repo, async ({ to, email }) => {
+    subjects.push([to, email.subject]);
+    return { sent: true, skipped: false };
+  });
+  const operator = { ...PRINCIPAL, sub: 'airs-user:u-1', roles: ['partner_operator'] };
+  const report = await service.enterpriseReport(operator, TAYBO, '7', { APP_STAGE: 'production' });
+  assert.equal(report.scope.name, 'Hoteles Taybo');
+  assert.deepEqual(repo.calls.report[0].scope, { enterpriseId: TAYBO });
+
+  const result = await service.sendEnterpriseReport(
+    operator,
+    TAYBO,
+    { days: 30, emails: ['Gloria@Taybo.co', 'gloria@taybo.co', 'socio@hotel.co'] },
+    'req-2',
+    { APP_STAGE: 'production' }
+  );
+  assert.deepEqual(result, { sent: ['gloria@taybo.co', 'socio@hotel.co'], failed: [] });
+  assert.ok(subjects.every(([, subject]) => subject.includes('Hoteles Taybo')));
+  assert.equal(repo.calls.audit[0].scope.kind, 'enterprise');
+
+  const helper = { ...operator, roles: ['sub_admin'] };
+  await assert.rejects(service.enterpriseReport(helper, TAYBO), {
+    code: 'ENTERPRISE_SCOPE_DENIED',
+  });
+  await assert.rejects(service.sendEnterpriseReport(helper, TAYBO, { emails: ['a@x.co'] }), {
+    code: 'ENTERPRISE_SCOPE_DENIED',
   });
 });

@@ -15,6 +15,7 @@ function report() {
     since: '2026-11-02T15:00:00Z',
     periodDays: 30,
     production: true,
+    scope: { kind: 'platform', id: null, name: null },
     totals: {
       people: 1200,
       peopleRecent: 85,
@@ -104,4 +105,49 @@ test('send errors and the button explain themselves', () => {
   assert.equal(marketplaceCopy.reports.send.button(0), 'Choose recipients');
   assert.equal(marketplaceCopy.reports.send.button(1), 'Send to 1 person');
   assert.equal(marketplaceCopy.reports.send.button(3), 'Send to 3 people');
+});
+
+test('the report can be limited to one enterprise or one project', () => {
+  const id = 'e-1';
+  assert.equal(
+    reports.activityReportUrl(30, { kind: 'enterprise', id }),
+    '/v1/admin/reports/activity?days=30&enterpriseId=e-1'
+  );
+  assert.equal(
+    reports.activityReportUrl(7, { kind: 'project', id: 'p-1' }),
+    '/v1/admin/reports/activity?days=7&projectId=p-1'
+  );
+  assert.deepEqual(reports.scopeBody({ kind: 'platform' }), {});
+  assert.deepEqual(reports.scopeBody({ kind: 'project', id: 'p-1' }), { projectId: 'p-1' });
+  for (const scope of [{ kind: 'platform' }, { kind: 'enterprise', id }, { kind: 'project', id }]) {
+    assert.deepEqual(reports.parseScopeValue(reports.scopeValue(scope)), scope);
+  }
+  assert.deepEqual(reports.parseScopeValue('nonsense'), { kind: 'platform' });
+  assert.equal(
+    reports.scopeOptionLabel({
+      kind: 'enterprise',
+      id,
+      name: 'Hotel Taybo Kai',
+      parent: 'Hoteles Taybo',
+    }),
+    'Hotel Taybo Kai (Hoteles Taybo)'
+  );
+});
+
+test('an enterprise or project report leaves the platform numbers out', () => {
+  const copy = marketplaceCopy.reports.kpis;
+  const base = report();
+  const enterprise = {
+    ...base,
+    scope: { kind: 'enterprise', id: 'e-1', name: 'Hoteles Taybo' },
+    totals: { ...base.totals, people: null, peopleRecent: null },
+  };
+  const labels = reports.activityReportKpis(enterprise).map((kpi) => kpi.label);
+  assert.ok(!labels.includes(copy.people));
+  assert.ok(labels.includes(copy.enterprises));
+  const project = { ...enterprise, scope: { kind: 'project', id: 'p-1', name: 'Batis' } };
+  const projectLabels = reports.activityReportKpis(project).map((kpi) => kpi.label);
+  assert.ok(!projectLabels.includes(copy.enterprises));
+  assert.ok(!projectLabels.includes(copy.codes));
+  assert.ok(projectLabels.includes(copy.projectClients));
 });

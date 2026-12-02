@@ -182,7 +182,7 @@ describe('EnterpriseClientList', () => {
 });
 
 describe('EnterpriseManageView clients tab', () => {
-  it('opens on the client list and switches to the clients by project', async () => {
+  it('shows the clients by project and the unified list in one view', async () => {
     const overview = {
       enterprise: { id: 'e1', slug: 'hoteles-taybo', displayName: 'Hoteles Taybo' },
       roles: ['partner_operator'],
@@ -201,15 +201,10 @@ describe('EnterpriseManageView clients tab', () => {
         clientsClient={{}}
       />
     );
+    // One view, no sub-tabs: the project clients first, then the unified list.
+    expect(byId(r, 'manage-clients-section-stub').length).toBeGreaterThan(0);
     expect(byId(r, 'enterprise-client-list').length).toBeGreaterThan(0);
     expect(listClientList).toHaveBeenCalledTimes(1);
-    const projects = r.root.findAll(
-      (node) =>
-        node.props.testID === 'enterprise-clients-view-projects' &&
-        typeof node.props.onPress === 'function'
-    )[0];
-    await act(async () => projects.props.onPress());
-    expect(byId(r, 'manage-clients-section-stub').length).toBeGreaterThan(0);
-    expect(byId(r, 'enterprise-client-list')).toHaveLength(0);
+    expect(byId(r, 'enterprise-clients-view-projects')).toHaveLength(0);
   });
 });

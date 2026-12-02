@@ -942,15 +942,8 @@ describe('Clients tab', () => {
         canPickFiles
       />
     );
-    // The tab opens on the enterprise's own client list; the projects view is one tap away.
+    // The project clients show right away, above the enterprise's own client list.
     await act(async () => {
-      r.root
-        .findAll(
-          (n) =>
-            n.props.testID === 'enterprise-clients-view-projects' &&
-            typeof n.props.onPress === 'function'
-        )[0]
-        .props.onPress();
       await Promise.resolve();
       await Promise.resolve();
     });

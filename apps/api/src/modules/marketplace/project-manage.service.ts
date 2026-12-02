@@ -176,6 +176,7 @@ export function enterpriseManageOverview(
       products: edit,
       team: hasPermission(principal, 'project_memberships:assign'),
       ...clientCapabilities(principal),
+      report: hasPermission(principal, 'enterprise_reports:send'),
     },
   };
 }

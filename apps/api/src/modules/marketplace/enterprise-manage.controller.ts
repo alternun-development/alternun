@@ -9,6 +9,7 @@ import {
   ParseUUIDPipe,
   Patch,
   Post,
+  Query,
   Req,
   UnauthorizedException,
   UseFilters,
@@ -21,6 +22,8 @@ import {
   UpdateEnterpriseDto,
   UpdateEnterpriseProductDto,
 } from './marketplace.dto';
+import { SendEnterpriseReportDto } from './activity-report.controller';
+import { ActivityReportService } from './activity-report.service';
 import { MarketplaceExceptionFilter, marketplaceError } from './marketplace.errors';
 import { MarketplaceAdminService } from './marketplace.service';
 import { MarketplaceMembershipService } from './marketplace-membership.service';
@@ -50,7 +53,8 @@ export class EnterpriseManageController {
     private readonly access: ProjectManageAccess,
     private readonly marketplace: MarketplaceAdminService,
     private readonly memberships: MarketplaceMembershipService,
-    private readonly clients: ProjectClientService
+    private readonly clients: ProjectClientService,
+    private readonly reports: ActivityReportService
   ) {}
 
   @Get()
@@ -196,6 +200,32 @@ export class EnterpriseManageController {
     if (membership.enterpriseId !== enterpriseId || membership.scopeType !== 'enterprise')
       marketplaceError('MEMBERSHIP_NOT_FOUND');
     return this.memberships.revoke(principal, requestId(request), membershipId, body.reason);
+  }
+
+  @Get('report')
+  @ApiOperation({
+    summary: 'Activity report of the enterprise, its sub-brands and the projects it owns.',
+  })
+  async report(
+    @Headers('authorization') authorization: string | undefined,
+    @Param('enterpriseId', new ParseUUIDPipe({ version: '4' })) enterpriseId: string,
+    @Query('days') days?: string
+  ) {
+    const { principal } = await this.access.resolveEnterprise(bearer(authorization), enterpriseId);
+    return this.reports.enterpriseReport(principal, enterpriseId, days);
+  }
+
+  @Post('report/send')
+  @HttpCode(200)
+  @ApiOperation({ summary: "Emails the enterprise's activity report, one email per person." })
+  async sendReport(
+    @Req() request: FastifyRequest,
+    @Headers('authorization') authorization: string | undefined,
+    @Param('enterpriseId', new ParseUUIDPipe({ version: '4' })) enterpriseId: string,
+    @Body() body: SendEnterpriseReportDto
+  ) {
+    const { principal } = await this.access.resolveEnterprise(bearer(authorization), enterpriseId);
+    return this.reports.sendEnterpriseReport(principal, enterpriseId, body, requestId(request));
   }
 
   @Get('client-list')

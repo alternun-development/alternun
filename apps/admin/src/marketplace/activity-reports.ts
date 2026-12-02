@@ -3,20 +3,53 @@ import type {
   ActivityReport,
   ActivityReportKpi,
   ActivityReportPeriod,
+  ActivityReportScopeChoice,
+  ActivityReportScopeOption,
   EmailListParse,
 } from './activity-reports.types';
 
 export const activityReportPath = '/v1/admin/reports/activity';
 export const activityReportRecipientsPath = `${activityReportPath}/recipients`;
 export const activityReportSendPath = `${activityReportPath}/send`;
+export const activityReportScopesPath = `${activityReportPath}/scopes`;
 export const activityReportPeriods: readonly ActivityReportPeriod[] = [7, 30, 90];
 /** Same cap as the API. */
 export const activityReportMaxRecipients = 20;
 
 const EMAIL_PATTERN = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
-export function activityReportUrl(days: ActivityReportPeriod): string {
-  return `${activityReportPath}?days=${days}`;
+export function activityReportUrl(
+  days: ActivityReportPeriod,
+  scope: ActivityReportScopeChoice = { kind: 'platform' }
+): string {
+  const params = new URLSearchParams({ days: String(days) });
+  if (scope.kind === 'enterprise') params.set('enterpriseId', scope.id);
+  if (scope.kind === 'project') params.set('projectId', scope.id);
+  return `${activityReportPath}?${params.toString()}`;
+}
+
+/** The scope as the send body carries it. */
+export function scopeBody(scope: ActivityReportScopeChoice): {
+  enterpriseId?: string;
+  projectId?: string;
+} {
+  if (scope.kind === 'enterprise') return { enterpriseId: scope.id };
+  if (scope.kind === 'project') return { projectId: scope.id };
+  return {};
+}
+
+/** Value of the scope select: "platform", "enterprise:<id>" or "project:<id>". */
+export function scopeValue(scope: ActivityReportScopeChoice): string {
+  return scope.kind === 'platform' ? 'platform' : `${scope.kind}:${scope.id}`;
+}
+
+export function parseScopeValue(value: string): ActivityReportScopeChoice {
+  const [kind, id] = value.split(':');
+  return (kind === 'enterprise' || kind === 'project') && id ? { kind, id } : { kind: 'platform' };
+}
+
+export function scopeOptionLabel(option: ActivityReportScopeOption): string {
+  return option.parent ? `${option.name} (${option.parent})` : option.name;
 }
 
 /** Emails typed in one box, split by commas, semicolons, spaces or lines; once each. */
@@ -57,28 +90,45 @@ export function withRecent(total: number, recent: number): string {
 export function activityReportKpis(report: ActivityReport): ActivityReportKpi[] {
   const t = report.totals;
   const copy = marketplaceCopy.reports.kpis;
-  return [
-    { label: copy.people, value: withRecent(t.people, t.peopleRecent) },
+  const project = report.scope.kind === 'project';
+  const kpis: ActivityReportKpi[] = [];
+  if (t.people !== null) {
+    kpis.push({ label: copy.people, value: withRecent(t.people, t.peopleRecent ?? 0) });
+  }
+  kpis.push(
     { label: copy.airsIssued, value: withRecent(t.airsIssued, t.airsIssuedRecent) },
-    { label: copy.medals, value: withRecent(t.medalsAwarded, t.medalsAwardedRecent) },
-    { label: copy.enterpriseClients, value: formatCount(t.enterpriseClients) },
+    { label: copy.medals, value: withRecent(t.medalsAwarded, t.medalsAwardedRecent) }
+  );
+  if (!project) {
+    kpis.push({ label: copy.enterpriseClients, value: formatCount(t.enterpriseClients) });
+  }
+  kpis.push(
     { label: copy.projectClients, value: formatCount(t.projectClients) },
-    { label: copy.invitationsPending, value: formatCount(t.invitationsPending) },
-    {
-      label: copy.codes,
-      value: `${formatCount(t.codesRedeemed)} / ${formatCount(t.codesCreated)}`,
-    },
-    { label: copy.honorsPending, value: formatCount(t.honorsPending) },
-    { label: copy.comments, value: formatCount(t.comments) },
-    {
-      label: copy.projects,
-      value: `${formatCount(t.projectsPublished)} / ${formatCount(t.projects)}`,
-    },
-    {
-      label: copy.enterprises,
-      value: `${formatCount(t.enterprises)} (+${formatCount(t.subBrands)})`,
-    },
-  ];
+    { label: copy.invitationsPending, value: formatCount(t.invitationsPending) }
+  );
+  if (!project) {
+    kpis.push(
+      {
+        label: copy.codes,
+        value: `${formatCount(t.codesRedeemed)} / ${formatCount(t.codesCreated)}`,
+      },
+      { label: copy.honorsPending, value: formatCount(t.honorsPending) }
+    );
+  }
+  kpis.push({ label: copy.comments, value: formatCount(t.comments) });
+  if (!project) {
+    kpis.push(
+      {
+        label: copy.projects,
+        value: `${formatCount(t.projectsPublished)} / ${formatCount(t.projects)}`,
+      },
+      {
+        label: copy.enterprises,
+        value: `${formatCount(t.enterprises)} (+${formatCount(t.subBrands)})`,
+      }
+    );
+  }
+  return kpis;
 }
 
 function labelFor(labels: Readonly<Record<string, string>>, key: string): string {

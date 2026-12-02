@@ -187,7 +187,13 @@ test('enterprise management needs a global role or an enterprise-wide membership
     clients: true,
     editClients: true,
     assignAirs: true,
+    report: true,
   });
+  // Helpers of the enterprise do not email its report.
+  assert.equal(
+    enterpriseManageOverview({ ...principal, roles: ['sub_admin'] }, enterprise, false).can.report,
+    false
+  );
   assert.equal('internalNotes' in overview.enterprise, false);
   assert.equal('pendingItems' in overview.enterprise, false);
 

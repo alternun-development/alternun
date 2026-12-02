@@ -4,7 +4,7 @@ Schema: 1.1
 Version: 1.0.294
 Phase: building
 
-Next micro-step: Promote v1.2.33 (enterprise client lists, admin activity report) to prod after testnet review
+Next micro-step: Review enterprise Report tab and single Clients view on testnet, then promote v1.2.35 to prod
 
 Milestone: Alternun Wallet System (non-custodial, multi-chain) (id: wallet-system)
 Roadmap: .versioning/ROADMAP.md

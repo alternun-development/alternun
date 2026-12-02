@@ -25,6 +25,7 @@ import {
   IsInt,
   IsOptional,
   IsString,
+  IsUUID,
   MaxLength,
 } from 'class-validator';
 import type { FastifyAdminRequest } from '../../common/admin-auth/admin-auth.guard';
@@ -38,6 +39,16 @@ import { MarketplaceExceptionFilter } from './marketplace.errors';
 import { MarketplaceAdminGuard, RequireMarketplacePermission } from './marketplace.guard';
 
 export class SendActivityReportDto {
+  @ApiProperty({ required: false, description: 'Limit the report to this enterprise.' })
+  @IsOptional()
+  @IsUUID('4')
+  enterpriseId?: string;
+
+  @ApiProperty({ required: false, description: 'Limit the report to this project.' })
+  @IsOptional()
+  @IsUUID('4')
+  projectId?: string;
+
   @ApiProperty({ required: false, enum: ACTIVITY_REPORT_PERIODS, default: 30 })
   @IsOptional()
   @IsInt()
@@ -61,6 +72,21 @@ export class SendActivityReportDto {
   extraEmails?: string[];
 }
 
+export class SendEnterpriseReportDto {
+  @ApiProperty({ required: false, enum: ACTIVITY_REPORT_PERIODS, default: 30 })
+  @IsOptional()
+  @IsInt()
+  @IsIn(ACTIVITY_REPORT_PERIODS)
+  days?: number;
+
+  @ApiProperty({ type: [String], description: 'Team members chosen and typed emails.' })
+  @IsArray()
+  @ArrayMaxSize(ACTIVITY_REPORT_MAX_RECIPIENTS)
+  @IsString({ each: true })
+  @MaxLength(254, { each: true })
+  emails!: string[];
+}
+
 @ApiTags('admin reports')
 @ApiBearerAuth()
 @ApiBadRequestResponse({ type: ApiErrorDto })
@@ -74,9 +100,23 @@ export class ActivityReportController {
 
   @Get()
   @RequireMarketplacePermission('reports:send')
-  @ApiOkResponse({ description: 'Activity of the marketplace up to now, with the recent days.' })
-  preview(@Query('days') days?: string) {
-    return this.service.preview(days);
+  @ApiOkResponse({
+    description:
+      'Activity up to now with the recent days: platform, one enterprise or one project.',
+  })
+  preview(
+    @Query('days') days?: string,
+    @Query('enterpriseId') enterpriseId?: string,
+    @Query('projectId') projectId?: string
+  ) {
+    return this.service.preview(days, { enterpriseId, projectId });
+  }
+
+  @Get('scopes')
+  @RequireMarketplacePermission('reports:send')
+  @ApiOkResponse({ description: 'Enterprises and projects the report can be limited to.' })
+  scopes() {
+    return this.service.scopes();
   }
 
   @Get('recipients')

@@ -1,6 +1,7 @@
 import type { ActivityReport, ActivityReportEmail } from './activity-report.types';
 
 // Spanish, for the Alternun team and its allies. Counts only: no names or emails of people.
+// A report for one enterprise or one project leaves out the platform-wide numbers.
 
 const SOURCE_LABELS: Readonly<Record<string, string>> = {
   referral_bonus: 'Referidos',
@@ -84,19 +85,37 @@ function heading(text: string): string {
 
 function kpiRows(report: ActivityReport): Array<[string, string]> {
   const t = report.totals;
-  return [
-    ['Personas registradas', withRecent(t.people, t.peopleRecent)],
+  const rows: Array<[string, string]> = [];
+  if (t.people !== null)
+    rows.push(['Personas registradas', withRecent(t.people, t.peopleRecent ?? 0)]);
+  rows.push(
     ['Airs otorgados', withRecent(t.airsIssued, t.airsIssuedRecent)],
-    ['Medallas otorgadas', withRecent(t.medalsAwarded, t.medalsAwardedRecent)],
-    ['Clientes de empresas (personas únicas)', num(t.enterpriseClients)],
+    ['Medallas otorgadas', withRecent(t.medalsAwarded, t.medalsAwardedRecent)]
+  );
+  if (report.scope.kind !== 'project') {
+    rows.push(['Clientes de empresas (personas únicas)', num(t.enterpriseClients)]);
+  }
+  rows.push(
     ['Clientes en proyectos', num(t.projectClients)],
-    ['Invitaciones de clientes pendientes', num(t.invitationsPending)],
-    ['Códigos canjeados / creados', `${num(t.codesRedeemed)} / ${num(t.codesCreated)}`],
-    ['Honores por reclamar', num(t.honorsPending)],
-    ['Comentarios publicados', num(t.comments)],
-    ['Proyectos publicados / total', `${num(t.projectsPublished)} / ${num(t.projects)}`],
-    ['Empresas (más sub-marcas)', `${num(t.enterprises)} (+${num(t.subBrands)})`],
-  ];
+    ['Invitaciones de clientes pendientes', num(t.invitationsPending)]
+  );
+  if (report.scope.kind !== 'project') {
+    rows.push(
+      ['Códigos canjeados / creados', `${num(t.codesRedeemed)} / ${num(t.codesCreated)}`],
+      ['Honores por reclamar', num(t.honorsPending)]
+    );
+  }
+  rows.push(['Comentarios publicados', num(t.comments)]);
+  if (report.scope.kind !== 'project') {
+    rows.push(
+      ['Proyectos publicados / total', `${num(t.projectsPublished)} / ${num(t.projects)}`],
+      [
+        report.scope.kind === 'platform' ? 'Empresas (más sub-marcas)' : 'Empresa (más sub-marcas)',
+        `${num(t.enterprises)} (+${num(t.subBrands)})`,
+      ]
+    );
+  }
+  return rows;
 }
 
 function projectRows(report: ActivityReport): string[][] {
@@ -124,99 +143,129 @@ function enterpriseRows(report: ActivityReport): string[][] {
   ]);
 }
 
-const PROJECT_HEADERS = ['Proyecto', 'Clientes', 'Airs entregados', 'Medallas', 'Pendientes'];
-const ENTERPRISE_HEADERS = [
-  'Empresa',
-  'Clientes',
-  'Honores dados',
-  'Airs por honores',
-  'Códigos canjeados / creados',
-  'Equipo',
-];
+interface Section {
+  title: string;
+  headers: string[];
+  rows: string[][];
+  /** The same row as one line of the plain-text email. */
+  line: (row: string[]) => string;
+}
+
+function sections(report: ActivityReport): Section[] {
+  const platform = report.scope.kind === 'platform';
+  const list: Section[] = [];
+  if (platform) {
+    list.push({
+      title: 'Airs otorgados por origen',
+      headers: ['Origen', 'Registros', 'Airs'],
+      rows: report.totals.airsBySource.map((s) => [
+        label(SOURCE_LABELS, s.key),
+        counted(s.count, 'registro', 'registros'),
+        num(s.airs),
+      ]),
+      line: ([name, entries, airs]) => `- ${name}: ${airs} Airs en ${entries}`,
+    });
+  }
+  list.push({
+    title: 'Reportes de Airs por estado',
+    headers: ['Estado', 'Reportes', 'Airs'],
+    rows: report.totals.airsReportsByStatus.map((s) => [
+      label(REPORT_STATUS_LABELS, s.key),
+      num(s.count),
+      num(s.airs),
+    ]),
+    line: ([name, count, airs]) => `- ${name}: ${count} (${airs} Airs)`,
+  });
+  // An enterprise that owns no project (an ally) gets no empty projects table.
+  if (platform || report.projects.length > 0) {
+    list.push({
+      title: `Proyectos (${report.projects.length})`,
+      headers: ['Proyecto', 'Clientes', 'Airs entregados', 'Medallas', 'Pendientes'],
+      rows: projectRows(report),
+      line: ([name, clients, airs, medals, pending]) =>
+        `- ${name}: clientes ${clients}; Airs entregados ${airs}; medallas ${medals}; pendientes: ${pending}`,
+    });
+  }
+  if (report.scope.kind !== 'project') {
+    list.push({
+      title: `Empresas (${report.enterprises.length})`,
+      headers: [
+        'Empresa',
+        'Clientes',
+        'Honores dados',
+        'Airs por honores',
+        'Códigos canjeados / creados',
+        'Equipo',
+      ],
+      rows: enterpriseRows(report),
+      line: ([name, clients, honors, airs, codes, team]) =>
+        `- ${name}: clientes ${clients}; honores ${honors}; Airs por honores ${airs}; códigos ${codes}; equipo ${team}`,
+    });
+  }
+  return list;
+}
+
+const SCOPE_NOTES: Readonly<Record<string, string>> = {
+  enterprise: 'Incluye la empresa, sus sub-marcas y los proyectos de los que es titular.',
+  project: 'Incluye solo este proyecto.',
+};
+
+const FOOTER = 'Generado desde Airs. Solo incluye cifras agregadas, sin datos personales.';
 
 export function renderActivityReportEmail(report: ActivityReport): ActivityReportEmail {
   const date = longDate(report.generatedAt);
   const stage = report.production ? '' : '[Testnet] ';
-  const subject = `${stage}Reporte de actividad de Airs · ${date}`;
+  const name = report.scope.kind === 'platform' ? null : report.scope.name;
+  const title = name ? `Reporte de actividad de ${name} en Airs` : 'Reporte de actividad de Airs';
+  const subject = `${stage}${title} · ${date}`;
   const intro = `Corte al ${date}. Entre paréntesis, lo que sumaron los últimos ${report.periodDays} días.`;
+  const scopeNote = SCOPE_NOTES[report.scope.kind] ?? '';
   const testnetNote = report.production
     ? ''
     : 'Este reporte sale del ambiente de pruebas (testnet): las cifras no son las de producción.';
-  const sources = report.totals.airsBySource.map((s) => [
-    label(SOURCE_LABELS, s.key),
-    num(s.count),
-    num(s.airs),
-  ]);
-  const statuses = report.totals.airsReportsByStatus.map((s) => [
-    label(REPORT_STATUS_LABELS, s.key),
-    num(s.count),
-    num(s.airs),
-  ]);
+  const kpis = kpiRows(report);
+  const parts = sections(report);
 
-  const kpis = kpiRows(report)
+  const kpiHtml = kpis
     .map(
-      ([name, value]) =>
+      ([kpi, value]) =>
         `<tr><td style="${CELL}">${escapeHtml(
-          name
+          kpi
         )}</td><td style="${CELL};font-weight:bold;text-align:right">${escapeHtml(value)}</td></tr>`
     )
     .join('');
 
   const html = `<div style="font-family:Arial,Helvetica,sans-serif;color:#10231c;line-height:1.5;max-width:720px;margin:0 auto">${[
-    '<h1 style="font-size:22px;margin:0 0 4px;color:#0b3d2c">Reporte de actividad de Airs</h1>',
-    `<p style="margin:0 0 12px;color:#456356">${escapeHtml(intro)}</p>`,
+    `<h1 style="font-size:22px;margin:0 0 4px;color:#0b3d2c">${escapeHtml(title)}</h1>`,
+    `<p style="margin:0 0 12px;color:#456356">${escapeHtml(
+      scopeNote ? `${intro} ${scopeNote}` : intro
+    )}</p>`,
     testnetNote
       ? `<p style="margin:0 0 12px;padding:8px 10px;background:#fff6e0;border-radius:6px">${escapeHtml(
           testnetNote
         )}</p>`
       : '',
     heading('Resumen'),
-    `<table cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;font-size:14px"><tbody>${kpis}</tbody></table>`,
-    heading('Airs otorgados por origen'),
-    table(['Origen', 'Registros', 'Airs'], sources),
-    heading('Reportes de Airs por estado'),
-    table(['Estado', 'Reportes', 'Airs'], statuses),
-    heading(`Proyectos (${report.projects.length})`),
-    table(PROJECT_HEADERS, projectRows(report)),
-    heading(`Empresas (${report.enterprises.length})`),
-    table(ENTERPRISE_HEADERS, enterpriseRows(report)),
-    '<p style="margin:28px 0 0;font-size:12px;color:#6b8278">Generado desde el panel de administración de Alternun. Solo incluye cifras agregadas, sin datos personales.</p>',
+    `<table cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;font-size:14px"><tbody>${kpiHtml}</tbody></table>`,
+    ...parts.map((part) => heading(part.title) + table(part.headers, part.rows)),
+    `<p style="margin:28px 0 0;font-size:12px;color:#6b8278">${escapeHtml(FOOTER)}</p>`,
   ].join('')}</div>`;
 
   const lines = [
-    'Reporte de actividad de Airs',
+    title,
     intro,
+    ...(scopeNote ? [scopeNote] : []),
     ...(testnetNote ? [testnetNote] : []),
     '',
     'Resumen',
-    ...kpiRows(report).map(([name, value]) => `- ${name}: ${value}`),
+    ...kpis.map(([kpi, value]) => `- ${kpi}: ${value}`),
+    ...parts.flatMap((part) => [
+      '',
+      part.title,
+      ...(part.rows.length > 0 ? part.rows.map(part.line) : ['Sin datos todavía.']),
+    ]),
     '',
-    'Airs otorgados por origen',
-    ...report.totals.airsBySource.map(
-      (s) =>
-        `- ${label(SOURCE_LABELS, s.key)}: ${num(s.airs)} Airs en ${counted(
-          s.count,
-          'registro',
-          'registros'
-        )}`
-    ),
-    '',
-    'Reportes de Airs por estado',
-    ...statuses.map(([name, count, airs]) => `- ${name}: ${count} (${airs} Airs)`),
-    '',
-    `Proyectos (${report.projects.length})`,
-    ...projectRows(report).map(
-      ([name, clients, airs, medals, pending]) =>
-        `- ${name}: clientes ${clients}; Airs entregados ${airs}; medallas ${medals}; pendientes: ${pending}`
-    ),
-    '',
-    `Empresas (${report.enterprises.length})`,
-    ...enterpriseRows(report).map(
-      ([name, clients, honors, airs, codes, team]) =>
-        `- ${name}: clientes ${clients}; honores ${honors}; Airs por honores ${airs}; códigos ${codes}; equipo ${team}`
-    ),
-    '',
-    'Generado desde el panel de administración de Alternun. Solo incluye cifras agregadas, sin datos personales.',
+    FOOTER,
   ];
 
   return { subject, text: lines.join('\n'), html };
