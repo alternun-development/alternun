@@ -1,3 +1,13 @@
+## [1.2.24](https://github.com/alternun-development/alternun/compare/v1.2.23...v1.2.24) (2026-12-02)
+
+### Bug Fixes
+
+- **repo:** feat(admin): @alternun.io people administer every project
+
+### Features
+
+- **admin:** [@alternun](https://github.com/alternun).io people administer every project ([f664383](https://github.com/alternun-development/alternun/commit/f664383ac245b2c5914f5e3ab9c824247842827b))
+
 ## [1.2.23](https://github.com/alternun-development/alternun/compare/v1.2.22...v1.2.23) (2026-11-21)
 
 ### Bug Fixes
