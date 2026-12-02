@@ -207,7 +207,11 @@ function publicEnterprise(
   const translated = translationFor(enterprise.translations, requested, acceptLanguage);
   let logo: PublicEnterprise['logo'] = null;
   if (safePublicHttpsUrl(enterprise.logoUrl)) {
-    logo = { url: enterprise.logoUrl!, altText: enterprise.displayName };
+    logo = {
+      url: enterprise.logoUrl!,
+      altText: enterprise.displayName,
+      ...(enterprise.logoBlurhash ? { blurhash: enterprise.logoBlurhash } : {}),
+    };
   } else {
     // Without its own logo, an enterprise that owns a single project (e.g. a hotel and its stay)
     // falls back to that project's logo. With several projects there is no single logo to
@@ -231,6 +235,7 @@ function publicEnterprise(
           logoRow.item.altText[logoLocale] ??
           Object.values(logoRow.item.altText).find(Boolean) ??
           enterprise.displayName,
+        ...(logoRow.item.blurhash ? { blurhash: logoRow.item.blurhash } : {}),
       };
     }
   }
@@ -249,9 +254,16 @@ function publicEnterprise(
     location: enterprise.location,
     publicContact: enterprise.publicContact,
     bannerUrl: safePublicHttpsUrl(enterprise.bannerUrl),
+    ...(enterprise.bannerBlurhash && safePublicHttpsUrl(enterprise.bannerUrl)
+      ? { bannerBlurhash: enterprise.bannerBlurhash }
+      : {}),
     gallery: (enterprise.gallery ?? [])
       .filter((image) => safePublicHttpsUrl(image.url) !== null)
-      .map(({ url, altText }) => ({ url, altText: altText || enterprise.displayName })),
+      .map(({ url, altText, blurhash }) => ({
+        url,
+        altText: altText || enterprise.displayName,
+        ...(blurhash ? { blurhash } : {}),
+      })),
     eventDetails: enterprise.eventDetails,
     sites: enterprise.sites,
     products: products
@@ -353,6 +365,8 @@ function pickKeys(source: object, keys: string[]): Record<string, unknown> {
 const CLEARABLE_FIELDS = [
   'logoUrl',
   'bannerUrl',
+  'logoBlurhash',
+  'bannerBlurhash',
   'sector',
   'description',
   'internalNotes',
@@ -619,9 +633,22 @@ export class MarketplaceAdminService {
         before.id
       );
     await this.validateEnterpriseImages(input);
+    const changes = normalizeClearable(input);
+    // A new logo or banner sent without its blurhash drops the old one, drawn from the old image.
+    for (const [url, blurhash] of [
+      ['logoUrl', 'logoBlurhash'],
+      ['bannerUrl', 'bannerBlurhash'],
+    ] as const)
+      if (
+        before[blurhash] &&
+        url in changes &&
+        changes[url] !== before[url] &&
+        !(blurhash in changes)
+      )
+        changes[blurhash] = null;
     const after = await this.repository.updateEnterprise(
       id,
-      normalizeClearable(input),
+      changes,
       actorFromPrincipal(principal)
     );
     await this.repository.audit({
@@ -1251,12 +1278,17 @@ export class MarketplaceAdminService {
     await this.validateMedia(project, {
       ...before,
       embedUrl: before.embedUrl ?? undefined,
+      blurhash: before.blurhash ?? undefined,
       ...input,
     });
+    const changes: Record<string, unknown> = { ...input };
+    // A new image sent without its blurhash drops the old one, drawn from the old image.
+    if (before.blurhash && input.url !== undefined && input.url !== before.url && !input.blurhash)
+      changes.blurhash = null;
     const after = await this.repository.updateMedia(
       projectId,
       mediaId,
-      input as unknown as Record<string, unknown>,
+      changes,
       actorFromPrincipal(principal)
     );
     await this.repository.audit({

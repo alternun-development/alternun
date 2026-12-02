@@ -68,6 +68,8 @@ export interface EnterpriseEventDetails {
 export interface EnterpriseGalleryImage {
   url: string;
   altText: string;
+  /** Blurhash of the photo, shown blurred while it loads; left out when there is none. */
+  blurhash?: string;
 }
 
 /**
@@ -226,6 +228,9 @@ export interface EnterpriseRecord {
   publicContact: PublicContact;
   logoUrl: string | null;
   bannerUrl: string | null;
+  /** Blurhash of the logo and the banner, shown blurred while they load. */
+  logoBlurhash?: string | null;
+  bannerBlurhash?: string | null;
   /** Photos of the public page, in display order. */
   gallery?: EnterpriseGalleryImage[];
   translations?: Translations<'sector' | 'description'>;
@@ -292,6 +297,8 @@ export interface ProjectMediaRecord {
   caption: LocalizedText;
   sortOrder: number;
   isActive: boolean;
+  /** Blurhash of an image, shown blurred while it loads. */
+  blurhash?: string | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -332,7 +339,8 @@ export interface PublicEnterprise {
   id: string;
   slug: string;
   displayName: string;
-  logo: { url: string; altText: string } | null;
+  /** `blurhash` and `bannerBlurhash` are left out when the image has none. */
+  logo: { url: string; altText: string; blurhash?: string } | null;
   countryCode: string | null;
   websiteUrl: string | null;
   projectCount: number;
@@ -343,6 +351,7 @@ export interface PublicEnterprise {
   location: ProfileLocation;
   publicContact: PublicContact;
   bannerUrl: string | null;
+  bannerBlurhash?: string;
   gallery: EnterpriseGalleryImage[];
   eventDetails: EnterpriseEventDetails;
   sites: EnterpriseSite[];

@@ -21,7 +21,7 @@ export type HonorAwardOwner = { userId: string } | { enterpriseId: string };
 
 const RECIPE_LINKS =
   'project:projects(id, slug, status, default_locale, content), ' +
-  'partner:enterprises!partner_enterprise_id(id, slug, display_name, description, logo_url, website_url, country_code)';
+  'partner:enterprises!partner_enterprise_id(id, slug, display_name, description, logo_url, logo_blurhash, website_url, country_code)';
 const VIEW_SELECT = `id, status, awarded_at, claimed_at, recipe:honor_award_recipes!inner(*, ${RECIPE_LINKS})`;
 
 function failDatabase(error: { code?: string } | null): never {
@@ -144,6 +144,7 @@ function mapRecipeParts(recipeRow: Row): HonorAwardCatalogItem {
           displayName: String(partner.display_name ?? ''),
           description: text(partner.description),
           logoUrl: text(partner.logo_url),
+          logoBlurhash: text(partner.logo_blurhash),
           websiteUrl: text(partner.website_url),
           countryCode: text(partner.country_code),
         }
