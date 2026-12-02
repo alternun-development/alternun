@@ -120,20 +120,25 @@ Routine production releases must use `pnpm release:patch` followed by `pnpm rele
 The root README is kept aligned with the current release state by the local README maintenance hook. `pnpm version:validate` now includes the README guard, and the release flow refreshes the version line, latest changes block, and support contact automatically.
 The CI test job now generates `apps/mobile/coverage/lcov.info` and uploads it to Codecov.
 
-Current version: **1.2.35**
+Current version: **1.2.36**
 
-## 📋 Latest Changes (v1.2.35)
-
-### Features
-
-- **reports:** enterprise and project reports; one Clients view in the app ([711b33c](https://github.com/alternun-development/alternun/commit/711b33cbece7881c44d5b70e1b9f034914612bdc))
-- **admin:** activity report tab, sent by email to admins and other recipients ([38b1c6d](https://github.com/alternun-development/alternun/commit/38b1c6da490c34ffe6cf1d6ca96b303ef88187ef))
-- **app:** client lists show pages with totals; tips carousel moves by its dots ([4608c10](https://github.com/alternun-development/alternun/commit/4608c10ae128776061514d98729d2a8d739ad1e2))
-- **manage:** each enterprise keeps its own client list ([e46c3a5](https://github.com/alternun-development/alternun/commit/e46c3a5e4b3e2610f0669174e7d0ddaaf91b2498))
+## 📋 Latest Changes (v1.2.36)
 
 ### Bug Fixes
 
-- **app:** client list counters use plural keys ([64a17db](https://github.com/alternun-development/alternun/commit/64a17dbfef1d884b72f0ad2896c6d240a09e7dd1))
+- **repo:** chore(repo): REENTRY, reentry.status
+- **repo:** fix(reports): production totals skip test projects; late answers no longer win
+- **repo:** feat(reports): project admins get a Report tab too
+- **repo:** feat(app): galleries play on their own, with pause and play
+
+### Bug Fixes
+
+- **reports:** production totals skip test projects; late answers no longer win ([e43e5a5](https://github.com/alternun-development/alternun/commit/e43e5a5d4ab15b6a1011a5ddee7f4cab4ac86697)), closes [#331](https://github.com/alternun-development/alternun/issues/331)
+
+### Features
+
+- **app:** galleries play on their own, with pause and play ([d93ac5c](https://github.com/alternun-development/alternun/commit/d93ac5cc9ac0382b69f09a96703aafa55a1974b2))
+- **reports:** project admins get a Report tab too ([1fce73a](https://github.com/alternun-development/alternun/commit/1fce73a3b493881255a923404ea838d97821eeea))
 
 For full version history, see [CHANGELOG.md](./CHANGELOG.md) and [GitHub releases](https://github.com/alternun-development/alternun/releases)
 
