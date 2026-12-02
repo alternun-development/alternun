@@ -120,24 +120,30 @@ Routine production releases must use `pnpm release:patch` followed by `pnpm rele
 The root README is kept aligned with the current release state by the local README maintenance hook. `pnpm version:validate` now includes the README guard, and the release flow refreshes the version line, latest changes block, and support contact automatically.
 The CI test job now generates `apps/mobile/coverage/lcov.info` and uploads it to Codecov.
 
-Current version: **1.2.30**
+Current version: **1.2.31**
 
-## 📋 Latest Changes (v1.2.30)
-
-### Features
-
-- **explore:** project gallery uses the enterprise photo slider ([963789b](https://github.com/alternun-development/alternun/commit/963789bff98e187eefec2f8b4828c8c318292a0f))
-- **explore:** a bolder projects / enterprises switcher ([b0c482c](https://github.com/alternun-development/alternun/commit/b0c482cd27372a73cf2a08cc621bb008a96dba91))
-- **honor-awards:** Viajero del Gaira cards from design A ([ceb7665](https://github.com/alternun-development/alternun/commit/ceb7665be8dda1b8db316ed456a016b2188cf27d))
-- **email:** referral reward email v2 with the Email03Airs design ([38afa98](https://github.com/alternun-development/alternun/commit/38afa9812b9dc5aeaaba11245de00638a62ff2c0))
-
-### Changes
-
-- **api:** activity message fixture writes Airs ([0f83ec1](https://github.com/alternun-development/alternun/commit/0f83ec1237f86fd551342dd56ec13e45cc39d8fc))
+## 📋 Latest Changes (v1.2.31)
 
 ### Bug Fixes
 
-- **brand:** write the brand as Airs everywhere, with an editorial guard ([88f0ae6](https://github.com/alternun-development/alternun/commit/88f0ae67372474706cd62bd53c06810a90ef146c))
+- **repo:** feat(honor-awards): final Viajero del Gaira art from the design team
+- **repo:** feat(scripts): backfill blurhash for existing marketplace images
+- **repo:** feat(mobile): blur-up loading for remote marketplace images
+- **repo:** feat(mobile): compute image blurhash at upload time
+- **repo:** feat(api): read and accept image blurhash on marketplace media
+
+### Features
+
+- **admin:** choose the main enterprise of a sub-brand ([7712ce0](https://github.com/alternun-development/alternun/commit/7712ce023f9bc91d43e1ac9126c06faf829a0b07))
+- **api:** read and accept image blurhash on marketplace media ([ab9954e](https://github.com/alternun-development/alternun/commit/ab9954ec9f2b1ca181aecd43bbbf17df3378d6bf))
+- **db:** enterprise sub-brands (parent_enterprise_id, one level deep) ([7909922](https://github.com/alternun-development/alternun/commit/79099220b40a7164e95140a5a5dc1aa45b6636f0))
+- **db:** per-image blurhash columns for marketplace media ([df92083](https://github.com/alternun-development/alternun/commit/df920830053b4c11bbbd1147b439f5f30c43a73c))
+- **honor-awards:** final Viajero del Gaira art from the design team ([bd8bdfc](https://github.com/alternun-development/alternun/commit/bd8bdfcac6b7486cb03cfa16e2df8fcd430488fd))
+- **marketplace:** enterprise sub-brands in the API ([0d317fd](https://github.com/alternun-development/alternun/commit/0d317fdbaea0d0ff0a0edcae073a34682c46a8c3))
+- **mobile:** blur-up loading for remote marketplace images ([5f17909](https://github.com/alternun-development/alternun/commit/5f17909326124f0540a36891d4a79cd9633c9c22))
+- **mobile:** compute image blurhash at upload time ([4ca0910](https://github.com/alternun-development/alternun/commit/4ca09108386c875f7bf5d5f4867049c267d55055))
+- **mobile:** sub-brands on the enterprise page ([5de9c4c](https://github.com/alternun-development/alternun/commit/5de9c4c3c2f9e7fa04d169582b1b4e8dea8b57c3))
+- **scripts:** backfill blurhash for existing marketplace images ([aedbfb4](https://github.com/alternun-development/alternun/commit/aedbfb4577170bbfc197b901e0702d3fb81ca364))
 
 For full version history, see [CHANGELOG.md](./CHANGELOG.md) and [GitHub releases](https://github.com/alternun-development/alternun/releases)
 

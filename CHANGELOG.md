@@ -1,3 +1,26 @@
+## [1.2.31](https://github.com/alternun-development/alternun/compare/v1.2.30...v1.2.31) (2026-12-02)
+
+### Bug Fixes
+
+- **repo:** feat(honor-awards): final Viajero del Gaira art from the design team
+- **repo:** feat(scripts): backfill blurhash for existing marketplace images
+- **repo:** feat(mobile): blur-up loading for remote marketplace images
+- **repo:** feat(mobile): compute image blurhash at upload time
+- **repo:** feat(api): read and accept image blurhash on marketplace media
+
+### Features
+
+- **admin:** choose the main enterprise of a sub-brand ([7712ce0](https://github.com/alternun-development/alternun/commit/7712ce023f9bc91d43e1ac9126c06faf829a0b07))
+- **api:** read and accept image blurhash on marketplace media ([ab9954e](https://github.com/alternun-development/alternun/commit/ab9954ec9f2b1ca181aecd43bbbf17df3378d6bf))
+- **db:** enterprise sub-brands (parent_enterprise_id, one level deep) ([7909922](https://github.com/alternun-development/alternun/commit/79099220b40a7164e95140a5a5dc1aa45b6636f0))
+- **db:** per-image blurhash columns for marketplace media ([df92083](https://github.com/alternun-development/alternun/commit/df920830053b4c11bbbd1147b439f5f30c43a73c))
+- **honor-awards:** final Viajero del Gaira art from the design team ([bd8bdfc](https://github.com/alternun-development/alternun/commit/bd8bdfcac6b7486cb03cfa16e2df8fcd430488fd))
+- **marketplace:** enterprise sub-brands in the API ([0d317fd](https://github.com/alternun-development/alternun/commit/0d317fdbaea0d0ff0a0edcae073a34682c46a8c3))
+- **mobile:** blur-up loading for remote marketplace images ([5f17909](https://github.com/alternun-development/alternun/commit/5f17909326124f0540a36891d4a79cd9633c9c22))
+- **mobile:** compute image blurhash at upload time ([4ca0910](https://github.com/alternun-development/alternun/commit/4ca09108386c875f7bf5d5f4867049c267d55055))
+- **mobile:** sub-brands on the enterprise page ([5de9c4c](https://github.com/alternun-development/alternun/commit/5de9c4c3c2f9e7fa04d169582b1b4e8dea8b57c3))
+- **scripts:** backfill blurhash for existing marketplace images ([aedbfb4](https://github.com/alternun-development/alternun/commit/aedbfb4577170bbfc197b901e0702d3fb81ca364))
+
 ## [1.2.30](https://github.com/alternun-development/alternun/compare/v1.2.29...v1.2.30) (2026-12-02)
 
 ### Features
