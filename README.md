@@ -120,17 +120,17 @@ Routine production releases must use `pnpm release:patch` followed by `pnpm rele
 The root README is kept aligned with the current release state by the local README maintenance hook. `pnpm version:validate` now includes the README guard, and the release flow refreshes the version line, latest changes block, and support contact automatically.
 The CI test job now generates `apps/mobile/coverage/lcov.info` and uploads it to Codecov.
 
-Current version: **1.2.24**
+Current version: **1.2.25**
 
-## 📋 Latest Changes (v1.2.24)
+## 📋 Latest Changes (v1.2.25)
 
 ### Bug Fixes
 
-- **repo:** feat(admin): @alternun.io people administer every project
+- **repo:** feat(auth): full-color Google and Discord logos on the sign-in buttons
 
 ### Features
 
-- **admin:** [@alternun](https://github.com/alternun).io people administer every project ([f664383](https://github.com/alternun-development/alternun/commit/f664383ac245b2c5914f5e3ab9c824247842827b))
+- **auth:** full-color Google and Discord logos on the sign-in buttons ([c2e82ed](https://github.com/alternun-development/alternun/commit/c2e82ed76fb353ce79a909c5c5f8104bbb2af92b))
 
 For full version history, see [CHANGELOG.md](./CHANGELOG.md) and [GitHub releases](https://github.com/alternun-development/alternun/releases)
 

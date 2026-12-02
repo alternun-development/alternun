@@ -1,3 +1,13 @@
+## [1.2.25](https://github.com/alternun-development/alternun/compare/v1.2.24-dev.0...v1.2.25) (2026-12-02)
+
+### Bug Fixes
+
+- **repo:** feat(auth): full-color Google and Discord logos on the sign-in buttons
+
+### Features
+
+- **auth:** full-color Google and Discord logos on the sign-in buttons ([c2e82ed](https://github.com/alternun-development/alternun/commit/c2e82ed76fb353ce79a909c5c5f8104bbb2af92b))
+
 ## [1.2.24](https://github.com/alternun-development/alternun/compare/v1.2.23...v1.2.24) (2026-12-02)
 
 ### Bug Fixes
