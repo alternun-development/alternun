@@ -44,7 +44,8 @@ export function isMarketplaceEnterprise(value: unknown): value is MarketplaceEnt
     (enterprise.countryCode === null || typeof enterprise.countryCode === 'string') &&
     (enterprise.websiteUrl === null || typeof enterprise.websiteUrl === 'string') &&
     Number.isInteger(enterprise.projectCount) &&
-    Number(enterprise.projectCount) >= 1
+    // A sub-brand, or a main enterprise shown for its sub-brands, may have no projects.
+    Number(enterprise.projectCount) >= 0
   );
 }
 

@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { createElement } from 'react';
+import { renderToString } from 'react-dom/server';
 import { createServer } from 'vite';
 
 let viteServer;
@@ -134,4 +136,90 @@ void test('enterprise audit reads the enterprise endpoint and the list is in the
   const resource = adminResources.find((entry) => entry.name === 'marketplace-enterprises');
   assert.equal(resource.list, '/marketplace/enterprises');
   assert.notEqual(resource.showInNavigation, false);
+});
+
+const group = {
+  ...enterprise,
+  id: 'group-1',
+  displayName: 'Hoteles Taybo',
+  parentEnterpriseId: null,
+};
+const beach = {
+  ...enterprise,
+  id: 'beach-1',
+  displayName: 'Hotel Taybo Beach',
+  parentEnterpriseId: 'group-1',
+};
+
+void test('a sub-brand belongs to a main enterprise other than itself', () => {
+  const all = [enterprise, group, beach];
+  const ids = (items) => items.map((item) => item.id);
+  assert.deepEqual(ids(editor.parentEnterpriseOptions(all, 'enterprise-1')), ['group-1']);
+  assert.deepEqual(ids(editor.parentEnterpriseOptions(all)), ['enterprise-1', 'group-1']);
+  assert.equal(editor.hasSubBrands(all, 'group-1'), true);
+  assert.equal(editor.hasSubBrands(all, 'beach-1'), false);
+  assert.equal(editor.parentEnterpriseName(all, beach), 'Hoteles Taybo');
+  assert.equal(editor.parentEnterpriseName(all, group), null);
+  // A parent outside the viewer's list still has a label.
+  assert.equal(editor.parentEnterpriseName([beach], beach), 'group-1');
+  assert.equal(
+    marketplaceCopy.enterpriseList.subBrandOf('Hoteles Taybo'),
+    'Sub-brand of Hoteles Taybo'
+  );
+});
+
+void test('the main enterprise is sent on create and changed only by global admins', () => {
+  const draft = {
+    ...editor.enterpriseDraft(),
+    displayName: 'Villa Roca',
+    slug: 'villa-roca',
+    parentEnterpriseId: 'group-1',
+  };
+  assert.deepEqual(editor.enterpriseCreateBody(draft), {
+    displayName: 'Villa Roca',
+    slug: 'villa-roca',
+    parentEnterpriseId: 'group-1',
+  });
+  assert.equal(editor.enterpriseDraft(beach).parentEnterpriseId, 'group-1');
+  assert.equal(editor.enterpriseDraft(enterprise).parentEnterpriseId, '');
+
+  const moved = { ...editor.enterpriseDraft(enterprise), parentEnterpriseId: 'group-1' };
+  assert.deepEqual(editor.enterpriseUpdatePatch(enterprise, moved, ['internal_admin']), {
+    parentEnterpriseId: 'group-1',
+  });
+  assert.deepEqual(editor.enterpriseUpdatePatch(enterprise, moved, ['partner_operator']), {});
+  // An empty value makes it a main enterprise again.
+  const detached = { ...editor.enterpriseDraft(beach), parentEnterpriseId: '' };
+  assert.deepEqual(editor.enterpriseUpdatePatch(beach, detached, ['platform_owner']), {
+    parentEnterpriseId: '',
+  });
+  assert.equal(editor.canSetParentEnterprise(['partner_operator']), false);
+  assert.equal(editor.canSetParentEnterprise(['platform_owner']), true);
+});
+
+void test('the "Sub-brand of" select offers main enterprises and explains when it is locked', () => {
+  const copy = marketplaceCopy.enterpriseForm;
+  const render = (props) =>
+    renderToString(
+      createElement(editor.ParentEnterpriseSelect, {
+        enterprises: [enterprise, group, beach],
+        value: '',
+        disabled: false,
+        onChange: () => {},
+        ...props,
+      })
+    );
+
+  const editing = render({ enterpriseId: 'enterprise-1', value: 'group-1' });
+  assert.match(editing, new RegExp(copy.parent));
+  assert.match(editing, new RegExp(copy.parentNone.replace(/[()]/g, '\\$&')));
+  assert.match(editing, /<option value="group-1" selected="">Hoteles Taybo<\/option>/);
+  assert.doesNotMatch(editing, /Hotel Taybo Beach|<option value="enterprise-1"/);
+  assert.match(editing, new RegExp(copy.parentHint));
+
+  assert.match(render({ disabled: true }), new RegExp(copy.parentReadOnly));
+  // A main enterprise with sub-brands cannot become one.
+  const locked = render({ enterpriseId: 'group-1' });
+  assert.match(locked, /<select disabled=""/);
+  assert.match(locked, new RegExp(copy.parentHasSubBrands));
 });

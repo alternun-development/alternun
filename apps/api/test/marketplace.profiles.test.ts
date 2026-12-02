@@ -311,3 +311,71 @@ test('empty optional profile text clears the stored value', async () => {
   await service.updateProject(principal('platform_owner'), 'r', 'p1', { alternateName: '' } as any);
   assert.deepEqual(calls.updateProjectProfile[0][1], { alternateName: null });
 });
+
+test('only global admins make an enterprise a sub-brand of another main enterprise', async () => {
+  const parent = { ...enterprise, id: 'parent-1', slug: 'grupo', parentEnterpriseId: null };
+  const brand = { ...enterprise, id: 'brand-1', slug: 'hotel', parentEnterpriseId: 'parent-1' };
+  const known: Record<string, EnterpriseRecord> = {
+    e1: enterprise,
+    'parent-1': parent,
+    'brand-1': brand,
+  };
+  const withParents = (subBrandOwners: string[] = []) => {
+    const built = setup();
+    const repository = (built.service as any).repository;
+    repository.findEnterprise = async (id: string) => known[id] ?? null;
+    repository.hasSubBrands = async (id: string) => subBrandOwners.includes(id);
+    return built;
+  };
+  const admin = principal('internal_admin');
+
+  await assert.rejects(
+    withParents().service.updateEnterprise(principal('partner_operator'), 'r', 'e1', {
+      parentEnterpriseId: 'parent-1',
+    } as any),
+    expectApiError('PROTECTED_FIELD_WRITE_DENIED')
+  );
+  for (const [parentEnterpriseId, reason] of [
+    ['e1', 'ENTERPRISE_PARENT_INVALID'],
+    ['brand-1', 'ENTERPRISE_PARENT_INVALID'],
+    ['missing', 'ENTERPRISE_NOT_FOUND'],
+  ]) {
+    await assert.rejects(
+      withParents().service.updateEnterprise(admin, 'r', 'e1', { parentEnterpriseId } as any),
+      expectApiError(reason),
+      parentEnterpriseId
+    );
+  }
+  // An enterprise with sub-brands of its own cannot become one.
+  await assert.rejects(
+    withParents(['e1']).service.updateEnterprise(admin, 'r', 'e1', {
+      parentEnterpriseId: 'parent-1',
+    } as any),
+    expectApiError('ENTERPRISE_PARENT_INVALID')
+  );
+
+  const { service, calls } = withParents();
+  await service.updateEnterprise(admin, 'r', 'e1', { parentEnterpriseId: 'parent-1' } as any);
+  assert.deepEqual(calls.updateEnterprise[0][1], { parentEnterpriseId: 'parent-1' });
+  // An empty value makes it a main enterprise again.
+  await service.updateEnterprise(admin, 'r', 'e1', { parentEnterpriseId: '' } as any);
+  assert.deepEqual(calls.updateEnterprise[1][1], { parentEnterpriseId: null });
+  await service.createEnterprise(admin, 'r', {
+    slug: 'villa-roca',
+    displayName: 'Villa Roca',
+    parentEnterpriseId: 'parent-1',
+  } as any);
+  assert.deepEqual(calls.createEnterprise[0][0], {
+    slug: 'villa-roca',
+    displayName: 'Villa Roca',
+    parentEnterpriseId: 'parent-1',
+  });
+  await assert.rejects(
+    service.createEnterprise(admin, 'r', {
+      slug: 'villa-roca',
+      displayName: 'Villa Roca',
+      parentEnterpriseId: 'brand-1',
+    } as any),
+    expectApiError('ENTERPRISE_PARENT_INVALID')
+  );
+});

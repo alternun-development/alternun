@@ -125,8 +125,46 @@ export interface DetailPalette {
   mist: string;
 }
 
+/** An active medal for people that a sub-brand backs. */
+export interface EnterpriseSubBrandMedal {
+  id: string;
+  kind: 'medal' | 'trophy';
+  tier: 'generic' | 'gold' | 'silver' | 'bronze';
+  title: string;
+  eventName: string | null;
+  airsAmount: number;
+  badgeImageUrl: string | null;
+  artPreset: string | null;
+}
+
+/** A brand of a main enterprise (e.g. a hotel of a hotel group), shown as a card on its page. */
+export interface EnterpriseSubBrand {
+  id: string;
+  slug: string;
+  displayName: string;
+  description: string | null;
+  sector: string | null;
+  logoUrl: string | null;
+  bannerUrl: string | null;
+  location: ProfileLocation;
+  websiteUrl: string | null;
+  publicContact: ProfileContact;
+  medalCount: number;
+  medals: EnterpriseSubBrandMedal[];
+}
+
+/** The main enterprise a sub-brand belongs to. */
+export interface ParentEnterprise {
+  slug: string;
+  displayName: string;
+  logoUrl: string | null;
+}
+
 export interface MarketplaceEnterpriseDetail extends MarketplaceEnterprise {
   projects: MarketplacePublicProject[];
+  // Optional so older API responses still render.
+  subBrands?: EnterpriseSubBrand[];
+  parentEnterprise?: ParentEnterprise | null;
 }
 
 export interface PublicProjectComment {

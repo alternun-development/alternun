@@ -211,6 +211,8 @@ export interface EnterpriseRecord {
   id: string;
   /** Hidden from the public pages in production (see hidesTestnetOnly). */
   testnetOnly?: boolean;
+  /** Main enterprise of a sub-brand (one level deep); null for a main enterprise. */
+  parentEnterpriseId?: string | null;
   slug: string;
   displayName: string;
   legalName: string | null;
@@ -349,8 +351,46 @@ export interface PublicEnterprise {
   products: PublicEnterpriseProduct[];
 }
 
+/** An active medal for people that a sub-brand backs (what its "Medals to earn" lists). */
+export interface PublicSubBrandMedal {
+  id: string;
+  kind: 'medal' | 'trophy';
+  tier: 'generic' | 'gold' | 'silver' | 'bronze';
+  title: string;
+  eventName: string | null;
+  airsAmount: number;
+  badgeImageUrl: string | null;
+  artPreset: string | null;
+}
+
+/** A brand of a main enterprise, as a card on the parent's page. */
+export interface PublicSubBrand {
+  id: string;
+  slug: string;
+  displayName: string;
+  description: string | null;
+  sector: string | null;
+  logoUrl: string | null;
+  bannerUrl: string | null;
+  location: ProfileLocation;
+  websiteUrl: string | null;
+  publicContact: PublicContact;
+  medalCount: number;
+  medals: PublicSubBrandMedal[];
+}
+
+export interface PublicParentEnterprise {
+  slug: string;
+  displayName: string;
+  logoUrl: string | null;
+}
+
 export interface PublicEnterpriseDetail extends PublicEnterprise {
   projects: PublicProject[];
+  /** Visible brands of a main enterprise; always empty on a sub-brand. */
+  subBrands: PublicSubBrand[];
+  /** The main enterprise of a sub-brand; null on a main enterprise. */
+  parentEnterprise: PublicParentEnterprise | null;
 }
 
 export interface AdminActor {

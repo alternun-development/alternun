@@ -18,6 +18,7 @@ import {
   PartnershipBadge,
   ProductsSection,
   SitesSection,
+  SubBrandsSection,
 } from './ProfileSections';
 import { AdminEntryButton } from './AdminEntryButton';
 import { enterprisePlace } from './publicDisplay';
@@ -26,7 +27,13 @@ import {
   canManageEnterprise,
   type ResolvedAdminAccess,
 } from '../../utils/adminAccess';
-import type { DetailPalette, MarketplaceEnterpriseDetail, Translate } from './types';
+import type {
+  DetailPalette,
+  EnterpriseSubBrand,
+  MarketplaceEnterpriseDetail,
+  ParentEnterprise,
+  Translate,
+} from './types';
 import HonorAwardsSection from '../honorAwards/HonorAwardsSection';
 import HonorAwardCatalogSection from '../honorAwards/HonorAwardCatalogSection';
 import { GallerySlider } from './GallerySlider';
@@ -41,6 +48,58 @@ function isMarketplaceEnterpriseDetail(value: unknown): value is MarketplaceEnte
   if (!isMarketplaceEnterprise(value)) return false;
   const detail = value as Partial<MarketplaceEnterpriseDetail>;
   return Array.isArray(detail.projects) && detail.projects.every(isPublicProject);
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return !!value && typeof value === 'object' && !Array.isArray(value);
+}
+
+/** The sub-brands of a response: well-formed ones only, with safe https links. */
+export function parseSubBrands(value: unknown): EnterpriseSubBrand[] {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((item: unknown) => {
+    if (
+      !isRecord(item) ||
+      typeof item.id !== 'string' ||
+      typeof item.slug !== 'string' ||
+      typeof item.displayName !== 'string'
+    )
+      return [];
+    const brand = item as Partial<EnterpriseSubBrand>;
+    const medals = Array.isArray(brand.medals)
+      ? brand.medals.filter((medal: unknown) => isRecord(medal) && typeof medal.id === 'string')
+      : [];
+    return [
+      {
+        id: item.id,
+        slug: item.slug,
+        displayName: item.displayName,
+        description: typeof brand.description === 'string' ? brand.description : null,
+        sector: typeof brand.sector === 'string' ? brand.sector : null,
+        logoUrl: safeEnterpriseUrl(brand.logoUrl),
+        bannerUrl: safeEnterpriseUrl(brand.bannerUrl),
+        location: isRecord(brand.location) ? brand.location : {},
+        websiteUrl: safeEnterpriseUrl(brand.websiteUrl),
+        publicContact: isRecord(brand.publicContact) ? brand.publicContact : {},
+        medalCount:
+          Number.isInteger(brand.medalCount) && Number(brand.medalCount) >= 0
+            ? Number(brand.medalCount)
+            : medals.length,
+        medals,
+      },
+    ];
+  });
+}
+
+/** The main enterprise of a sub-brand, or null when the response names none. */
+export function parseParentEnterprise(value: unknown): ParentEnterprise | null {
+  if (!isRecord(value) || typeof value.slug !== 'string' || typeof value.displayName !== 'string')
+    return null;
+  return {
+    slug: value.slug,
+    displayName: value.displayName,
+    logoUrl: safeEnterpriseUrl(typeof value.logoUrl === 'string' ? value.logoUrl : null),
+  };
 }
 
 export async function loadMarketplaceEnterprise(
@@ -70,6 +129,9 @@ export async function loadMarketplaceEnterprise(
       const url = safeEnterpriseUrl(image.url);
       return url ? [{ url, altText: image.altText }] : [];
     }),
+    // Older API responses have neither.
+    subBrands: parseSubBrands(payload.subBrands),
+    parentEnterprise: parseParentEnterprise(payload.parentEnterprise),
   };
 }
 
@@ -81,6 +143,7 @@ export function MarketplaceEnterpriseDetailView({
   loader = loadMarketplaceEnterprise,
   onBack,
   onOpenProject,
+  onOpenEnterprise,
   openUrl = async (url) => Linking.openURL(url),
   adminUrl = null,
   adminAccess = null,
@@ -94,6 +157,8 @@ export function MarketplaceEnterpriseDetailView({
   loader?: typeof loadMarketplaceEnterprise;
   onBack: () => void;
   onOpenProject: (slug: string) => void;
+  /** Opens another enterprise page: a sub-brand, or the main enterprise of a sub-brand. */
+  onOpenEnterprise?: (slug: string) => void;
   openUrl?: (url: string) => Promise<unknown>;
   /** Admin panel origin when the viewer holds an admin role; null hides the entry point. */
   adminUrl?: string | null;
@@ -230,7 +295,41 @@ export function MarketplaceEnterpriseDetailView({
                 <Building2 size={34} color={palette.primary} />
               </View>
             )}
-            <Text style={[styles.title, { color: palette.text }]}>{enterprise.displayName}</Text>
+            {enterprise.parentEnterprise && onOpenEnterprise ? (
+              <Pressable
+                testID='enterprise-detail-parent'
+                accessibilityRole='link'
+                onPress={() => onOpenEnterprise(enterprise.parentEnterprise!.slug)}
+                hitSlop={8}
+                style={styles.parentLink}
+              >
+                <Text style={[styles.parentText, { color: palette.primaryDeep }]}>
+                  {t('explorer.enterprises.detail.partOf', {
+                    name: enterprise.parentEnterprise.displayName,
+                  })}
+                </Text>
+                <ChevronRight size={15} color={palette.primaryDeep} />
+              </Pressable>
+            ) : null}
+            {/* The website link sits next to the name and wraps below it on narrow screens. */}
+            <View testID='enterprise-detail-title-row' style={styles.titleRow}>
+              <Text style={[styles.title, { color: palette.text }]}>{enterprise.displayName}</Text>
+              {enterprise.websiteUrl ? (
+                <Pressable
+                  testID='enterprise-detail-website'
+                  accessibilityRole='link'
+                  accessibilityLabel={t('explorer.enterprises.detail.website')}
+                  onPress={() => void openUrl(enterprise.websiteUrl!)}
+                  hitSlop={8}
+                  style={[styles.websiteLink, { borderColor: palette.border }]}
+                >
+                  <ExternalLink size={14} color={palette.primaryDeep} />
+                  <Text style={[styles.websiteText, { color: palette.primaryDeep }]}>
+                    {t('explorer.enterprises.detail.website')}
+                  </Text>
+                </Pressable>
+              ) : null}
+            </View>
             {enterprise.sector ? (
               <Text testID='enterprise-detail-sector' style={{ color: palette.muted }}>
                 {enterprise.sector}
@@ -242,19 +341,6 @@ export function MarketplaceEnterpriseDetailView({
                 <MapPin size={16} color={palette.muted} />
                 <Text style={{ color: palette.muted }}>{place}</Text>
               </View>
-            ) : null}
-            {enterprise.websiteUrl ? (
-              <Pressable
-                testID='enterprise-detail-website'
-                accessibilityRole='link'
-                onPress={() => void openUrl(enterprise.websiteUrl!)}
-                style={styles.websiteLink}
-              >
-                <Text style={{ color: palette.primaryDeep }}>
-                  {t('explorer.enterprises.detail.website')}
-                </Text>
-                <ExternalLink size={15} color={palette.primaryDeep} />
-              </Pressable>
             ) : null}
           </View>
 
@@ -296,6 +382,14 @@ export function MarketplaceEnterpriseDetailView({
               />
             </View>
           ) : null}
+          {onOpenEnterprise ? (
+            <SubBrandsSection
+              subBrands={enterprise.subBrands}
+              palette={palette}
+              t={t}
+              onOpen={onOpenEnterprise}
+            />
+          ) : null}
           <ProductsSection products={enterprise.products} palette={palette} t={t} />
           <HonorAwardCatalogSection
             source={{ kind: 'enterprise', slug: enterprise.slug }}
@@ -327,31 +421,34 @@ export function MarketplaceEnterpriseDetailView({
             hideWhenEmpty
           />
 
-          <View style={styles.projectsSection}>
-            <Text style={[styles.sectionTitle, { color: palette.text }]}>
-              {t('explorer.enterprises.detail.projects')}
-            </Text>
-            {enterprise.projects.map((project) => (
-              <Pressable
-                key={project.id}
-                testID={`enterprise-detail-project-${project.id}`}
-                accessibilityRole='button'
-                onPress={() => onOpenProject(project.slug)}
-                style={[
-                  styles.projectCard,
-                  { backgroundColor: palette.surface, borderColor: palette.border },
-                ]}
-              >
-                <View style={styles.projectCopy}>
-                  <Text style={[styles.projectTitle, { color: palette.text }]}>
-                    {project.title}
-                  </Text>
-                  <Text style={{ color: palette.muted }}>{project.location}</Text>
-                </View>
-                <ChevronRight size={20} color={palette.primaryDeep} />
-              </Pressable>
-            ))}
-          </View>
+          {/* A sub-brand may have no projects of its own. */}
+          {enterprise.projects.length > 0 ? (
+            <View testID='enterprise-detail-projects' style={styles.projectsSection}>
+              <Text style={[styles.sectionTitle, { color: palette.text }]}>
+                {t('explorer.enterprises.detail.projects')}
+              </Text>
+              {enterprise.projects.map((project) => (
+                <Pressable
+                  key={project.id}
+                  testID={`enterprise-detail-project-${project.id}`}
+                  accessibilityRole='button'
+                  onPress={() => onOpenProject(project.slug)}
+                  style={[
+                    styles.projectCard,
+                    { backgroundColor: palette.surface, borderColor: palette.border },
+                  ]}
+                >
+                  <View style={styles.projectCopy}>
+                    <Text style={[styles.projectTitle, { color: palette.text }]}>
+                      {project.title}
+                    </Text>
+                    <Text style={{ color: palette.muted }}>{project.location}</Text>
+                  </View>
+                  <ChevronRight size={20} color={palette.primaryDeep} />
+                </Pressable>
+              ))}
+            </View>
+          ) : null}
         </>
       ) : null}
     </ScrollView>
@@ -408,9 +505,28 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  title: { fontFamily: 'Sculpin-Bold', fontSize: 30, textAlign: 'center' },
+  title: { fontFamily: 'Sculpin-Bold', fontSize: 30, textAlign: 'center', flexShrink: 1 },
+  titleRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'center',
+    columnGap: 10,
+    rowGap: 6,
+  },
   metaRow: { flexDirection: 'row', alignItems: 'center', gap: 7 },
-  websiteLink: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 7 },
+  websiteLink: {
+    minHeight: 32,
+    borderWidth: 1,
+    borderRadius: 999,
+    paddingHorizontal: 10,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+  },
+  websiteText: { fontSize: 13, fontWeight: '800' },
+  parentLink: { flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 28 },
+  parentText: { fontSize: 13, fontWeight: '800' },
   projectsSection: { gap: 12 },
   sectionTitle: { fontFamily: 'Sculpin-Bold', fontSize: 22 },
   projectCard: {

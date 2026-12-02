@@ -8,10 +8,11 @@ import {
   PartnershipBadge,
   ProductsSection,
   SitesSection,
+  SubBrandsSection,
   contactHref,
   formatAirs,
 } from '../ProfileSections';
-import type { EnterpriseProduct } from '../types';
+import type { EnterpriseProduct, EnterpriseSubBrand } from '../types';
 
 const palette = {
   background: '#fafafa',
@@ -236,5 +237,92 @@ describe('profile sections', () => {
     expect(content).toContain('Sede sin datos');
     // Only a maximum: shown as an exact amount.
     expect(content).toContain('explorer.profile.airsExact:{"min":10}');
+  });
+});
+
+describe('SubBrandsSection', () => {
+  const brand = (overrides: Partial<EnterpriseSubBrand>): EnterpriseSubBrand => ({
+    id: 'beach-1',
+    slug: 'hotel-taybo-beach',
+    displayName: 'Hotel Taybo Beach',
+    description: 'Hotel frente al mar con vista a la bahía.',
+    sector: null,
+    logoUrl: 'https://cdn.example/beach.png',
+    bannerUrl: null,
+    location: {},
+    websiteUrl: null,
+    publicContact: {},
+    medalCount: 1,
+    medals: [],
+    ...overrides,
+  });
+
+  it('renders nothing without sub-brands', () => {
+    for (const subBrands of [undefined, []]) {
+      const renderer = render(
+        <SubBrandsSection subBrands={subBrands} palette={palette} t={t} onOpen={jest.fn()} />
+      );
+      expect(renderer.toJSON()).toBeNull();
+    }
+  });
+
+  it('shows each brand with its logo, one line of description and its medals', () => {
+    const onOpen = jest.fn();
+    const renderer = render(
+      <SubBrandsSection
+        subBrands={[
+          brand({}),
+          brand({
+            id: 'kai-1',
+            slug: 'hotel-taybo-kai',
+            displayName: 'Hotel Taybo Kai',
+            description: 'POR CONFIRMAR',
+            logoUrl: null,
+            medalCount: 3,
+          }),
+          brand({
+            id: 'roca-1',
+            slug: 'villa-roca',
+            displayName: 'Villa Roca',
+            logoUrl: 'https://cdn.example/roca.png',
+            medalCount: 0,
+          }),
+        ]}
+        palette={palette}
+        t={t}
+        onOpen={onOpen}
+      />
+    );
+    const content = texts(renderer);
+    expect(content).toContain('explorer.enterprises.detail.subBrands');
+    expect(content).toContain('Hotel frente al mar con vista a la bahía.');
+    // Placeholders stay off public pages.
+    expect(content).not.toContain('POR CONFIRMAR');
+    expect(content).toContain('explorer.enterprises.detail.subBrandMedals_one:{"count":1}');
+    expect(content).toContain('explorer.enterprises.detail.subBrandMedals_other:{"count":3}');
+    expect(content).not.toContain('{"count":0}');
+
+    const beach = renderer.root.findByProps({ testID: 'profile-sub-brand-hotel-taybo-beach' });
+    expect(beach.props.accessibilityRole).toBe('link');
+    expect(beach.props.accessibilityLabel).toBe(
+      'Hotel Taybo Beach, explorer.enterprises.detail.subBrandMedals_one:{"count":1}'
+    );
+    const description = beach.findAll(
+      (node) => (node.type as unknown) === 'Text' && node.props.numberOfLines === 1
+    );
+    expect(description.length).toBeGreaterThan(0);
+    const logos = renderer.root.findAll(
+      (node) => (node.type as unknown) === 'Image' && node.props.source?.uri
+    );
+    // Hotel Taybo Kai has no logo and shows the building icon instead.
+    expect(logos.map((node) => node.props.source.uri)).toEqual([
+      'https://cdn.example/beach.png',
+      'https://cdn.example/roca.png',
+    ]);
+
+    act(() => {
+      renderer.root.findByProps({ testID: 'profile-sub-brand-villa-roca' }).props.onPress();
+    });
+    expect(onOpen).toHaveBeenCalledWith('villa-roca');
   });
 });
