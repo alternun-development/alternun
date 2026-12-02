@@ -22,6 +22,7 @@
     "check:brand": "node scripts/check-brand-name.mjs",
     "check:brand:staged": "node scripts/check-brand-name.mjs --staged",
     "test:brand": "node --test scripts/check-brand-name.test.mjs",
+    "test:backfill-blurhash": "node --test scripts/backfill-media-blurhash.test.mjs",
     "type-check": "turbo run type-check",
     "clean": "turbo run clean",
     "db:migrate": "bash scripts/db-migrate.sh",
