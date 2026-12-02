@@ -487,6 +487,8 @@ describe('card template details', () => {
       expect(art.presetArt(preset)?.frontCardGray).toBeTruthy();
       expect(art.presetArt(preset)?.frontCardGray).not.toBe(art.presetArt(preset)?.frontCard);
       expect(art.presetArt(preset)?.partnerMark?.dark).toBeTruthy();
+      expect(art.presetArt(preset)?.backCard).toBeTruthy();
+      expect(art.presetArt(preset)?.backCardAirsBox?.width).toBeGreaterThan(0);
       expect(art.presetBack(preset)).toBeTruthy();
     }
   });

@@ -167,6 +167,57 @@ export default function HonorAwardCard({
         value: obtained,
       }
     : null;
+  const finishedBack = presetArt(recipe.artPreset);
+  if (finishedBack?.backCard) {
+    // A finished back from the design file: its Airs chip is redrawn with the award's amount,
+    // and the obtained date goes next to it.
+    const box = finishedBack.backCardAirsBox;
+    return (
+      <View style={[styles.card, frame]} testID='honor-card-back-art'>
+        <Image source={finishedBack.backCard} style={styles.fill} resizeMode='cover' />
+        {box && recipe.airsAmount > 0 ? (
+          <View
+            style={[
+              styles.airsChip,
+              styles.backArtChip,
+              {
+                left: box.left * width,
+                top: box.top * height,
+                width: box.width * width,
+                height: box.height * height,
+              },
+            ]}
+          >
+            <Text style={[styles.airsChipText, { fontSize: 13 * s }]}>
+              {honorText(t, 'profile.honorAwards.airsAmount', '+{{amount}} Airs', {
+                amount: recipe.airsAmount,
+              })}
+            </Text>
+          </View>
+        ) : null}
+        {box && dateLine ? (
+          <Text
+            numberOfLines={1}
+            style={[
+              styles.obtained,
+              styles.backArtDate,
+              {
+                left: (box.left + box.width + 0.03) * width,
+                right: 0.06 * width,
+                top: box.top * height,
+                height: box.height * height,
+                lineHeight: box.height * height,
+                fontSize: 9.5 * s,
+              },
+            ]}
+          >
+            <Text style={styles.obtainedLabel}>{dateLine.label}</Text> {dateLine.value}
+          </Text>
+        ) : null}
+      </View>
+    );
+  }
+
   const stampText = honorText(
     t,
     'profile.honorAwards.card.stamp',
@@ -318,6 +369,14 @@ const styles = StyleSheet.create({
   venueLocation: { color: NAVY, fontFamily: 'Sculpin-Regular', textAlign: 'center' },
   metaRow: { flexDirection: 'row', alignItems: 'center', alignSelf: 'stretch' },
   airsChip: { borderRadius: 999 },
+  // Covers the design's own chip, in its green, so the amount always matches the award.
+  backArtChip: {
+    position: 'absolute',
+    backgroundColor: '#4d8645',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  backArtDate: { position: 'absolute' },
   airsChipText: { color: '#ffffff', fontFamily: 'Sculpin-Bold' },
   // "Fecha:" / "Obtenida:" sits between two rules, as in the V4 cards.
   obtainedBox: {
