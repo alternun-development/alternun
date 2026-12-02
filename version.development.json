@@ -1,22 +1,22 @@
 {
-  "version": "1.2.25-dev.0",
+  "version": "1.2.26-dev.0",
   "build": 0,
-  "lastUpdated": "2026-12-02T15:53:00.886Z",
+  "lastUpdated": "2026-12-02T16:20:26.358Z",
   "environment": "development",
   "lastDeployment": {
     "id": "development-0",
-    "version": "1.2.25-dev.0",
+    "version": "1.2.26-dev.0",
     "build": 0,
-    "date": "2026-12-02T15:53:00.886Z",
-    "message": "Release 1.2.25-dev.0"
+    "date": "2026-12-02T16:20:26.358Z",
+    "message": "Release 1.2.26-dev.0"
   },
   "deploymentHistory": [
     {
       "id": "development-0",
-      "version": "1.2.25-dev.0",
+      "version": "1.2.26-dev.0",
       "build": 0,
-      "date": "2026-12-02T15:53:00.886Z",
-      "message": "Release 1.2.25-dev.0"
+      "date": "2026-12-02T16:20:26.358Z",
+      "message": "Release 1.2.26-dev.0"
     },
     {
       "id": "development-1",

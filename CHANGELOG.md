@@ -1,3 +1,17 @@
+## [1.2.26](https://github.com/alternun-development/alternun/compare/v1.2.25...v1.2.26) (2026-12-02)
+
+### Bug Fixes
+
+- **repo:** fix(security): resolve new critical cross-spawn and websocket-driver advisories
+- **repo:** fix(manage): role badge at the top right of the manage header
+- **repo:** fix(honor-awards): a reservation gives an ally medal with Airs only once
+
+### Bug Fixes
+
+- **honor-awards:** a reservation gives an ally medal with Airs only once ([d7ef975](https://github.com/alternun-development/alternun/commit/d7ef975b8b2870aec5b2c090d95f9402c6036f67))
+- **manage:** role badge at the top right of the manage header ([6998084](https://github.com/alternun-development/alternun/commit/6998084a59f4e6311fba3bb070a379ac8276dd61))
+- **security:** resolve new critical cross-spawn and websocket-driver advisories ([7675233](https://github.com/alternun-development/alternun/commit/7675233990a5c6863fa0ba16c18f94a5f9420db0))
+
 ## [1.2.25](https://github.com/alternun-development/alternun/compare/v1.2.23...v1.2.25) (2026-12-02)
 
 ### Features
