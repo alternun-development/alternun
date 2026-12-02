@@ -1,3 +1,13 @@
+## [1.2.27](https://github.com/alternun-development/alternun/compare/v1.2.26-dev.0...v1.2.27) (2026-12-02)
+
+### Bug Fixes
+
+- **repo:** feat(honor-awards): Viajero del Gaira medals as bundled art, grey until held
+
+### Features
+
+- **honor-awards:** Viajero del Gaira medals as bundled art, grey until held ([22104c4](https://github.com/alternun-development/alternun/commit/22104c46f7804fc73c44c8b376adc0851ced3f5b))
+
 ## [1.2.26](https://github.com/alternun-development/alternun/compare/v1.2.25...v1.2.26) (2026-12-02)
 
 ### Bug Fixes
