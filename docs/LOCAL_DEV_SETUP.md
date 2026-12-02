@@ -1,6 +1,6 @@
 # Local Development Setup - Mobile Auth
 
-This guide covers setting up the AIRS mobile app (Expo web) for local development with both local and testnet authentication.
+This guide covers setting up the Airs mobile app (Expo web) for local development with both local and testnet authentication.
 
 ---
 
@@ -10,7 +10,7 @@ This guide covers setting up the AIRS mobile app (Expo web) for local developmen
 
 ```
 ┌─────────────────────────┐
-│  AIRS App (port 8081)   │
+│  Airs App (port 8081)   │
 │  (Expo web dev)         │
 └────────────┬────────────┘
              │

@@ -8,7 +8,7 @@ Complete inventory of all files and their purposes.
 - **Version:** 1.0.252 (matches monorepo)
 - **Type:** Development tool + Production video composition
 - **Language:** TypeScript + React 19 + Remotion
-- **Purpose:** Cinematic product demo video generation for AIRS
+- **Purpose:** Cinematic product demo video generation for Airs
 
 ## 📂 Directory Structure
 
@@ -122,7 +122,7 @@ packages/video-studio/
 **Duration:** 15 seconds | **Frames:** 0-450  
 **Key Elements:**
 
-- Cyan glow logo "AIRS" (text-shadow glow effect)
+- Cyan glow logo "Airs" (text-shadow glow effect)
 - Tagline: "by Alternun"
 - Subtitle: "Regenerative Finance Infrastructure"
 - Fade to black transition
@@ -140,7 +140,7 @@ packages/video-studio/
 **Key Elements:**
 
 - macOS browser window frame
-- Landing page UI (AIRS logo, buttons)
+- Landing page UI (Airs logo, buttons)
 - Wallet connection buttons
 - Animated cursor movement
 
@@ -223,7 +223,7 @@ packages/video-studio/
 **Duration:** 20 seconds | **Frames:** 4800-5400  
 **Key Elements:**
 
-- AIRS logo (centered, glowing)
+- Airs logo (centered, glowing)
 - Heading: "Built by Alternun"
 - Tagline: "The Future of Regenerative Finance"
 - CTA button: "Join the Revolution"

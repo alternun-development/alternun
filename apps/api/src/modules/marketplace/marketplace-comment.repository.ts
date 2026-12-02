@@ -82,7 +82,7 @@ export class MarketplaceCommentRepository {
       text(row.name)
         .replace(/\p{Cc}/gu, '')
         .trim()
-        .slice(0, 100) || 'AIRS member';
+        .slice(0, 100) || 'Airs member';
     return { issuer, subject, userId: text(row.id) || userId, displayName };
   }
 

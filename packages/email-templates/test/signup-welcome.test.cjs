@@ -3,7 +3,7 @@ const test = require('node:test');
 
 const { renderSignupWelcomeEmail } = require('../dist/index.js');
 
-const BANNED = /AIRS|Alternun AIRS|\bRBI\b|\bATN\b|verific|compens|renta|billetera|wallet|sustentable|puntos|Bienvenido/;
+const BANNED = /AIRS|Alternun Airs|\bRBI\b|\bATN\b|verific|compens|renta|billetera|wallet|sustentable|puntos|Bienvenido/;
 
 test('the sign-up welcome uses the Airs copy, in Spanish by default', () => {
   const email = renderSignupWelcomeEmail({ displayName: 'Ada' });

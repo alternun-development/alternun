@@ -4,7 +4,7 @@ title: Delete Your Account
 
 # Delete Your Account
 
-Alternun provides a dedicated, accessible account-deletion page in the AIRS app. It includes a language selector and clear sign-in and settings actions.
+Alternun provides a dedicated, accessible account-deletion page in the Airs app. It includes a language selector and clear sign-in and settings actions.
 
 ## Start a deletion request
 

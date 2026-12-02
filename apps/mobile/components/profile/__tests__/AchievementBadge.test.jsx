@@ -79,7 +79,7 @@ it.each(Object.entries(AIRS_MILESTONES))(
   }
 );
 
-it('does not unlock non-score achievements from an AIRS balance', () => {
+it('does not unlock non-score achievements from an Airs balance', () => {
   expect(isAchievementUnlocked('wallet_connected', 50000, false)).toBe(false);
 });
 

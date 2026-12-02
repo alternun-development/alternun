@@ -507,3 +507,15 @@ If a test exists, update it. If none exists, add a minimal one covering the chan
 - User-facing copy stays localized via i18n (`packages/i18n`) — only the URL is English.
 - Legacy Spanish URLs (already sent in emails) are redirected in one place: `apps/mobile/utils/legacyRoutes.ts`, used by `apps/mobile/app/+not-found.tsx`. Add a prefix there when renaming a route; don't add Spanish files to `app/`.
 - **Guard:** `apps/mobile/app/__tests__/route-names.test.ts` fails if a route segment isn't in its English allowlist. New route? Use an English name and add it to the allowlist.
+
+---
+
+## 14. Brand Name — "Airs", never "AIRS" <!-- brand-guard-ignore -->
+
+**The brand is written `Airs`** (official spelling, Santiago, 30-Sep-2026) in every place people read it: app copy, i18n catalogs, emails and their sender name ("Airs by Alternun"), web, public docs, terms, internal docs, code comments and commit messages.
+
+- ✅ `You earned 10 Airs`, `Airs by Alternun`, `Equipo Airs`
+- ❌ `10 AIRS`, `AIRS by Alternun`, `Alternun AIRS` <!-- brand-guard-ignore -->
+- For an all-caps look, style it (`textTransform: 'uppercase'`); keep the source text `Airs`.
+- Identifiers and file names may keep `AIRS` (`AIRS_SMTP_SECRET_ARN`, `AIRSLedger`, `AIRS-logo-dark.svg`), and so do `AIRS-…` referral codes, which are data people already shared. <!-- brand-guard-ignore -->
+- **Guard:** `scripts/check-brand-name.mjs` runs in pre-commit (`pnpm check:brand:staged`) and in the CI `Static Checks` job (`pnpm check:brand`). It skips history (CHANGELOG, `changelogData.ts`, applied `supabase/migrations`). A line that must keep `AIRS` (e.g. it matches an error raised by an old migration) ends with a `brand-guard-ignore` comment.

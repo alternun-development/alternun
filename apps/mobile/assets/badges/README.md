@@ -1,6 +1,6 @@
-# AIRS profile badges
+# Airs profile badges
 
-App-owned exports of `assets/Badges AIRS V-1 Assets/`. AIRS runs on Expo in
+App-owned exports of `assets/Badges AIRS V-1 Assets/`. Airs runs on Expo in
 `apps/mobile`, including the web app; Metro bundles these through static requires.
 Do not import the root design files into runtime code.
 
@@ -25,8 +25,8 @@ layer-local bounds. Grayscale exports preserve the vector artwork's alpha channe
 `components/profile/badgeAssets.ts` maps all eight numbered milestones to grey
 locked artwork and colorful vector earned artwork. Metallic artwork appears in the
 details modal; 1080 × 1080 PNG cards in `milestones-share/` attach to celebration posts. The profile displays 10, 50, 100, 500,
-1,000, 5,000, 10,000 and 50,000 AIRS milestones. A milestone is shown as earned when
-the canonical AIRS balance reaches its threshold or the achievements API already
+1,000, 5,000, 10,000 and 50,000 Airs milestones. A milestone is shown as earned when
+the canonical Airs balance reaches its threshold or the achievements API already
 reports it unlocked. Missing balances do not unlock milestones. This presentation
 does not create server awards or change scoring rules. Non-score achievements
 continue to rely only on server state, with empty slots when locked and their
@@ -34,7 +34,7 @@ existing icons when earned.
 
 The profile header and tier journey use Bronze, Silver and Gold artwork; Platinum
 keeps its fallback because no Platinum design was supplied. Tier thresholds stay
-unchanged (Bronze starts at 0, despite the design reference showing 100 AIRS).
+unchanged (Bronze starts at 0, despite the design reference showing 100 Airs).
 
 ## Tier details
 
@@ -47,19 +47,19 @@ uses the reference’s side-by-side artwork and copy. Close, backdrop, Escape on
 and the native back action dismiss it.
 
 The reference has placeholder perk text. Until tier-specific entitlements are
-approved, the modal explains documented AIRS benefits (verifiable reputation,
+approved, the modal explains documented Airs benefits (verifiable reputation,
 eligible ecosystem opportunities and RBI participation) with program eligibility
 conditions. Copy is available in English, Spanish and Thai.
 
-The signed-in account pill reads the shared AIRS dashboard snapshot directly on
+The signed-in account pill reads the shared Airs dashboard snapshot directly on
 all routes, including profile and settings. It uses a neutral surface with a thin metallic tier border, a softly tinted avatar,
 and a localized label beside the score; auth metadata is not a balance source. Dashboard
 and profile hero panels repeat the tier color in borders and ambient accents.
-Unknown balances retain neutral AIRS styling.
+Unknown balances retain neutral Airs styling.
 
 Landing contribution CTAs use a consistent 148 × 40 layout. Long CTA and price
 labels truncate to one line, while each button keeps its full accessible label.
-The account pill shows a neutral skeleton while authentication or the initial AIRS
+The account pill shows a neutral skeleton while authentication or the initial Airs
 balance resolves. Background refreshes retain the last known tier; an initial
 balance error shows a neutral account control rather than a fabricated tier.
 
@@ -73,20 +73,20 @@ close, backdrop, Escape on web and the native back action dismiss it. The overla
 is viewport-constrained and scrollable for small screens and large text.
 
 The profile badge browser orders completed achievements first. Within each state,
-account basics precede numeric AIRS milestones, impact and community badges.
+account basics precede numeric Airs milestones, impact and community badges.
 The search/filter bar sits above the achievements card. It reuses `SearchFilterBar`, supports localized labels
-and accent-insensitive search (including raw AIRS amounts and 5k/10k/50k aliases),
+and accent-insensitive search (including raw Airs amounts and 5k/10k/50k aliases),
 and paginates the complete catalog eight badges at a time. Search/type changes
 reset the page; empty results keep both pagination controls disabled.
 Numbered SVG placeholders remain visible during image loading or failure, so an
 asset request cannot leave an empty milestone slot.
 
-Clicking a badge opens its details. Only earned AIRS milestones offer celebration
+Clicking a badge opens its details. Only earned Airs milestones offer celebration
 sharing. Supported share sheets receive a PNG attachment and caption; desktop
 fallback uses public preview links; Instagram uses a download for manual attachment.
 Copy caption and save image remain available; no post is published automatically.
 
-Locked badge details show the numbered grey artwork, AIRS target and remaining
+Locked badge details show the numbered grey artwork, Airs target and remaining
 balance, or localized steps for the specific account/community/impact achievement.
 Non-score badges remain subject to recorded recognition; the modal does not grant them.
 Tier journey nodes have opaque circular backings so muted artwork never reveals

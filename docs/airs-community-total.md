@@ -1,6 +1,6 @@
-# Public AIRS Community Total
+# Public Airs Community Total
 
-The public landing page displays the aggregate AIRS earned by the community in the “How to accumulate AIRS” section.
+The public landing page displays the aggregate Airs earned by the community in the “How to accumulate Airs” section.
 
 `GET /v1/airs/community-total` is intentionally unauthenticated and returns only:
 

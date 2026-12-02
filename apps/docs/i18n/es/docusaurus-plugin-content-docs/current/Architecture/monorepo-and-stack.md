@@ -34,7 +34,7 @@ flowchart TD
 
 ### `apps/mobile`
 
-Base de código principal de la aplicación AIRS.
+Base de código principal de la aplicación Airs.
 
 Tecnologías clave:
 
@@ -51,7 +51,7 @@ Tecnologías clave:
 Por qué importa:
 
 - una sola base de código soporta patrones móviles nativos y entrega web
-- la familia de dominios públicos AIRS se entrega desde esta app a través de la capa de infraestructura
+- la familia de dominios públicos Airs se entrega desde esta app a través de la capa de infraestructura
 
 ### `apps/admin`
 
@@ -67,7 +67,7 @@ Tecnologías clave:
 
 Por qué importa:
 
-- separa los flujos operativos de la experiencia pública de AIRS
+- separa los flujos operativos de la experiencia pública de Airs
 - puede desplegarse junto con la API dentro de los dashboard stacks
 
 ### `apps/api`
@@ -112,7 +112,7 @@ Rol actual:
 - superficie web secundaria
 - no es el objetivo principal de despliegue público dentro del modelo actual de infraestructura
 
-Esto es importante para quienes llegan al repo por primera vez: el camino principal de despliegue de AIRS es **Expo-web-first**, no Next.js-first.
+Esto es importante para quienes llegan al repo por primera vez: el camino principal de despliegue de Airs es **Expo-web-first**, no Next.js-first.
 
 ## Paquetes Compartidos
 

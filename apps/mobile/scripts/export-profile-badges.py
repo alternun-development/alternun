@@ -1,4 +1,4 @@
-"""Export supplied AIRS artwork. Requires pymupdf==1.28.2, pillow==12.3.0, psd-tools==1.19.0."""
+"""Export supplied Airs artwork. Requires pymupdf==1.28.2, pillow==12.3.0, psd-tools==1.19.0."""
 from pathlib import Path
 import pymupdf
 from PIL import Image
@@ -70,10 +70,10 @@ for index, name in enumerate(names):
     card = Image.new('RGB', (1080, 1080), '#071d19')
     draw = ImageDraw.Draw(card)
     draw.rounded_rectangle((24, 24, 1056, 1056), radius=60, outline='#b5985e', width=2)
-    draw.text((540, 105), 'AIRS BY ALTERNUN', font=brand_font, fill='#18d9ac', anchor='mt')
+    draw.text((540, 105), 'Airs by Alternun', font=brand_font, fill='#18d9ac', anchor='mt')
     artwork.thumbnail((470, 470), Image.Resampling.LANCZOS)
     card.paste(artwork, ((1080-artwork.width)//2, 230), artwork)
-    draw.text((540, 760), f'{int(name):,} AIRS', font=share_font, fill='#f3e8cf', anchor='mt')
+    draw.text((540, 760), f'{int(name):,} Airs', font=share_font, fill='#f3e8cf', anchor='mt')
     draw.text((540, 955), 'airs.alternun.co', font=small_font, fill='#a9c7bd', anchor='mt')
     target = DEST / 'milestones-share' / f'{name}.png'
     target.parent.mkdir(parents=True, exist_ok=True)

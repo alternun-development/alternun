@@ -21,7 +21,7 @@ export class AirsRegistrationBonusController {
   @HttpCode(200)
   @ApiBearerAuth()
   @ApiOperation({
-    summary: 'Claim 10 AIRS registration welcome bonus on first dashboard visit',
+    summary: 'Claim 10 Airs registration welcome bonus on first dashboard visit',
   })
   @ApiOkResponse({
     description: 'Registration bonus claim result',
@@ -38,7 +38,7 @@ export class AirsRegistrationBonusController {
       success: result.awarded,
       awarded: result.awarded,
       message: result.awarded
-        ? 'Welcome bonus of 10 AIRS has been awarded!'
+        ? 'Welcome bonus of 10 Airs has been awarded!'
         : 'Bonus already claimed',
       balance: result.balance,
     };

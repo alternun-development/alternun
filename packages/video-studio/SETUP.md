@@ -1,4 +1,4 @@
-# AIRS Studio Three.js Setup
+# Airs Studio Three.js Setup
 
 Professional video production studio powered by Remotion + Three.js
 

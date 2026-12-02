@@ -55,7 +55,7 @@ export default function AchievementCollection({
   const labels = {
     all: 'All',
     account: 'Account',
-    airs: 'AIRS milestones',
+    airs: 'Airs milestones',
     impact: 'Impact',
     community: 'Community',
   };

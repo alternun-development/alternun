@@ -45,7 +45,7 @@ Out of scope:
 - starting admin login from the Alternun admin UI returns the browser to `/dashboard` after successful Authentik authentication
 - starting docs CMS login from the Alternun docs UI returns the browser to `/admin`
 - direct application tiles for admin/docs point at Alternun-owned entry routes
-- the default internal application tile never regresses to the AIRS auth entrypoint unless explicitly configured
+- the default internal application tile never regresses to the Airs auth entrypoint unless explicitly configured
 - no custom Authentik UI template override is required for the standard admin/docs login path
 - the flow is documented well enough that future identity pipeline changes cannot silently reintroduce Authentik-library redirects
 

@@ -81,7 +81,7 @@ export interface HonorPresetArt {
 }
 
 export interface HonorAwardStampProps {
-  /** Text that runs around the ring, e.g. "PROYECTO AIRS 2026 • IMPACTO POSITIVO AMBIENTAL". */
+  /** Text that runs around the ring, e.g. "Proyecto Airs 2026 • Impacto positivo ambiental". */
   text: string;
   size: number;
 }

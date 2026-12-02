@@ -75,7 +75,7 @@ it.each(
     [20000, 'Platinum', '#9ba9c4'],
   ].flatMap((row) => ['dark', 'light'].map((theme) => [...row, theme]))
 )(
-  'keeps the shared %s AIRS tier (%s, %s) across routes in %s mode',
+  'keeps the shared %s Airs tier (%s, %s) across routes in %s mode',
   (score, label, color, themeMode) => {
     mockBalance = score;
     let tree;

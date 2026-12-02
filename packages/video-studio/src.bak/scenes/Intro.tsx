@@ -50,7 +50,7 @@ export const IntroScene: React.FC = () => {
           letterSpacing: '8px',
         }}
       >
-        AIRS
+        Airs
       </div>
 
       {/* Title */}

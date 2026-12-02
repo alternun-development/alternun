@@ -10,7 +10,7 @@ describe('calculateRbiProjection', () => {
     [0.5, 50, 100],
     [1, 100, 200],
   ])(
-    'calculates eligible AIRS and aliquot for a %s participation factor',
+    'calculates eligible Airs and aliquot for a %s participation factor',
     (participationFactor: number, expectedPercent: number, expectedEligibleAirs: number) => {
       expect(
         calculateRbiProjection({
@@ -26,7 +26,7 @@ describe('calculateRbiProjection', () => {
     }
   );
 
-  it('preserves eligible AIRS when only the community total is unavailable', () => {
+  it('preserves eligible Airs when only the community total is unavailable', () => {
     expect(
       calculateRbiProjection({
         airs: 200,
@@ -54,7 +54,7 @@ describe('calculateRbiProjection', () => {
     });
   });
 
-  it('does not invent eligible AIRS when the user balance is null', () => {
+  it('does not invent eligible Airs when the user balance is null', () => {
     expect(
       calculateRbiProjection({
         airs: null,
@@ -68,7 +68,7 @@ describe('calculateRbiProjection', () => {
     });
   });
 
-  it('does not divide by a zero community eligible AIRS total', () => {
+  it('does not divide by a zero community eligible Airs total', () => {
     expect(
       calculateRbiProjection({
         airs: 200,
@@ -107,7 +107,7 @@ describe('calculateRbiProjection', () => {
     ).toEqual({ participationFactorPercent: 0, eligibleAirs: 0, aliquotPercent: 0 });
   });
 
-  it('uses the provisional 0.5 FP for equivalent AIRS and aliquot', () => {
+  it('uses the provisional 0.5 FP for equivalent Airs and aliquot', () => {
     expect(
       calculateRbiProjection({ airs: 200, participationFactor: 0.5, communityEligibleAirs: 400 })
     ).toEqual({ participationFactorPercent: 50, eligibleAirs: 100, aliquotPercent: 25 });

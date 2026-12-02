@@ -114,7 +114,7 @@ const DeviceFrame: React.FC<DeviceFrameProps> = ({ type, width, height, title })
             fontWeight: 600,
           }}
         >
-          <div>AIRS</div>
+          <div>Airs</div>
           <div style={{ fontSize: type === 'mobile' ? '6px' : '10px' }}>Dashboard</div>
         </div>
       </div>

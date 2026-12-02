@@ -259,9 +259,9 @@ Track your progress through the entire workflow.
 
 - [ ] Add metadata
 
-  - [ ] Title: "AIRS by Alternun | Regenerative Finance"
+  - [ ] Title: "Airs by Alternun | Regenerative Finance"
   - [ ] Description: (see below)
-  - [ ] Tags: AIRS, regenerative finance, crypto, fintech
+  - [ ] Tags: Airs, regenerative finance, crypto, fintech
   - [ ] Thumbnail: Custom thumbnail
 
 - [ ] Publish
@@ -272,9 +272,9 @@ Track your progress through the entire workflow.
 **Description Template:**
 
 ```
-AIRS by Alternun — Regenerative Finance Infrastructure
+Airs by Alternun — Regenerative Finance Infrastructure
 
-Watch a cinematic walkthrough of AIRS: the platform
+Watch a cinematic walkthrough of Airs: the platform
 tokenizing verified gold reserves into digital gold-backed
 assets while funding sustainability initiatives.
 
@@ -295,7 +295,7 @@ Learn more: testnet.airs.alternun.co
 
 - [ ] Write post
 
-  - Hook: "Watch AIRS in action"
+  - Hook: "Watch Airs in action"
   - Body: 2-3 sentences about regenerative finance
   - CTA: "Learn more" link
 
@@ -316,7 +316,7 @@ Learn more: testnet.airs.alternun.co
   - Tweet 4: CTA
 
 - [ ] Add hashtags
-  - #AIRS #RegenerativeFinance #Crypto #Web3
+  - #Airs #RegenerativeFinance #Crypto #Web3
 
 ### TikTok / Instagram Reels
 

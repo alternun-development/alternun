@@ -356,11 +356,11 @@ function PublicLandingPageWrapper({
       {
         text: t(
           'landing.message.welcome',
-          'Welcome to AIRS: Your Gateway to Digital Opportunities'
+          'Welcome to Airs: Your Gateway to Digital Opportunities'
         ),
       },
       {
-        text: t('landing.message.earn', 'Earn AIRS Tokens: Participate and Grow Your Rewards'),
+        text: t('landing.message.earn', 'Earn Airs Tokens: Participate and Grow Your Rewards'),
         link: {
           label: infoHereLabel,
           onPress: () => handleNavPress('beneficios'),
@@ -1458,7 +1458,7 @@ function CommunityAirsCounter({
             {t('landing.beneficios.communityTotal.label')}
           </Text>
           <Text style={[styles.communityAirsValue, { color: numberColor }]}>
-            {totalAirs == null ? formattedTotal : `${formattedTotal} AIRS`}
+            {totalAirs == null ? formattedTotal : `${formattedTotal} Airs`}
           </Text>
           <Text style={[styles.communityAirsLive, { color: accentColor }]}>
             {t('landing.beneficios.communityTotal.live')}

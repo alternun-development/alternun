@@ -42,7 +42,7 @@ void test('release patch stays wired to the release script and auto deploys test
   assert.match(releaseSource, /prefix: 'apps\/api\//);
   assert.match(releaseSource, /name: 'Backend API'/);
   assert.match(releaseSource, /prefix: 'apps\/mobile\//);
-  assert.match(releaseSource, /name: 'AIRS client'/);
+  assert.match(releaseSource, /name: 'Airs client'/);
   assert.match(releaseSource, /prefix: 'packages\/infra\//);
   assert.match(releaseSource, /name: 'Cloud infrastructure'/);
   assert.match(releaseSource, /prefix: '\.github\//);

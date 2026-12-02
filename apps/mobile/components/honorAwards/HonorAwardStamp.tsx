@@ -17,7 +17,7 @@ const AIRS_LEAF =
   'm 83.902145,182.71792 c 0,0 -27.780611,-4.73633 -6.150891,-33.88575 l 70.876386,-79.5734 c 9.89575,-10.143488 30.4878,-9.472689 31.84836,3.353989 l 1.3895,70.405821 c 0.53291,27.0023 5.90897,40.76527 -10.8054,40.59374 z';
 
 /**
- * The round seal on the card back ("PROYECTO AIRS 2026 • IMPACTO POSITIVO AMBIENTAL"): the
+ * The round seal on the card back ("Proyecto Airs 2026 • Impacto positivo ambiental", in capitals): the
  * text runs around a ring and the Airs leaf sits in the middle with a holographic sheen.
  */
 export default function HonorAwardStamp({ text, size }: HonorAwardStampProps): React.JSX.Element {

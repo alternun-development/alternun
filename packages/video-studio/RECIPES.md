@@ -121,7 +121,7 @@ export const TypewriterText: React.FC<{
 };
 
 // Usage
-<TypewriterText text='AIRS by Alternun' startFrame={90} charsPerFrame={0.2} />;
+<TypewriterText text='Airs by Alternun' startFrame={90} charsPerFrame={0.2} />;
 ```
 
 ### Staggered Word Reveal

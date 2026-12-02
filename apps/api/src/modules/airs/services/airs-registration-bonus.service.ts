@@ -93,7 +93,8 @@ export class AirsRegistrationBonusService {
       if (
         message.includes('not found') ||
         message.includes('failed [400]') ||
-        message.includes('AIRS user id') ||
+        // brand-guard-ignore: matches the error raised by the database functions.
+        message.includes('AIRS user id') || // brand-guard-ignore
         message.includes('Invalid or missing user ID in token')
       ) {
         this.logger.warn('Registration bonus claim skipped', {

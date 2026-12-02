@@ -86,7 +86,7 @@ Expected result:
 | `STACK value`   | Purpose                        | Notes                                       |
 | --------------- | ------------------------------ | ------------------------------------------- |
 | `dashboard-dev` | Live testnet API/admin runtime | Correct owner for `testnet.api.alternun.co` |
-| `dev`           | Testnet Expo bundle            | User-facing AIRS web bundle                 |
+| `dev`           | Testnet Expo bundle            | User-facing Airs web bundle                 |
 | `identity-dev`  | Testnet Authentik              | Identity runtime                            |
 | `api-dev`       | Retired                        | Stale stage path; do not use                |
 

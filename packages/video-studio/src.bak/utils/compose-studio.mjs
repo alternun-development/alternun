@@ -53,7 +53,7 @@ async function renderVideo(preset = 'hd') {
     process.exit(1);
   }
 
-  console.log(`🎬 Rendering AIRS demo video...`);
+  console.log(`🎬 Rendering Airs demo video...`);
   console.log(`   Preset: ${preset}`);
   console.log(`   Resolution: ${options.width}x${options.height}`);
   console.log(`   FPS: ${options.fps}`);

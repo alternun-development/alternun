@@ -1,4 +1,4 @@
-# Quick Start — AIRS Video Studio
+# Quick Start — Airs Video Studio
 
 Get your first render running in 5 minutes.
 
@@ -132,7 +132,7 @@ background: 'linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 100%)';
 
 ### Replace Logo Text
 
-Change "AIRS" to your brand name in [src/scenes/Intro.tsx](src/scenes/Intro.tsx#L30):
+Change "Airs" to your brand name in [src/scenes/Intro.tsx](src/scenes/Intro.tsx#L30):
 
 ```typescript
 <div>Your Brand Name</div>

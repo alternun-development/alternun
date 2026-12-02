@@ -139,7 +139,7 @@ another admin's approval** — never auto-approved, never self-approved.
 
 - [ ] "Earn Airs with the project's allies" now renders as text: the public project payload has no
       list of the project's allies; add it to show them on the page.
-- [ ] Landing and onboarding copy (packages/i18n) still says "AIRS" and "verificable/verificada";
+- [ ] Landing and onboarding copy (packages/i18n) still says "Airs" and "verificable/verificada";
       rewrite with the brand language rules.
 - [ ] Enterprise "torneo-swing-golf-rincon-cajica" description (DB content) mentions "puntos";
       fix it from the admin panel.

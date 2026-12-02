@@ -139,7 +139,7 @@ async function resolveAirsWelcomeEmailConfig(
   const config = await cachedAirsWelcomeEmailConfig;
   if (!config) {
     throw new Error(
-      'AIRS welcome email SMTP is not configured. Set AUTHENTIK_SMTP_SECRET_ARN or AIRS_SMTP_SECRET_ARN.'
+      'Airs welcome email SMTP is not configured. Set AUTHENTIK_SMTP_SECRET_ARN or AIRS_SMTP_SECRET_ARN.'
     );
   }
 
@@ -179,7 +179,7 @@ export async function sendAirsWelcomeEmail(
     });
   } catch (error) {
     logger.error(
-      `Failed to send AIRS welcome email to ${input.to}`,
+      `Failed to send Airs welcome email to ${input.to}`,
       error instanceof Error ? error.stack : String(error)
     );
     throw error;

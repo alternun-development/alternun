@@ -114,7 +114,7 @@ export class MarketplaceParticipantAdminController {
 
   @Get(':participantId/history')
   @RequireMarketplacePermission('participants:read', 'project')
-  @ApiOkResponse({ description: 'Participant activity and AIRS assignment history.' })
+  @ApiOkResponse({ description: 'Participant activity and Airs assignment history.' })
   history(
     @Req() request: FastifyAdminRequest,
     @Param('projectId', new ParseUUIDPipe({ version: '4' })) projectId: string,

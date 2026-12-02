@@ -13,7 +13,7 @@ sidebar_position: 3
 ```mermaid
 flowchart LR
   subgraph Client["พื้นผิวฝั่งไคลเอนต์"]
-    AIRS[AIRS app<br/>Expo / React Native / Web]
+    Airs[Airs app<br/>Expo / React Native / Web]
     Admin[คอนโซลแอดมิน<br/>Vite / React / Refine]
     Docs[เว็บไซต์เอกสาร<br/>Docusaurus]
   end
@@ -31,8 +31,8 @@ flowchart LR
     GitHub[GitHub และ Decap]
   end
 
-  AIRS --> Authentik
-  AIRS --> Supabase
+  Airs --> Authentik
+  Airs --> Supabase
 
   Admin --> Authentik
   Admin --> API
@@ -58,20 +58,20 @@ flowchart LR
 - ข้อมูลหลักของผลิตภัณฑ์ไม่ได้ถูก hard-code ไว้ใน API
 - บาง workflow ยังขับเคลื่อนด้วยบริการ ในขณะที่ API แบบกำหนดเองค่อย ๆ เติบโต
 
-## รันไทม์ของ AIRS
+## รันไทม์ของ Airs
 
-สำหรับ AIRS รันไทม์ปัจจุบันมี Expo app เป็นศูนย์กลาง:
+สำหรับ Airs รันไทม์ปัจจุบันมี Expo app เป็นศูนย์กลาง:
 
 - แอปชุดเดียวกันรองรับทั้งพฤติกรรมเนทีฟบนมือถือและการเผยแพร่บนเว็บ
 - การยืนยันตัวตนถูก abstraction ผ่านแพ็กเกจ auth ที่ใช้ร่วมกัน
 - Supabase เป็นส่วนหนึ่งของโมเดลการเชื่อมต่อฝั่งไคลเอนต์อยู่แล้ว
 - พฤติกรรมที่เกี่ยวข้องกับวอลเล็ทมีอยู่ในสแตกของแอปสาธารณะ
 
-กล่าวอีกแบบ AIRS ไม่ใช่แค่ frontend เชิงการตลาดแบบ static แต่เป็นจุดเริ่มต้นของรันไทม์แอปจริง
+กล่าวอีกแบบ Airs ไม่ใช่แค่ frontend เชิงการตลาดแบบ static แต่เป็นจุดเริ่มต้นของรันไทม์แอปจริง
 
 ## รันไทม์ของแอดมิน
 
-คอนโซลแอดมินถูกแยกออกจาก AIRS สาธารณะอย่างตั้งใจ:
+คอนโซลแอดมินถูกแยกออกจาก Airs สาธารณะอย่างตั้งใจ:
 
 - มีเป้าหมายการปรับใช้ของตัวเอง
 - ใช้ OIDC flow ผ่าน Authentik
@@ -89,20 +89,20 @@ flowchart LR
 
 นั่นหมายความว่าเอกสารถูกปฏิบัติเป็นพื้นผิวผลิตภัณฑ์จริง ที่มีทั้งการยืนยันตัวตน เวิร์กโฟลว์เนื้อหา และ dependency ของโครงสร้างพื้นฐาน ไม่ใช่แค่โฟลเดอร์ markdown แบบ static
 
-## ตัวอย่าง Flow: การลงชื่อเข้าใช้ AIRS
+## ตัวอย่าง Flow: การลงชื่อเข้าใช้ Airs
 
 ```mermaid
 sequenceDiagram
   participant User as ผู้ใช้
-  participant AIRS as AIRS app
+  participant Airs as Airs app
   participant Auth as Authentik
   participant Data as Supabase
 
-  User->>AIRS: เปิดแอปและขอเข้าสู่ระบบ
+  User->>Airs: เปิดแอปและขอเข้าสู่ระบบ
   AIRS->>Auth: เริ่ม OIDC หรือ auth flow
-  Auth-->>AIRS: ส่งคืนเซสชันและ claims
+  Auth-->>Airs: ส่งคืนเซสชันและ claims
   AIRS->>Data: ใช้สิทธิ์เข้าถึงแอปที่ผูกกับเซสชัน
-  Data-->>AIRS: ส่งคืนสถานะที่ผู้ใช้มองเห็น
+  Data-->>Airs: ส่งคืนสถานะที่ผู้ใช้มองเห็น
   AIRS-->>User: แสดงแดชบอร์ดและความสามารถของแอป
 ```
 
@@ -130,7 +130,7 @@ sequenceDiagram
 
 ### วันนี้ขับเคลื่อนโดยไคลเอนต์เป็นหลัก
 
-- การเรนเดอร์ UI ของ AIRS
+- การเรนเดอร์ UI ของ Airs
 - การจัดการเซสชันฝั่งแอป
 - การนำเสนอหลายภาษา
 - การประกอบเส้นทางผู้ใช้และอินเทอร์เฟซ

@@ -33,7 +33,7 @@ export class MilestoneShareService {
     const amount = Object.prototype.hasOwnProperty.call(MILESTONES, milestone)
       ? MILESTONES[milestone]
       : undefined;
-    if (!amount) throw new BadRequestException('Unknown AIRS milestone');
+    if (!amount) throw new BadRequestException('Unknown Airs milestone');
     const userId = await resolveUserId(token);
     const [snapshot, achievements] = await Promise.all([
       getAirsDashboardSnapshot({ userId }),
@@ -50,7 +50,7 @@ export class MilestoneShareService {
       (snapshot.displayName ?? '')
         .replace(/\p{Cc}/gu, '')
         .trim()
-        .slice(0, 100) || 'AIRS member';
+        .slice(0, 100) || 'Airs member';
     const origin = process.env.AIRS_SHARE_PUBLIC_API_URL ?? process.env.EXPO_PUBLIC_API_URL;
     if (!origin || !/^https?:\/\//.test(origin))
       throw new ServiceUnavailableException('Public share URL is not configured');

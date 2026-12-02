@@ -8,7 +8,7 @@ import {
 } from '../airsSnapshot';
 import { resolveAirsDashboardLoadState } from '../airsDashboardState';
 
-describe('AIRS dashboard snapshots', () => {
+describe('Airs dashboard snapshots', () => {
   it('rejects a payload without an explicit numeric balance instead of silently showing zero', () => {
     expect(
       normalizeAirsDashboardSnapshot({
@@ -18,7 +18,7 @@ describe('AIRS dashboard snapshots', () => {
     ).toBeNull();
   });
 
-  it('preserves an explicit zero AIRS balance', () => {
+  it('preserves an explicit zero Airs balance', () => {
     expect(
       normalizeAirsDashboardSnapshot({
         userId: 'user-1',
@@ -91,7 +91,7 @@ describe('AIRS dashboard snapshots', () => {
     ).toMatchObject({ participationFactorEstimated: false });
   });
 
-  it('loads the authoritative balance from the AIRS snapshot endpoint', async () => {
+  it('loads the authoritative balance from the Airs snapshot endpoint', async () => {
     const fetchImpl = jest.fn<typeof fetch>().mockResolvedValue({
       ok: true,
       json: async (): Promise<unknown> => ({
@@ -129,10 +129,10 @@ describe('AIRS dashboard snapshots', () => {
         sessionToken: 'session-token',
         fetchImpl,
       })
-    ).rejects.toThrow('AIRS snapshot request failed (500)');
+    ).rejects.toThrow('Airs snapshot request failed (500)');
   });
 
-  it('aborts and rejects a request that exceeds the AIRS refresh timeout', async () => {
+  it('aborts and rejects a request that exceeds the Airs refresh timeout', async () => {
     jest.useFakeTimers();
     let receivedSignal: AbortSignal | null = null;
 
@@ -147,13 +147,13 @@ describe('AIRS dashboard snapshots', () => {
 
     jest.advanceTimersByTime(8_000);
 
-    await expect(request).rejects.toThrow('AIRS request timed out after 8000ms.');
+    await expect(request).rejects.toThrow('Airs request timed out after 8000ms.');
     expect(receivedSignal?.aborted).toBe(true);
     jest.useRealTimers();
   });
 
-  it('settles a failed initial load instead of keeping dashboard AIRS content loading', () => {
-    const error = new Error('AIRS snapshot request failed (500)');
+  it('settles a failed initial load instead of keeping dashboard Airs content loading', () => {
+    const error = new Error('Airs snapshot request failed (500)');
 
     expect(resolveAirsDashboardLoadState({ snapshot: null, isLoading: false, error })).toEqual({
       isInitialLoading: false,

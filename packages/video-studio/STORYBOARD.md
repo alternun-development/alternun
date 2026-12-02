@@ -1,6 +1,6 @@
-# AIRS Demo Video - Storyboard
+# Airs Demo Video - Storyboard
 
-**Title:** AIRS by Alternun: Regenerative Finance Infrastructure  
+**Title:** Airs by Alternun: Regenerative Finance Infrastructure  
 **Duration:** 3 minutes (2:40 recommended, 3:00 maximum)  
 **Format:** 1440p (1440x810) @ 30fps  
 **Style:** Apple/Stripe/Vercel SaaS launch aesthetic
@@ -25,7 +25,7 @@ Slowly rotating around viewport (360° over 30 seconds)
 
 | Frame Range | Element        | Animation                   | Details                               |
 | ----------- | -------------- | --------------------------- | ------------------------------------- |
-| 0-90        | Logo "AIRS"    | Fade in + scale 1.2→1       | 120px, #00d9ff, text-shadow glow      |
+| 0-90        | Logo "Airs"    | Fade in + scale 1.2→1       | 120px, #00d9ff, text-shadow glow      |
 | 90-180      | "by Alternun"  | Fade in + translateY 20px→0 | 48px, #ffffff, 200ms delay            |
 | 150-240     | Subtitle       | Fade in                     | "Regenerative Finance Infrastructure" |
 | 300-450     | Transition out | Fade to black               | 150-frame black transition            |
@@ -78,7 +78,7 @@ macOS-style window:
 ### Key Copy
 
 ```
-Heading: "AIRS"
+Heading: "Airs"
 Subtitle: "Gold-backed digital assets. Regenerative finance."
 CTA Buttons:
   - "Connect Wallet" (primary, cyan gradient)
@@ -362,7 +362,7 @@ background: linear-gradient(135deg, #0f0f1e 0%, #0a0a15 100%);
 
 | Frame | Animation       | Details                     |
 | ----- | --------------- | --------------------------- |
-| 0-60  | Fade in + scale | 120px "AIRS", #00d9ff, glow |
+| 0-60  | Fade in + scale | 120px "Airs", #00d9ff, glow |
 
 ### Heading
 

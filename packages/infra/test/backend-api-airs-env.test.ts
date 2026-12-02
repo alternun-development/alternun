@@ -5,7 +5,7 @@ import test from 'node:test';
 
 const backendApiModulePath = path.resolve('modules/backend-api.ts');
 
-void test('backend API Lambda receives AIRS mail configuration and can read its SMTP secret', () => {
+void test('backend API Lambda receives Airs mail configuration and can read its SMTP secret', () => {
   const source = fs.readFileSync(backendApiModulePath, 'utf8');
 
   assert.match(source, /SUPABASE_URL/);

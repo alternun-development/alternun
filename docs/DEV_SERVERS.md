@@ -177,7 +177,7 @@ watch -n 1 'ps aux | grep node'
 
 Use `pnpm dev:all:video` when:
 
-- Creating or editing the AIRS demo video
+- Creating or editing the Airs demo video
 - Need live preview of changes (Remotion Studio)
 - Testing video composition alongside product
 - Recording live product footage for video

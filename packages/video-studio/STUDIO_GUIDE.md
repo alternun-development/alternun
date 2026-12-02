@@ -1,10 +1,10 @@
-# AIRS Studio - Recording & Project Management Guide
+# Airs Studio - Recording & Project Management Guide
 
-Professional video production management interface for AIRS demo video.
+Professional video production management interface for Airs demo video.
 
-## 🎬 What is AIRS Studio?
+## 🎬 What is Airs Studio?
 
-AIRS Studio is a unified interface that combines:
+Airs Studio is a unified interface that combines:
 
 - **Recording Studio** — Project and recording management
 - **Remotion Studio** — Video composition and preview
@@ -38,7 +38,7 @@ Track all video recordings and projects in a centralized dashboard.
 **Create a Project:**
 
 1. Click **+ New Project**
-2. Enter project name (e.g., "AIRS Demo v1")
+2. Enter project name (e.g., "Airs Demo v1")
 3. Click **Create**
 
 **Start Recording:**
@@ -68,7 +68,7 @@ Full video composition and preview environment.
 
 **Access:**
 
-1. In AIRS Studio home, click **🎨 Remotion Studio**
+1. In Airs Studio home, click **🎨 Remotion Studio**
 2. Or refresh the page to go directly to Remotion
 
 **Features:**
@@ -95,7 +95,7 @@ Full video composition and preview environment.
 
 ```
 1. Create Project
-   └─ Name: "AIRS Demo v1"
+   └─ Name: "Airs Demo v1"
 
 2. Preview Composition
    └─ Use Remotion Studio for timing

@@ -211,7 +211,7 @@ export default function AIRSLedger({
       >
         <View style={[styles.sectionHeader, compact && styles.sectionHeaderCompact]}>
           <View style={styles.headerCopy}>
-            <Text style={[styles.sectionTitle, { color: p.title }]}>AIRS acumulados</Text>
+            <Text style={[styles.sectionTitle, { color: p.title }]}>Airs acumulados</Text>
             <Text style={[styles.sectionSubtitle, { color: p.subtitle }]}>
               Balance actual y actividad reciente
             </Text>
@@ -220,7 +220,7 @@ export default function AIRSLedger({
             style={[styles.totalBadge, { backgroundColor: p.badgeBg, borderColor: p.badgeBorder }]}
           >
             <Text style={[styles.totalBadgeText, { color: p.accent }]}>
-              {balance.toLocaleString('es-ES')} AIRS
+              {balance.toLocaleString('es-ES')} Airs
             </Text>
           </View>
         </View>
@@ -228,21 +228,21 @@ export default function AIRSLedger({
         <View style={[styles.summaryRow, compact && styles.summaryRowCompact]}>
           <MiniStat
             label='Saldo'
-            value={`${balance.toLocaleString('es-ES')} AIRS`}
+            value={`${balance.toLocaleString('es-ES')} Airs`}
             p={p}
             compact={compact}
           />
           <MiniStat
             label='Acumulado de por vida'
-            value={`${lifetimeEarned.toLocaleString('es-ES')} AIRS`}
+            value={`${lifetimeEarned.toLocaleString('es-ES')} Airs`}
             p={p}
             compact={compact}
           />
         </View>
 
         <Text style={[styles.note, { color: p.copy }]}>
-          Ganas 5 AIRS por cada USD en comercio aliado o acciones regenerativas validadas. Completa
-          tu perfil para desbloquear el bono de 10 AIRS.
+          Ganas 5 Airs por cada USD en comercio aliado o acciones regenerativas validadas. Completa
+          tu perfil para desbloquear el bono de 10 Airs.
         </Text>
 
         <View style={[styles.feed, { backgroundColor: p.feedBg, borderColor: p.feedBorder }]}>
@@ -273,7 +273,7 @@ export default function AIRSLedger({
                     <View style={styles.entryTop}>
                       <Text style={[styles.entryReason, { color: p.title }]}>{entry.reason}</Text>
                       <Text style={[styles.entryAmount, { color }]}>
-                        {formatAmount(entry.amountAIRS)} AIRS
+                        {formatAmount(entry.amountAIRS)} Airs
                       </Text>
                     </View>
 

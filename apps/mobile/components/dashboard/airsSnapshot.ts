@@ -11,7 +11,7 @@ export async function withAirsRequestTimeout<T>(
 
   const timeout = new Promise<never>((_resolve, reject) => {
     timeoutId = setTimeout(() => {
-      reject(new Error(`AIRS request timed out after ${timeoutMs}ms.`));
+      reject(new Error(`Airs request timed out after ${timeoutMs}ms.`));
       controller.abort();
     }, timeoutMs);
   });
@@ -83,7 +83,7 @@ function parseLedgerEntry(entry: unknown): AIRSEntry | null {
       asText(record.notes) ??
       (asText(record.sourceKind ?? record.source_kind) === 'profile_completion_bonus'
         ? 'Bono de perfil'
-        : 'Movimiento AIRS'),
+        : 'Movimiento Airs'),
     referenceType:
       (asText(record.sourceKind ?? record.source_kind) as AIRSEntry['referenceType']) ??
       'correction',
@@ -172,12 +172,12 @@ export async function fetchAirsDashboardSnapshot({
   });
 
   if (!response.ok) {
-    throw new Error(`AIRS snapshot request failed (${response.status})`);
+    throw new Error(`Airs snapshot request failed (${response.status})`);
   }
 
   const snapshot = normalizeAirsDashboardSnapshot(await response.json().catch(() => null));
   if (!snapshot) {
-    throw new Error('AIRS snapshot response did not contain a valid balance.');
+    throw new Error('Airs snapshot response did not contain a valid balance.');
   }
 
   return snapshot;

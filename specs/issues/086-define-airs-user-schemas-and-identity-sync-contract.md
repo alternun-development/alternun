@@ -1,4 +1,4 @@
-# Issue #86: Define AIRS user schemas and identity-sync contract
+# Issue #86: Define Airs user schemas and identity-sync contract
 
 **Status:** open
 **Created:** 2026-03-12T23:19:45Z
@@ -10,7 +10,7 @@
 
 ## Summary
 
-Define the canonical AIRS user schema and identity-sync contract between Authentik-issued identities and application-owned user records.
+Define the canonical Airs user schema and identity-sync contract between Authentik-issued identities and application-owned user records.
 
 Parent: #84
 

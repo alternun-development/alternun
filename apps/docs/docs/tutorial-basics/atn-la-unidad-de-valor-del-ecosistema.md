@@ -46,7 +46,7 @@ ATN serves several essential roles:
 
 ATN is obtained in various ways within Alternun:
 
-- **As a result of RBI**, based on your [AIRS](/docs/tutorial-basics/airs-tu-huella-regenerativa)
+- **As a result of RBI**, based on your [Airs](/docs/tutorial-basics/airs-tu-huella-regenerativa)
 - **Through rewards** for participating in the ecosystem
 - **Through exchanges** within the platform
 - **By participating** in specific initiatives or projects
@@ -96,5 +96,5 @@ Ready to have your participation have real value? [Join Alternun now](/docs/intr
 ## Related concepts
 
 - [**RBI** — Regenerative Basic Income](/docs/tutorial-basics/rbi-regenerative-basic-income)
-- [**AIRS** — Your regenerative footprint](/docs/tutorial-basics/airs-tu-huella-regenerativa)
+- [**Airs** — Your regenerative footprint](/docs/tutorial-basics/airs-tu-huella-regenerativa)
 - [Tokenomics and ecosystem economics](/docs/tutorial-basics/community-and-tokenomics)

@@ -1,4 +1,4 @@
-# Issue #84: Track AIRS backend, data, wallet, and blockchain delivery
+# Issue #84: Track Airs backend, data, wallet, and blockchain delivery
 
 **Status:** open
 **Created:** 2026-03-12T23:19:42Z
@@ -10,9 +10,9 @@
 
 ## Summary
 
-Track the next AIRS application delivery stream after the current identity baseline work in #69.
+Track the next Airs application delivery stream after the current identity baseline work in #69.
 
-This epic covers the application-owned backend/data contracts that need to exist before AIRS can move cleanly from identity bootstrap into wallet operations and blockchain-backed product behavior.
+This epic covers the application-owned backend/data contracts that need to exist before Airs can move cleanly from identity bootstrap into wallet operations and blockchain-backed product behavior.
 
 ## Why
 
@@ -21,7 +21,7 @@ The repo already contains architectural direction for:
 - backend/API shape
 - application data ownership
 - wallet provisioning
-- AIRS token and pool flows
+- Airs token and pool flows
 
 What is missing is a structured GitHub issue flow that turns those specs into an executable backlog.
 
@@ -30,7 +30,7 @@ What is missing is a structured GitHub issue flow that turns those specs into an
 - define the application database schema baseline
 - define the user and identity-sync schema/contract
 - track wallet registration and provisioning integration
-- define the AIRS smart-contract MVP and off-chain integration contract
+- define the Airs smart-contract MVP and off-chain integration contract
 - keep dependencies back to the identity track explicit
 
 ## Execution Order
@@ -42,22 +42,22 @@ What is missing is a structured GitHub issue flow that turns those specs into an
 
 ## Child Issues
 
-- [ ] #85 Specify AIRS application database schema and migration baseline
-- [ ] #86 Define AIRS user schemas and identity-sync contract
-- [ ] #87 Implement AIRS wallet registration and provisioning integration
-- [ ] #88 Define AIRS smart-contract MVP and backend integration contract
+- [ ] #85 Specify Airs application database schema and migration baseline
+- [ ] #86 Define Airs user schemas and identity-sync contract
+- [ ] #87 Implement Airs wallet registration and provisioning integration
+- [ ] #88 Define Airs smart-contract MVP and backend integration contract
 
 ## Out of Scope
 
 - replacing the existing identity epic in #69
 - production cutover of the identity stack
-- full implementation of every AIRS runtime surface in one issue
+- full implementation of every Airs runtime surface in one issue
 
 ## Acceptance Criteria
 
 - child issues exist for each major delivery area
 - execution order and dependencies are explicit
-- this epic is used as the parent tracker for the next AIRS backend/blockchain stream
+- this epic is used as the parent tracker for the next Airs backend/blockchain stream
 
 ## Dependencies
 
@@ -71,7 +71,7 @@ What is missing is a structured GitHub issue flow that turns those specs into an
 
 ## Current repository state — 2026-10-09
 
-The repo already contains the AIRS API/service layer, ledger and dashboard migrations, identity-sync migrations, and the wallet API/mobile implementation. The remaining AIRS delivery split is:
+The repo already contains the Airs API/service layer, ledger and dashboard migrations, identity-sync migrations, and the wallet API/mobile implementation. The remaining Airs delivery split is:
 
 - #85: application schema and balance ownership; implementation exists but needs schema/migration validation.
 - #86: user and identity-sync contract; implementation exists but needs contract validation.

@@ -47,13 +47,13 @@ assert.equal(thaiMobile.t('profile.wallet.manageWallet'), 'จัดการก
 assert.equal(thaiMobile.t('dashboard.summaryCards.atn.primaryWalletLabel'), 'กระเป๋ารางวัลหลัก');
 assert.equal(
   thaiMobile.t('dashboard.summaryCards.metricInfo.eligibleAirs'),
-  'AIRS เทียบเท่า = AIRS × FP'
+  'Airs เทียบเท่า = Airs × FP'
 );
 assert.equal(
   thaiMobile.t('landing.comoFunciona.sectionTitle'),
-  'AIRS เปลี่ยนการกระทำของคุณให้เป็นผลงานสะสมอย่างไร'
+  'Airs เปลี่ยนการกระทำของคุณให้เป็นผลงานสะสมอย่างไร'
 );
-assert.equal(thaiMobile.t('landing.comoFunciona.steps.s1.title'), 'เข้าร่วม AIRS');
+assert.equal(thaiMobile.t('landing.comoFunciona.steps.s1.title'), 'เข้าร่วม Airs');
 assert.equal(thaiMobile.t('landing.nav.joinNow'), 'เข้าร่วมเลย');
 assert.equal(thaiMobile.t('landing.beneficios.moreInfo'), 'ข้อมูลเพิ่มเติม');
 

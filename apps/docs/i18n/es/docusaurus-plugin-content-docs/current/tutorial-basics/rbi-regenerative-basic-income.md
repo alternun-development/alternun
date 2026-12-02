@@ -14,7 +14,7 @@ El RBI no es una promesa futura ni un subsidio externo. **Es una consecuencia na
 
 El Regenerative Basic Income es un ingreso periódico que se distribuye entre los usuarios de Alternun que contribuyen al ecosistema.
 
-No depende de cuánto dinero tengas, sino de tu **participación, tu compromiso y tu impacto**, medidos a través de tu puntaje [AIRS](/docs/tutorial-basics/airs-tu-huella-regenerativa).
+No depende de cuánto dinero tengas, sino de tu **participación, tu compromiso y tu impacto**, medidos a través de tu puntaje [Airs](/docs/tutorial-basics/airs-tu-huella-regenerativa).
 
 Cada vez que Alternun facilita una compensación, una venta desde el compensation pool o una actividad económica dentro de la plataforma, una parte de ese valor se destina directamente al fondo del RBI.
 
@@ -38,10 +38,10 @@ El RBI se paga **mensualmente, en [ATN](/docs/tutorial-basics/atn-la-unidad-de-v
 Al cierre de cada ciclo mensual, el sistema calcula:
 
 1. El total de fondos disponibles en el RBI Pool
-2. La cantidad total de AIRS activos pertenecientes a usuarios elegibles
-3. Una **alícuota**: cuántos ATN corresponden por cada punto AIRS
+2. La cantidad total de Airs activos pertenecientes a usuarios elegibles
+3. Una **alícuota**: cuántos ATN corresponden por cada punto Airs
 
-Cada usuario puede entonces reclamar su parte proporcional, basada exclusivamente en su AIRS acumulado.
+Cada usuario puede entonces reclamar su parte proporcional, basada exclusivamente en su Airs acumulado.
 
 **No hay sorteos, no hay decisiones discrecionales, no hay favoritismos.**
 
@@ -51,9 +51,9 @@ El cálculo es **matemático, auditable y justo.**
 
 Para participar en el RBI debes cumplir reglas simples y claras:
 
-- **Tener una cuenta AIRS activa**
+- **Tener una cuenta Airs activa**
 - **Mantener un mínimo de participación** en el ecosistema, que puede incluir:
-  - Tener AIRS acumulados
+  - Tener Airs acumulados
   - Mantener un mínimo de ATN en staking durante el período
   - Cumplir con las reglas de elegibilidad vigentes del ciclo
 
@@ -77,20 +77,20 @@ El RBI **no reemplaza el trabajo** ni promete riqueza instantánea.
 
 Es algo más profundo: **un reconocimiento económico al compromiso sostenido con la regeneración.**
 
-- A mayor participación, mayor AIRS
-- A mayor AIRS, mayor participación en el RBI
+- A mayor participación, mayor Airs
+- A mayor Airs, mayor participación en el RBI
 - **En Alternun, regenerar también genera valor para ti**
 
 ---
 
 ## Comienza a construir tu RBI regenerando el planeta
 
-Tu participación en Alternun es el primer paso. Cada acción, cada proyecto que apoyes, cada compensación que realices, construye tu AIRS y, con ello, tu RBI futuro.
+Tu participación en Alternun es el primer paso. Cada acción, cada proyecto que apoyes, cada compensación que realices, construye tu Airs y, con ello, tu RBI futuro.
 
 ¿Listo para que tu impacto genere valor? [Abre tu cuenta en Alternun](/docs/intro) y comienza hoy.
 
 ## Conceptos relacionados
 
-- [**AIRS** — Tu huella regenerativa](/docs/tutorial-basics/airs-tu-huella-regenerativa)
+- [**Airs** — Tu huella regenerativa](/docs/tutorial-basics/airs-tu-huella-regenerativa)
 - [**ATN** — La unidad de valor del ecosistema](/docs/tutorial-basics/atn-la-unidad-de-valor-del-ecosistema)
 - [Tokenomics y economía del ecosistema](/docs/tutorial-basics/community-and-tokenomics)

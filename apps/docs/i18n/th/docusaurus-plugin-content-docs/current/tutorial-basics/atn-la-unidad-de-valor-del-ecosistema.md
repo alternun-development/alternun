@@ -46,7 +46,7 @@ ATN มีบทบาทสำคัญหลายประการ:
 
 ATN ได้มาในหลายวิธีภายใน Alternun:
 
-- **เป็นผลจาก RBI** ตามค่า [AIRS](/docs/tutorial-basics/airs-tu-huella-regenerativa) ของคุณ
+- **เป็นผลจาก RBI** ตามค่า [Airs](/docs/tutorial-basics/airs-tu-huella-regenerativa) ของคุณ
 - **ผ่านรางวัล** สำหรับการเข้าร่วมในระบบนิเวศ
 - **ผ่านการแลกเปลี่ยน** ภายในแพลตฟอร์ม
 - **โดยการเข้าร่วม** ในสิ่งริเริ่มหรือโครงการเฉพาะ
@@ -96,5 +96,5 @@ ATN ครั้งแรกของคุณสามารถมาได้�
 ## แนวคิดที่เกี่ยวข้อง
 
 - [**RBI** — Regenerative Basic Income](/docs/tutorial-basics/rbi-regenerative-basic-income)
-- [**AIRS** — รอยเท้าการฟื้นฟูของคุณ](/docs/tutorial-basics/airs-tu-huella-regenerativa)
+- [**Airs** — รอยเท้าการฟื้นฟูของคุณ](/docs/tutorial-basics/airs-tu-huella-regenerativa)
 - [Tokenomics และเศรษฐกิจของระบบนิเวศ](/docs/tutorial-basics/community-and-tokenomics)

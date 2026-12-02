@@ -108,7 +108,7 @@ export class SignupService {
             });
         }
 
-        // Better Auth's user-create hook sends the AIRS reward message. This
+        // Better Auth's user-create hook sends the Airs reward message. This
         // canonical account-created welcome is a different onboarding email and
         // must be delivered for every signup provider.
         this.sendSignupWelcomeEmailAsync(email, name, locale).catch((err) => {

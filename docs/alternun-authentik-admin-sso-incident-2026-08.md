@@ -6,7 +6,7 @@ This document records two production incidents on the admin login path (`admin.a
 
 Two distinct issues surfaced back-to-back on the same login path:
 
-1. **Infinite Google-login redirect loop** — logging into the admin app via Google looped between AIRS/Authentik/Google indefinitely and never reached `admin.alternun.co`.
+1. **Infinite Google-login redirect loop** — logging into the admin app via Google looped between Airs/Authentik/Google indefinitely and never reached `admin.alternun.co`.
 2. **"Permission denied" after successful login** — once (1) was fixed, `sso.alternun.co/application/o/authorize/...` for `alternun-admin` returned "Permission denied" for a specific user even though authentication itself succeeded.
 
 Both are now fixed and confirmed working in production. Root causes were unrelated to each other:
@@ -81,4 +81,4 @@ Added `edward` to the `Alternun Dashboard Admins` group directly in the producti
 
 ## Related Reading
 
-- [Alternun Authentik Social Login Incident - April 2026](./alternun-authentik-social-login-incident-2026-04.md) — the sibling incident on the AIRS mobile/web consumer login path (different app, different root causes)
+- [Alternun Authentik Social Login Incident - April 2026](./alternun-authentik-social-login-incident-2026-04.md) — the sibling incident on the Airs mobile/web consumer login path (different app, different root causes)

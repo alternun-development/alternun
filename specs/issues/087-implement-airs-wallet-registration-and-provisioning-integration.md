@@ -1,4 +1,4 @@
-# Issue #87: Implement AIRS wallet registration and provisioning integration
+# Issue #87: Implement Airs wallet registration and provisioning integration
 
 **Status:** open
 **Created:** 2026-03-12T23:19:47Z
@@ -10,7 +10,7 @@
 
 ## Summary
 
-Implement the AIRS wallet registration, linking, and provisioning flow across API, worker, and persistence layers.
+Implement the Airs wallet registration, linking, and provisioning flow across API, worker, and persistence layers.
 
 Parent: #84
 

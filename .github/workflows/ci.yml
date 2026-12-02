@@ -51,6 +51,12 @@ jobs:
       - name: Test component type boundary guard
         run: pnpm test:component-types
 
+      - name: Check the brand is written Airs
+        run: pnpm check:brand
+
+      - name: Test brand name guard
+        run: pnpm test:brand
+
   type-check:
     name: Type Check
     runs-on: ubuntu-latest

@@ -2,7 +2,7 @@
 
 ## 📦 Package Created: `@alternun/video-studio`
 
-A production-ready Remotion-based video composition system for creating cinematic product demo videos for AIRS.
+A production-ready Remotion-based video composition system for creating cinematic product demo videos for Airs.
 
 ### What's Been Built
 
@@ -137,7 +137,7 @@ RemotionRoot (src/index.tsx)
 └── AirsDemo (src/compositions/AirsDemo.tsx)
     ├── Sequence 1: IntroScene
     │   ├── GradientBackground
-    │   └── CinematicText (AIRS logo, taglines)
+    │   └── CinematicText (Airs logo, taglines)
     ├── Sequence 2: LoginScene
     │   └── BrowserFrame
     │       └── LoginContent (custom UI)
@@ -199,7 +199,7 @@ Easing.in(Easing.cubic); // Fast exit
 - **Key Animation:** Staggered text reveals with glow effect
 - **Color:** Cyan (#00d9ff) accent on dark gradient
 - **Timeline:**
-  - 0-90: Fade in "AIRS" logo
+  - 0-90: Fade in "Airs" logo
   - 90-180: Fade in tagline
   - 150-240: Fade in subtitle
   - 300-450: Fade to black transition
@@ -261,7 +261,7 @@ Easing.in(Easing.cubic); // Fast exit
 
 - **Purpose:** CTA & final branding
 - **Copy:**
-  - "AIRS" (logo)
+  - "Airs" (logo)
   - "Built by Alternun"
   - "The Future of Regenerative Finance"
   - Button: "Join the Revolution"
@@ -351,7 +351,7 @@ transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
 ```typescript
 // Before
-<div>AIRS</div>
+<div>Airs</div>
 
 // After
 <div>YOUR_BRAND</div>

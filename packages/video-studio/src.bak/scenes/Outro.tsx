@@ -37,7 +37,7 @@ export const OutroScene: React.FC = () => {
           marginBottom: '40px',
         }}
       >
-        AIRS
+        Airs
       </div>
 
       {/* Main tagline */}

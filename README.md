@@ -27,7 +27,7 @@ alternun/
 ├── apps/
 │   ├── api/          # NestJS + Fastify backend (@alternun/api)
 │   ├── admin/        # Internal admin console (@alternun/admin)
-│   ├── mobile/       # Expo / React Native — AIRS client
+│   ├── mobile/       # Expo / React Native — Airs client
 │   ├── web/          # Next.js secondary web surface
 │   └── docs/         # Docusaurus public documentation
 └── packages/

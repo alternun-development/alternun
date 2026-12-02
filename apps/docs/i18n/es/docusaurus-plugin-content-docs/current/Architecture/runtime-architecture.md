@@ -13,7 +13,7 @@ La forma más simple de entenderlo es seguir los límites de confianza.
 ```mermaid
 flowchart LR
   subgraph Client["Superficies cliente"]
-    AIRS[AIRS app<br/>Expo / React Native / Web]
+    Airs[Airs app<br/>Expo / React Native / Web]
     Admin[Consola admin<br/>Vite / React / Refine]
     Docs[Sitio de docs<br/>Docusaurus]
   end
@@ -31,8 +31,8 @@ flowchart LR
     GitHub[GitHub y Decap]
   end
 
-  AIRS --> Authentik
-  AIRS --> Supabase
+  Airs --> Authentik
+  Airs --> Supabase
 
   Admin --> Authentik
   Admin --> API
@@ -58,20 +58,20 @@ Esto crea un modelo de runtime híbrido:
 - los datos principales del producto no están codificados dentro de la API
 - algunos flujos siguen guiados por servicios mientras la API personalizada crece con el tiempo
 
-## Runtime De AIRS
+## Runtime De Airs
 
-En AIRS, el runtime actual gira alrededor de la app construida con Expo:
+En Airs, el runtime actual gira alrededor de la app construida con Expo:
 
 - la misma familia de aplicaciones soporta comportamiento móvil nativo y publicación web
 - la autenticación se abstrae a través del paquete compartido de auth
 - Supabase ya forma parte del modelo de integración del lado cliente
 - el comportamiento relacionado con wallets existe dentro del stack de la app pública
 
-En otras palabras, AIRS no es solo un frontend estático de marketing. Es el comienzo del runtime real de la aplicación.
+En otras palabras, Airs no es solo un frontend estático de marketing. Es el comienzo del runtime real de la aplicación.
 
 ## Runtime Del Admin
 
-La consola admin está separada intencionalmente de la app pública AIRS:
+La consola admin está separada intencionalmente de la app pública Airs:
 
 - tiene su propio objetivo de despliegue
 - usa flujos OIDC a través de Authentik
@@ -89,20 +89,20 @@ El sistema de docs tiene dos modos:
 
 Eso significa que la documentación se trata como una superficie real de producto, con autenticación, flujo de contenido y dependencias de infraestructura, no solo como una carpeta estática de archivos markdown.
 
-## Flujo De Ejemplo: Inicio De Sesión En AIRS
+## Flujo De Ejemplo: Inicio De Sesión En Airs
 
 ```mermaid
 sequenceDiagram
   participant User as Usuario
-  participant AIRS as AIRS app
+  participant Airs as Airs app
   participant Auth as Authentik
   participant Data as Supabase
 
-  User->>AIRS: Abre la app y solicita iniciar sesión
+  User->>Airs: Abre la app y solicita iniciar sesión
   AIRS->>Auth: Inicia el flujo OIDC o de autenticación
-  Auth-->>AIRS: Devuelve la sesión y los claims
+  Auth-->>Airs: Devuelve la sesión y los claims
   AIRS->>Data: Usa acceso a la aplicación respaldado por la sesión
-  Data-->>AIRS: Devuelve el estado visible para el usuario
+  Data-->>Airs: Devuelve el estado visible para el usuario
   AIRS-->>User: Renderiza el dashboard y las funciones de la app
 ```
 
@@ -130,7 +130,7 @@ sequenceDiagram
 
 ### Principalmente impulsado por cliente hoy
 
-- renderizado de la UI de AIRS
+- renderizado de la UI de Airs
 - manejo de sesión del lado de la app
 - presentación multilingüe
 - composición de recorridos e interfaces de usuario

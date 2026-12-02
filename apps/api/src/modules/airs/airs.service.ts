@@ -110,7 +110,7 @@ function resolveDashboardUrl(env: Record<string, string | undefined>): string {
 function normalizeToken(input: string): string {
   const trimmed = input.trim();
   if (!trimmed) {
-    throw new Error('AIRS onboarding requires a bearer token.');
+    throw new Error('Airs onboarding requires a bearer token.');
   }
 
   return trimmed.startsWith('Bearer ') ? trimmed.slice('Bearer '.length).trim() : trimmed;
@@ -123,7 +123,7 @@ async function resolveSessionClaims(
   const claims = await verifySessionToken(normalizeToken(token));
 
   if (!claims.appUserId) {
-    throw new Error('AIRS onboarding token did not include app_user_id.');
+    throw new Error('Airs onboarding token did not include app_user_id.');
   }
 
   return claims;
@@ -382,7 +382,7 @@ export class AirsService {
       env: process.env,
     }).catch((error: unknown) => {
       this.logger.error(
-        `AIRS onboarding failed: ${error instanceof Error ? error.message : String(error)}`
+        `Airs onboarding failed: ${error instanceof Error ? error.message : String(error)}`
       );
       throw error;
     });
@@ -396,7 +396,7 @@ export class AirsService {
       ledgerLimit: 5,
     }).catch((error: unknown) => {
       this.logger.error(
-        `AIRS snapshot failed: ${error instanceof Error ? error.message : String(error)}`
+        `Airs snapshot failed: ${error instanceof Error ? error.message : String(error)}`
       );
       throw error;
     });
@@ -455,7 +455,7 @@ export class AirsService {
     const userId = await resolveUserId(token);
     return getAirsUserPositions({ userId }, process.env).catch((error: unknown) => {
       this.logger.error(
-        `AIRS positions fetch failed: ${error instanceof Error ? error.message : String(error)}`
+        `Airs positions fetch failed: ${error instanceof Error ? error.message : String(error)}`
       );
       throw error;
     });
@@ -464,7 +464,7 @@ export class AirsService {
   async communityTotal(): Promise<AirsCommunityTotal> {
     return getAirsCommunityTotal(process.env).catch((error: unknown) => {
       this.logger.error(
-        `AIRS community total fetch failed: ${
+        `Airs community total fetch failed: ${
           error instanceof Error ? error.message : String(error)
         }`
       );
@@ -479,7 +479,7 @@ export class AirsService {
     const userId = await resolveUserId(token);
     return updateAirsUserProfile({ userId, ...data }, process.env).catch((error: unknown) => {
       this.logger.error(
-        `AIRS profile update failed: ${error instanceof Error ? error.message : String(error)}`
+        `Airs profile update failed: ${error instanceof Error ? error.message : String(error)}`
       );
       throw error;
     });
@@ -492,7 +492,7 @@ export class AirsService {
       process.env
     ).catch((error: unknown) => {
       this.logger.error(
-        `AIRS leaderboard fetch failed: ${error instanceof Error ? error.message : String(error)}`
+        `Airs leaderboard fetch failed: ${error instanceof Error ? error.message : String(error)}`
       );
       throw error;
     });
@@ -514,7 +514,7 @@ export class AirsService {
     return getAirsActivity({ requestingUserId: userId, ...input }, process.env).catch(
       (error: unknown) => {
         this.logger.error(
-          `AIRS activity fetch failed: ${error instanceof Error ? error.message : String(error)}`
+          `Airs activity fetch failed: ${error instanceof Error ? error.message : String(error)}`
         );
         throw error;
       }
@@ -525,7 +525,7 @@ export class AirsService {
     const userId = await resolveUserId(token);
     return getUserAchievements({ userId }, process.env).catch((error: unknown) => {
       this.logger.error(
-        `AIRS achievements fetch failed: ${error instanceof Error ? error.message : String(error)}`
+        `Airs achievements fetch failed: ${error instanceof Error ? error.message : String(error)}`
       );
       throw error;
     });

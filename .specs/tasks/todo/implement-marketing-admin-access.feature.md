@@ -11,23 +11,23 @@ Hola Edward, ya tenemos casi 40 usuarios registrados y me gustaría que enviemos
 
 Pregunta: le podemos dar acceso a Camilo o a Carolina para que ellos puedan manejar el correo y no te quede a ti eso? No te quiero cargar con cosas de mercadeo.
 
-Asunto: Bienvenido a AIRS, donde tus acciones cuentan
+Asunto: Bienvenido a Airs, donde tus acciones cuentan
 
 Hola,
 
-Bienvenido a AIRS.
+Bienvenido a Airs.
 
 Estamos construyendo una nueva forma de conectar personas, empresas y proyectos alrededor de acciones que generan un impacto positivo.
 
-AIRS es una capa de coordinación social para la economía regenerativa.
+Airs es una capa de coordinación social para la economía regenerativa.
 
-La idea es sencilla: cuando participas en acciones verificables —apoyar un proyecto regenerativo, compensar un impacto, tomar una decisión de consumo más sostenible o contribuir con tiempo— esas acciones pueden sumar AIRS Points y comenzar a construir una reputación dentro del ecosistema.
+La idea es sencilla: cuando participas en acciones verificables —apoyar un proyecto regenerativo, compensar un impacto, tomar una decisión de consumo más sostenible o contribuir con tiempo— esas acciones pueden sumar Airs Points y comenzar a construir una reputación dentro del ecosistema.
 
-Tu AIRS no se compra ni se transfiere. Se construye con tu participación y tu trayectoria.
+Tu Airs no se compra ni se transfiere. Se construye con tu participación y tu trayectoria.
 
 ### Estás llegando temprano
 
-En este momento estamos trabajando junto con diferentes organizaciones para construir las primeras misiones que estarán disponibles dentro de AIRS.
+En este momento estamos trabajando junto con diferentes organizaciones para construir las primeras misiones que estarán disponibles dentro de Airs.
 
 Y queremos que quienes están entrando desde el comienzo también puedan participar en ese proceso.
 
@@ -35,9 +35,9 @@ Y queremos que quienes están entrando desde el comienzo también puedan partici
 
 Allí vamos a compartir avances, nuevas misiones y preguntas sobre lo que estamos construyendo. También queremos escuchar ideas y recibir feedback de esta primera comunidad.
 
-[Botón: Unirme al Telegram de AIRS]
+[Botón: Unirme al Telegram de Airs]
 
-### Tu perfil será tu historia dentro de AIRS
+### Tu perfil será tu historia dentro de Airs
 
 Desde tu perfil podrás seguir tus puntos, badges y, con el tiempo, la trayectoria de las acciones en las que hayas participado.
 
@@ -45,13 +45,13 @@ Desde tu perfil podrás seguir tus puntos, badges y, con el tiempo, la trayector
 
 ### Invita a alguien
 
-AIRS funciona mejor mientras más personas participan.
+Airs funciona mejor mientras más personas participan.
 
 Si conoces a alguien que también quiera ser parte de esta primera comunidad, puedes invitarlo directamente desde tu perfil.
 
 [Imagen: función de referidos]
 
-**Invita a tus amigos y ayúdanos a construir las primeras misiones de AIRS. **
+**Invita a tus amigos y ayúdanos a construir las primeras misiones de Airs. **
 
 Estamos apenas comenzando.
 
@@ -59,7 +59,7 @@ Gracias por ser parte de los primeros usuarios.
 
 Turning actions into Legacy.
 
-Equipo AIRS\
+Equipo Airs\
 Alternun
 
 Enviado desde mi iPhone , cratf the peneding task to admin emails system and autentication so need 2 pendin task to handle these proeley secure scalable and nantiebale&#x20;

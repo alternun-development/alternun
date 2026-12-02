@@ -905,7 +905,7 @@ export function createInfrastructure() {
               stageDomain: expoDomain.domainName,
               productionDomain: expoStageMap.production,
               stageCertificateArn: expoCerts[expoDeploymentStage],
-              // AIRS -> testnet redirect is managed as an explicit router below.
+              // Airs -> testnet redirect is managed as an explicit router below.
               enableProductionToStageRedirect: false,
             })
           : undefined,

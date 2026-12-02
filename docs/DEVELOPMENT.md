@@ -47,7 +47,7 @@ pnpm dev
 # Opens http://localhost:3000 (Remotion Studio)
 ```
 
-Preview AIRS demo video:
+Preview Airs demo video:
 
 - Live composition editing
 - Real-time hot reload

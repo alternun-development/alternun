@@ -1,4 +1,4 @@
-# Issue #85: Specify AIRS application database schema and migration baseline
+# Issue #85: Specify Airs application database schema and migration baseline
 
 **Status:** open
 **Created:** 2026-03-12T23:19:44Z
@@ -10,7 +10,7 @@
 
 ## Summary
 
-Define the application-owned Postgres schema and migration baseline for the AIRS backend.
+Define the application-owned Postgres schema and migration baseline for the Airs backend.
 
 Parent: #84
 
@@ -45,9 +45,9 @@ Parent: #84
 
 ## Current repository state — 2026-10-09
 
-The repository has a substantial application schema and migration history in `supabase/migrations/`, including identity sync, AIRS ledger/dashboard functions, referrals, achievements, notifications, and wallet tables. Treat this issue as validation of the canonical ownership/ordering contract rather than a greenfield schema design.
+The repository has a substantial application schema and migration history in `supabase/migrations/`, including identity sync, Airs ledger/dashboard functions, referrals, achievements, notifications, and wallet tables. Treat this issue as validation of the canonical ownership/ordering contract rather than a greenfield schema design.
 
-The dedicated AIRS balance extraction from #125 is an explicit remaining child deliverable: `public.airs_balances` is not present yet, and the backfill, trigger/RPC cutover, and safe removal of the legacy user columns must be designed and validated here.
+The dedicated Airs balance extraction from #125 is an explicit remaining child deliverable: `public.airs_balances` is not present yet, and the backfill, trigger/RPC cutover, and safe removal of the legacy user columns must be designed and validated here.
 
 ## Labels
 

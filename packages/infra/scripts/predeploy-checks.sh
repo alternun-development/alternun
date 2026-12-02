@@ -312,7 +312,7 @@ validate_better_auth_web_env() {
     if [ "$has_better_auth_url" = "true" ]; then
       echo "ERROR: Better Auth web URLs are set while the execution provider is pinned to Supabase." >&2
       echo "Set AUTH_EXECUTION_PROVIDER=better-auth (and EXPO_PUBLIC_AUTH_EXECUTION_PROVIDER=better-auth when needed) only when you intentionally want Better Auth to own web social login." >&2
-      echo "Otherwise leave AUTH_BETTER_AUTH_URL and EXPO_PUBLIC_BETTER_AUTH_URL empty so AIRS web stays on the direct Authentik source-login path." >&2
+      echo "Otherwise leave AUTH_BETTER_AUTH_URL and EXPO_PUBLIC_BETTER_AUTH_URL empty so Airs web stays on the direct Authentik source-login path." >&2
       return 1
     fi
 
@@ -335,7 +335,7 @@ validate_mobile_oidc_launch_url() {
 
   case "$launch_url" in
     *"/if/user/#/library"*|*"//sso."*|*"//preview.sso."*|*"//testnet.sso."*)
-      echo "ERROR: INFRA_IDENTITY_MOBILE_OIDC_LAUNCH_URL must point to the AIRS app, not Authentik." >&2
+      echo "ERROR: INFRA_IDENTITY_MOBILE_OIDC_LAUNCH_URL must point to the Airs app, not Authentik." >&2
       echo "ERROR: Current value: ${launch_url}" >&2
       return 1
       ;;

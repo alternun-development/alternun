@@ -2,7 +2,7 @@
 
 ## Scope and contract impact
 
-The AIRS profile uses supplied badge artwork and opens tier explanation modals.
+The Airs profile uses supplied badge artwork and opens tier explanation modals.
 Tier earning rules are unchanged. API changes only affect local environment loading,
 startup migration file discovery and diagnostics for an unavailable Supabase tenant. No controller, DTO,
 route, response schema, SQL migration or OpenAPI contract changed.
@@ -14,7 +14,7 @@ are regression coverage, not deployment workflow changes.
 ## Verified evidence
 
 - Profile component tests cover all four tier selections, locked achievements,
-  missing artwork, score availability, remaining AIRS and dismissal: 17 passing tests.
+  missing artwork, score availability, remaining Airs and dismissal: 17 passing tests.
   Tier Journey now has 100% line, statement and function coverage; branch coverage
   is 96.15%. The remaining branch is unreachable with the current artwork catalog.
 - Full mobile coverage: 51 suites, 235 tests; statements 75.44%, branches 65.63%,

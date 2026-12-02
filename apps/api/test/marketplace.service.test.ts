@@ -777,7 +777,7 @@ test('service-role configuration never falls back to anon or Expo public keys', 
   );
 });
 
-test('public activities expose localized copy without AIRS policy fields', async () => {
+test('public activities expose localized copy without Airs policy fields', async () => {
   const publicRepository = {
     findPublishedBySlug: async () => ({
       project: { ...project, status: 'published' },

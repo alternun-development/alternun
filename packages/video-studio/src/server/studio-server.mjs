@@ -20,7 +20,7 @@ app.use(express.static(PUBLIC_DIR));
 
 // Health check
 app.get('/health', (req, res) => {
-  res.json({ status: 'ok', service: 'AIRS Studio' });
+  res.json({ status: 'ok', service: 'Airs Studio' });
 });
 
 // Studio dashboard route
@@ -66,7 +66,7 @@ app.use((err, req, res, next) => {
 const server = app.listen(PORT, () => {
   console.log(`
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  🎬 AIRS Studio Server
+  🎬 Airs Studio Server
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
   📍 Studio Dashboard: http://localhost:${PORT}
@@ -101,7 +101,7 @@ const server = app.listen(PORT, () => {
 
 // Graceful shutdown
 process.on('SIGINT', () => {
-  console.log('\n\nShutting down AIRS Studio...');
+  console.log('\n\nShutting down Airs Studio...');
   server.close(() => {
     process.exit(0);
   });

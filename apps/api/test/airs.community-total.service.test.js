@@ -14,7 +14,7 @@ function createJsonResponse(body) {
   };
 }
 
-test('AirsService.communityTotal returns the public accumulated AIRS total without a user session', async () => {
+test('AirsService.communityTotal returns the public accumulated Airs total without a user session', async () => {
   const originalEnv = { ...process.env };
   const originalFetch = global.fetch;
   const calls = [];

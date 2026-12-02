@@ -133,7 +133,7 @@ Directory: `apps/mobile/components/v2/`
 
 Create thin React Native wrappers for each v2 primitive from `components.jsx`:
 
-- `HeroPanel.tsx` — AIRS score hero with tier badge + progress bar (already partially in `components/dashboard/`)
+- `HeroPanel.tsx` — Airs score hero with tier badge + progress bar (already partially in `components/dashboard/`)
 - `StatCard.tsx` — single stat with delta indicator + icon
 - `LedgerRow.tsx` — activity row (icon + title/subtitle + amount)
 - `FilterPill.tsx` — horizontal filter chip (active/inactive)
@@ -177,9 +177,9 @@ File: `app/index.tsx`
 Replace current dashboard content with the V2 layout from `dashboard.jsx`:
 
 1. TopNavBar (from P1-02)
-2. HeroPanel — AIRS score, tier badge, progress to next tier, 30-day delta
+2. HeroPanel — Airs score, tier badge, progress to next tier, 30-day delta
 3. QuickAction row — Deposit / Transfer / Withdraw / Projects (4 buttons)
-4. Stats 2×2 grid — AIRS earned, active projects, balance, CO₂ offset
+4. Stats 2×2 grid — Airs earned, active projects, balance, CO₂ offset
 5. BenefitCard horizontal scroll — tier-specific benefits from API
 6. LedgerRow activity list — last 3–5 transactions from activity feed
 7. BottomDock (from P1-01)

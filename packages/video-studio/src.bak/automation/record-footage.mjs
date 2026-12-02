@@ -119,7 +119,7 @@ async function recordInteractionsScene(page) {
 
 // Main recording orchestrator
 async function recordAllScenes() {
-  console.log('🚀 Starting AIRS demo video recording...');
+  console.log('🚀 Starting Airs demo video recording...');
 
   const browser = await chromium.launch({ headless: false });
   const context = await browser.createBrowserContext();

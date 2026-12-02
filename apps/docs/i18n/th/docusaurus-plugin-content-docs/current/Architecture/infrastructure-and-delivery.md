@@ -17,7 +17,7 @@ Alternun provision โครงสร้างพื้นฐานจาก mon
 
 แพลตฟอร์มถูกแบ่งออกเป็นหลายตระกูลการปรับใช้
 
-### Stage สาธารณะของ AIRS
+### Stage สาธารณะของ Airs
 
 - `production`
 - `dev`
@@ -70,7 +70,7 @@ flowchart TD
 
 ### การส่งมอบแอปสาธารณะ
 
-สำหรับ AIRS แพ็กเกจ infra จะ provision:
+สำหรับ Airs แพ็กเกจ infra จะ provision:
 
 - การส่งมอบเว็บไซต์แบบ static สำหรับ Expo web build
 - bucket สำหรับ asset
@@ -133,7 +133,7 @@ flowchart LR
   Dev[การเปลี่ยนแปลงของนักพัฒนา] --> Git[push ไปยัง Git branch]
   Git --> Pipeline[CodePipeline และ CodeBuild]
   Pipeline --> Infra[packages/infra]
-  Infra --> Expo[deploy เว็บไซต์ static ของ AIRS]
+  Infra --> Expo[deploy เว็บไซต์ static ของ Airs]
   Infra --> Admin[deploy เว็บไซต์ static ของแอดมิน]
   Infra --> API[deploy Lambda และ API Gateway]
   Infra --> Identity[deploy infra ของ Authentik]

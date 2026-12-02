@@ -57,7 +57,7 @@ Do not treat Expo web as native auth.
 - The canonical browser-facing Better Auth URL is the API-origin `/auth` route. In local development, that route is served by the API on `http://localhost:8082`. Deployed stacks can also derive that base URL from `AUTH_EXCHANGE_URL` / `EXPO_PUBLIC_AUTH_EXCHANGE_URL` when the explicit Better Auth URL is omitted.
 - Email/password should stay on the legacy Supabase-compatible execution path when that fallback client is available, so Better Auth and email auth remain independent flows.
 - Web callback URLs default to `https://<origin>/auth/callback` when a browser origin is available.
-- AIRS web can force a fresh Authentik session before social source login when shared SSO sessions would otherwise keep the wrong Authentik user active during callback handoff.
+- Airs web can force a fresh Authentik session before social source login when shared SSO sessions would otherwise keep the wrong Authentik user active during callback handoff.
 - Static apps such as admin/docs can wrap their own OIDC authorize URLs with `buildAuthentikLoginEntryUrl(...)` to start Google-style login from an app-owned relay route instead of dropping users into the Authentik library.
 
 ## Migration Docs

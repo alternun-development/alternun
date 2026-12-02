@@ -195,19 +195,19 @@ export default function AchievementDetailsModal({
                     ? t(
                         'profile.milestoneDetails.reached',
                         { amount: threshold.toLocaleString() },
-                        'You reached the {{amount}} AIRS milestone. Celebrate your progress in the Alternun ecosystem.'
+                        'You reached the {{amount}} Airs milestone. Celebrate your progress in the Alternun ecosystem.'
                       )
                     : score == null
-                    ? copy('unavailable', 'Your AIRS balance is currently unavailable.')
+                    ? copy('unavailable', 'Your Airs balance is currently unavailable.')
                     : t(
                         'profile.milestoneDetails.remaining',
                         { amount: Math.max(0, threshold - score).toLocaleString() },
-                        '{{amount}} more AIRS to reach this milestone.'
+                        '{{amount}} more Airs to reach this milestone.'
                       )
                   : def.unlocked
                   ? copy(
                       'accountInfo',
-                      'This badge recognizes your verified participation in the AIRS community.'
+                      'This badge recognizes your verified participation in the Airs community.'
                     )
                   : copy('unlockTitle', 'How to unlock')}
               </Text>
@@ -224,7 +224,7 @@ export default function AchievementDetailsModal({
                     ? t(
                         'profile.milestoneDetails.unlockAirs',
                         { amount: threshold.toLocaleString() },
-                        'Reach {{amount}} AIRS by participating in eligible activities from the dashboard. AIRS count once credited to your balance.'
+                        'Reach {{amount}} Airs by participating in eligible activities from the dashboard. Airs count once credited to your balance.'
                       )
                     : t(
                         `profile.milestoneDetails.unlockSteps.${def.key}`,

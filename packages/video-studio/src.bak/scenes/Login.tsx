@@ -31,7 +31,7 @@ export const LoginScene: React.FC = () => {
         }}
       >
         <BrowserFrame
-          title='AIRS by Alternun'
+          title='Airs by Alternun'
           url='https://testnet.airs.alternun.co'
           showCursor={true}
           content={<LoginContent frame={frame} />}
@@ -68,7 +68,7 @@ const LoginContent: React.FC<{ frame: number }> = ({ frame }) => {
           }),
         }}
       >
-        AIRS
+        Airs
       </div>
 
       <div

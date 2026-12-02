@@ -2,7 +2,7 @@
 sidebar_position: 1
 ---
 
-# Arquitectura de Alternun y AIRS
+# Arquitectura de Alternun y Airs
 
 Esta sección es el mapa técnico público de la plataforma Alternun.
 
@@ -19,37 +19,37 @@ Alternun es el paraguas más amplio de producto e infraestructura.
 
 Hoy el repositorio contiene varias superficies conectadas:
 
-- **AIRS**: la experiencia principal de la aplicación pública entregada desde el stack cliente basado en Expo
+- **Airs**: la experiencia principal de la aplicación pública entregada desde el stack cliente basado en Expo
 - **Admin**: la consola operativa interna para flujos gestionados
 - **API**: el servicio backend personalizado usado para endpoints operativos y de integración
 - **Identity**: la capa de autenticación y OIDC basada en Authentik
 - **Docs**: el sitio público de documentación en Docusaurus y el editor CMS protegido
 - **Infra**: el código de SST y Pulumi que aprovisiona recursos de AWS y pipelines de despliegue
 
-## ¿Qué es AIRS?
+## ¿Qué es Airs?
 
-AIRS es la superficie actual de la aplicación orientada al usuario dentro de la familia de dominios `airs.alternun.co`.
+Airs es la superficie actual de la aplicación orientada al usuario dentro de la familia de dominios `airs.alternun.co`.
 
-En términos prácticos, AIRS es la parte del sistema con la que las personas usuarias interactúan primero:
+En términos prácticos, Airs es la parte del sistema con la que las personas usuarias interactúan primero:
 
 - experiencia de onboarding y marketing dentro de la app web construida con Expo
 - autenticación y manejo de sesiones
-- conceptos de dashboard de usuario como saldo AIRS, portafolio y actividad relacionada con impacto
+- conceptos de dashboard de usuario como saldo Airs, portafolio y actividad relacionada con impacto
 - entrega móvil y web desde una sola base de código compartida
 
 ## Vista General Del Sistema
 
 ```mermaid
 flowchart LR
-  Users[Usuarios] --> AIRS[AIRS app<br/>apps/mobile]
+  Users[Usuarios] --> Airs[Airs app<br/>apps/mobile]
   Admins[Operadores y admins] --> Admin[Consola admin<br/>apps/admin]
   Editors[Editores de docs] --> Docs[Sitio de docs y CMS<br/>apps/docs]
 
-  AIRS --> Auth[Identidad con Authentik<br/>familia sso.alternun.co]
+  Airs --> Auth[Identidad con Authentik<br/>familia sso.alternun.co]
   Admin --> Auth
   Docs --> Auth
 
-  AIRS --> Supabase[Supabase<br/>datos y autorización de la app]
+  Airs --> Supabase[Supabase<br/>datos y autorización de la app]
   Admin --> API[API NestJS<br/>apps/api]
   Docs --> API
   API --> Supabase
@@ -58,7 +58,7 @@ flowchart LR
   Auth --> AWS[Infraestructura AWS]
   API --> AWS
   Admin --> AWS
-  AIRS --> AWS
+  Airs --> AWS
 ```
 
 ## Principios Arquitectónicos
@@ -77,7 +77,7 @@ Actualmente el monorepo sigue algunos principios prácticos:
 
 Es lo que experimentan los usuarios finales y los miembros de la comunidad:
 
-- app pública AIRS
+- app pública Airs
 - puntos de entrada de cuenta y wallet
 - dashboard de usuario e interfaces relacionadas con impacto
 - contenido multilingüe y puntos de contacto por correo
@@ -109,7 +109,7 @@ El repositorio ya está estructurado como una plataforma, pero no todos los subs
 
 Lo que ya está claro y activo:
 
-- entrega de la app pública AIRS
+- entrega de la app pública Airs
 - topología de despliegue gestionada en AWS
 - dirección de identidad basada en Authentik
 - docs en Docusaurus y flujo de edición con Decap

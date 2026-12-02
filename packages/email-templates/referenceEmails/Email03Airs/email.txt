@@ -1,7 +1,7 @@
 ¡Tu huella positiva acaba de crecer!
 
 Hola [nombre usuario],
-Se ha registrado una nueva actividad en tu cuenta y has acumulado [X] puntos AIRS por concepto de [Acción Realizada: ej. Compensación / Trabajo Verificado].
+Se ha registrado una nueva actividad en tu cuenta y has acumulado [X] puntos Airs por concepto de [Acción Realizada: ej. Compensación / Trabajo Verificado].
 Este incremento en tu puntaje tiene efectos inmediatos en tu posición dentro del ecosistema:
 Te acerca al siguiente nivel de estatus (Silver, Gold, Platinum o Diamond), lo que activará multiplicadores de hasta 1.50x en tus futuras acciones.
 Aumenta proporcionalmente la cantidad de tokens ATN que recibirás en el próximo pago de tu Renta Básica Regenerativa (RBI).

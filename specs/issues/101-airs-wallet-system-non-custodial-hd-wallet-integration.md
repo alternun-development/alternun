@@ -1,4 +1,4 @@
-# Issue #101: AIRS Wallet System — Non-Custodial HD Wallet Integration
+# Issue #101: Airs Wallet System — Non-Custodial HD Wallet Integration
 
 **Status:** open
 **Created:** 2026-04-17T13:32:56Z
@@ -8,10 +8,10 @@
 
 ## Description
 
-# AIRS Wallet System — Comprehensive Non-Custodial HD Wallet Integration
+# Airs Wallet System — Comprehensive Non-Custodial HD Wallet Integration
 
 **Status**: Planning  
-**Epic**: AIRS Wallet System (Phase 1–5)  
+**Epic**: Airs Wallet System (Phase 1–5)  
 **Priority**: High  
 **Labels**: `wallet`, `security`, `crypto`, `non-custodial`, `evm`, `bitcoin`, `solana`
 
@@ -108,7 +108,7 @@ packages/wallet/src/
 
 - [ ] Deep-link connector
 - [ ] WalletConnect integration
-- [ ] Switch between AIRS and external wallet
+- [ ] Switch between Airs and external wallet
 - [ ] Disconnect functionality
 
 ### Phase 5: Security Hardening

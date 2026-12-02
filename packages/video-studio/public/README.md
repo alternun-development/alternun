@@ -1,4 +1,4 @@
-# AIRS Studio - Public Assets Structure
+# Airs Studio - Public Assets Structure
 
 Organized folder structure for managing Remotion compositions, recordings, and assets.
 
@@ -103,7 +103,7 @@ public/projects/
 ```json
 {
   "id": "proj-1234567890",
-  "name": "AIRS Demo v1",
+  "name": "Airs Demo v1",
   "createdAt": 1778554000000,
   "composition": "AirsDemo",
   "description": "Product showcase video",
@@ -163,7 +163,7 @@ a.click();
 ```
 1. Create Project
    → Click "+ New Project" in dashboard
-   → Enter "AIRS Demo v1"
+   → Enter "Airs Demo v1"
 
 2. Record Session
    → Click "⏺ Start Recording"

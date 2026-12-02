@@ -27,7 +27,7 @@ export const InteractionsScene: React.FC = () => {
           }}
         >
           <BrowserFrame
-            title='AIRS - Transactions & Staking'
+            title='Airs - Transactions & Staking'
             url='https://testnet.airs.alternun.co/transactions'
             showCursor={true}
             content={<TransactionsContent frame={frame} />}
