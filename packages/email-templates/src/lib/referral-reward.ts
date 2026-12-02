@@ -30,34 +30,34 @@ type Template = {
 
 const TEMPLATES: Record<EmailLocale, Template> = {
   en: {
-    subject: 'Your AIRS referral reward is here',
+    subject: 'Your Airs referral reward is here',
     greeting: 'Hi {{recipientName}},',
     referrer:
-      'You referred {{counterpartName}} to AIRS. You received {{recipientAirs}} AIRS and {{counterpartName}} received {{counterpartAirs}} AIRS. Thank you for growing the regenerative mission together.',
+      'You referred {{counterpartName}} to Airs. You received {{recipientAirs}} Airs and {{counterpartName}} received {{counterpartAirs}} Airs. Thank you for growing the regenerative mission together.',
     referee:
-      '{{counterpartName}} referred you to AIRS. You received {{recipientAirs}} AIRS and {{counterpartName}} received {{counterpartAirs}} AIRS. Welcome to the regenerative mission.',
+      '{{counterpartName}} referred you to Airs. You received {{recipientAirs}} Airs and {{counterpartName}} received {{counterpartAirs}} Airs. Welcome to the regenerative mission.',
     cta: 'Invite another friend',
-    footer: 'Alternun AIRS · Your regenerative companion',
+    footer: 'Airs by Alternun · Your regenerative companion',
   },
   es: {
-    subject: 'Tu recompensa AIRS por referido ya llegó',
+    subject: 'Ya llegó tu recompensa en Airs por referido',
     greeting: 'Hola {{recipientName}},',
     referrer:
-      'Referiste a {{counterpartName}} a AIRS. Recibiste {{recipientAirs}} AIRS y {{counterpartName}} recibió {{counterpartAirs}} AIRS. Gracias por hacer crecer juntos la misión regenerativa.',
+      'Invitaste a {{counterpartName}} a Airs. Recibiste {{recipientAirs}} Airs y {{counterpartName}} recibió {{counterpartAirs}} Airs. Gracias por hacer crecer juntos la misión regenerativa.',
     referee:
-      '{{counterpartName}} te refirió a AIRS. Recibiste {{recipientAirs}} AIRS y {{counterpartName}} recibió {{counterpartAirs}} AIRS. Te damos la bienvenida a la misión regenerativa.',
+      '{{counterpartName}} te invitó a Airs. Recibiste {{recipientAirs}} Airs y {{counterpartName}} recibió {{counterpartAirs}} Airs. Te damos la bienvenida a la misión regenerativa.',
     cta: 'Invitar a otra persona',
-    footer: 'Alternun AIRS · Tu compañero regenerativo',
+    footer: 'Airs by Alternun · Tu compañero regenerativo',
   },
   th: {
-    subject: 'รางวัล AIRS จากการแนะนำของคุณมาถึงแล้ว',
+    subject: 'รางวัล Airs จากการแนะนำของคุณมาถึงแล้ว',
     greeting: 'สวัสดี {{recipientName}},',
     referrer:
-      'คุณแนะนำ {{counterpartName}} ให้เข้าร่วม AIRS คุณได้รับ {{recipientAirs}} AIRS และ {{counterpartName}} ได้รับ {{counterpartAirs}} AIRS ขอบคุณที่ร่วมขยายภารกิจฟื้นฟูไปด้วยกัน',
+      'คุณแนะนำ {{counterpartName}} ให้เข้าร่วม Airs คุณได้รับ {{recipientAirs}} Airs และ {{counterpartName}} ได้รับ {{counterpartAirs}} Airs ขอบคุณที่ร่วมขยายภารกิจฟื้นฟูไปด้วยกัน',
     referee:
-      '{{counterpartName}} แนะนำคุณให้เข้าร่วม AIRS คุณได้รับ {{recipientAirs}} AIRS และ {{counterpartName}} ได้รับ {{counterpartAirs}} AIRS ยินดีต้อนรับสู่ภารกิจฟื้นฟู',
+      '{{counterpartName}} แนะนำคุณให้เข้าร่วม Airs คุณได้รับ {{recipientAirs}} Airs และ {{counterpartName}} ได้รับ {{counterpartAirs}} Airs ยินดีต้อนรับสู่ภารกิจฟื้นฟู',
     cta: 'ชวนเพื่อนอีกคน',
-    footer: 'Alternun AIRS · เพื่อนร่วมทางเพื่อการฟื้นฟูของคุณ',
+    footer: 'Airs by Alternun · เพื่อนร่วมทางเพื่อการฟื้นฟูของคุณ',
   },
 };
 
@@ -84,8 +84,8 @@ function fallbackForBlank(value: string | null | undefined, fallback: string): s
 export function renderReferralRewardEmail(input: ReferralRewardEmailInput): ReferralRewardEmail {
   const locale = normalizeEmailLocale(input.locale, 'en');
   const template = TEMPLATES[locale];
-  const recipientName = fallbackForBlank(input.recipientName, 'AIRS member');
-  const counterpartName = fallbackForBlank(input.counterpartName, 'your AIRS companion');
+  const recipientName = fallbackForBlank(input.recipientName, 'Airs member');
+  const counterpartName = fallbackForBlank(input.counterpartName, 'your Airs companion');
   const params = {
     recipientName,
     counterpartName,
