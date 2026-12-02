@@ -48,7 +48,9 @@ export type AdminPermission =
   | 'medals:manage'
   | 'project_access:read'
   | 'airs_reports:submit'
-  | 'audit:read';
+  | 'audit:read'
+  /** Activity report of the whole marketplace; Alternun admins only. */
+  | 'reports:send';
 
 export const ADMIN_ROLES = [
   'platform_owner',
@@ -258,6 +260,7 @@ const permissionsByRole: Readonly<Record<string, readonly AdminPermission[]>> = 
     'participants:manage',
     'airs_reports:submit',
     'audit:read',
+    'reports:send',
   ],
   platform_owner: [
     'allowances:read',
@@ -300,6 +303,7 @@ const permissionsByRole: Readonly<Record<string, readonly AdminPermission[]>> = 
     'participants:manage',
     'airs_reports:submit',
     'audit:read',
+    'reports:send',
   ],
 };
 const knownAdminRoles = new Set<string>(ADMIN_ROLES);
