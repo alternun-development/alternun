@@ -124,13 +124,10 @@ Current version: **1.2.25**
 
 ## 📋 Latest Changes (v1.2.25)
 
-### Bug Fixes
-
-- **repo:** feat(auth): full-color Google and Discord logos on the sign-in buttons
-
 ### Features
 
 - **auth:** full-color Google and Discord logos on the sign-in buttons ([c2e82ed](https://github.com/alternun-development/alternun/commit/c2e82ed76fb353ce79a909c5c5f8104bbb2af92b))
+- **admin:** @alternun.io people administer every project ([f664383](https://github.com/alternun-development/alternun/commit/f664383ac245b2c5914f5e3ab9c824247842827b))
 
 For full version history, see [CHANGELOG.md](./CHANGELOG.md) and [GitHub releases](https://github.com/alternun-development/alternun/releases)
 
