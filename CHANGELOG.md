@@ -1,23 +1,19 @@
 ## [1.2.30](https://github.com/alternun-development/alternun/compare/v1.2.29...v1.2.30) (2026-12-02)
 
-### Bug Fixes
+### Features
 
-- **repo:** feat(explore): project gallery uses the enterprise photo slider
-- **repo:** feat(explore): a bolder projects / enterprises switcher
-- **repo:** feat(honor-awards): Viajero del Gaira cards from design A
-- **repo:** test(api): activity message fixture writes Airs
-- **repo:** fix(brand): write the brand as Airs everywhere, with an editorial guard
+- **explore:** project gallery uses the enterprise photo slider ([963789b](https://github.com/alternun-development/alternun/commit/963789bff98e187eefec2f8b4828c8c318292a0f))
+- **explore:** a bolder projects / enterprises switcher ([b0c482c](https://github.com/alternun-development/alternun/commit/b0c482cd27372a73cf2a08cc621bb008a96dba91))
+- **honor-awards:** Viajero del Gaira cards from design A ([ceb7665](https://github.com/alternun-development/alternun/commit/ceb7665be8dda1b8db316ed456a016b2188cf27d))
+- **email:** referral reward email v2 with the Email03Airs design ([38afa98](https://github.com/alternun-development/alternun/commit/38afa9812b9dc5aeaaba11245de00638a62ff2c0))
+
+### Changes
+
+- **api:** activity message fixture writes Airs ([0f83ec1](https://github.com/alternun-development/alternun/commit/0f83ec1237f86fd551342dd56ec13e45cc39d8fc))
 
 ### Bug Fixes
 
 - **brand:** write the brand as Airs everywhere, with an editorial guard ([88f0ae6](https://github.com/alternun-development/alternun/commit/88f0ae67372474706cd62bd53c06810a90ef146c))
-
-### Features
-
-- **email:** referral reward email v2 with the Email03Airs design ([38afa98](https://github.com/alternun-development/alternun/commit/38afa9812b9dc5aeaaba11245de00638a62ff2c0))
-- **explore:** a bolder projects / enterprises switcher ([b0c482c](https://github.com/alternun-development/alternun/commit/b0c482cd27372a73cf2a08cc621bb008a96dba91))
-- **explore:** project gallery uses the enterprise photo slider ([963789b](https://github.com/alternun-development/alternun/commit/963789bff98e187eefec2f8b4828c8c318292a0f))
-- **honor-awards:** Viajero del Gaira cards from design A ([ceb7665](https://github.com/alternun-development/alternun/commit/ceb7665be8dda1b8db316ed456a016b2188cf27d))
 
 ## [1.2.29](https://github.com/alternun-development/alternun/compare/v1.2.28...v1.2.29) (2026-12-02)
 
