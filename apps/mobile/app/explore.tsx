@@ -1428,6 +1428,8 @@ export default function ExplorarScreen(): React.JSX.Element {
           >
             {(['projects', 'enterprises'] as const).map((item) => {
               const selected = directory === item;
+              const tone = DIRECTORY_TONES[item];
+              const Icon = item === 'projects' ? Sprout : Building2;
               return (
                 <Pressable
                   key={item}
@@ -1435,16 +1437,45 @@ export default function ExplorarScreen(): React.JSX.Element {
                   accessibilityRole='tab'
                   accessibilityState={{ selected }}
                   onPress={() => setDirectory(item)}
-                  style={[styles.directoryTab, selected && { backgroundColor: palette.fill }]}
+                  style={({ pressed }) => [
+                    styles.directoryTab,
+                    selected
+                      ? [
+                          styles.directoryTabSelected,
+                          { backgroundColor: tone.accent, shadowColor: tone.accent },
+                        ]
+                      : { borderColor: `${tone.accent}33` },
+                    pressed && !selected ? { backgroundColor: `${tone.accent}14` } : null,
+                  ]}
                 >
-                  <Text
+                  <View
                     style={[
-                      styles.directoryTabText,
-                      { color: selected ? '#effff7' : palette.muted },
+                      styles.directoryTabIcon,
+                      { backgroundColor: selected ? 'rgba(0,0,0,0.12)' : `${tone.accent}24` },
                     ]}
                   >
-                    {t(`explorer.directory.${item}`)}
-                  </Text>
+                    <Icon size={18} color={selected ? tone.ink : tone.accent} strokeWidth={2.2} />
+                  </View>
+                  <View style={styles.directoryTabCopy}>
+                    <Text
+                      numberOfLines={1}
+                      style={[
+                        styles.directoryTabText,
+                        { color: selected ? tone.ink : palette.text },
+                      ]}
+                    >
+                      {t(`explorer.directory.${item}`)}
+                    </Text>
+                    <Text
+                      numberOfLines={2}
+                      style={[
+                        styles.directoryTabHint,
+                        { color: selected ? tone.ink : palette.muted, opacity: selected ? 0.8 : 1 },
+                      ]}
+                    >
+                      {t(`explorer.directory.${item}Hint`)}
+                    </Text>
+                  </View>
                 </Pressable>
               );
             })}
@@ -1560,19 +1591,45 @@ const CARD_SHADOW = {
   elevation: 3,
 } as const;
 
+/** Each directory keeps its own color: mint for projects, blue for enterprises. */
+const DIRECTORY_TONES = {
+  projects: { accent: '#1de9b6', ink: '#04211b' },
+  enterprises: { accent: '#7aa2ff', ink: '#0b1640' },
+} as const;
+
 const styles = StyleSheet.create({
   root: { flex: 1 },
   scrollContent: { paddingHorizontal: 16, paddingBottom: 116, gap: 24 },
   projectBrowser: { gap: 24 },
-  directoryTabs: { borderWidth: 1, borderRadius: 16, padding: 4, flexDirection: 'row', gap: 4 },
+  directoryTabs: { borderWidth: 1, borderRadius: 22, padding: 6, flexDirection: 'row', gap: 6 },
   directoryTab: {
     flex: 1,
-    minHeight: 44,
-    borderRadius: 12,
+    minHeight: 68,
+    borderRadius: 17,
+    borderWidth: 1,
+    borderColor: 'transparent',
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+  directoryTabSelected: {
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.45,
+    shadowRadius: 14,
+    elevation: 6,
+  },
+  directoryTabIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  directoryTabText: { fontSize: 14, fontWeight: '900' },
+  directoryTabCopy: { flex: 1, minWidth: 0 },
+  directoryTabText: { fontSize: 16, fontWeight: '900' },
+  directoryTabHint: { fontSize: 11.5, lineHeight: 15, fontWeight: '600', marginTop: 1 },
   heroBlock: { gap: 12, borderWidth: 1, borderRadius: 26, padding: 12 },
   cardShadow: CARD_SHADOW,
   intentCard: { borderWidth: 1, borderRadius: 19, padding: 15 },

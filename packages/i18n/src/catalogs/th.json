@@ -1702,7 +1702,9 @@
       "directory": {
         "label": "เลือกสิ่งที่ต้องการสำรวจ",
         "projects": "โครงการ",
-        "enterprises": "องค์กร"
+        "enterprises": "องค์กร",
+        "projectsHint": "โครงการที่สร้างผลกระทบเชิงบวก",
+        "enterprisesHint": "แบรนด์ที่คุณสะสม Airs"
       },
       "controls": {
         "searchLabel": {

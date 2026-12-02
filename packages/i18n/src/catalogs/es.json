@@ -1702,7 +1702,9 @@
       "directory": {
         "label": "Elige qué explorar",
         "projects": "Proyectos",
-        "enterprises": "Empresas"
+        "enterprises": "Empresas",
+        "projectsHint": "Iniciativas de impacto positivo",
+        "enterprisesHint": "Marcas donde sumas Airs"
       },
       "controls": {
         "searchLabel": {
