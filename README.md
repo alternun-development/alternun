@@ -120,13 +120,22 @@ Routine production releases must use `pnpm release:patch` followed by `pnpm rele
 The root README is kept aligned with the current release state by the local README maintenance hook. `pnpm version:validate` now includes the README guard, and the release flow refreshes the version line, latest changes block, and support contact automatically.
 The CI test job now generates `apps/mobile/coverage/lcov.info` and uploads it to Codecov.
 
-Current version: **1.2.28**
+Current version: **1.2.29**
 
-## 📋 Latest Changes (v1.2.28)
+## 📋 Latest Changes (v1.2.29)
 
 ### Bug Fixes
 
-- **honor-awards:** card art covers the whole card on web ([94ec35a](https://github.com/alternun-development/alternun/commit/94ec35a152b049c031bb44a37f55cf499a4763df))
+- **repo:** feat(honor-awards): a hotel stay gives the Airs per night and one medal
+- **repo:** fix(email): the referral reward email writes the brand as Airs
+
+### Bug Fixes
+
+- **email:** the referral reward email writes the brand as Airs ([c8cfe42](https://github.com/alternun-development/alternun/commit/c8cfe426e62d62bfb2316f09cb338fb445418667))
+
+### Features
+
+- **honor-awards:** a hotel stay gives the Airs per night and one medal ([cce42e7](https://github.com/alternun-development/alternun/commit/cce42e78eafef5bf23ed71a33172dd66cb721d3b))
 
 For full version history, see [CHANGELOG.md](./CHANGELOG.md) and [GitHub releases](https://github.com/alternun-development/alternun/releases)
 
