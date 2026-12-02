@@ -126,10 +126,6 @@ Current version: **1.2.28**
 
 ### Bug Fixes
 
-- **repo:** fix(honor-awards): card art covers the whole card on web
-
-### Bug Fixes
-
 - **honor-awards:** card art covers the whole card on web ([94ec35a](https://github.com/alternun-development/alternun/commit/94ec35a152b049c031bb44a37f55cf499a4763df))
 
 For full version history, see [CHANGELOG.md](./CHANGELOG.md) and [GitHub releases](https://github.com/alternun-development/alternun/releases)

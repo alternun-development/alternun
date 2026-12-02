@@ -2,10 +2,6 @@
 
 ### Bug Fixes
 
-- **repo:** fix(honor-awards): card art covers the whole card on web
-
-### Bug Fixes
-
 - **honor-awards:** card art covers the whole card on web ([94ec35a](https://github.com/alternun-development/alternun/commit/94ec35a152b049c031bb44a37f55cf499a4763df))
 
 ## [1.2.27](https://github.com/alternun-development/alternun/compare/v1.2.25...v1.2.27) (2026-12-02)
