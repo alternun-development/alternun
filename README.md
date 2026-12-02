@@ -124,13 +124,15 @@ Current version: **1.2.27**
 
 ## 📋 Latest Changes (v1.2.27)
 
-### Bug Fixes
-
-- **repo:** feat(honor-awards): Viajero del Gaira medals as bundled art, grey until held
-
 ### Features
 
 - **honor-awards:** Viajero del Gaira medals as bundled art, grey until held ([22104c4](https://github.com/alternun-development/alternun/commit/22104c46f7804fc73c44c8b376adc0851ced3f5b))
+
+### Bug Fixes
+
+- **security:** resolve new critical cross-spawn and websocket-driver advisories ([7675233](https://github.com/alternun-development/alternun/commit/7675233990a5c6863fa0ba16c18f94a5f9420db0))
+- **manage:** role badge at the top right of the manage header ([6998084](https://github.com/alternun-development/alternun/commit/6998084a59f4e6311fba3bb070a379ac8276dd61))
+- **honor-awards:** a reservation gives an ally medal with Airs only once ([d7ef975](https://github.com/alternun-development/alternun/commit/d7ef975b8b2870aec5b2c090d95f9402c6036f67))
 
 For full version history, see [CHANGELOG.md](./CHANGELOG.md) and [GitHub releases](https://github.com/alternun-development/alternun/releases)
 
