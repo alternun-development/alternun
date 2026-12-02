@@ -106,6 +106,17 @@ export const adminResources: AdminResourceDefinition[] = [
     },
   },
   {
+    name: 'marketplace-reports',
+    list: '/reports',
+    surfaces: ['internal'],
+    meta: {
+      title: marketplaceCopy.reports.navigation.title,
+      description: marketplaceCopy.reports.navigation.description,
+      endpoint: '/v1/admin/reports/activity',
+      emptyState: marketplaceCopy.reports.empty,
+    },
+  },
+  {
     name: 'users',
     list: '/users',
     show: '/users/:id',

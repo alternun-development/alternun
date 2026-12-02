@@ -73,6 +73,9 @@ import { HonorAwardRepository } from './honor-award.repository';
 import { HonorAwardService } from './honor-award.service';
 import { MedalRepository } from './medal.repository';
 import { MedalService } from './medal.service';
+import { ACTIVITY_REPORT_EMAIL_SENDER, ActivityReportService } from './activity-report.service';
+import { ActivityReportController } from './activity-report.controller';
+import { ActivityReportRepository } from './activity-report.repository';
 import { AdminNotificationController } from './admin-notification.controller';
 import { AdminNotificationRepository } from './admin-notification.repository';
 import { AdminNotificationService } from './admin-notification.service';
@@ -115,6 +118,7 @@ import { AdminAccessRepository, AdminAccessService } from './admin-access.servic
     ProjectTypeAdminController,
     ProjectTypeAssignmentController,
     AdminNotificationController,
+    ActivityReportController,
     MedalAdminController,
     HonorAwardAdminController,
     HonorAwardMeController,
@@ -154,6 +158,8 @@ import { AdminAccessRepository, AdminAccessService } from './admin-access.servic
     ProjectTypeService,
     AdminNotificationRepository,
     AdminNotificationService,
+    ActivityReportRepository,
+    ActivityReportService,
     MedalRepository,
     MedalService,
     HonorAwardRepository,
@@ -169,6 +175,7 @@ import { AdminAccessRepository, AdminAccessService } from './admin-access.servic
         }),
     },
     { provide: PROJECT_PROPOSAL_EMAIL_SENDER, useValue: sendAirsEmail },
+    { provide: ACTIVITY_REPORT_EMAIL_SENDER, useValue: sendAirsEmail },
     {
       provide: MARKETPLACE_COMMENT_USER_RESOLVER,
       useValue: marketplaceCommentUserResolver,

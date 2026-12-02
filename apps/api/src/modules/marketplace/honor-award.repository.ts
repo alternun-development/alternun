@@ -456,6 +456,26 @@ export class HonorAwardRepository {
       : null;
   }
 
+  /** Records that an enterprise served a person (e.g. the ally desk gave them its medal). */
+  async recordEnterpriseClient(input: {
+    enterpriseId: string;
+    email: string;
+    userId: string | null;
+    name: string | null;
+    source: 'desk' | 'code' | 'manual';
+    projectId: string | null;
+  }): Promise<void> {
+    const { error } = await this.client.rpc('marketplace_record_enterprise_client', {
+      p_enterprise_id: input.enterpriseId,
+      p_email: input.email,
+      p_user_id: input.userId,
+      p_name: input.name,
+      p_source: input.source,
+      p_project_id: input.projectId,
+    });
+    if (error) failDatabase(error);
+  }
+
   /** Ids of an enterprise's sub-brands (empty for a sub-brand or an ally without brands). */
   async listSubBrandIds(enterpriseId: string): Promise<string[]> {
     const { data, error } = await this.client

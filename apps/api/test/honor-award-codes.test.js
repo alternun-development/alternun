@@ -49,6 +49,7 @@ function build({
   holds = false,
   openReport = false,
   usedReferences = [],
+  clientRecordFails = false,
   redeem = {
     ok: true,
     recipeId: TORNEO.id,
@@ -58,12 +59,24 @@ function build({
     grantId: 'grant-1',
   },
 } = {}) {
-  const calls = { audits: [], submits: [], codes: [], redeems: [], notified: [], grants: [] };
+  const calls = {
+    audits: [],
+    submits: [],
+    codes: [],
+    redeems: [],
+    notified: [],
+    grants: [],
+    clients: [],
+  };
   const repository = {
     findRecipe: async (id) => recipes.find((item) => item.id === id) ?? null,
     listSubBrandIds: async (enterpriseId) => subBrands[enterpriseId] ?? [],
     findUserIdByEmail: async (email) => users[email] ?? null,
     findHonorMedal: async () => medal,
+    recordEnterpriseClient: async (input) => {
+      if (clientRecordFails) throw new Error('storage down');
+      calls.clients.push(input);
+    },
     holdsRecipe: async () => holds,
     hasOpenMedalReport: async () => openReport,
     medalReferenceUsed: async (medalId, reference) =>
@@ -301,6 +314,43 @@ test('claim codes need a granting role, a verified creator email and sane limits
     service.revokeClaimCode(operator(), 'r', ENTERPRISE_ID, 'missing'),
     code('HONOR_CODE_NOT_FOUND')
   );
+});
+
+test('the desk makes the person a client of the hotel behind the medal, even from the group', async () => {
+  const HOTEL_ID = '0b6f2a4e-5d0c-4a59-9a0e-2f7f1e0c9b11';
+  const stay = { ...TORNEO, id: 'stay-1', partnerEnterpriseId: HOTEL_ID };
+  const { service, calls } = build({
+    recipes: [stay],
+    subBrands: { [ENTERPRISE_ID]: [HOTEL_ID] },
+    users: { 'ada@example.com': 'user-1' },
+  });
+  await service.grantFromEnterprise(operator(), 'req', ENTERPRISE_ID, {
+    recipeId: 'stay-1',
+    email: ' Ada@Example.com ',
+    recipientName: 'Ada',
+    reference: 'RES-7',
+  });
+  assert.deepEqual(calls.clients, [
+    {
+      enterpriseId: HOTEL_ID,
+      email: 'ada@example.com',
+      userId: 'user-1',
+      name: 'Ada',
+      source: 'desk',
+      projectId: PROJECT_ID,
+    },
+  ]);
+});
+
+test('a client that cannot be recorded never undoes the medal', async () => {
+  const { service, calls } = build({ clientRecordFails: true });
+  const result = await service.grantFromEnterprise(operator(), 'req', ENTERPRISE_ID, {
+    recipeId: TORNEO.id,
+    email: 'ada@example.com',
+  });
+  assert.equal(result.kind, 'airs_report');
+  assert.equal(calls.submits.length, 1);
+  assert.equal(calls.clients.length, 0);
 });
 
 test('a main enterprise creates claim codes for the honor awards of its sub-brands', async () => {

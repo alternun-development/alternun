@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react-native';
+import { ArrowUpRight } from 'lucide-react-native';
 import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
 import type { TipsSliderProps } from './types';
 
@@ -27,12 +27,19 @@ export function TipsSlider({
     Animated.timing(fade, { toValue: 1, duration: 260, useNativeDriver: true }).start();
   };
 
+  // A dot jumps to its tip: the ones on the left go back, the ones on the right go forward.
+  const goTo = (target: number): void => {
+    const step = target - wrapIndex(index, tips.length);
+    if (step !== 0) go(step);
+  };
+
   useEffect(() => {
     if (!intervalMs || paused || tips.length < 2) return undefined;
     const timer = setInterval(() => go(1), intervalMs);
     return () => clearInterval(timer);
-    // `go` only reads stable refs and setters, so it is left out of the dependencies.
-  }, [intervalMs, paused, tips.length]);
+    // `go` only reads stable refs and setters, so it is left out of the dependencies. The timer
+    // restarts on every change, so a tip picked from the dots stays its full time.
+  }, [intervalMs, paused, tips.length, index]);
 
   if (tips.length === 0) return null;
   const tip = tips[wrapIndex(index, tips.length)];
@@ -64,37 +71,28 @@ export function TipsSlider({
           ) : null}
         </View>
       </Animated.View>
-      <View style={styles.footer}>
-        <View style={styles.dots}>
-          {tips.map((item, dot) => (
-            <View
+      {/* Centered dots, each one a way to that tip (the arrows were redundant with them). */}
+      <View accessibilityRole='tablist' style={styles.dots}>
+        {tips.map((item, dot) => {
+          const selected = dot === wrapIndex(index, tips.length);
+          return (
+            <Pressable
               key={item.key}
-              style={[styles.dot, dot === wrapIndex(index, tips.length) && styles.dotActive]}
-            />
-          ))}
-        </View>
-        <View style={styles.nav}>
-          <Pressable
-            testID='explorer-tips-previous'
-            accessibilityRole='button'
-            accessibilityLabel={t('explorer.tips.previous')}
-            hitSlop={6}
-            onPress={() => go(-1)}
-            style={styles.navButton}
-          >
-            <ChevronLeft size={16} color='#effff6' />
-          </Pressable>
-          <Pressable
-            testID='explorer-tips-next'
-            accessibilityRole='button'
-            accessibilityLabel={t('explorer.tips.next')}
-            hitSlop={6}
-            onPress={() => go(1)}
-            style={styles.navButton}
-          >
-            <ChevronRight size={16} color='#effff6' />
-          </Pressable>
-        </View>
+              testID={`explorer-tips-dot-${item.key}`}
+              accessibilityRole='tab'
+              accessibilityState={{ selected }}
+              accessibilityLabel={t('explorer.tips.goTo', {
+                index: dot + 1,
+                total: tips.length,
+              })}
+              hitSlop={8}
+              onPress={() => goTo(dot)}
+              style={styles.dotTarget}
+            >
+              <View style={[styles.dot, selected && styles.dotActive]} />
+            </Pressable>
+          );
+        })}
       </View>
     </View>
   );
@@ -114,17 +112,8 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
   },
   actionText: { color: '#1ee6b5', fontSize: 13, fontWeight: '900' },
-  footer: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  dots: { flexDirection: 'row', gap: 5 },
+  dots: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 2 },
+  dotTarget: { paddingHorizontal: 3, paddingVertical: 6 },
   dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: 'rgba(239,255,246,0.28)' },
   dotActive: { width: 18, backgroundColor: '#1ee6b5' },
-  nav: { flexDirection: 'row', gap: 6 },
-  navButton: {
-    width: 30,
-    height: 30,
-    borderRadius: 10,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: 'rgba(239,255,246,0.1)',
-  },
 });

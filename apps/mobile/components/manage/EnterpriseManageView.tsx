@@ -7,7 +7,9 @@ import { HEADER_BUTTON_SIZE, PageHeader } from '../common/PageHeader';
 import { useToasts } from '../common/useToasts';
 import { EnterpriseImagesSection } from './EnterpriseImagesSection';
 import { EnterpriseInfoSection } from './EnterpriseInfoSection';
+import { EnterpriseClientList } from './EnterpriseClientList';
 import { EnterpriseProductsSection } from './EnterpriseProductsSection';
+import { ManageReportSection } from './ManageReportSection';
 import { ManageClientsSection } from './ManageClientsSection';
 import { ManageTeamSection } from './ManageTeamSection';
 import { manageStyles } from './styles';
@@ -34,6 +36,7 @@ export function enterpriseTabs(
     ...(can.team ? (['team'] as const) : []),
     ...(hasClients && can.clients ? (['clients'] as const) : []),
     ...(hasHonors ? (['honors'] as const) : []),
+    ...(can.report ? (['report'] as const) : []),
   ];
 }
 
@@ -51,6 +54,8 @@ export function EnterpriseManageView({
   const toasts = useToasts();
   const [state, setState] = useState<'loading' | 'ready' | 'denied' | 'error'>('loading');
   const [tab, setTab] = useState<EnterpriseManageTab | null>(null);
+  // Stable, so the list loads once per enterprise and not on every render.
+  const loadClientList = useCallback(() => client.listClientList(), [client]);
   const [version, setVersion] = useState(0);
 
   const load = useCallback(() => {
@@ -202,15 +207,25 @@ export function EnterpriseManageView({
               </>
             ) : null}
             {clientsClient && tab === 'clients' ? (
-              <ManageClientsSection
-                client={clientsClient}
-                can={overview.can}
-                palette={palette}
-                t={t}
-                canPickFiles={canPickFiles}
-                multiProject
-                onToast={toasts.show}
-              />
+              <>
+                {/* One view: the clients of its projects (to add and follow them), then everyone
+                    the enterprise and its sub-brands served. */}
+                <ManageClientsSection
+                  client={clientsClient}
+                  can={overview.can}
+                  palette={palette}
+                  t={t}
+                  canPickFiles={canPickFiles}
+                  multiProject
+                  onToast={toasts.show}
+                />
+                <EnterpriseClientList
+                  load={loadClientList}
+                  enterpriseName={overview.enterprise.displayName}
+                  palette={palette}
+                  t={t}
+                />
+              </>
             ) : null}
             {honorAwardsClient && tab === 'honors' ? (
               <>
@@ -232,6 +247,9 @@ export function EnterpriseManageView({
                   />
                 ) : null}
               </>
+            ) : null}
+            {tab === 'report' ? (
+              <ManageReportSection kind='enterprise' client={client} palette={palette} t={t} />
             ) : null}
           </>
         ) : null}

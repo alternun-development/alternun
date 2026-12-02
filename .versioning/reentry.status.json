@@ -15,7 +15,7 @@
   },
   "currentPhase": "building",
   "dependencies": [],
-  "lastUpdated": "2026-11-21T05:50:45.512Z",
+  "lastUpdated": "2026-12-02T22:48:09.957Z",
   "milestone": {
     "id": "wallet-system",
     "title": "Alternun Wallet System (non-custodial, multi-chain)"
@@ -23,7 +23,7 @@
   "milestones": [],
   "nextSteps": [
     {
-      "description": "Approve the email phase 0 PR; set the SMTP secret senderName to Airs; enable an RSA DKIM key for alternun.co in Tláo; E2E of #321",
+      "description": "Merge PR #331 (v1.2.36) to master after review, then verify prod pipeline, /health and migration 0007",
       "id": "next",
       "priority": 1
     }

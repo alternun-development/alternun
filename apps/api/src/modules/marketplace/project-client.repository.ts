@@ -8,6 +8,8 @@ import type { AdminActor } from './marketplace.types';
 import {
   AIRS_REPORT_PROOF_BUCKET,
   AIRS_REPORT_PROOF_TYPES,
+  type EnterpriseClientRow,
+  type EnterpriseClientSource,
   type ProjectClientInvitationRecord,
   type ProjectClientProof,
   type ProjectClientProofFile,
@@ -65,6 +67,29 @@ export class ProjectClientRepository {
       .limit(1);
     if (error) failDatabase();
     return rows(data).length > 0;
+  }
+
+  /** The clients of an enterprise and of its sub-brands, most recent first. */
+  async listEnterpriseClients(enterpriseId: string): Promise<EnterpriseClientRow[]> {
+    const { data, error } = await this.client.rpc('marketplace_list_enterprise_clients', {
+      p_enterprise_id: enterpriseId,
+    });
+    if (error) failDatabase();
+    return rows(data).map((value) => {
+      const row = record(value);
+      return {
+        enterpriseId: text(row.enterprise_id),
+        enterpriseName: text(row.enterprise_name),
+        email: text(row.email),
+        name: typeof row.name === 'string' && row.name.trim() ? row.name.trim() : null,
+        hasAccount: row.has_account === true,
+        firstSource: text(row.first_source) as EnterpriseClientSource,
+        lastSource: text(row.last_source) as EnterpriseClientSource,
+        firstSeenAt: text(row.first_seen_at),
+        lastSeenAt: text(row.last_seen_at),
+        interactions: Number(row.interactions ?? 1),
+      };
+    });
   }
 
   /** Every invitation of the project (pending, accepted and cancelled), newest first. */

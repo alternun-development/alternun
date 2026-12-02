@@ -1,3 +1,58 @@
+## [1.2.36](https://github.com/alternun-development/alternun/compare/v1.2.35...v1.2.36) (2026-12-02)
+
+### Changes
+
+- **repo:** REENTRY, reentry.status ([946751d](https://github.com/alternun-development/alternun/commit/946751df66161afa95737480f56b620693b5f336))
+
+### Bug Fixes
+
+- **reports:** production totals skip test projects; late answers no longer win ([e43e5a5](https://github.com/alternun-development/alternun/commit/e43e5a5d4ab15b6a1011a5ddee7f4cab4ac86697))
+
+### Features
+
+- **reports:** project admins get a Report tab too ([1fce73a](https://github.com/alternun-development/alternun/commit/1fce73a3b493881255a923404ea838d97821eeea))
+- **app:** galleries play on their own, with pause and play ([d93ac5c](https://github.com/alternun-development/alternun/commit/d93ac5cc9ac0382b69f09a96703aafa55a1974b2))
+
+## [1.2.35](https://github.com/alternun-development/alternun/compare/v1.2.32...v1.2.35) (2026-12-02)
+
+### Features
+
+- **reports:** enterprise and project reports; one Clients view in the app ([711b33c](https://github.com/alternun-development/alternun/commit/711b33cbece7881c44d5b70e1b9f034914612bdc))
+- **admin:** activity report tab, sent by email to admins and other recipients ([38b1c6d](https://github.com/alternun-development/alternun/commit/38b1c6da490c34ffe6cf1d6ca96b303ef88187ef))
+- **app:** client lists show pages with totals; tips carousel moves by its dots ([4608c10](https://github.com/alternun-development/alternun/commit/4608c10ae128776061514d98729d2a8d739ad1e2))
+- **manage:** each enterprise keeps its own client list ([e46c3a5](https://github.com/alternun-development/alternun/commit/e46c3a5e4b3e2610f0669174e7d0ddaaf91b2498))
+
+### Bug Fixes
+
+- **app:** client list counters use plural keys ([64a17db](https://github.com/alternun-development/alternun/commit/64a17dbfef1d884b72f0ad2896c6d240a09e7dd1))
+
+## [1.2.34](https://github.com/alternun-development/alternun/compare/v1.2.33-dev.0...v1.2.34) (2026-12-02)
+
+### Bug Fixes
+
+- **repo:** feat(admin): activity report tab, sent by email to admins and other recipients
+- **repo:** fix(app): client list counters use plural keys
+
+### Bug Fixes
+
+- **app:** client list counters use plural keys ([64a17db](https://github.com/alternun-development/alternun/commit/64a17dbfef1d884b72f0ad2896c6d240a09e7dd1))
+
+### Features
+
+- **admin:** activity report tab, sent by email to admins and other recipients ([38b1c6d](https://github.com/alternun-development/alternun/commit/38b1c6da490c34ffe6cf1d6ca96b303ef88187ef))
+
+## [1.2.33](https://github.com/alternun-development/alternun/compare/v1.2.32...v1.2.33) (2026-12-02)
+
+### Bug Fixes
+
+- **repo:** feat(app): client lists show pages with totals; tips carousel moves by its dots
+- **repo:** feat(manage): each enterprise keeps its own client list
+
+### Features
+
+- **app:** client lists show pages with totals; tips carousel moves by its dots ([4608c10](https://github.com/alternun-development/alternun/commit/4608c10ae128776061514d98729d2a8d739ad1e2))
+- **manage:** each enterprise keeps its own client list ([e46c3a5](https://github.com/alternun-development/alternun/commit/e46c3a5e4b3e2610f0669174e7d0ddaaf91b2498))
+
 ## [1.2.32](https://github.com/alternun-development/alternun/compare/v1.2.31...v1.2.32) (2026-12-02)
 
 ### Changes

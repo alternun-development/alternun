@@ -37,6 +37,8 @@ export interface EnterpriseManageCapabilities {
   clients?: boolean;
   editClients?: boolean;
   assignAirs?: boolean;
+  /** Emails the enterprise's activity report. */
+  report?: boolean;
 }
 
 export interface ManagedEnterprise {
@@ -85,6 +87,54 @@ export type ProductInput = Partial<
 
 export type EnterpriseImageKind = 'logo' | 'banner';
 
+/** How a person became a client: the ally desk, a claim code or added by the team. */
+export type EnterpriseClientSource = 'desk' | 'code' | 'manual';
+
+/** A person the enterprise or one of its sub-brands served, once per person. */
+export interface EnterpriseClient {
+  email: string;
+  name: string | null;
+  hasAccount: boolean;
+  /** Where they were served: the enterprise itself and/or its sub-brands. */
+  venues: Array<{ enterpriseId: string; name: string }>;
+  sources: EnterpriseClientSource[];
+  firstSeenAt: string;
+  lastSeenAt: string;
+  interactions: number;
+}
+
+export type EnterpriseReportPeriod = 7 | 30 | 90;
+
+/** Activity of the enterprise, its sub-brands and the projects it owns; counts only. */
+export interface EnterpriseReport {
+  generatedAt: string;
+  periodDays: EnterpriseReportPeriod;
+  /** False on testnet. */
+  production: boolean;
+  scope: { kind: string; id: string | null; name: string | null };
+  totals: {
+    airsIssued: number;
+    airsIssuedRecent: number;
+    medalsAwarded: number;
+    medalsAwardedRecent: number;
+    enterpriseClients: number;
+    projectClients: number;
+    invitationsPending: number;
+    codesCreated: number;
+    codesRedeemed: number;
+    honorsPending: number;
+    projects: number;
+    projectsPublished: number;
+    enterprises: number;
+    subBrands: number;
+  };
+}
+
+export interface EnterpriseReportSendResult {
+  sent: string[];
+  failed: string[];
+}
+
 export interface EnterpriseManageClient {
   overview(): Promise<EnterpriseManageOverview>;
   updateEnterprise(patch: Record<string, unknown>): Promise<ManagedEnterprise>;
@@ -103,6 +153,11 @@ export interface EnterpriseManageClient {
   listTeam(): Promise<TeamMember[]>;
   addTeamMember(email: string, role: ManageRole): Promise<void>;
   revokeTeamMember(membershipId: string, reason: string): Promise<void>;
+  /** The people the enterprise and its sub-brands served, most recent first. */
+  listClientList(): Promise<EnterpriseClient[]>;
+  getReport(days: EnterpriseReportPeriod): Promise<EnterpriseReport>;
+  /** Emails the report to each address, one email per person. */
+  sendReport(days: EnterpriseReportPeriod, emails: string[]): Promise<EnterpriseReportSendResult>;
 }
 
 export function createEnterpriseManageClient(
@@ -221,6 +276,14 @@ export function createEnterpriseManageClient(
       request<void>(`/team/${encodeURIComponent(membershipId)}/revoke`, {
         method: 'POST',
         body: { reason },
+      }),
+    listClientList: async () =>
+      (await request<{ clients?: EnterpriseClient[] }>('/client-list')).clients ?? [],
+    getReport: (days) => request<EnterpriseReport>(`/report?days=${days}`),
+    sendReport: (days, emails) =>
+      request<EnterpriseReportSendResult>('/report/send', {
+        method: 'POST',
+        body: { days, emails },
       }),
   };
 }

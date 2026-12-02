@@ -10,6 +10,7 @@ import type {
 } from '../../utils/projectManage';
 import type { ClientsClient, ProjectClient, ProofFile } from '../../utils/projectClients';
 import type {
+  EnterpriseClient,
   EnterpriseLocale,
   EnterpriseManageClient,
   EnterpriseManageOverview,
@@ -17,7 +18,7 @@ import type {
   ProductTextField,
 } from '../../utils/enterpriseManage';
 
-export type ManageTab = 'info' | 'images' | 'team' | 'clients' | 'comments';
+export type ManageTab = 'info' | 'images' | 'team' | 'clients' | 'comments' | 'report';
 
 export interface ManageSectionProps {
   client: ManageClient;
@@ -82,7 +83,41 @@ export interface ManageTeamSectionProps {
   t: Translate;
 }
 
-export type EnterpriseManageTab = 'info' | 'images' | 'products' | 'team' | 'clients' | 'honors';
+export type EnterpriseManageTab =
+  | 'info'
+  | 'images'
+  | 'products'
+  | 'team'
+  | 'clients'
+  | 'honors'
+  | 'report';
+
+export interface ClientPageSummaryProps {
+  idPrefix: string;
+  total: number;
+  page: number;
+  pageSize: number;
+  onPageSize: (size: number) => void;
+  palette: DetailPalette;
+  t: Translate;
+}
+
+export interface EnterpriseClientListProps {
+  load: () => Promise<EnterpriseClient[]>;
+  enterpriseName: string;
+  palette: DetailPalette;
+  t: Translate;
+}
+
+export interface ManageReportSectionProps {
+  /** Whose report: an enterprise (with its sub-brands and owned projects) or a project. */
+  kind: 'enterprise' | 'project';
+  client: Pick<EnterpriseManageClient, 'getReport' | 'sendReport'> & {
+    listTeam(): Promise<Array<{ status: string; memberEmail?: string | null }>>;
+  };
+  palette: DetailPalette;
+  t: Translate;
+}
 
 export interface EnterpriseSectionProps {
   client: EnterpriseManageClient;

@@ -84,6 +84,9 @@ function client(extra: Partial<EnterpriseManageClient> = {}): EnterpriseManageCl
     listTeam: jest.fn(async () => []),
     addTeamMember: jest.fn(async () => undefined),
     revokeTeamMember: jest.fn(async () => undefined),
+    listClientList: jest.fn(async () => []),
+    getReport: jest.fn(),
+    sendReport: jest.fn(async () => ({ sent: [], failed: [] })),
     ...extra,
   };
 }
@@ -130,6 +133,16 @@ describe('EnterpriseManageView', () => {
     ).toEqual(['info', 'honors']);
   });
 
+  it('adds the report tab at the end for those who can send it', () => {
+    expect(
+      enterpriseTabs(
+        { editInfo: true, images: false, products: false, team: false, report: true },
+        false,
+        true
+      )
+    ).toEqual(['info', 'honors', 'report']);
+  });
+
   it('shows the denied state for people without access', async () => {
     const c = client({
       overview: jest.fn(async () => {
@@ -142,6 +155,21 @@ describe('EnterpriseManageView', () => {
     expect(
       r.root.findAll((n) => n.props.testID === 'enterprise-manage-denied').length
     ).toBeGreaterThan(0);
+  });
+
+  it("opens the enterprise's report from its tab", async () => {
+    const c = client({
+      overview: jest.fn(async () => ({ ...overview, can: { ...overview.can, report: true } })),
+      getReport: jest.fn(async () => {
+        throw new Error('offline');
+      }),
+    });
+    const r = await render(
+      <EnterpriseManageView client={c} palette={palette} t={t} onBack={jest.fn()} canPickFiles />
+    );
+    await press(r, 'enterprise-manage-tab-report');
+    expect(c.getReport).toHaveBeenCalledWith(30);
+    expect(JSON.stringify(r.toJSON())).toContain('manage.report.intro.enterprise');
   });
 
   it('shows the role badge at the top right of the header', async () => {

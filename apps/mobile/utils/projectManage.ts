@@ -1,5 +1,10 @@
 import { resolveMobileApiBaseUrl } from './runtimeConfig';
 import { imageBlurhash } from './imageBlurhash';
+import type {
+  EnterpriseReport,
+  EnterpriseReportPeriod,
+  EnterpriseReportSendResult,
+} from './enterpriseManage';
 
 /** Client for the in-app "Manage project" API (GET/PATCH /v1/me/projects/:id/manage, ...). */
 
@@ -21,6 +26,8 @@ export interface ManageCapabilities {
   clients?: boolean;
   editClients?: boolean;
   assignAirs?: boolean;
+  /** Reads and emails the project's activity report. */
+  report?: boolean;
 }
 
 export interface ManagedContentBlock {
@@ -108,6 +115,9 @@ export interface ManageClient {
   revokeTeamMember(membershipId: string, reason: string): Promise<void>;
   listComments(status?: CommentStatus): Promise<ManagedComment[]>;
   moderateComment(commentId: string, action: CommentAction, reason?: string): Promise<void>;
+  /** The project's activity report, same shape as an enterprise's. */
+  getReport(days: EnterpriseReportPeriod): Promise<EnterpriseReport>;
+  sendReport(days: EnterpriseReportPeriod, emails: string[]): Promise<EnterpriseReportSendResult>;
 }
 
 export const UPLOAD_TYPES = ['image/jpeg', 'image/png', 'image/webp'] as const;
@@ -206,6 +216,12 @@ export function createManageClient(
       request<void>(`/comments/${encodeURIComponent(commentId)}/${action}`, {
         method: 'POST',
         body: reason ? { reason } : {},
+      }),
+    getReport: (days) => request<EnterpriseReport>(`/report?days=${days}`),
+    sendReport: (days, emails) =>
+      request<EnterpriseReportSendResult>('/report/send', {
+        method: 'POST',
+        body: { days, emails },
       }),
   };
 }

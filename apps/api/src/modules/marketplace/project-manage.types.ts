@@ -12,6 +12,8 @@ export interface ProjectManageCapabilities {
   clients: boolean;
   editClients: boolean;
   assignAirs: boolean;
+  /** Reads and emails the project's activity report. */
+  report: boolean;
 }
 
 export interface ProjectManageOverview {
@@ -31,6 +33,8 @@ export interface EnterpriseManageCapabilities {
   clients: boolean;
   editClients: boolean;
   assignAirs: boolean;
+  /** Reads and emails the enterprise's activity report. */
+  report: boolean;
 }
 
 export interface EnterpriseManageOverview {

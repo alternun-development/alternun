@@ -416,6 +416,7 @@ export class HonorAwardService {
         result: 'allowed',
         afterState: { recipeId: recipe.id, nights, reportStatus: response.report.status },
       });
+      await this.recordDeskClient(recipe, enterpriseId, email, userId, recipientName);
       return {
         kind: 'airs_report',
         reportId: response.report.id,
@@ -443,7 +444,37 @@ export class HonorAwardService {
       result: 'allowed',
       afterState: { ...created },
     });
+    await this.recordDeskClient(recipe, enterpriseId, email, userId, recipientName);
     return { kind: 'grant', grantId: created.id };
+  }
+
+  /**
+   * The person becomes a client of the enterprise behind the medal (a hotel of the group, or the
+   * ally itself), whoever gave it from the desk. Best effort: the medal is already given.
+   */
+  private async recordDeskClient(
+    recipe: HonorAwardRecipeRecord,
+    enterpriseId: string,
+    email: string,
+    userId: string | null,
+    name: string | undefined
+  ): Promise<void> {
+    try {
+      await this.repository.recordEnterpriseClient({
+        enterpriseId: recipe.partnerEnterpriseId ?? enterpriseId,
+        email,
+        userId,
+        name: name ?? null,
+        source: 'desk',
+        projectId: recipe.projectId ?? null,
+      });
+    } catch (error) {
+      this.logger.warn(
+        `Enterprise client not recorded for recipe ${recipe.id}: ${
+          error instanceof Error ? error.message : String(error)
+        }`
+      );
+    }
   }
 
   /** An active award for people backed by this ally or one of its sub-brands, or not-found. */

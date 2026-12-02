@@ -9,6 +9,23 @@ function response(body: unknown, status = 200): Response {
 const base = 'http://api.test/v1/me/enterprises/e1/manage';
 
 describe('createEnterpriseManageClient', () => {
+  it('reads the client list of the enterprise, empty when the answer has none', async () => {
+    const ada = { email: 'ada@example.com', venues: [], sources: ['desk'] };
+    const fetcher = jest
+      .fn()
+      .mockResolvedValueOnce(response({ clients: [ada] }))
+      .mockResolvedValueOnce(response({}));
+    const client = createEnterpriseManageClient(
+      'e1',
+      async () => 'tok',
+      fetcher,
+      'http://api.test'
+    );
+    await expect(client.listClientList()).resolves.toEqual([ada]);
+    await expect(client.listClientList()).resolves.toEqual([]);
+    expect(fetcher.mock.calls[0][0]).toBe(`${base}/client-list`);
+  });
+
   it('builds product, team and profile requests with the session token', async () => {
     const fetcher = jest.fn().mockResolvedValue(response({}));
     const client = createEnterpriseManageClient(
@@ -38,6 +55,26 @@ describe('createEnterpriseManageClient', () => {
       [base, 'PATCH', JSON.stringify({ bannerUrl: '' })],
     ]);
     expect(fetcher.mock.calls[0][1].headers.Authorization).toBe('Bearer tok');
+  });
+
+  it('reads the report for a period and emails it to the chosen people', async () => {
+    const fetcher = jest.fn().mockResolvedValue(response({ sent: ['a@b.test'], failed: [] }));
+    const client = createEnterpriseManageClient(
+      'e1',
+      async () => 'tok',
+      fetcher,
+      'http://api.test'
+    );
+    await client.getReport(7);
+    await expect(client.sendReport(90, ['a@b.test'])).resolves.toEqual({
+      sent: ['a@b.test'],
+      failed: [],
+    });
+    const calls = fetcher.mock.calls.map(([url, init]) => [url, init.method, init.body]);
+    expect(calls).toEqual([
+      [`${base}/report?days=7`, 'GET', undefined],
+      [`${base}/report/send`, 'POST', JSON.stringify({ days: 90, emails: ['a@b.test'] })],
+    ]);
   });
 
   it('uploads the logo through a signed URL and saves it on the enterprise', async () => {

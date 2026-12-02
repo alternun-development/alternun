@@ -120,21 +120,22 @@ Routine production releases must use `pnpm release:patch` followed by `pnpm rele
 The root README is kept aligned with the current release state by the local README maintenance hook. `pnpm version:validate` now includes the README guard, and the release flow refreshes the version line, latest changes block, and support contact automatically.
 The CI test job now generates `apps/mobile/coverage/lcov.info` and uploads it to Codecov.
 
-Current version: **1.2.32**
+Current version: **1.2.36**
 
-## 📋 Latest Changes (v1.2.32)
+## 📋 Latest Changes (v1.2.36)
 
 ### Changes
 
-- **admin:** check sub-brand copy as plain text, not a built regex ([e0f94c7](https://github.com/alternun-development/alternun/commit/e0f94c74d77b903ac46b721bff3bffc1c2d02b56))
+- **repo:** REENTRY, reentry.status ([946751d](https://github.com/alternun-development/alternun/commit/946751df66161afa95737480f56b620693b5f336))
 
 ### Bug Fixes
 
-- **mobile:** Metro ignores git worktrees inside the repo ([38e634e](https://github.com/alternun-development/alternun/commit/38e634e0194f4fd4defc63d1c4d0967338f22d4f))
+- **reports:** production totals skip test projects; late answers no longer win ([e43e5a5](https://github.com/alternun-development/alternun/commit/e43e5a5d4ab15b6a1011a5ddee7f4cab4ac86697))
 
 ### Features
 
-- **explore:** the project page shows the enterprises that back it ([9b8a289](https://github.com/alternun-development/alternun/commit/9b8a289a897da3b19eb5e6794f1a5cd3bb56d266))
+- **reports:** project admins get a Report tab too ([1fce73a](https://github.com/alternun-development/alternun/commit/1fce73a3b493881255a923404ea838d97821eeea))
+- **app:** galleries play on their own, with pause and play ([d93ac5c](https://github.com/alternun-development/alternun/commit/d93ac5cc9ac0382b69f09a96703aafa55a1974b2))
 
 For full version history, see [CHANGELOG.md](./CHANGELOG.md) and [GitHub releases](https://github.com/alternun-development/alternun/releases)
 

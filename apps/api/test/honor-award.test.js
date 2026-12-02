@@ -340,7 +340,7 @@ test('the honor awards migration keeps its tables away from client roles', () =>
 const { normalizeReference } = require('../src/modules/marketplace/honor-award.service.ts');
 
 function allyBuild({ recipes = [], users = {}, partnerGrants = [], subBrands = {} } = {}) {
-  const calls = { audits: [], grants: [], partnerLookups: [] };
+  const calls = { audits: [], grants: [], partnerLookups: [], clients: [] };
   const repository = {
     findRecipe: async (id) => recipes.find((item) => item.id === id) ?? null,
     listSubBrandIds: async (enterpriseId) => subBrands[enterpriseId] ?? [],
@@ -353,6 +353,7 @@ function allyBuild({ recipes = [], users = {}, partnerGrants = [], subBrands = {
       return partnerGrants;
     },
     findUserIdByEmail: async (email) => users[email] ?? null,
+    recordEnterpriseClient: async (input) => calls.clients.push(input),
     insertGrant: async (grant) => {
       calls.grants.push(grant);
       return {
@@ -413,6 +414,16 @@ test('an ally gives its own honor award for a stay, with the reservation as refe
   assert.equal(calls.grants[0].reference, 'RES-100');
   assert.equal(calls.audits.at(-1).enterpriseId, ENTERPRISE_ID);
   assert.equal(calls.audits.at(-1).action, 'honor_award.granted');
+  assert.deepEqual(calls.clients, [
+    {
+      enterpriseId: ENTERPRISE_ID,
+      email: 'ada@example.com',
+      userId: 'user-1',
+      name: null,
+      source: 'desk',
+      projectId: HOTEL.projectId,
+    },
+  ]);
 });
 
 test('an ally cannot give honor awards of another ally, retired ones or without permission', async () => {
