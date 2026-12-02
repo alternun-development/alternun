@@ -1,3 +1,18 @@
+## [1.2.34](https://github.com/alternun-development/alternun/compare/v1.2.33-dev.0...v1.2.34) (2026-12-02)
+
+### Bug Fixes
+
+- **repo:** feat(admin): activity report tab, sent by email to admins and other recipients
+- **repo:** fix(app): client list counters use plural keys
+
+### Bug Fixes
+
+- **app:** client list counters use plural keys ([64a17db](https://github.com/alternun-development/alternun/commit/64a17dbfef1d884b72f0ad2896c6d240a09e7dd1))
+
+### Features
+
+- **admin:** activity report tab, sent by email to admins and other recipients ([38b1c6d](https://github.com/alternun-development/alternun/commit/38b1c6da490c34ffe6cf1d6ca96b303ef88187ef))
+
 ## [1.2.33](https://github.com/alternun-development/alternun/compare/v1.2.32...v1.2.33) (2026-12-02)
 
 ### Bug Fixes
