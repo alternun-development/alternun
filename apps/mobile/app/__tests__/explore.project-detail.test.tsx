@@ -6,6 +6,7 @@ import {
   canvaEmbedUrl,
   MarketplaceProjectDetailView,
   MarketplaceProjectRequestError,
+  projectAllies,
 } from '../../components/marketplace/MarketplaceProjectDetail';
 import type { MarketplacePublicProject } from '../../components/marketplace/types';
 
@@ -139,6 +140,61 @@ describe('Marketplace project detail', () => {
       0
     );
     expect(renderer.root.findByProps({ testID: 'project-detail-canva' })).toBeTruthy();
+  });
+
+  it('lists the enterprises that back the project and opens each one', async () => {
+    const onOpenEnterprise = jest.fn();
+    const withAllies = {
+      ...project,
+      allies: projectAllies([
+        {
+          slug: 'hoteles-taybo',
+          displayName: 'Hoteles Taybo',
+          sector: 'Hotelería',
+          logoUrl: 'https://cdn.example/taybo.png',
+          relation: 'sponsor',
+        },
+      ]),
+    };
+    let renderer: ReactTestRenderer | undefined;
+    await act(async () => {
+      renderer = create(
+        <MarketplaceProjectDetailView
+          slug='forest-hotel'
+          locale='es'
+          palette={palette}
+          t={t}
+          loader={() => Promise.resolve(withAllies)}
+          onBack={() => undefined}
+          onOpenEnterprise={onOpenEnterprise}
+        />
+      );
+      await Promise.resolve();
+    });
+    expect(
+      renderer!.root.findAllByProps({ testID: 'project-detail-allies' }).length
+    ).toBeGreaterThan(0);
+    const card = renderer!.root.findAll(
+      (node) => node.props.testID === 'project-detail-ally-hoteles-taybo' && !!node.props.onPress
+    )[0];
+    void act(() => card.props.onPress());
+    expect(onOpenEnterprise).toHaveBeenCalledWith('hoteles-taybo');
+  });
+
+  it('hides the allies section without allies and drops malformed or unsafe entries', async () => {
+    const renderer = await render(() => Promise.resolve({ ...project, allies: [] }));
+    expect(renderer.root.findAllByProps({ testID: 'project-detail-allies' })).toHaveLength(0);
+    expect(
+      projectAllies([
+        { slug: 'ok', displayName: 'Ok', logoUrl: 'http://insecure.example/logo.png' },
+        { slug: 42, displayName: 'Bad' },
+        null,
+        'nope',
+      ])
+    ).toEqual([
+      { slug: 'ok', displayName: 'Ok', sector: null, logoUrl: null, relation: 'partner' },
+    ]);
+    expect(projectAllies(undefined)).toEqual([]);
   });
 
   it('opens the enterprise detail from the project', async () => {

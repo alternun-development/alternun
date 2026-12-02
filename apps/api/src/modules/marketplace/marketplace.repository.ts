@@ -353,16 +353,17 @@ export class MarketplacePublicRepository {
   /** Non-primary enterprises (sponsors, partners, operators) related to the given projects. */
   async listAffiliations(
     projectIds: readonly string[]
-  ): Promise<Array<{ projectId: string; enterprise: EnterpriseRecord }>> {
+  ): Promise<Array<{ projectId: string; relation: string; enterprise: EnterpriseRecord }>> {
     if (projectIds.length === 0) return [];
     const { data, error } = await this.client
       .from('enterprise_projects')
-      .select('project_id, enterprises!inner(*)')
+      .select('project_id, relation, enterprises!inner(*)')
       .eq('is_primary', false)
       .in('project_id', [...projectIds]);
     if (error) failDatabase(error);
     return rowArray(data).map((row) => ({
       projectId: text(row.project_id),
+      relation: text(row.relation),
       enterprise: mapEnterprise(record(row.enterprises)),
     }));
   }

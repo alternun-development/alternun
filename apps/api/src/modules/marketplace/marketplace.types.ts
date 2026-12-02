@@ -333,8 +333,25 @@ export interface PublicProject {
     listed: boolean;
   };
   media: ProjectMediaRecord[];
+  /**
+   * Enterprises that back the project besides its owner (sponsors, partners), visible here,
+   * by sort order. Only the project detail returns it.
+   */
+  allies?: PublicProjectAlly[];
   firstPublishedAt: string;
   updatedAt: string;
+}
+
+/** An enterprise that backs a project, as the project page shows it. */
+export interface PublicProjectAlly {
+  slug: string;
+  displayName: string;
+  sector: string | null;
+  logoUrl: string | null;
+  /** Left out when the logo has none. */
+  logoBlurhash?: string;
+  /** How it relates to the project, e.g. "sponsor". */
+  relation: string;
 }
 
 export interface PublicEnterprise {

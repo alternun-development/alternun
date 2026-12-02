@@ -1786,6 +1786,13 @@
         "retry": "ลองอีกครั้ง",
         "waysToContribute": "วิธีมีส่วนร่วม",
         "gallery": "แกลเลอรี",
+        "allies": "พันธมิตรของโครงการ",
+        "allyRelation": {
+          "sponsor": "สนับสนุนโครงการนี้",
+          "partner": "พันธมิตร",
+          "operator": "ดำเนินโครงการ",
+          "owner": "ผู้รับผิดชอบ"
+        },
         "galleryPrevious": "รูปก่อนหน้า",
         "galleryNext": "รูปถัดไป",
         "galleryPhoto": "รูปที่ {{index}} จาก {{total}}",
