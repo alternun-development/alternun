@@ -525,6 +525,26 @@ export class HonorAwardRepository {
     return ((data ?? []) as Row[]).length > 0;
   }
 
+  /** A report not rejected, cancelled or reversed already gave this medal under this reference. */
+  async medalReferenceUsed(medalId: string, reference: string): Promise<boolean> {
+    const { data, error } = await this.client
+      .from('airs_reports')
+      .select('id')
+      .eq('medal_id', medalId)
+      .eq('document_number', reference)
+      .in('status', [
+        'draft',
+        'auto_approved',
+        'pending_approval',
+        'approved',
+        'awaiting_claim',
+        'released',
+      ])
+      .limit(1);
+    if (error) failDatabase(error);
+    return ((data ?? []) as Row[]).length > 0;
+  }
+
   async listClaimCodes(enterpriseId: string): Promise<HonorAwardClaimCodeRecord[]> {
     const { data, error } = await this.client
       .from('honor_award_claim_codes')

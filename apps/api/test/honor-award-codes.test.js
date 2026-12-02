@@ -47,6 +47,7 @@ function build({
   medal = { id: 'medal-1', name: 'Manglar Verde', imageUrl: 'https://cdn.example/m.png' },
   holds = false,
   openReport = false,
+  usedReferences = [],
   redeem = {
     ok: true,
     recipeId: TORNEO.id,
@@ -63,6 +64,8 @@ function build({
     findHonorMedal: async () => medal,
     holdsRecipe: async () => holds,
     hasOpenMedalReport: async () => openReport,
+    medalReferenceUsed: async (medalId, reference) =>
+      usedReferences.includes(`${medalId}:${reference}`),
     insertGrant: async (grant) => {
       calls.grants.push(grant);
       return { id: 'grant-x', ...grant };
@@ -153,6 +156,30 @@ test('people without an account can be sent the award with their name', async ()
   });
   assert.equal(calls.submits[0].input.recipientName, 'Ana Pérez');
   assert.equal(calls.submits[0].input.documentNumber, 'FAC-77');
+});
+
+test('a reference (reservation) gives an award with Airs only once', async () => {
+  const { service, calls } = build({
+    users: { 'ada@example.com': 'user-1' },
+    holds: true,
+    usedReferences: ['medal-1:RES-100'],
+  });
+  await assert.rejects(
+    service.grantFromEnterprise(operator(), 'req', ENTERPRISE_ID, {
+      recipeId: TORNEO.id,
+      email: 'other@example.com',
+      reference: ' RES-100 ',
+    }),
+    code('HONOR_AWARD_ALREADY_GRANTED')
+  );
+  assert.equal(calls.submits.length, 0);
+  // A new stay of someone who already holds the medal is still given.
+  await service.grantFromEnterprise(operator(), 'req', ENTERPRISE_ID, {
+    recipeId: TORNEO.id,
+    email: 'ada@example.com',
+    reference: 'RES-101',
+  });
+  assert.equal(calls.submits[0].input.documentNumber, 'RES-101');
 });
 
 test('an award with Airs is not sent twice without a reference, nor without its medal', async () => {

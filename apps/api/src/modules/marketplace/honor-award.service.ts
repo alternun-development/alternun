@@ -367,8 +367,13 @@ export class HonorAwardService {
       if (!recipe.projectId || !medal || !this.airsReports) {
         marketplaceError('HONOR_AWARD_AIRS_NOT_CONFIGURED');
       }
-      // Without a reference the award is given once per person, as in the direct grant.
-      if (!reference) {
+      // A reference (e.g. a reservation number) gives the medal once; without one, the award
+      // is given once per person, as in the direct grant.
+      if (reference) {
+        if (await this.repository.medalReferenceUsed(medal.id, reference)) {
+          marketplaceError('HONOR_AWARD_ALREADY_GRANTED');
+        }
+      } else {
         const holds = userId ? await this.repository.holdsRecipe(userId, recipe.id) : false;
         const waiting = holds ? true : await this.repository.hasOpenMedalReport(email, medal.id);
         if (waiting) marketplaceError('HONOR_AWARD_ALREADY_GRANTED');
