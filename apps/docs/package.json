@@ -1,6 +1,6 @@
 {
   "name": "alternun-docs",
-  "version": "1.2.32",
+  "version": "1.2.33",
   "private": true,
   "scripts": {
     "docusaurus": "docusaurus",

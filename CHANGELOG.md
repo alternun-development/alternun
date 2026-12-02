@@ -1,3 +1,15 @@
+## [1.2.33](https://github.com/alternun-development/alternun/compare/v1.2.32...v1.2.33) (2026-12-02)
+
+### Bug Fixes
+
+- **repo:** feat(app): client lists show pages with totals; tips carousel moves by its dots
+- **repo:** feat(manage): each enterprise keeps its own client list
+
+### Features
+
+- **app:** client lists show pages with totals; tips carousel moves by its dots ([4608c10](https://github.com/alternun-development/alternun/commit/4608c10ae128776061514d98729d2a8d739ad1e2))
+- **manage:** each enterprise keeps its own client list ([e46c3a5](https://github.com/alternun-development/alternun/commit/e46c3a5e4b3e2610f0669174e7d0ddaaf91b2498))
+
 ## [1.2.32](https://github.com/alternun-development/alternun/compare/v1.2.31...v1.2.32) (2026-12-02)
 
 ### Changes

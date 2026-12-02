@@ -120,21 +120,19 @@ Routine production releases must use `pnpm release:patch` followed by `pnpm rele
 The root README is kept aligned with the current release state by the local README maintenance hook. `pnpm version:validate` now includes the README guard, and the release flow refreshes the version line, latest changes block, and support contact automatically.
 The CI test job now generates `apps/mobile/coverage/lcov.info` and uploads it to Codecov.
 
-Current version: **1.2.32**
+Current version: **1.2.33**
 
-## 📋 Latest Changes (v1.2.32)
-
-### Changes
-
-- **admin:** check sub-brand copy as plain text, not a built regex ([e0f94c7](https://github.com/alternun-development/alternun/commit/e0f94c74d77b903ac46b721bff3bffc1c2d02b56))
+## 📋 Latest Changes (v1.2.33)
 
 ### Bug Fixes
 
-- **mobile:** Metro ignores git worktrees inside the repo ([38e634e](https://github.com/alternun-development/alternun/commit/38e634e0194f4fd4defc63d1c4d0967338f22d4f))
+- **repo:** feat(app): client lists show pages with totals; tips carousel moves by its dots
+- **repo:** feat(manage): each enterprise keeps its own client list
 
 ### Features
 
-- **explore:** the project page shows the enterprises that back it ([9b8a289](https://github.com/alternun-development/alternun/commit/9b8a289a897da3b19eb5e6794f1a5cd3bb56d266))
+- **app:** client lists show pages with totals; tips carousel moves by its dots ([4608c10](https://github.com/alternun-development/alternun/commit/4608c10ae128776061514d98729d2a8d739ad1e2))
+- **manage:** each enterprise keeps its own client list ([e46c3a5](https://github.com/alternun-development/alternun/commit/e46c3a5e4b3e2610f0669174e7d0ddaaf91b2498))
 
 For full version history, see [CHANGELOG.md](./CHANGELOG.md) and [GitHub releases](https://github.com/alternun-development/alternun/releases)
 
