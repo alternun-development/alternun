@@ -112,9 +112,9 @@ test('only Alternun admins can see and send the activity report', () => {
     hasPermission({ ...PRINCIPAL, roles: [role] }, 'reports:send')
   );
   assert.deepEqual([...allowed].sort(), ['internal_admin', 'platform_owner']);
-  // Each enterprise's admins send their own report from the app.
+  // Each enterprise's or project's admins send their own report from the app.
   const enterprise = ADMIN_ROLES.filter((role) =>
-    hasPermission({ ...PRINCIPAL, roles: [role] }, 'enterprise_reports:send')
+    hasPermission({ ...PRINCIPAL, roles: [role] }, 'own_reports:send')
   );
   assert.deepEqual([...enterprise].sort(), [
     'internal_admin',
@@ -269,6 +269,7 @@ test('without email configured nothing is sent and the admin is told', async () 
 });
 
 const TAYBO = '20000000-0000-4000-8000-000000000001';
+const GAIRA = '30000000-0000-4000-8000-000000000001';
 
 function scoped(kind, name) {
   return raw({
@@ -331,13 +332,15 @@ test("enterprise admins see and send only their own enterprise's report", async 
     return { sent: true, skipped: false };
   });
   const operator = { ...PRINCIPAL, sub: 'airs-user:u-1', roles: ['partner_operator'] };
-  const report = await service.enterpriseReport(operator, TAYBO, '7', { APP_STAGE: 'production' });
+  const report = await service.ownReport(operator, { enterpriseId: TAYBO }, '7', {
+    APP_STAGE: 'production',
+  });
   assert.equal(report.scope.name, 'Hoteles Taybo');
   assert.deepEqual(repo.calls.report[0].scope, { enterpriseId: TAYBO });
 
-  const result = await service.sendEnterpriseReport(
+  const result = await service.sendOwnReport(
     operator,
-    TAYBO,
+    { enterpriseId: TAYBO },
     { days: 30, emails: ['Gloria@Taybo.co', 'gloria@taybo.co', 'socio@hotel.co'] },
     'req-2',
     { APP_STAGE: 'production' }
@@ -347,10 +350,47 @@ test("enterprise admins see and send only their own enterprise's report", async 
   assert.equal(repo.calls.audit[0].scope.kind, 'enterprise');
 
   const helper = { ...operator, roles: ['sub_admin'] };
-  await assert.rejects(service.enterpriseReport(helper, TAYBO), {
+  await assert.rejects(service.ownReport(helper, { enterpriseId: TAYBO }), {
     code: 'ENTERPRISE_SCOPE_DENIED',
   });
-  await assert.rejects(service.sendEnterpriseReport(helper, TAYBO, { emails: ['a@x.co'] }), {
-    code: 'ENTERPRISE_SCOPE_DENIED',
+  await assert.rejects(
+    service.sendOwnReport(helper, { enterpriseId: TAYBO }, { emails: ['a@x.co'] }),
+    { code: 'ENTERPRISE_SCOPE_DENIED' }
+  );
+});
+
+test("project admins see and send only their own project's report", async () => {
+  const repo = repository({
+    async report(since, includeTestnet, scope) {
+      repo.calls.report.push({ since, includeTestnet, scope });
+      return scoped('project', 'Fundación Río Gaira');
+    },
+  });
+  const subjects = [];
+  const service = new ActivityReportService(repo, async ({ to, email }) => {
+    subjects.push([to, email.subject]);
+    return { sent: true, skipped: false };
+  });
+  const operator = { ...PRINCIPAL, sub: 'airs-user:u-2', roles: ['partner_operator'] };
+  const report = await service.ownReport(operator, { projectId: GAIRA }, '90', {
+    APP_STAGE: 'production',
+  });
+  assert.equal(report.scope.name, 'Fundación Río Gaira');
+  assert.deepEqual(repo.calls.report[0].scope, { projectId: GAIRA });
+
+  const result = await service.sendOwnReport(
+    operator,
+    { projectId: GAIRA },
+    { emails: ['equipo@riogaira.org'] },
+    'req-3',
+    { APP_STAGE: 'production' }
+  );
+  assert.deepEqual(result, { sent: ['equipo@riogaira.org'], failed: [] });
+  assert.ok(subjects[0][1].includes('Fundación Río Gaira'));
+  assert.equal(repo.calls.audit[0].scope.kind, 'project');
+
+  const moderator = { ...operator, roles: ['project_moderator'] };
+  await assert.rejects(service.ownReport(moderator, { projectId: GAIRA }), {
+    code: 'PROJECT_SCOPE_DENIED',
   });
 });

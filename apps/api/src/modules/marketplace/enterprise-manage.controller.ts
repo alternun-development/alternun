@@ -22,7 +22,7 @@ import {
   UpdateEnterpriseDto,
   UpdateEnterpriseProductDto,
 } from './marketplace.dto';
-import { SendEnterpriseReportDto } from './activity-report.controller';
+import { SendOwnReportDto } from './activity-report.controller';
 import { ActivityReportService } from './activity-report.service';
 import { MarketplaceExceptionFilter, marketplaceError } from './marketplace.errors';
 import { MarketplaceAdminService } from './marketplace.service';
@@ -212,7 +212,7 @@ export class EnterpriseManageController {
     @Query('days') days?: string
   ) {
     const { principal } = await this.access.resolveEnterprise(bearer(authorization), enterpriseId);
-    return this.reports.enterpriseReport(principal, enterpriseId, days);
+    return this.reports.ownReport(principal, { enterpriseId }, days);
   }
 
   @Post('report/send')
@@ -222,10 +222,10 @@ export class EnterpriseManageController {
     @Req() request: FastifyRequest,
     @Headers('authorization') authorization: string | undefined,
     @Param('enterpriseId', new ParseUUIDPipe({ version: '4' })) enterpriseId: string,
-    @Body() body: SendEnterpriseReportDto
+    @Body() body: SendOwnReportDto
   ) {
     const { principal } = await this.access.resolveEnterprise(bearer(authorization), enterpriseId);
-    return this.reports.sendEnterpriseReport(principal, enterpriseId, body, requestId(request));
+    return this.reports.sendOwnReport(principal, { enterpriseId }, body, requestId(request));
   }
 
   @Get('client-list')

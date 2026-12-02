@@ -151,6 +151,7 @@ export function manageOverview(
       team: hasPermission(principal, 'project_memberships:assign'),
       comments: hasPermission(principal, 'comments:moderate'),
       ...clientCapabilities(principal),
+      report: hasPermission(principal, 'own_reports:send'),
     },
   };
 }
@@ -176,7 +177,7 @@ export function enterpriseManageOverview(
       products: edit,
       team: hasPermission(principal, 'project_memberships:assign'),
       ...clientCapabilities(principal),
-      report: hasPermission(principal, 'enterprise_reports:send'),
+      report: hasPermission(principal, 'own_reports:send'),
     },
   };
 }

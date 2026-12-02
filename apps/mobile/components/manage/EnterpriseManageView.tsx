@@ -9,7 +9,7 @@ import { EnterpriseImagesSection } from './EnterpriseImagesSection';
 import { EnterpriseInfoSection } from './EnterpriseInfoSection';
 import { EnterpriseClientList } from './EnterpriseClientList';
 import { EnterpriseProductsSection } from './EnterpriseProductsSection';
-import { EnterpriseReportSection } from './EnterpriseReportSection';
+import { ManageReportSection } from './ManageReportSection';
 import { ManageClientsSection } from './ManageClientsSection';
 import { ManageTeamSection } from './ManageTeamSection';
 import { manageStyles } from './styles';
@@ -249,7 +249,7 @@ export function EnterpriseManageView({
               </>
             ) : null}
             {tab === 'report' ? (
-              <EnterpriseReportSection client={client} palette={palette} t={t} />
+              <ManageReportSection kind='enterprise' client={client} palette={palette} t={t} />
             ) : null}
           </>
         ) : null}

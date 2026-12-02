@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { ManageField } from './ManageField';
 import { manageStyles } from './styles';
-import type { EnterpriseReportSectionProps } from './types';
+import type { ManageReportSectionProps } from './types';
 import type { EnterpriseReport, EnterpriseReportPeriod } from '../../utils/enterpriseManage';
 import { pluralKey } from '../marketplace/publicDisplay';
 
@@ -42,9 +42,18 @@ function withRecent(total: number, recent: number): string {
   return recent > 0 ? `${count(total)} (+${count(recent)})` : count(total);
 }
 
-/** The numbers the app shows; the email adds the detail by project and by venue. */
+/** The numbers the app shows; the email adds the detail. */
 export function reportKpis(report: EnterpriseReport): Array<{ key: string; value: string }> {
   const t = report.totals;
+  // A project has no venues, codes or awards of its own: its clients are the project's.
+  if (report.scope.kind === 'project') {
+    return [
+      { key: 'airs', value: withRecent(t.airsIssued, t.airsIssuedRecent) },
+      { key: 'medals', value: withRecent(t.medalsAwarded, t.medalsAwardedRecent) },
+      { key: 'clients', value: count(t.projectClients) },
+      { key: 'invitations', value: count(t.invitationsPending) },
+    ];
+  }
   return [
     { key: 'airs', value: withRecent(t.airsIssued, t.airsIssuedRecent) },
     { key: 'medals', value: withRecent(t.medalsAwarded, t.medalsAwardedRecent) },
@@ -60,19 +69,21 @@ export function reportKpis(report: EnterpriseReport): Array<{ key: string; value
 function errorKey(error: unknown): string {
   const code = (error as { code?: unknown } | null)?.code;
   return typeof code === 'string' && KNOWN_ERRORS.has(code)
-    ? `manage.enterprise.report.errors.${code}`
-    : 'manage.enterprise.report.errors.send';
+    ? `manage.report.errors.${code}`
+    : 'manage.report.errors.send';
 }
 
 /**
- * "Report" tab of an enterprise: its activity (with its sub-brands and the projects it owns)
- * and a form to email it to its team or to other people. Counts only, no personal data.
+ * "Report" tab of an enterprise (with its sub-brands and the projects it owns) or of a project:
+ * its activity and a form to email it to its team or to other people. Counts only, no personal
+ * data.
  */
-export function EnterpriseReportSection({
+export function ManageReportSection({
+  kind,
   client,
   palette,
   t,
-}: EnterpriseReportSectionProps): React.JSX.Element {
+}: ManageReportSectionProps): React.JSX.Element {
   const [days, setDays] = useState<EnterpriseReportPeriod>(30);
   const [report, setReport] = useState<EnterpriseReport | null>(null);
   const [loadError, setLoadError] = useState(false);
@@ -143,13 +154,13 @@ export function EnterpriseReportSection({
   return (
     <View style={styles.root}>
       <Text style={[manageStyles.muted, { color: palette.muted }]}>
-        {t('manage.enterprise.report.intro')}
+        {t(`manage.report.intro.${kind}`)}
       </Text>
 
       <View style={[manageStyles.card, { borderColor: palette.border }]}>
         <View accessibilityRole='radiogroup' style={manageStyles.row}>
           <Text style={[manageStyles.label, { color: palette.muted }]}>
-            {t('manage.enterprise.report.period')}
+            {t('manage.report.period')}
           </Text>
           {REPORT_PERIODS.map((period) => {
             const selected = period === days;
@@ -167,7 +178,7 @@ export function EnterpriseReportSection({
                 ]}
               >
                 <Text style={{ color: selected ? palette.primaryDeep : palette.muted }}>
-                  {t('manage.enterprise.report.periodOption', { days: period })}
+                  {t('manage.report.periodOption', { days: period })}
                 </Text>
               </Pressable>
             );
@@ -175,23 +186,23 @@ export function EnterpriseReportSection({
         </View>
         {loadError ? (
           <Text testID='enterprise-report-error' style={manageStyles.error}>
-            {t('manage.enterprise.report.errors.load')}
+            {t('manage.report.errors.load')}
           </Text>
         ) : !report ? (
           <Text style={[manageStyles.muted, { color: palette.muted }]}>
-            {t('manage.enterprise.report.loading')}
+            {t('manage.report.loading')}
           </Text>
         ) : (
           <View testID='enterprise-report-kpis' style={styles.kpis}>
             {report.production ? null : (
               <Text style={[manageStyles.muted, { color: palette.muted }]}>
-                {t('manage.enterprise.report.testnet')}
+                {t('manage.report.testnet')}
               </Text>
             )}
             {reportKpis(report).map((kpi) => (
               <View key={kpi.key} style={[styles.kpi, { borderColor: palette.border }]}>
                 <Text style={[styles.kpiLabel, { color: palette.muted }]}>
-                  {t(`manage.enterprise.report.kpis.${kpi.key}`)}
+                  {t(`manage.report.kpis.${kpi.key}`)}
                 </Text>
                 <Text
                   testID={`enterprise-report-kpi-${kpi.key}`}
@@ -202,7 +213,7 @@ export function EnterpriseReportSection({
               </View>
             ))}
             <Text style={[manageStyles.muted, { color: palette.muted }]}>
-              {t('manage.enterprise.report.detail')}
+              {t(`manage.report.detail.${kind}`)}
             </Text>
           </View>
         )}
@@ -210,14 +221,14 @@ export function EnterpriseReportSection({
 
       <View style={[manageStyles.card, { borderColor: palette.border }]}>
         <Text style={[manageStyles.sectionTitle, { color: palette.text }]}>
-          {t('manage.enterprise.report.sendTitle')}
+          {t('manage.report.sendTitle')}
         </Text>
         <Text style={[manageStyles.label, { color: palette.muted }]}>
-          {t('manage.enterprise.report.team')}
+          {t('manage.report.team')}
         </Text>
         {team.length === 0 ? (
           <Text style={[manageStyles.muted, { color: palette.muted }]}>
-            {t('manage.enterprise.report.noTeam')}
+            {t('manage.report.noTeam')}
           </Text>
         ) : (
           team.map((email) => {
@@ -245,7 +256,7 @@ export function EnterpriseReportSection({
           })
         )}
         <ManageField
-          label={t('manage.enterprise.report.extra')}
+          label={t('manage.report.extra')}
           value={extraText}
           onChange={setExtraText}
           palette={palette}
@@ -255,16 +266,16 @@ export function EnterpriseReportSection({
           testID='enterprise-report-extra'
         />
         <Text style={[manageStyles.muted, { color: palette.muted }]}>
-          {t('manage.enterprise.report.extraHint')}
+          {t('manage.report.extraHint')}
         </Text>
         {extra.invalid.length > 0 ? (
           <Text style={manageStyles.error}>
-            {t('manage.enterprise.report.invalid', { emails: extra.invalid.join(', ') })}
+            {t('manage.report.invalid', { emails: extra.invalid.join(', ') })}
           </Text>
         ) : null}
         {tooMany ? (
           <Text style={manageStyles.error}>
-            {t('manage.enterprise.report.tooMany', { max: REPORT_MAX_RECIPIENTS })}
+            {t('manage.report.tooMany', { max: REPORT_MAX_RECIPIENTS })}
           </Text>
         ) : null}
         <Pressable
@@ -280,10 +291,10 @@ export function EnterpriseReportSection({
         >
           <Text style={manageStyles.primaryButtonText}>
             {sending
-              ? t('manage.enterprise.report.sending')
+              ? t('manage.report.sending')
               : recipients.length === 0
-              ? t('manage.enterprise.report.choose')
-              : t(pluralKey('manage.enterprise.report.send', recipients.length), {
+              ? t('manage.report.choose')
+              : t(pluralKey('manage.report.send', recipients.length), {
                   count: recipients.length,
                 })}
           </Text>
@@ -292,14 +303,14 @@ export function EnterpriseReportSection({
           <View testID='enterprise-report-result' accessibilityLiveRegion='polite'>
             {result.sent.length > 0 ? (
               <Text style={{ color: palette.primaryDeep }}>
-                {t(pluralKey('manage.enterprise.report.sent', result.sent.length), {
+                {t(pluralKey('manage.report.sent', result.sent.length), {
                   count: result.sent.length,
                 })}
               </Text>
             ) : null}
             {result.failed.length > 0 ? (
               <Text style={manageStyles.error}>
-                {t('manage.enterprise.report.failed', { emails: result.failed.join(', ') })}
+                {t('manage.report.failed', { emails: result.failed.join(', ') })}
               </Text>
             ) : null}
           </View>

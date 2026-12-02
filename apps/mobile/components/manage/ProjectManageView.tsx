@@ -9,6 +9,7 @@ import { ManageClientsSection } from './ManageClientsSection';
 import { ManageCommentsSection } from './ManageCommentsSection';
 import { ManageImagesSection } from './ManageImagesSection';
 import { ManageInfoSection } from './ManageInfoSection';
+import { ManageReportSection } from './ManageReportSection';
 import { ManageTeamSection } from './ManageTeamSection';
 import { manageStyles } from './styles';
 import type { ManageTab, ProjectManageViewProps } from './types';
@@ -27,6 +28,7 @@ export function visibleTabs(can: ManageCapabilities, hasClients = false): Manage
     ...(can.team ? (['team'] as const) : []),
     ...(hasClients && can.clients ? (['clients'] as const) : []),
     ...(can.comments ? (['comments'] as const) : []),
+    ...(can.report ? (['report'] as const) : []),
   ];
 }
 
@@ -203,6 +205,9 @@ export function ProjectManageView({
             ) : null}
             {sectionProps && tab === 'comments' ? (
               <ManageCommentsSection {...sectionProps} />
+            ) : null}
+            {tab === 'report' ? (
+              <ManageReportSection kind='project' client={client} palette={palette} t={t} />
             ) : null}
           </>
         ) : null}

@@ -115,6 +115,7 @@ test('capabilities follow the role and team-only fields stay hidden from project
     clients: true,
     editClients: true,
     assignAirs: true,
+    report: true,
   });
   assert.equal('internalNotes' in operator.project, false);
   assert.equal('pendingItems' in operator.project, false);
@@ -126,6 +127,8 @@ test('capabilities follow the role and team-only fields stay hidden from project
   assert.equal(subAdmin.can.team, false);
   assert.equal(subAdmin.can.editClients, true);
   assert.equal(subAdmin.can.assignAirs, true);
+  // Helpers do not send the project's report; its admins and Alternun's do.
+  assert.equal(subAdmin.can.report, false);
 
   const moderator = manageOverview(principal(['project_moderator']), project, false);
   assert.deepEqual(moderator.can, {
@@ -137,10 +140,12 @@ test('capabilities follow the role and team-only fields stay hidden from project
     clients: true,
     editClients: false,
     assignAirs: false,
+    report: false,
   });
 
   const global = manageOverview(principal(['platform_owner']), project, true);
   assert.equal((global.project as any).internalNotes, 'team only');
+  assert.equal(global.can.report, true);
 });
 
 test('enterprise management needs a global role or an enterprise-wide membership', async () => {

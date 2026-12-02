@@ -101,6 +101,29 @@ function client(over: ManageOverview, extra: Partial<ManageClient> = {}): Manage
       { id: 'c1', authorDisplayName: 'Ana', body: 'Hola', status: 'pending', createdAt: '' },
     ]),
     moderateComment: jest.fn(async () => undefined),
+    getReport: jest.fn(async () => ({
+      generatedAt: '2026-12-02T15:00:00Z',
+      periodDays: 30 as const,
+      production: true,
+      scope: { kind: 'project' as const, id: 'p1', name: 'Fundación Río Gaira' },
+      totals: {
+        airsIssued: 40,
+        airsIssuedRecent: 0,
+        medalsAwarded: 3,
+        medalsAwardedRecent: 0,
+        enterpriseClients: 0,
+        projectClients: 12,
+        invitationsPending: 1,
+        codesCreated: 0,
+        codesRedeemed: 0,
+        honorsPending: 0,
+        projects: 1,
+        projectsPublished: 1,
+        enterprises: 0,
+        subBrands: 0,
+      },
+    })),
+    sendReport: jest.fn(async (_days, emails) => ({ sent: emails, failed: [] })),
     ...extra,
   } as ManageClient;
 }
@@ -144,6 +167,23 @@ describe('ProjectManageView', () => {
     expect(
       visibleTabs(overview([], { editContent: true, media: true, team: true, comments: true }).can)
     ).toEqual(['info', 'images', 'team', 'comments']);
+    // The project's own admins also get its report, last.
+    expect(
+      visibleTabs(overview([], { editContent: true, comments: true, report: true }).can)
+    ).toEqual(['info', 'comments', 'report']);
+  });
+
+  it("opens the project's report and sends it to its team", async () => {
+    const c = client(overview(['partner_operator'], { editContent: true, report: true }));
+    const r = await render(
+      <ProjectManageView client={c} palette={palette} t={t} onBack={jest.fn()} canPickFiles />
+    );
+    await press(r, 'project-manage-tab-report');
+    expect(c.getReport).toHaveBeenCalledWith(30);
+    expect(JSON.stringify(r.toJSON())).toContain('manage.report.intro.project');
+    await press(r, 'enterprise-report-team-owner@x.test');
+    await press(r, 'enterprise-report-send');
+    expect(c.sendReport).toHaveBeenCalledWith(30, ['owner@x.test']);
   });
 
   it('shows the denied state when the API refuses access', async () => {

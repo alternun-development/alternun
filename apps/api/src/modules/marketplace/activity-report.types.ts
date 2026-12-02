@@ -125,7 +125,10 @@ export interface ActivityReportSendInput extends ActivityReportScopeInput {
   extraEmails?: readonly string[];
 }
 
-export interface EnterpriseReportSendInput {
+/** The app sends the report of one enterprise or one project, never of the platform. */
+export type OwnReportScope = { enterpriseId: string } | { projectId: string };
+
+export interface OwnReportSendInput {
   days?: number;
   emails?: readonly string[];
 }

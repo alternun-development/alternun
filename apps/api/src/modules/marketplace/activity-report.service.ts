@@ -16,7 +16,8 @@ import type {
   ActivityReportScopeOption,
   ActivityReportSendInput,
   ActivityReportSendResult,
-  EnterpriseReportSendInput,
+  OwnReportScope,
+  OwnReportSendInput,
 } from './activity-report.types';
 import { hidesTestnetOnly } from './marketplace-visibility';
 import { MarketplaceApiError, marketplaceError } from './marketplace.errors';
@@ -79,6 +80,12 @@ export function activityReportScope(
   }
   if (input.projectId) return { projectId: input.projectId };
   return input.enterpriseId ? { enterpriseId: input.enterpriseId } : {};
+}
+
+/** Only the enterprise's or project's own admins (and global admins) read and send its report. */
+function assertOwnReport(principal: AdminPrincipal, scope: OwnReportScope): void {
+  if (hasPermission(principal, 'own_reports:send')) return;
+  marketplaceError('projectId' in scope ? 'PROJECT_SCOPE_DENIED' : 'ENTERPRISE_SCOPE_DENIED');
 }
 
 function num(value: unknown): number {
@@ -260,31 +267,30 @@ export class ActivityReportService {
     return this.deliver(principal, report, recipients, requestId, env);
   }
 
-  /** App: an enterprise admin's own enterprise, with its sub-brands and the projects it owns. */
-  async enterpriseReport(
+  /**
+   * App: an admin's own enterprise (with its sub-brands and the projects it owns) or own project.
+   * The caller resolved the principal for that same enterprise or project.
+   */
+  async ownReport(
     principal: AdminPrincipal,
-    enterpriseId: string,
+    scope: OwnReportScope,
     daysInput?: unknown,
     env: Record<string, string | undefined> = process.env
   ): Promise<ActivityReport> {
-    if (!hasPermission(principal, 'enterprise_reports:send')) {
-      marketplaceError('ENTERPRISE_SCOPE_DENIED');
-    }
-    return this.preview(daysInput, { enterpriseId }, env);
+    assertOwnReport(principal, scope);
+    return this.preview(daysInput, scope, env);
   }
 
-  async sendEnterpriseReport(
+  async sendOwnReport(
     principal: AdminPrincipal,
-    enterpriseId: string,
-    input: EnterpriseReportSendInput,
+    scope: OwnReportScope,
+    input: OwnReportSendInput,
     requestId?: string,
     env: Record<string, string | undefined> = process.env
   ): Promise<ActivityReportSendResult> {
-    if (!hasPermission(principal, 'enterprise_reports:send')) {
-      marketplaceError('ENTERPRISE_SCOPE_DENIED');
-    }
+    assertOwnReport(principal, scope);
     const recipients = activityReportRecipients([], input.emails);
-    const report = await this.preview(input.days, { enterpriseId }, env);
+    const report = await this.preview(input.days, scope, env);
     return this.deliver(principal, report, recipients, requestId, env);
   }
 

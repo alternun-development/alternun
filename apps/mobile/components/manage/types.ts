@@ -18,7 +18,7 @@ import type {
   ProductTextField,
 } from '../../utils/enterpriseManage';
 
-export type ManageTab = 'info' | 'images' | 'team' | 'clients' | 'comments';
+export type ManageTab = 'info' | 'images' | 'team' | 'clients' | 'comments' | 'report';
 
 export interface ManageSectionProps {
   client: ManageClient;
@@ -109,8 +109,12 @@ export interface EnterpriseClientListProps {
   t: Translate;
 }
 
-export interface EnterpriseReportSectionProps {
-  client: Pick<EnterpriseManageClient, 'getReport' | 'sendReport' | 'listTeam'>;
+export interface ManageReportSectionProps {
+  /** Whose report: an enterprise (with its sub-brands and owned projects) or a project. */
+  kind: 'enterprise' | 'project';
+  client: Pick<EnterpriseManageClient, 'getReport' | 'sendReport'> & {
+    listTeam(): Promise<Array<{ status: string; memberEmail?: string | null }>>;
+  };
   palette: DetailPalette;
   t: Translate;
 }

@@ -1357,45 +1357,6 @@
           "seen_one": "1 registro · {{first}}",
           "seen_other": "{{count}} registros · primero {{first}} · último {{last}}",
           "error": "No pudimos cargar los clientes."
-        },
-        "report": {
-          "intro": "Envía por correo la actividad de la empresa, sus sub-marcas y los proyectos de los que es titular. Solo cifras, sin datos personales.",
-          "period": "Resaltar los últimos",
-          "periodOption": "{{days}} días",
-          "loading": "Cargando el reporte…",
-          "testnet": "Datos de pruebas (testnet): no son las cifras de producción.",
-          "detail": "El correo trae además el detalle por proyecto y por sede. Entre paréntesis, lo que sumó el periodo.",
-          "kpis": {
-            "airs": "Airs otorgados",
-            "medals": "Medallas otorgadas",
-            "clients": "Clientes (personas únicas)",
-            "projectClients": "Clientes en proyectos",
-            "invitations": "Invitaciones pendientes",
-            "codes": "Códigos canjeados / creados",
-            "honors": "Galardones por reclamar",
-            "projects": "Proyectos publicados / total"
-          },
-          "sendTitle": "Enviar por correo",
-          "team": "Tu equipo",
-          "noTeam": "Tu equipo aún no tiene correos registrados.",
-          "extra": "Otros correos",
-          "extraHint": "Separa los correos con comas o saltos de línea.",
-          "invalid": "Revisa estos correos: {{emails}}",
-          "tooMany": "Envíalo a máximo {{max}} personas.",
-          "choose": "Elige a quién enviarlo",
-          "send_one": "Enviar a 1 persona",
-          "send_other": "Enviar a {{count}} personas",
-          "sending": "Enviando…",
-          "sent_one": "Reporte enviado a 1 persona.",
-          "sent_other": "Reporte enviado a {{count}} personas.",
-          "failed": "No se pudo enviar a: {{emails}}",
-          "errors": {
-            "load": "No pudimos cargar el reporte. Intenta de nuevo.",
-            "send": "No pudimos enviar el reporte. Intenta de nuevo.",
-            "ACTIVITY_REPORT_EMAIL_UNAVAILABLE": "El correo no está disponible en este momento. Intenta más tarde.",
-            "ACTIVITY_REPORT_EMAIL_INVALID": "Uno de los correos no es válido.",
-            "ACTIVITY_REPORT_TOO_MANY_RECIPIENTS": "Envíalo a máximo 20 personas."
-          }
         }
       },
       "title": "Administrar proyecto",
@@ -1412,7 +1373,8 @@
         "images": "Imágenes",
         "team": "Equipo",
         "clients": "Clientes",
-        "comments": "Comentarios"
+        "comments": "Comentarios",
+        "report": "Reporte"
       },
       "info": {
         "title": "Nombre",
@@ -1614,6 +1576,51 @@
           "visible": "Visibles",
           "hidden": "Ocultos",
           "rejected": "Rechazados"
+        }
+      },
+      "report": {
+        "intro": {
+          "enterprise": "Envía por correo la actividad de la empresa, sus sub-marcas y los proyectos de los que es titular. Solo cifras, sin datos personales.",
+          "project": "Envía por correo la actividad del proyecto. Solo cifras, sin datos personales."
+        },
+        "period": "Resaltar los últimos",
+        "periodOption": "{{days}} días",
+        "loading": "Cargando el reporte…",
+        "testnet": "Datos de pruebas (testnet): no son las cifras de producción.",
+        "detail": {
+          "enterprise": "El correo trae además el detalle por proyecto y por sede. Entre paréntesis, lo que sumó el periodo.",
+          "project": "El correo trae además los reportes de Airs por estado y lo pendiente del proyecto. Entre paréntesis, lo que sumó el periodo."
+        },
+        "kpis": {
+          "airs": "Airs otorgados",
+          "medals": "Medallas otorgadas",
+          "clients": "Clientes (personas únicas)",
+          "projectClients": "Clientes en proyectos",
+          "invitations": "Invitaciones pendientes",
+          "codes": "Códigos canjeados / creados",
+          "honors": "Galardones por reclamar",
+          "projects": "Proyectos publicados / total"
+        },
+        "sendTitle": "Enviar por correo",
+        "team": "Tu equipo",
+        "noTeam": "Tu equipo aún no tiene correos registrados.",
+        "extra": "Otros correos",
+        "extraHint": "Separa los correos con comas o saltos de línea.",
+        "invalid": "Revisa estos correos: {{emails}}",
+        "tooMany": "Envíalo a máximo {{max}} personas.",
+        "choose": "Elige a quién enviarlo",
+        "send_one": "Enviar a 1 persona",
+        "send_other": "Enviar a {{count}} personas",
+        "sending": "Enviando…",
+        "sent_one": "Reporte enviado a 1 persona.",
+        "sent_other": "Reporte enviado a {{count}} personas.",
+        "failed": "No se pudo enviar a: {{emails}}",
+        "errors": {
+          "load": "No pudimos cargar el reporte. Intenta de nuevo.",
+          "send": "No pudimos enviar el reporte. Intenta de nuevo.",
+          "ACTIVITY_REPORT_EMAIL_UNAVAILABLE": "El correo no está disponible en este momento. Intenta más tarde.",
+          "ACTIVITY_REPORT_EMAIL_INVALID": "Uno de los correos no es válido.",
+          "ACTIVITY_REPORT_TOO_MANY_RECIPIENTS": "Envíalo a máximo 20 personas."
         }
       },
       "discard": "Descartar cambios"

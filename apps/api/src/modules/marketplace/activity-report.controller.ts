@@ -72,7 +72,7 @@ export class SendActivityReportDto {
   extraEmails?: string[];
 }
 
-export class SendEnterpriseReportDto {
+export class SendOwnReportDto {
   @ApiProperty({ required: false, enum: ACTIVITY_REPORT_PERIODS, default: 30 })
   @IsOptional()
   @IsInt()

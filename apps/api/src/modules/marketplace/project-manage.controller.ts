@@ -4,6 +4,7 @@ import {
   Delete,
   Get,
   Headers,
+  HttpCode,
   Param,
   ParseUUIDPipe,
   Patch,
@@ -16,6 +17,8 @@ import {
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import type { FastifyReply, FastifyRequest } from 'fastify';
+import { SendOwnReportDto } from './activity-report.controller';
+import { ActivityReportService } from './activity-report.service';
 import { CreateProjectMediaDto, CreateUploadUrlDto, UpdateProjectDto } from './marketplace.dto';
 import { MarketplaceExceptionFilter, marketplaceError } from './marketplace.errors';
 import { MarketplaceAdminService } from './marketplace.service';
@@ -64,7 +67,8 @@ export class ProjectManageController {
     private readonly memberships: MarketplaceMembershipService,
     private readonly comments: MarketplaceCommentService,
     private readonly clients: ProjectClientService,
-    private readonly reports: AirsReportService
+    private readonly reports: AirsReportService,
+    private readonly activityReports: ActivityReportService
   ) {}
 
   @Get()
@@ -356,5 +360,29 @@ export class ProjectManageController {
   ) {
     const { principal } = await this.access.resolve(bearer(authorization), projectId);
     return this.clients.cancelInvitation(principal, requestId(request), projectId, invitationId);
+  }
+
+  @Get('report')
+  @ApiOperation({ summary: 'Activity report of the project.' })
+  async report(
+    @Headers('authorization') authorization: string | undefined,
+    @Param('projectId', new ParseUUIDPipe({ version: '4' })) projectId: string,
+    @Query('days') days?: string
+  ) {
+    const { principal } = await this.access.resolve(bearer(authorization), projectId);
+    return this.activityReports.ownReport(principal, { projectId }, days);
+  }
+
+  @Post('report/send')
+  @HttpCode(200)
+  @ApiOperation({ summary: "Emails the project's activity report, one email per person." })
+  async sendReport(
+    @Req() request: FastifyRequest,
+    @Headers('authorization') authorization: string | undefined,
+    @Param('projectId', new ParseUUIDPipe({ version: '4' })) projectId: string,
+    @Body() body: SendOwnReportDto
+  ) {
+    const { principal } = await this.access.resolve(bearer(authorization), projectId);
+    return this.activityReports.sendOwnReport(principal, { projectId }, body, requestId(request));
   }
 }

@@ -1,6 +1,6 @@
 import React from 'react';
 import { act, create } from 'react-test-renderer';
-import { EnterpriseReportSection, parseEmails, reportKpis } from '../EnterpriseReportSection';
+import { ManageReportSection, parseEmails, reportKpis } from '../ManageReportSection';
 
 jest.mock('@alternun/ui', () => ({
   useTheme: () => ({
@@ -61,10 +61,10 @@ function setup(overrides = {}) {
   return client;
 }
 
-async function render(client) {
+async function render(client, kind = 'enterprise') {
   let renderer;
   await act(async () => {
-    renderer = create(<EnterpriseReportSection client={client} palette={palette} t={t} />);
+    renderer = create(<ManageReportSection kind={kind} client={client} palette={palette} t={t} />);
   });
   return renderer;
 }
@@ -76,7 +76,7 @@ const textOf = (r, id) =>
     .map((node) => node.props.children)
     .find((children) => typeof children === 'string');
 
-describe('EnterpriseReportSection', () => {
+describe('ManageReportSection', () => {
   it('splits typed emails and reads the numbers with what the period added', () => {
     expect(parseEmails(' A@x.co, b@x.co;\na@x.co nope')).toEqual({
       emails: ['a@x.co', 'b@x.co'],
@@ -109,7 +109,7 @@ describe('EnterpriseReportSection', () => {
     await act(async () => extra.props.onChangeText('socio@hotel.co, GLORIA@taybo.co'));
     await act(async () => byId(r, 'enterprise-report-send')[0].props.onPress());
     expect(client.sendReport).toHaveBeenCalledWith(7, ['gloria@taybo.co', 'socio@hotel.co']);
-    expect(JSON.stringify(r.toJSON())).toContain('manage.enterprise.report.sent_other');
+    expect(JSON.stringify(r.toJSON())).toContain('manage.report.sent_other');
   });
 
   it('refuses bad emails and explains a failed send', async () => {
@@ -127,11 +127,11 @@ describe('EnterpriseReportSection', () => {
       )[0];
     await act(async () => extra().props.onChangeText('nope'));
     expect(byId(r, 'enterprise-report-send')[0].props.disabled).toBe(true);
-    expect(JSON.stringify(r.toJSON())).toContain('manage.enterprise.report.invalid');
+    expect(JSON.stringify(r.toJSON())).toContain('manage.report.invalid');
     await act(async () => extra().props.onChangeText('ok@hotel.co'));
     await act(async () => byId(r, 'enterprise-report-send')[0].props.onPress());
     expect(JSON.stringify(r.toJSON())).toContain(
-      'manage.enterprise.report.errors.ACTIVITY_REPORT_EMAIL_UNAVAILABLE'
+      'manage.report.errors.ACTIVITY_REPORT_EMAIL_UNAVAILABLE'
     );
   });
 
@@ -146,6 +146,25 @@ describe('EnterpriseReportSection', () => {
     expect(
       r.root.findAll((node) => node.props.testID === 'enterprise-report-error').length
     ).toBeGreaterThan(0);
-    expect(JSON.stringify(r.toJSON())).toContain('manage.enterprise.report.noTeam');
+    expect(JSON.stringify(r.toJSON())).toContain('manage.report.noTeam');
+  });
+
+  it("shows a project only its own numbers, with the project's intro", async () => {
+    const project = report({ scope: { kind: 'project', id: 'gaira', name: 'Río Gaira' } });
+    expect(reportKpis(project).map((kpi) => kpi.key)).toEqual([
+      'airs',
+      'medals',
+      'clients',
+      'invitations',
+    ]);
+    // A project's clients are the project's own, not the enterprise's list.
+    expect(reportKpis(project).find((kpi) => kpi.key === 'clients').value).toBe('2');
+
+    const client = setup({ getReport: jest.fn(async () => project) });
+    const r = await render(client, 'project');
+    const json = JSON.stringify(r.toJSON());
+    expect(json).toContain('manage.report.intro.project');
+    expect(json).toContain('manage.report.detail.project');
+    expect(r.root.findAll((node) => node.props.testID === 'enterprise-report-kpi-codes')).toHaveLength(0);
   });
 });
