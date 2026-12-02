@@ -8,7 +8,6 @@ import {
 import { Image as ExpoImage } from 'expo-image';
 import {
   AlertCircle,
-  Chrome,
   AtSign,
   ChevronDown,
   Eye,
@@ -17,7 +16,6 @@ import {
   KeyRound,
   LockKeyhole,
   Mail,
-  MessageSquare,
   Moon,
   Settings,
   Sun,
@@ -63,6 +61,7 @@ import { useAppPreferences } from '../settings/AppPreferencesProvider';
 import AnimatedCollapsibleContent from '../common/AnimatedCollapsibleContent';
 import LoadingButton from '../common/LoadingButton';
 import { AuthFooter } from './AuthFooter';
+import { DiscordLogo, GoogleLogo } from './ProviderLogos';
 import {
   getAuthErrorMessage,
   getConfirmationCodeErrorMessage,
@@ -1269,7 +1268,10 @@ export default function AuthSignInScreen({
                         },
                       ]}
                     >
-                      <Chrome size={18} color='#4285F4' strokeWidth={2.1} />
+                      <View style={styles.providerLogoPair}>
+                        <GoogleLogo />
+                        <DiscordLogo />
+                      </View>
                       <Text style={[styles.signupMethodButtonText, { color: p.textPrimary }]}>
                         {t(
                           'authModal.actions.signUpWithSocial',
@@ -1638,7 +1640,7 @@ export default function AuthSignInScreen({
                       {submitMode === 'google' ? (
                         <ActivityIndicator size='small' color={p.accent} />
                       ) : (
-                        <Chrome size={18} color='#4285F4' strokeWidth={2.1} />
+                        <GoogleLogo />
                       )}
                       <Text style={[styles.signupMethodButtonText, { color: p.textPrimary }]}>
                         {submitMode === 'google'
@@ -1674,7 +1676,7 @@ export default function AuthSignInScreen({
                         {submitMode === 'discord' ? (
                           <ActivityIndicator size='small' color={p.accent} />
                         ) : (
-                          <MessageSquare size={18} color='#5865F2' strokeWidth={2.1} />
+                          <DiscordLogo />
                         )}
                         <Text style={[styles.signupMethodButtonText, { color: p.textPrimary }]}>
                           {submitMode === 'discord'
@@ -1985,7 +1987,7 @@ export default function AuthSignInScreen({
                       {submitMode === 'google' ? (
                         <ActivityIndicator size='small' color={p.accent} />
                       ) : (
-                        <Chrome size={18} color='#4285F4' strokeWidth={2.1} />
+                        <GoogleLogo />
                       )}
                       <Text style={[styles.signupMethodButtonText, { color: p.textPrimary }]}>
                         {submitMode === 'google'
@@ -2021,7 +2023,7 @@ export default function AuthSignInScreen({
                         {submitMode === 'discord' ? (
                           <ActivityIndicator size='small' color={p.accent} />
                         ) : (
-                          <MessageSquare size={18} color='#5865F2' strokeWidth={2.1} />
+                          <DiscordLogo />
                         )}
                         <Text style={[styles.signupMethodButtonText, { color: p.textPrimary }]}>
                           {submitMode === 'discord'
@@ -2711,6 +2713,11 @@ const styles = createTypographyStyles({
     paddingVertical: 14,
     borderRadius: 14,
     borderWidth: 1,
+  },
+  providerLogoPair: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
   },
   signupMethodButtonText: {
     fontFamily: ANEK_EXPANDED_FAMILY,
