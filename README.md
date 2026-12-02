@@ -124,18 +124,13 @@ Current version: **1.2.29**
 
 ## 📋 Latest Changes (v1.2.29)
 
-### Bug Fixes
+### Features
 
-- **repo:** feat(honor-awards): a hotel stay gives the Airs per night and one medal
-- **repo:** fix(email): the referral reward email writes the brand as Airs
+- **honor-awards:** a hotel stay gives the Airs per night and one medal ([cce42e7](https://github.com/alternun-development/alternun/commit/cce42e78eafef5bf23ed71a33172dd66cb721d3b))
 
 ### Bug Fixes
 
 - **email:** the referral reward email writes the brand as Airs ([c8cfe42](https://github.com/alternun-development/alternun/commit/c8cfe426e62d62bfb2316f09cb338fb445418667))
-
-### Features
-
-- **honor-awards:** a hotel stay gives the Airs per night and one medal ([cce42e7](https://github.com/alternun-development/alternun/commit/cce42e78eafef5bf23ed71a33172dd66cb721d3b))
 
 For full version history, see [CHANGELOG.md](./CHANGELOG.md) and [GitHub releases](https://github.com/alternun-development/alternun/releases)
 
