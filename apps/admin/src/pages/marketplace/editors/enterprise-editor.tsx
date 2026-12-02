@@ -8,6 +8,7 @@ import type {
   EnterpriseDraft,
   EnterpriseEditorProps,
   EnterprisePatch,
+  ParentEnterpriseSelectProps,
 } from './enterprise-editor.types';
 
 const countryPattern = /^[A-Z]{2}$/;
@@ -19,7 +20,32 @@ export function enterpriseDraft(enterprise?: Enterprise): EnterpriseDraft {
     legalName: enterprise?.legalName ?? '',
     countryCode: enterprise?.countryCode ?? '',
     websiteUrl: enterprise?.websiteUrl ?? '',
+    parentEnterpriseId: enterprise?.parentEnterpriseId ?? '',
   };
+}
+
+/** Main enterprises another one can be a sub-brand of: never itself nor another sub-brand. */
+export function parentEnterpriseOptions(
+  enterprises: readonly Enterprise[],
+  enterpriseId?: string
+): Enterprise[] {
+  return enterprises.filter((item) => !item.parentEnterpriseId && item.id !== enterpriseId);
+}
+
+export function hasSubBrands(enterprises: readonly Enterprise[], enterpriseId: string): boolean {
+  return enterprises.some((item) => item.parentEnterpriseId === enterpriseId);
+}
+
+/** Name of the main enterprise of a sub-brand, or null for a main enterprise. */
+export function parentEnterpriseName(
+  enterprises: readonly Enterprise[],
+  enterprise: Enterprise
+): string | null {
+  if (!enterprise.parentEnterpriseId) return null;
+  return (
+    enterprises.find((item) => item.id === enterprise.parentEnterpriseId)?.displayName ??
+    enterprise.parentEnterpriseId
+  );
 }
 
 function isHttpsUrl(value: string): boolean {
@@ -33,6 +59,11 @@ function isHttpsUrl(value: string): boolean {
 // Mirrors the API: only global admins change the legal name.
 export function canEditLegalName(roles: readonly AdminRole[]): boolean {
   return roles.some((role) => role === 'platform_owner' || role === 'internal_admin');
+}
+
+// Mirrors the API: only global admins choose the main enterprise of a sub-brand.
+export function canSetParentEnterprise(roles: readonly AdminRole[]): boolean {
+  return canEditLegalName(roles);
 }
 
 // The API accepts no empty values, so a stored value can change but not be cleared.
@@ -62,6 +93,7 @@ export function enterpriseCreateBody(draft: EnterpriseDraft): Record<string, str
   if (draft.legalName.trim()) body.legalName = draft.legalName.trim();
   if (draft.countryCode.trim()) body.countryCode = draft.countryCode.trim();
   if (draft.websiteUrl.trim()) body.websiteUrl = draft.websiteUrl.trim();
+  if (draft.parentEnterpriseId) body.parentEnterpriseId = draft.parentEnterpriseId;
   return body;
 }
 
@@ -81,11 +113,61 @@ export function enterpriseUpdatePatch(
     patch.countryCode = countryCode;
   const websiteUrl = draft.websiteUrl.trim();
   if (websiteUrl && websiteUrl !== (enterprise.websiteUrl ?? '')) patch.websiteUrl = websiteUrl;
+  // An empty value is sent as is: it makes the enterprise a main enterprise again.
+  if (
+    canSetParentEnterprise(roles) &&
+    draft.parentEnterpriseId !== (enterprise.parentEnterpriseId ?? '')
+  )
+    patch.parentEnterpriseId = draft.parentEnterpriseId;
   return patch;
+}
+
+/** "Sub-brand of" choice: none, or a main enterprise other than this one. */
+export function ParentEnterpriseSelect({
+  enterprises,
+  enterpriseId,
+  value,
+  disabled,
+  onChange,
+}: ParentEnterpriseSelectProps): JSX.Element {
+  const copy = marketplaceCopy.enterpriseForm;
+  const blocked = enterpriseId ? hasSubBrands(enterprises, enterpriseId) : false;
+  const options: Array<Pick<Enterprise, 'id' | 'displayName'>> = parentEnterpriseOptions(
+    enterprises,
+    enterpriseId
+  );
+  // A parent the viewer cannot list still shows as the current value.
+  if (value && !options.some((item) => item.id === value))
+    options.unshift({
+      id: value,
+      displayName: enterprises.find((item) => item.id === value)?.displayName ?? value,
+    });
+  let hint: string = copy.parentHint;
+  if (blocked) hint = copy.parentHasSubBrands;
+  else if (disabled) hint = copy.parentReadOnly;
+  return (
+    <label>
+      <span>{copy.parent}</span>
+      <select
+        disabled={disabled || blocked}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+      >
+        <option value=''>{copy.parentNone}</option>
+        {options.map((item) => (
+          <option key={item.id} value={item.id}>
+            {item.displayName}
+          </option>
+        ))}
+      </select>
+      <small>{hint}</small>
+    </label>
+  );
 }
 
 export function EnterpriseEditor({
   enterprise,
+  enterprises,
   roles,
   onSaved,
 }: EnterpriseEditorProps): JSX.Element {
@@ -176,6 +258,13 @@ export function EnterpriseEditor({
           />
           {errors.websiteUrl ? <strong className='error-text'>{errors.websiteUrl}</strong> : null}
         </label>
+        <ParentEnterpriseSelect
+          enterprises={enterprises}
+          enterpriseId={enterprise.id}
+          value={draft.parentEnterpriseId}
+          disabled={!canEdit || !canSetParentEnterprise(roles)}
+          onChange={(value) => update('parentEnterpriseId', value)}
+        />
       </div>
       {canEdit ? (
         <div className='marketplace-form-actions'>

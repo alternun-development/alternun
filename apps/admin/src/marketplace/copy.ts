@@ -16,6 +16,7 @@ export const marketplaceCopy = {
     openEnterprise: 'Open enterprise',
     projectCount: (count: number) => (count === 1 ? '1 project' : `${count} projects`),
     created: 'Enterprise created.',
+    subBrandOf: (parent: string) => `Sub-brand of ${parent}`,
   },
   enterpriseForm: {
     createTitle: 'Create an enterprise',
@@ -29,6 +30,12 @@ export const marketplaceCopy = {
     countryHint: 'Two letters, for example CO.',
     website: 'Website',
     websitePlaceholder: 'https://example.com',
+    parent: 'Sub-brand of',
+    parentNone: 'None (main enterprise)',
+    parentHint:
+      'A sub-brand has its own public page and medals, and shows on the page of its main enterprise.',
+    parentReadOnly: 'Only the Alternun team can change the main enterprise.',
+    parentHasSubBrands: 'This enterprise has sub-brands, so it cannot be a sub-brand itself.',
     cancel: 'Cancel',
     create: 'Create enterprise',
     validation: {
@@ -981,6 +988,8 @@ export const marketplaceCopy = {
     PARTICIPANT_NOT_FOUND: 'This participant could not be found.',
     USER_NOT_FOUND: 'No verified account exists with that email.',
     ENTERPRISE_SLUG_CONFLICT: 'An enterprise already uses that address.',
+    ENTERPRISE_PARENT_INVALID:
+      'Choose a main enterprise other than this one. Sub-brands cannot have sub-brands.',
     SORT_ORDER_INVALID:
       'The list changed while you were ordering it. Reload the page and try again.',
     ENTERPRISE_NOT_ACTIVE: 'The enterprise must be active before continuing.',

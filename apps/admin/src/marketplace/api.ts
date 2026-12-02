@@ -107,6 +107,8 @@ export type Enterprise = {
   status: EnterpriseStatus;
   countryCode: string | null;
   websiteUrl: string | null;
+  /** Main enterprise of a sub-brand; null for a main enterprise. */
+  parentEnterpriseId?: string | null;
   kind?: 'company' | 'event';
   sector?: string | null;
   description?: string | null;

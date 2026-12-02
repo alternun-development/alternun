@@ -10,20 +10,23 @@ import { marketplaceCopy } from '../../marketplace/copy';
 import { useMarketplaceRoles } from '../../marketplace/permissions';
 import { ErrorPanel, LoadingPanel, SectionMessage, StatusPill } from './components';
 import { AuditHistory } from './editors/audit-history';
-import { EnterpriseEditor } from './editors/enterprise-editor';
+import { EnterpriseEditor, parentEnterpriseName } from './editors/enterprise-editor';
 import { EnterpriseProductsEditor } from './editors/enterprise-products-editor';
 import { EnterpriseProfileEditor } from './editors/enterprise-profile-editor';
 import { EnterpriseStatusActions } from './editors/enterprise-status-actions';
 import type { EnterpriseDetail } from './enterprise-detail-page.types';
 
 async function loadEnterprise(id: string): Promise<EnterpriseDetail> {
-  const [enterprise, projects] = await Promise.all([
+  const [enterprise, projects, enterprises] = await Promise.all([
     requestMarketplace<Enterprise>(`/v1/admin/enterprises/${encodeURIComponent(id)}`),
     requestMarketplace<Project[]>('/v1/admin/projects'),
+    // The main enterprises a sub-brand can belong to.
+    requestMarketplace<Enterprise[]>('/v1/admin/enterprises'),
   ]);
   // Projects it owns, plus those it supports as an allied enterprise.
   return {
     enterprise,
+    enterprises,
     projects: projects.filter(
       (project) =>
         project.enterpriseId === id || project.enterprises?.some((link) => link.enterpriseId === id)
@@ -55,6 +58,7 @@ export function MarketplaceEnterpriseDetailPage(): JSX.Element {
     setSuccess(message);
     setHistoryKey((current) => current + 1);
   }
+  const parentName = parentEnterpriseName(data.enterprises, data.enterprise);
 
   return (
     <div className='page-grid'>
@@ -64,6 +68,11 @@ export function MarketplaceEnterpriseDetailPage(): JSX.Element {
           <h2>{data.enterprise.displayName}</h2>
         </div>
         <StatusPill status={data.enterprise.status} />
+        {parentName ? (
+          <span className='endpoint-chip'>
+            {marketplaceCopy.enterpriseList.subBrandOf(parentName)}
+          </span>
+        ) : null}
         <Link className='inline-link' to='/marketplace'>
           {marketplaceCopy.common.backToProjects}
         </Link>
@@ -132,6 +141,7 @@ export function MarketplaceEnterpriseDetailPage(): JSX.Element {
         <>
           <EnterpriseEditor
             enterprise={data.enterprise}
+            enterprises={data.enterprises}
             roles={roles}
             onSaved={(enterprise) => changed(enterprise, marketplaceCopy.edit.success)}
           />
