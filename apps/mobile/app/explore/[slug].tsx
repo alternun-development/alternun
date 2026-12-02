@@ -15,7 +15,7 @@ export default function MarketplaceProjectDetailScreen(): React.JSX.Element {
   const router = useRouter();
   const { user, client } = (useAuth as unknown as () => MarketplaceAuthContext)();
   const adminAccess = useAdminAccess();
-  const { language, themeMode } = useAppPreferences();
+  const { language, themeMode, motionLevel } = useAppPreferences();
   const { t } = useAppTranslation('mobile');
   const slug = Array.isArray(params.slug) ? params.slug[0] ?? '' : params.slug ?? '';
   const theme = useAppTheme();
@@ -65,6 +65,7 @@ export default function MarketplaceProjectDetailScreen(): React.JSX.Element {
           })
         }
         adminAccess={adminAccess}
+        reduceMotion={motionLevel === 'off'}
         onManageProject={(projectId) =>
           router.push({ pathname: '/manage/[projectId]', params: { projectId } })
         }

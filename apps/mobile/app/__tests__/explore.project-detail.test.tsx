@@ -130,6 +130,9 @@ describe('Marketplace project detail', () => {
     expect(renderer.root.findByProps({ testID: 'project-detail-cover' })).toBeTruthy();
     expect(renderer.root.findByProps({ testID: 'project-detail-logo' })).toBeTruthy();
     expect(renderer.root.findByProps({ testID: 'project-detail-gallery' })).toBeTruthy();
+    // The project gallery is the same slider as the enterprise page (photos, arrows, dots).
+    const gallery = renderer.root.findByProps({ testID: 'project-detail-gallery' });
+    expect(gallery.findAllByProps({ testID: 'gallery-slider' }).length).toBeGreaterThan(0);
     expect(renderer.root.findByProps({ testID: 'project-detail-video' })).toBeTruthy();
     expect(renderer.root.findAllByType('MockVideoCard' as never)).toHaveLength(1);
     expect(renderer.root.findAllByProps({ testID: 'project-detail-video-external' })).toHaveLength(

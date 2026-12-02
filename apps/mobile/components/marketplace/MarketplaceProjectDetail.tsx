@@ -24,6 +24,7 @@ import { ContactSection, LocationSection } from './ProfileSections';
 import HonorAwardCatalogSection from '../honorAwards/HonorAwardCatalogSection';
 import { publicValue } from './publicDisplay';
 import { AdminEntryButton } from './AdminEntryButton';
+import { GallerySlider } from './GallerySlider';
 import {
   adminProjectUrl,
   canManageProject,
@@ -168,6 +169,7 @@ export function MarketplaceProjectDetailView({
   adminUrl = null,
   adminAccess = null,
   onManageProject,
+  reduceMotion = false,
 }: {
   slug: string;
   locale: string;
@@ -186,6 +188,8 @@ export function MarketplaceProjectDetailView({
   adminAccess?: ResolvedAdminAccess | null;
   /** Opens the in-app manage view; without it the link opens the admin console. */
   onManageProject?: (projectId: string) => void;
+  /** Off when the person turned animations off: no zoom on the gallery photo in focus. */
+  reduceMotion?: boolean;
 }): React.JSX.Element {
   const [project, setProject] = useState<MarketplacePublicProject | null>(null);
   const [state, setState] = useState<'loading' | 'ready' | 'not-found' | 'error'>('loading');
@@ -217,6 +221,11 @@ export function MarketplaceProjectDetailView({
   const logo = media.find((item) => item.kind === 'logo');
   const cover = media.find((item) => item.kind === 'cover');
   const gallery = media.filter((item) => item.kind === 'gallery_image');
+  // Same slider as the enterprise page: one photo at a time, with arrows and dots.
+  const galleryImages = gallery.flatMap((item) => {
+    const url = safeHttpsUrl(item.url);
+    return url ? [{ url, altText: localizedValue(item.altText, project?.locale ?? locale) }] : [];
+  });
   const video = media.find((item) => item.kind === 'video');
   const resolvedVideo = videoTarget(video);
   const canva = media.find((item) => item.kind === 'canva');
@@ -366,26 +375,26 @@ export function MarketplaceProjectDetailView({
             </View>
           ) : null}
 
-          {gallery.length ? (
+          {galleryImages.length ? (
             <View testID='project-detail-gallery' style={styles.section}>
               <Text style={[styles.sectionTitle, { color: palette.text }]}>
                 {t('explorer.detail.gallery')}
               </Text>
-              <ScrollView
-                horizontal
-                showsHorizontalScrollIndicator={false}
-                contentContainerStyle={styles.galleryRow}
-              >
-                {gallery.map((item) => (
-                  <Image
-                    key={item.id}
-                    source={{ uri: safeHttpsUrl(item.url)! }}
-                    accessibilityLabel={localizedValue(item.altText, project.locale)}
-                    style={styles.galleryImage}
-                    resizeMode='cover'
-                  />
-                ))}
-              </ScrollView>
+              <GallerySlider
+                images={galleryImages}
+                fallbackAlt={project.title}
+                colors={{ accent: palette.primaryDeep, muted: palette.border }}
+                animated={!reduceMotion}
+                labels={{
+                  previous: t('explorer.detail.galleryPrevious'),
+                  next: t('explorer.detail.galleryNext'),
+                  photo: (index, total) =>
+                    t('explorer.detail.galleryPhoto', {
+                      index: String(index),
+                      total: String(total),
+                    }),
+                }}
+              />
             </View>
           ) : null}
 
@@ -511,8 +520,6 @@ const styles = StyleSheet.create({
   ways: { gap: 8 },
   way: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   wayText: { fontSize: 15, lineHeight: 21, flexShrink: 1 },
-  galleryRow: { gap: 12 },
-  galleryImage: { width: 260, height: 180, borderRadius: 18 },
   video: { width: '100%', height: 220, borderRadius: 18, overflow: 'hidden' },
   presentation: { width: '100%', aspectRatio: 16 / 9, borderRadius: 18, overflow: 'hidden' },
   primaryButton: {
