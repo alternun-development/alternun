@@ -120,17 +120,28 @@ Routine production releases must use `pnpm release:patch` followed by `pnpm rele
 The root README is kept aligned with the current release state by the local README maintenance hook. `pnpm version:validate` now includes the README guard, and the release flow refreshes the version line, latest changes block, and support contact automatically.
 The CI test job now generates `apps/mobile/coverage/lcov.info` and uploads it to Codecov.
 
-Current version: **1.2.29**
+Current version: **1.2.30**
 
-## 📋 Latest Changes (v1.2.29)
-
-### Features
-
-- **honor-awards:** a hotel stay gives the Airs per night and one medal ([cce42e7](https://github.com/alternun-development/alternun/commit/cce42e78eafef5bf23ed71a33172dd66cb721d3b))
+## 📋 Latest Changes (v1.2.30)
 
 ### Bug Fixes
 
-- **email:** the referral reward email writes the brand as Airs ([c8cfe42](https://github.com/alternun-development/alternun/commit/c8cfe426e62d62bfb2316f09cb338fb445418667))
+- **repo:** feat(explore): project gallery uses the enterprise photo slider
+- **repo:** feat(explore): a bolder projects / enterprises switcher
+- **repo:** feat(honor-awards): Viajero del Gaira cards from design A
+- **repo:** test(api): activity message fixture writes Airs
+- **repo:** fix(brand): write the brand as Airs everywhere, with an editorial guard
+
+### Bug Fixes
+
+- **brand:** write the brand as Airs everywhere, with an editorial guard ([88f0ae6](https://github.com/alternun-development/alternun/commit/88f0ae67372474706cd62bd53c06810a90ef146c))
+
+### Features
+
+- **email:** referral reward email v2 with the Email03Airs design ([38afa98](https://github.com/alternun-development/alternun/commit/38afa9812b9dc5aeaaba11245de00638a62ff2c0))
+- **explore:** a bolder projects / enterprises switcher ([b0c482c](https://github.com/alternun-development/alternun/commit/b0c482cd27372a73cf2a08cc621bb008a96dba91))
+- **explore:** project gallery uses the enterprise photo slider ([963789b](https://github.com/alternun-development/alternun/commit/963789bff98e187eefec2f8b4828c8c318292a0f))
+- **honor-awards:** Viajero del Gaira cards from design A ([ceb7665](https://github.com/alternun-development/alternun/commit/ceb7665be8dda1b8db316ed456a016b2188cf27d))
 
 For full version history, see [CHANGELOG.md](./CHANGELOG.md) and [GitHub releases](https://github.com/alternun-development/alternun/releases)
 
