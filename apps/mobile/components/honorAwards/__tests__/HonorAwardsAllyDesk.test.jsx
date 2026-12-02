@@ -91,6 +91,7 @@ it('gives the selected hotel medal for a stay with the reservation number', asyn
     email: 'guest@example.com',
     recipientName: '',
     reference: 'RES-9',
+    nights: 1,
   });
   expect(texts(tree)).toContain('Galardón otorgado. La persona lo verá por reclamar en su perfil.');
 });
@@ -180,7 +181,34 @@ it('tells apart the medals of one mission by their event (Swing Golf torneo and 
     email: 'player@example.com',
     recipientName: '',
     reference: '',
+    nights: 1,
   });
+});
+
+it('a stay of several nights sends the nights and shows the Airs total', async () => {
+  const gaira = [{ ...recipes[0], id: 'g', title: 'Viajero del Gaira', airsAmount: 5 }];
+  const desk = makeDesk({ listRecipes: jest.fn(() => Promise.resolve(gaira)) });
+  const tree = await render(desk);
+  await act(async () =>
+    input(tree, 'Correo de la cuenta de Airs').props.onChangeText('guest@example.com')
+  );
+  await act(async () => input(tree, 'Noches de la estadía (o cantidad)').props.onChangeText('3'));
+  expect(texts(tree)).toContain('3 × 5 = 15 Airs y una sola medalla.');
+  await act(async () => press(tree, 'Otorgar galardón').props.onPress());
+  expect(desk.grant).toHaveBeenCalledWith(expect.objectContaining({ recipeId: 'g', nights: 3 }));
+
+  await act(async () =>
+    input(tree, 'Correo de la cuenta de Airs').props.onChangeText('guest@example.com')
+  );
+  await act(async () => input(tree, 'Noches de la estadía (o cantidad)').props.onChangeText('45'));
+  await act(async () => press(tree, 'Otorgar galardón').props.onPress());
+  expect(desk.grant).toHaveBeenCalledTimes(1);
+  expect(texts(tree)).toContain('Las noches deben ser un número entre 1 y 30.');
+});
+
+it('does not ask for nights when the medal gives no Airs', async () => {
+  const tree = await render(makeDesk());
+  expect(input(tree, 'Noches de la estadía (o cantidad)')).toBeUndefined();
 });
 
 it('says when the role cannot give medals instead of saying there are none', async () => {

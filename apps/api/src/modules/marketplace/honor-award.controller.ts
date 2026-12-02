@@ -261,6 +261,17 @@ export class EnterpriseGrantHonorAwardDto {
   @MaxLength(80)
   reference?: string;
 
+  @ApiPropertyOptional({
+    minimum: 1,
+    maximum: 30,
+    description: "Nights of the stay: the award's Airs are given per night, its medal once.",
+  })
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  @Max(30)
+  nights?: number;
+
   @ApiPropertyOptional({ maxLength: 300 })
   @IsOptional()
   @IsString()

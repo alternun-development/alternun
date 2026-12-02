@@ -92,6 +92,8 @@ export interface EnterpriseHonorAwardGrantInput {
   /** Needed when the email has no Airs account yet: the Airs wait for them to sign up. */
   recipientName?: string;
   reference?: string;
+  /** Nights of a stay (1 to 30): the Airs are given per night, the medal once. Default 1. */
+  nights?: number;
   note?: string;
 }
 

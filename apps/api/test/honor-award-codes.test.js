@@ -158,6 +158,35 @@ test('people without an account can be sent the award with their name', async ()
   assert.equal(calls.submits[0].input.documentNumber, 'FAC-77');
 });
 
+test('a stay of several nights gives the Airs per night and the medal once', async () => {
+  const { service, calls } = build();
+  const result = await service.grantFromEnterprise(operator(), 'req', ENTERPRISE_ID, {
+    recipeId: TORNEO.id,
+    email: 'guest@example.com',
+    recipientName: 'Ana',
+    reference: 'RES-300',
+    nights: 3,
+  });
+  assert.equal(calls.submits.length, 1);
+  assert.equal(calls.submits[0].input.amount, TORNEO.airsAmount * 3);
+  assert.equal(calls.submits[0].input.medalId, 'medal-1');
+  assert.match(calls.submits[0].input.concept, / · 3 noches$/);
+  assert.equal(result.airsAmount, TORNEO.airsAmount * 3);
+
+  for (const nights of [0, 31, 1.5]) {
+    await assert.rejects(
+      service.grantFromEnterprise(operator(), 'req', ENTERPRISE_ID, {
+        recipeId: TORNEO.id,
+        email: 'guest@example.com',
+        reference: `RES-${nights}`,
+        nights,
+      }),
+      code('HONOR_AWARD_INPUT_INVALID')
+    );
+  }
+  assert.equal(calls.submits.length, 1);
+});
+
 test('a reference (reservation) gives an award with Airs only once', async () => {
   const { service, calls } = build({
     users: { 'ada@example.com': 'user-1' },

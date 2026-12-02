@@ -55,6 +55,8 @@ function isEmail(value: string): boolean {
 }
 const ART_PRESET_PATTERN = /^[a-z0-9_]{1,40}$/;
 const REFERENCE_MAX = 80;
+/** Longest stay the ally desk gives Airs for in one go. */
+const MAX_NIGHTS = 30;
 
 function invalid(): never {
   return marketplaceError('HONOR_AWARD_INPUT_INVALID');
@@ -358,6 +360,8 @@ export class HonorAwardService {
     const trimmedName = input.recipientName?.trim();
     const recipientName = trimmedName ? trimmedName : undefined;
     if (recipientName && recipientName.length > 120) invalid();
+    const nights = input.nights ?? 1;
+    if (!Number.isInteger(nights) || nights < 1 || nights > MAX_NIGHTS) invalid();
     const userId = await this.repository.findUserIdByEmail(email);
 
     if (recipe.airsAmount > 0) {
@@ -381,8 +385,8 @@ export class HonorAwardService {
       const response = await this.airsReports.submit(principal, requestId, recipe.projectId, {
         recipientEmail: email,
         recipientName,
-        amount: recipe.airsAmount,
-        concept: honorAwardConcept(recipe),
+        amount: recipe.airsAmount * nights,
+        concept: honorAwardConcept(recipe, nights),
         medalId: medal.id,
         documentNumber: reference ?? `GALARDON-${recipe.id.slice(0, 8).toUpperCase()}`,
       });
@@ -394,13 +398,13 @@ export class HonorAwardService {
         enterpriseId,
         requestId,
         result: 'allowed',
-        afterState: { recipeId: recipe.id, reportStatus: response.report.status },
+        afterState: { recipeId: recipe.id, nights, reportStatus: response.report.status },
       });
       return {
         kind: 'airs_report',
         reportId: response.report.id,
         reportStatus: response.report.status,
-        airsAmount: recipe.airsAmount,
+        airsAmount: recipe.airsAmount * nights,
       };
     }
 
@@ -659,7 +663,12 @@ export class HonorAwardService {
 
 /** "Galardón Manglar Verde · Tour Callaway Colombia": the reason on the Airs report. */
 export function honorAwardConcept(
-  recipe: Pick<HonorAwardRecipeRecord, 'title' | 'eventName'>
+  recipe: Pick<HonorAwardRecipeRecord, 'title' | 'eventName'>,
+  nights = 1
 ): string {
-  return ['Galardón', recipe.title].join(' ') + (recipe.eventName ? ` · ${recipe.eventName}` : '');
+  return (
+    ['Galardón', recipe.title].join(' ') +
+    (recipe.eventName ? ` · ${recipe.eventName}` : '') +
+    (nights > 1 ? ` · ${nights} noches` : '')
+  );
 }

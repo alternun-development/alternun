@@ -38,6 +38,14 @@ const ERRORS: Record<string, [string, string]> = {
   ],
 };
 
+/** Nights typed at the desk as a whole number from 1 to 30, or null. */
+function parseNights(value: string): number | null {
+  const trimmed = value.trim();
+  if (!/^\d{1,2}$/.test(trimmed)) return null;
+  const nights = Number(trimmed);
+  return nights >= 1 && nights <= 30 ? nights : null;
+}
+
 /** The confirmation after a send: what happened with the award and its Airs. */
 function sentMessage(
   result: HonorAwardSendResult | undefined,
@@ -85,11 +93,14 @@ export default function HonorAwardsAllyDesk({
   const [email, setEmail] = useState('');
   const [recipientName, setRecipientName] = useState('');
   const [reference, setReference] = useState('');
+  const [nights, setNights] = useState('1');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null);
   const [lookupEmail, setLookupEmail] = useState('');
   const [summary, setSummary] = useState<HonorAwardGuestSummary | null>(null);
   const [lookupError, setLookupError] = useState<string | null>(null);
+  /** Airs per night (or unit) of the selected award; 0 when it gives none. */
+  const selectedAirs = recipes?.find((recipe) => recipe.id === recipeId)?.airsAmount ?? 0;
 
   useEffect(() => {
     let active = true;
@@ -127,10 +138,18 @@ export default function HonorAwardsAllyDesk({
       });
       return;
     }
+    const stay = selectedAirs > 0 ? parseNights(nights) : 1;
+    if (stay === null) {
+      setMessage({
+        tone: 'error',
+        text: honorText(t, key('invalidNights'), 'Las noches deben ser un número entre 1 y 30.'),
+      });
+      return;
+    }
     setBusy(true);
     setMessage(null);
     try {
-      const result = await desk.grant({ recipeId, email, recipientName, reference });
+      const result = await desk.grant({ recipeId, email, recipientName, reference, nights: stay });
       setMessage({
         tone: 'ok',
         text: sentMessage(result, (name, fallback, params) =>
@@ -140,6 +159,7 @@ export default function HonorAwardsAllyDesk({
       setEmail('');
       setRecipientName('');
       setReference('');
+      setNights('1');
     } catch (error) {
       setMessage({ tone: 'error', text: errorText(error) });
     } finally {
@@ -277,6 +297,37 @@ export default function HonorAwardsAllyDesk({
             style={inputStyle}
             value={reference}
           />
+          {selectedAirs > 0 ? (
+            <>
+              <TextInput
+                accessibilityLabel={honorText(
+                  t,
+                  key('nights'),
+                  'Noches de la estadía (o cantidad)'
+                )}
+                keyboardType='number-pad'
+                maxLength={2}
+                onChangeText={setNights}
+                placeholder={honorText(t, key('nights'), 'Noches de la estadía (o cantidad)')}
+                placeholderTextColor={c.muted}
+                style={inputStyle}
+                testID='honor-desk-nights'
+                value={nights}
+              />
+              <Text style={[styles.muted, { color: c.muted }]}>
+                {honorText(
+                  t,
+                  key('nightsHint'),
+                  '{{nights}} × {{perNight}} = {{total}} Airs y una sola medalla.',
+                  {
+                    nights: parseNights(nights) ?? 1,
+                    perNight: selectedAirs,
+                    total: selectedAirs * (parseNights(nights) ?? 1),
+                  }
+                )}
+              </Text>
+            </>
+          ) : null}
           <Text style={[styles.muted, { color: c.muted }]}>
             {honorText(
               t,

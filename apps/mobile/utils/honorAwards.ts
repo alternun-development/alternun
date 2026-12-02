@@ -83,6 +83,8 @@ export interface HonorAwardGrantInput {
   recipientName?: string;
   /** For example the reservation number: one medal per stay. */
   reference?: string;
+  /** Nights of the stay (1 to 30): the Airs are given per night, the medal once. */
+  nights?: number;
 }
 
 /**
@@ -221,6 +223,7 @@ export function createHonorAwardClient(
                 email: input.email.trim().toLowerCase(),
                 ...(recipientName ? { recipientName } : {}),
                 ...(reference ? { reference } : {}),
+                ...(input.nights && input.nights > 1 ? { nights: input.nights } : {}),
               });
             },
             listCodes: () => request<HonorAwardClaimCode[]>('/codes'),
