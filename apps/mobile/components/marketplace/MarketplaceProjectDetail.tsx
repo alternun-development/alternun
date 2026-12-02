@@ -1,6 +1,14 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { ArrowLeft, Building2, ExternalLink, Leaf, MapPin, RotateCcw } from 'lucide-react-native';
+import {
+  ArrowLeft,
+  Building2,
+  ChevronRight,
+  ExternalLink,
+  Leaf,
+  MapPin,
+  RotateCcw,
+} from 'lucide-react-native';
 import AirsIntroVideoCard from '../onboarding/AirsIntroVideoCard';
 import ProgressiveImage from '../common/ProgressiveImage';
 import MarketplaceProjectComments from './MarketplaceProjectComments';
@@ -8,6 +16,7 @@ import type {
   CanvaEmbedSource,
   DetailPalette,
   MarketplaceProjectMedia,
+  MarketplaceProjectAlly,
   MarketplacePublicProject,
   Translate,
 } from './types';
@@ -133,7 +142,27 @@ export async function loadMarketplaceProject(
   if (!response.ok) throw new MarketplaceProjectRequestError(response.status);
   const payload: unknown = await response.json();
   if (!isPublicProject(payload)) throw new MarketplaceProjectRequestError(502);
-  return payload;
+  return { ...payload, allies: projectAllies((payload as { allies?: unknown }).allies) };
+}
+
+/** The allies an API response lists, keeping only well-formed entries with safe logos. */
+export function projectAllies(value: unknown): MarketplaceProjectAlly[] {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((item): MarketplaceProjectAlly[] => {
+    if (!item || typeof item !== 'object') return [];
+    const ally = item as Record<string, unknown>;
+    if (typeof ally.slug !== 'string' || typeof ally.displayName !== 'string') return [];
+    return [
+      {
+        slug: ally.slug,
+        displayName: ally.displayName,
+        sector: typeof ally.sector === 'string' ? ally.sector : null,
+        logoUrl: typeof ally.logoUrl === 'string' ? safeHttpsUrl(ally.logoUrl) : null,
+        ...(typeof ally.logoBlurhash === 'string' ? { logoBlurhash: ally.logoBlurhash } : {}),
+        relation: typeof ally.relation === 'string' ? ally.relation : 'partner',
+      },
+    ];
+  });
 }
 
 function localizedValue(values: Record<string, string>, locale: string): string {
@@ -377,6 +406,60 @@ export function MarketplaceProjectDetailView({
             </View>
           ) : null}
 
+          {project.allies?.length ? (
+            <View testID='project-detail-allies' style={styles.section}>
+              <Text style={[styles.sectionTitle, { color: palette.text }]}>
+                {t('explorer.detail.allies')}
+              </Text>
+              <View style={styles.allies}>
+                {project.allies.map((ally) => (
+                  <Pressable
+                    key={ally.slug}
+                    testID={`project-detail-ally-${ally.slug}`}
+                    accessibilityRole='link'
+                    accessibilityLabel={ally.displayName}
+                    onPress={() => onOpenEnterprise(ally.slug)}
+                    style={({ pressed }) => [
+                      styles.allyCard,
+                      {
+                        borderColor: palette.border,
+                        backgroundColor: pressed ? palette.mist : palette.surface,
+                      },
+                    ]}
+                  >
+                    <View style={[styles.allyLogo, { borderColor: palette.border }]}>
+                      {ally.logoUrl ? (
+                        <ProgressiveImage
+                          source={{ uri: ally.logoUrl }}
+                          blurhash={ally.logoBlurhash}
+                          accessibilityLabel={ally.displayName}
+                          style={styles.allyLogoImage}
+                          contentFit='contain'
+                        />
+                      ) : (
+                        <Building2 size={22} color={palette.primaryDeep} />
+                      )}
+                    </View>
+                    <View style={styles.allyCopy}>
+                      <Text numberOfLines={1} style={[styles.allyName, { color: palette.text }]}>
+                        {ally.displayName}
+                      </Text>
+                      <Text numberOfLines={1} style={[styles.allyMeta, { color: palette.muted }]}>
+                        {[
+                          t(`explorer.detail.allyRelation.${ally.relation}`),
+                          publicValue(ally.sector ?? ''),
+                        ]
+                          .filter(Boolean)
+                          .join(' · ')}
+                      </Text>
+                    </View>
+                    <ChevronRight size={18} color={palette.primaryDeep} />
+                  </Pressable>
+                ))}
+              </View>
+            </View>
+          ) : null}
+
           {galleryImages.length ? (
             <View testID='project-detail-gallery' style={styles.section}>
               <Text style={[styles.sectionTitle, { color: palette.text }]}>
@@ -518,6 +601,30 @@ const styles = StyleSheet.create({
   locationRow: { flexDirection: 'row', alignItems: 'center', gap: 7 },
   description: { fontSize: 15, lineHeight: 23 },
   section: { gap: 12 },
+  allies: { gap: 10 },
+  allyCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    borderWidth: 1,
+    borderRadius: 18,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+  },
+  allyLogo: {
+    width: 52,
+    height: 52,
+    borderRadius: 14,
+    borderWidth: 1,
+    backgroundColor: '#ffffff',
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'hidden',
+  },
+  allyLogoImage: { width: 46, height: 46 },
+  allyCopy: { flex: 1, minWidth: 0, gap: 2 },
+  allyName: { fontFamily: 'Sculpin-Bold', fontSize: 16 },
+  allyMeta: { fontSize: 13 },
   sectionTitle: { fontFamily: 'Sculpin-Bold', fontSize: 21 },
   ways: { gap: 8 },
   way: { flexDirection: 'row', alignItems: 'center', gap: 8 },

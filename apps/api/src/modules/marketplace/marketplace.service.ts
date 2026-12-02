@@ -37,6 +37,7 @@ import {
   type PublicEnterpriseDetail,
   type PublicParentEnterprise,
   type PublicProject,
+  type PublicProjectAlly,
   type PublicSubBrand,
   type PublicSubBrandMedal,
   type Translations,
@@ -313,6 +314,23 @@ function publicSubBrand(
   };
 }
 
+function publicAlly(
+  enterprise: EnterpriseRecord,
+  relation: string,
+  requested?: string,
+  acceptLanguage?: string
+): PublicProjectAlly {
+  const translated = translationFor(enterprise.translations, requested, acceptLanguage);
+  return {
+    slug: enterprise.slug,
+    displayName: enterprise.displayName,
+    sector: translated.sector ?? enterprise.sector,
+    logoUrl: safePublicHttpsUrl(enterprise.logoUrl),
+    ...(enterprise.logoBlurhash ? { logoBlurhash: enterprise.logoBlurhash } : {}),
+    relation,
+  };
+}
+
 function bySortOrderThenName(a: EnterpriseRecord, b: EnterpriseRecord): number {
   return a.sortOrder - b.sortOrder || a.displayName.localeCompare(b.displayName);
 }
@@ -463,7 +481,20 @@ export class MarketplacePublicService {
     }
     const row = await this.repository.findPublishedBySlug(slug);
     if (!row || row.project.status !== 'published') marketplaceError('PROJECT_NOT_FOUND');
-    return publicProject(row.project, row.enterprise, row.media, locale, acceptLanguage);
+    const affiliations = await this.repository.listAffiliations([row.project.id]);
+    const allies = affiliations
+      .filter(
+        ({ enterprise }) =>
+          enterprise.id !== row.enterprise.id &&
+          enterprise.slug !== PLATFORM_ENTERPRISE_SLUG &&
+          isPubliclyVisible(enterprise)
+      )
+      .sort((a, b) => bySortOrderThenName(a.enterprise, b.enterprise))
+      .map(({ enterprise, relation }) => publicAlly(enterprise, relation, locale, acceptLanguage));
+    return {
+      ...publicProject(row.project, row.enterprise, row.media, locale, acceptLanguage),
+      allies,
+    };
   }
 
   private async enterpriseListings(): Promise<EnterpriseListing[]> {

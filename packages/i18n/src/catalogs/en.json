@@ -1786,6 +1786,13 @@
         "retry": "Try again",
         "waysToContribute": "Ways to contribute",
         "gallery": "Gallery",
+        "allies": "Project allies",
+        "allyRelation": {
+          "sponsor": "Backs this project",
+          "partner": "Partner",
+          "operator": "Runs the project",
+          "owner": "Owner"
+        },
         "galleryPrevious": "Previous photo",
         "galleryNext": "Next photo",
         "galleryPhoto": "Photo {{index}} of {{total}}",

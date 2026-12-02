@@ -175,6 +175,53 @@ test('public service never returns draft or paused rows and resolves query local
   await assert.rejects(service.findBySlug(project.slug), expectApiError('PROJECT_NOT_FOUND', 404));
 });
 
+test('the project detail lists its visible allies besides the owner, by sort order', async () => {
+  const ally = (id: string, slug: string, extra: Record<string, unknown> = {}) => ({
+    enterprise: {
+      ...enterprise,
+      id,
+      slug,
+      displayName: slug,
+      sector: 'Hotelería',
+      logoUrl: `https://cdn.example/${slug}.png`,
+      status: 'active',
+      testnetOnly: false,
+      sortOrder: 5,
+      translations: { en: { sector: 'Hospitality' } },
+      ...extra,
+    },
+    projectId: project.id,
+    relation: 'sponsor',
+  });
+  const service = new MarketplacePublicService({
+    findPublishedBySlug: async () => ({
+      project: { ...project, status: 'published' },
+      enterprise,
+      media: [],
+    }),
+    listAffiliations: async () => [
+      ally('e2', 'swing-golf', { sortOrder: 9, logoBlurhash: 'LEHV6nWB2yk8pyo0adR*.7kCMdnj' }),
+      ally('e3', 'hoteles-taybo', { sortOrder: 1 }),
+      ally(enterprise.id, enterprise.slug),
+      ally('e4', 'alternun'),
+      ally('e5', 'archived-ally', { status: 'archived' }),
+    ],
+  } as unknown as MarketplacePublicRepository);
+  const detail = await service.findBySlug(project.slug, 'en');
+  assert.deepEqual(
+    detail.allies?.map((item) => item.slug),
+    ['hoteles-taybo', 'swing-golf']
+  );
+  assert.deepEqual(detail.allies?.[0], {
+    slug: 'hoteles-taybo',
+    displayName: 'hoteles-taybo',
+    sector: 'Hospitality',
+    logoUrl: 'https://cdn.example/hoteles-taybo.png',
+    relation: 'sponsor',
+  });
+  assert.equal(detail.allies?.[1].logoBlurhash, 'LEHV6nWB2yk8pyo0adR*.7kCMdnj');
+});
+
 test('public service falls back to English for languages a project lacks, ignoring the browser', async () => {
   const published = { ...project, status: 'published' as const };
   const repository = {

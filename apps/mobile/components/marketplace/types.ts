@@ -115,6 +115,19 @@ export interface MarketplacePublicProject {
   /** `listed: false`: the owner has no public page (Alternun itself), so no link is shown. */
   enterprise: { id?: string; slug: string; displayName: string; listed?: boolean };
   media: MarketplaceProjectMedia[];
+  /** Enterprises that back the project besides its owner, e.g. a hotel group for a foundation. */
+  allies?: MarketplaceProjectAlly[];
+}
+
+/** An enterprise that backs a project, linked from the project page. */
+export interface MarketplaceProjectAlly {
+  slug: string;
+  displayName: string;
+  sector?: string | null;
+  logoUrl?: string | null;
+  logoBlurhash?: string;
+  /** owner, operator, sponsor or partner. */
+  relation: string;
 }
 
 export interface DetailPalette {
