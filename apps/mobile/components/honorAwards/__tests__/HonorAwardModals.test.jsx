@@ -467,6 +467,22 @@ describe('Swing Golf cards (V4 designs)', () => {
     act(() => tree.unmount());
   });
 
+  it('bundled front and back art cover the whole card, also on web', () => {
+    for (const side of ['front', 'back']) {
+      const tree = render(torneo, side);
+      const images = tree.root.findAll(
+        (node) => node.type === 'Image' && node.props.resizeMode === 'cover'
+      );
+      expect(images.length).toBeGreaterThan(0);
+      for (const image of images) {
+        expect(StyleSheet.flatten(image.props.style)).toEqual(
+          expect.objectContaining({ position: 'absolute', width: '100%', height: '100%' })
+        );
+      }
+      act(() => tree.unmount());
+    }
+  });
+
   it('a finished front image turns grey for a mission not held yet', () => {
     const withFront = {
       ...torneo,

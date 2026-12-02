@@ -59,11 +59,7 @@ export default function HonorAwardCard({
     const ink = light ? { color: '#ffffff' } : null;
     return (
       <View style={[styles.card, frame]}>
-        <Image
-          source={art?.front ?? HONOR_FOIL}
-          style={StyleSheet.absoluteFill}
-          resizeMode='cover'
-        />
+        <Image source={art?.front ?? HONOR_FOIL} style={styles.fill} resizeMode='cover' />
         <View
           style={[
             styles.front,
@@ -165,10 +161,10 @@ export default function HonorAwardCard({
   ).toUpperCase();
   return (
     <View style={[styles.card, frame]}>
-      <Image source={HONOR_FOIL} style={StyleSheet.absoluteFill} resizeMode='cover' />
+      <Image source={HONOR_FOIL} style={styles.fill} resizeMode='cover' />
       <View style={[styles.header, { height: height * 0.25 }]}>
         {backPhoto ? (
-          <Image source={backPhoto} style={StyleSheet.absoluteFill} resizeMode='cover' />
+          <Image source={backPhoto} style={styles.fill} resizeMode='cover' />
         ) : (
           <View style={[StyleSheet.absoluteFill, { backgroundColor: '#1f5f3a' }]} />
         )}
@@ -271,6 +267,8 @@ export default function HonorAwardCard({
 
 const styles = StyleSheet.create({
   card: { overflow: 'hidden', backgroundColor: '#e9e1ff' },
+  // Bundled images carry their own size on web; the explicit 100% keeps them covering the box.
+  fill: { ...StyleSheet.absoluteFillObject, width: '100%', height: '100%' },
   front: { flex: 1, alignItems: 'center' },
   overline: { color: NAVY, fontFamily: 'Sculpin-Medium' },
   title: { fontFamily: 'Sculpin-Bold', textAlign: 'center' },
