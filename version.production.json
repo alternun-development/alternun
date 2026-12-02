@@ -1,16 +1,23 @@
 {
-  "version": "1.2.31",
-  "build": 189,
-  "lastUpdated": "2026-12-02T19:08:52.803Z",
+  "version": "1.2.32",
+  "build": 190,
+  "lastUpdated": "2026-12-02T19:37:13.457Z",
   "environment": "production",
   "lastDeployment": {
-    "id": "production-189",
-    "version": "1.2.31",
-    "build": 189,
-    "date": "2026-12-02T19:08:52.803Z",
-    "message": "Release 1.2.31"
+    "id": "production-190",
+    "version": "1.2.32",
+    "build": 190,
+    "date": "2026-12-02T19:37:13.457Z",
+    "message": "Release 1.2.32"
   },
   "deploymentHistory": [
+    {
+      "id": "production-190",
+      "version": "1.2.32",
+      "build": 190,
+      "date": "2026-12-02T19:37:13.457Z",
+      "message": "Release 1.2.32"
+    },
     {
       "id": "production-189",
       "version": "1.2.31",

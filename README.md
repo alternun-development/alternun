@@ -124,11 +124,9 @@ Current version: **1.2.32**
 
 ## 📋 Latest Changes (v1.2.32)
 
-### Bug Fixes
+### Changes
 
-- **repo:** test(admin): check sub-brand copy as plain text, not a built regex
-- **repo:** fix(mobile): Metro ignores git worktrees inside the repo
-- **repo:** feat(explore): the project page shows the enterprises that back it
+- **admin:** check sub-brand copy as plain text, not a built regex ([e0f94c7](https://github.com/alternun-development/alternun/commit/e0f94c74d77b903ac46b721bff3bffc1c2d02b56))
 
 ### Bug Fixes
 
