@@ -138,7 +138,12 @@ void test('enterprise audit reads the enterprise endpoint and the list is in the
   assert.notEqual(resource.showInNavigation, false);
 });
 
-const group = { ...enterprise, id: 'group-1', displayName: 'Hoteles Taybo', parentEnterpriseId: null };
+const group = {
+  ...enterprise,
+  id: 'group-1',
+  displayName: 'Hoteles Taybo',
+  parentEnterpriseId: null,
+};
 const beach = {
   ...enterprise,
   id: 'beach-1',
