@@ -127,6 +127,8 @@ describe('Enterprise page gallery', () => {
       ['https://cdn.example/salida.jpg', 'Salida del hoyo 1', HASH],
       ['https://cdn.example/green.jpg', 'Swing Golf Colombia', undefined],
     ]);
+    // The photos pass on their own: unmount so the timer stops with the test.
+    void act(() => renderer.unmount());
   });
 
   it('hides the gallery when there are no photos', async () => {

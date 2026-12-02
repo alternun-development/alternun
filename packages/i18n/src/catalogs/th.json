@@ -1859,6 +1859,8 @@
         "galleryPrevious": "รูปก่อนหน้า",
         "galleryNext": "รูปถัดไป",
         "galleryPhoto": "รูปที่ {{index}} จาก {{total}}",
+        "galleryPause": "หยุดแกลเลอรีชั่วคราว",
+        "galleryPlay": "เล่นแกลเลอรี",
         "video": "วิดีโอ",
         "openVideo": "ดูวิดีโอ",
         "openPresentation": "ดูงานนำเสนอ",

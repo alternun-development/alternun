@@ -381,6 +381,8 @@ export function MarketplaceEnterpriseDetailView({
                       index: String(index),
                       total: String(total),
                     }),
+                  pause: t('explorer.detail.galleryPause'),
+                  play: t('explorer.detail.galleryPlay'),
                 }}
               />
             </View>

@@ -1859,6 +1859,8 @@
         "galleryPrevious": "Previous photo",
         "galleryNext": "Next photo",
         "galleryPhoto": "Photo {{index}} of {{total}}",
+        "galleryPause": "Pause the gallery",
+        "galleryPlay": "Play the gallery",
         "video": "Video",
         "openVideo": "View video",
         "openPresentation": "View presentation",
