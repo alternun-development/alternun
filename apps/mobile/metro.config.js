@@ -36,6 +36,17 @@ config.watchFolders = Array.from(
   new Set([...(config.watchFolders || []), workspaceRoot]),
 );
 
+// Git worktrees made by tools under the repo (each with its own node_modules) are full copies
+// of the monorepo: watching them makes Metro time out with "Failed to start watch mode".
+const ignoredCopies = new RegExp(
+  `^${workspaceRoot.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}/\\.(claude|cursor)/worktrees/.*`,
+);
+config.resolver = config.resolver || {};
+config.resolver.blockList = [
+  ...[].concat(config.resolver.blockList || []),
+  ignoredCopies,
+];
+
 // Keep a single React runtime on web by pinning resolver targets to app versions.
 const reactPath = path.dirname(appRequire.resolve("react/package.json"));
 const reactDomPath = path.dirname(appRequire.resolve("react-dom/package.json"));
