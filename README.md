@@ -124,21 +124,18 @@ Current version: **1.2.36**
 
 ## 📋 Latest Changes (v1.2.36)
 
-### Bug Fixes
+### Changes
 
-- **repo:** chore(repo): REENTRY, reentry.status
-- **repo:** fix(reports): production totals skip test projects; late answers no longer win
-- **repo:** feat(reports): project admins get a Report tab too
-- **repo:** feat(app): galleries play on their own, with pause and play
+- **repo:** REENTRY, reentry.status ([946751d](https://github.com/alternun-development/alternun/commit/946751df66161afa95737480f56b620693b5f336))
 
 ### Bug Fixes
 
-- **reports:** production totals skip test projects; late answers no longer win ([e43e5a5](https://github.com/alternun-development/alternun/commit/e43e5a5d4ab15b6a1011a5ddee7f4cab4ac86697)), closes [#331](https://github.com/alternun-development/alternun/issues/331)
+- **reports:** production totals skip test projects; late answers no longer win ([e43e5a5](https://github.com/alternun-development/alternun/commit/e43e5a5d4ab15b6a1011a5ddee7f4cab4ac86697))
 
 ### Features
 
-- **app:** galleries play on their own, with pause and play ([d93ac5c](https://github.com/alternun-development/alternun/commit/d93ac5cc9ac0382b69f09a96703aafa55a1974b2))
 - **reports:** project admins get a Report tab too ([1fce73a](https://github.com/alternun-development/alternun/commit/1fce73a3b493881255a923404ea838d97821eeea))
+- **app:** galleries play on their own, with pause and play ([d93ac5c](https://github.com/alternun-development/alternun/commit/d93ac5cc9ac0382b69f09a96703aafa55a1974b2))
 
 For full version history, see [CHANGELOG.md](./CHANGELOG.md) and [GitHub releases](https://github.com/alternun-development/alternun/releases)
 
