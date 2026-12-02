@@ -57,13 +57,15 @@ export interface EnterpriseEventDetails {
 export interface EnterpriseGalleryImage {
   url: string;
   altText: string;
+  /** Blurhash of the photo, shown blurred while it loads. */
+  blurhash?: string | null;
 }
 
 export interface MarketplaceEnterprise {
   id: string;
   slug: string;
   displayName: string;
-  logo: { url: string; altText: string } | null;
+  logo: { url: string; altText: string; blurhash?: string | null } | null;
   countryCode: string | null;
   websiteUrl: string | null;
   projectCount: number;
@@ -75,6 +77,7 @@ export interface MarketplaceEnterprise {
   location?: ProfileLocation;
   publicContact?: ProfileContact;
   bannerUrl?: string | null;
+  bannerBlurhash?: string | null;
   gallery?: EnterpriseGalleryImage[];
   eventDetails?: EnterpriseEventDetails;
   sites?: EnterpriseSite[];
@@ -90,6 +93,7 @@ export interface MarketplaceProjectMedia {
   caption: Record<string, string>;
   sortOrder: number;
   isActive: boolean;
+  blurhash?: string | null;
 }
 
 export interface MarketplacePublicProject {

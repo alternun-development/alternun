@@ -549,7 +549,8 @@ describe('Swing Golf cards (V4 designs)', () => {
       partner: { ...comunidad.partner, logoUrl: 'https://cdn.example/logo.png' },
     };
     const tree = render(withLogo, 'front');
-    const images = tree.root.findAll((node) => node.type === 'Image');
+    // Any image element (a plain one or a ProgressiveImage) showing the uploaded logo.
+    const images = tree.root.findAll((node) => node.props.source?.uri !== undefined);
     expect(images.some((node) => node.props.source?.uri === 'https://cdn.example/logo.png')).toBe(
       false
     );

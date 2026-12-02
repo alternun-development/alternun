@@ -6,6 +6,7 @@ import {
   loadMarketplaceEnterprise,
 } from '../MarketplaceEnterpriseDetail';
 import type { MarketplaceEnterpriseDetail } from '../types';
+import ProgressiveImage from '../../common/ProgressiveImage';
 
 jest.mock('@alternun/ui', () => ({
   useTheme: () => ({
@@ -69,6 +70,8 @@ async function renderDetail(enterprise: MarketplaceEnterpriseDetail): Promise<Re
   return renderer!;
 }
 
+const HASH = 'LEHV6nWB2yk8pyo0adR*.7kCMdnj';
+
 describe('Enterprise page gallery', () => {
   afterEach(() => jest.restoreAllMocks());
 
@@ -79,13 +82,13 @@ describe('Enterprise page gallery', () => {
         Promise.resolve({
           ...detail,
           gallery: [
-            { url: 'https://cdn.example/salida.jpg', altText: 'Salida del hoyo 1' },
+            { url: 'https://cdn.example/salida.jpg', altText: 'Salida del hoyo 1', blurhash: HASH },
             { url: 'http://cdn.example/insegura.jpg', altText: 'Insegura' },
           ],
         }),
     } as Response);
     expect((await loadMarketplaceEnterprise(detail.slug, 'en')).gallery).toEqual([
-      { url: 'https://cdn.example/salida.jpg', altText: 'Salida del hoyo 1' },
+      { url: 'https://cdn.example/salida.jpg', altText: 'Salida del hoyo 1', blurhash: HASH },
     ]);
     expect(fetchMock.mock.calls[0][0]).toContain('/v1/enterprises/swing-golf-colombia?locale=en');
 
@@ -97,7 +100,7 @@ describe('Enterprise page gallery', () => {
     const renderer = await renderDetail({
       ...detail,
       gallery: [
-        { url: 'https://cdn.example/salida.jpg', altText: 'Salida del hoyo 1' },
+        { url: 'https://cdn.example/salida.jpg', altText: 'Salida del hoyo 1', blurhash: HASH },
         { url: 'https://cdn.example/green.jpg', altText: '' },
       ],
     });
@@ -108,12 +111,17 @@ describe('Enterprise page gallery', () => {
         .findByProps({ testID: 'gallery-slider' })
         .props.onLayout({ nativeEvent: { layout: { width: 400 } } });
     });
-    const photos = gallery.findAll(
-      (node) => (node.type as unknown) === 'Image' && node.props.source?.uri
-    );
-    expect(photos.map((node) => [node.props.source.uri, node.props.accessibilityLabel])).toEqual([
-      ['https://cdn.example/salida.jpg', 'Salida del hoyo 1'],
-      ['https://cdn.example/green.jpg', 'Swing Golf Colombia'],
+    // Each photo loads with its own blurred preview when it has one.
+    const photos = gallery.findAllByType(ProgressiveImage);
+    expect(
+      photos.map((node) => [
+        node.props.source.uri,
+        node.props.accessibilityLabel,
+        node.props.blurhash,
+      ])
+    ).toEqual([
+      ['https://cdn.example/salida.jpg', 'Salida del hoyo 1', HASH],
+      ['https://cdn.example/green.jpg', 'Swing Golf Colombia', undefined],
     ]);
   });
 

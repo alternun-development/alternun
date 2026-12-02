@@ -32,6 +32,9 @@ export interface MarketProject {
   imageUrl: string | null;
   /** Project logo, shown in the card's icon mark (the leaf when there is none). */
   logoUrl?: string | null;
+  /** Blurhash of the card image and the logo, shown blurred while they load. */
+  imageBlurhash?: string | null;
+  logoBlurhash?: string | null;
   /** Direct playable video URL from the project's active video media, when present. */
   videoUrl: string | null;
   /** Validated Canva embed URL from the project's active canva media, when present. */
@@ -43,6 +46,7 @@ export interface MarketplaceMedia {
   url: string;
   embedUrl?: string | null;
   isActive: boolean;
+  blurhash?: string | null;
 }
 
 export interface MarketplaceProjectResponse {
@@ -65,6 +69,7 @@ export type LoadMarketplaceProjects = (
 
 export interface ProjectMarkProps {
   logoUrl?: string | null;
+  logoBlurhash?: string | null;
   size: number;
   color: string;
   style?: StyleProp<ViewStyle>;

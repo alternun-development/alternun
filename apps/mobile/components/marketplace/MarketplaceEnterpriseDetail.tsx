@@ -7,7 +7,8 @@ import {
   MapPin,
   RotateCcw,
 } from 'lucide-react-native';
-import { Image, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import ProgressiveImage from '../common/ProgressiveImage';
 import { resolveMobileApiBaseUrl } from '../../utils/runtimeConfig';
 import { isPublicProject } from './MarketplaceProjectDetail';
 import { isMarketplaceEnterprise, safeEnterpriseUrl } from './MarketplaceEnterpriseDirectory';
@@ -68,7 +69,7 @@ export async function loadMarketplaceEnterprise(
     // Only safe https photos; older API responses have no gallery.
     gallery: (payload.gallery ?? []).flatMap((image) => {
       const url = safeEnterpriseUrl(image.url);
-      return url ? [{ url, altText: image.altText }] : [];
+      return url ? [{ url, altText: image.altText, blurhash: image.blurhash }] : [];
     }),
   };
 }
@@ -209,21 +210,23 @@ export function MarketplaceEnterpriseDetailView({
               />
             ) : null}
             {enterprise.bannerUrl ? (
-              <Image
+              <ProgressiveImage
                 testID='enterprise-detail-banner'
                 source={{ uri: enterprise.bannerUrl }}
+                blurhash={enterprise.bannerBlurhash}
                 accessibilityLabel={enterprise.displayName}
                 style={styles.banner}
-                resizeMode='cover'
+                contentFit='cover'
               />
             ) : null}
             {enterprise.logo ? (
-              <Image
+              <ProgressiveImage
                 testID='enterprise-detail-logo'
                 source={{ uri: enterprise.logo.url }}
+                blurhash={enterprise.logo.blurhash}
                 accessibilityLabel={enterprise.logo.altText || enterprise.displayName}
                 style={styles.logo}
-                resizeMode='contain'
+                contentFit='contain'
               />
             ) : (
               <View style={[styles.logoFallback, { backgroundColor: palette.mist }]}>

@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   Animated,
   Easing,
-  Image,
   Linking,
   Modal,
   Pressable,
@@ -20,6 +19,7 @@ import { useAppPreferences } from '../settings/AppPreferencesProvider';
 import HonorAwardCard, { HONOR_CARD_RATIO } from './HonorAwardCard';
 import HonorAwardMedalPocket, { HonorMedalActions } from './HonorAwardMedalPocket';
 import HonorAwardPartnerMark from './HonorAwardPartnerMark';
+import ProgressiveImage from '../common/ProgressiveImage';
 import { presetArt } from './honorAwardArt';
 import { honorText } from './honorAwardTheme';
 import type { HonorAwardInspectModalProps } from './honorAwards.types';
@@ -273,11 +273,12 @@ export default function HonorAwardInspectModal({
                     <View style={[styles.blockAside, { width: asideWidth }]}>
                       {/* The card's own white mark reads on this dark sheet; then the ally logo. */}
                       {partner.logoUrl && !hasPresetMark ? (
-                        <Image
+                        <ProgressiveImage
                           accessibilityLabel={partner.displayName}
                           source={{ uri: partner.logoUrl }}
+                          blurhash={partner.logoBlurhash}
                           style={{ width: asideWidth, height: asideWidth * 0.42 }}
-                          resizeMode='contain'
+                          contentFit='contain'
                         />
                       ) : (
                         <HonorAwardPartnerMark
