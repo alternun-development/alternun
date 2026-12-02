@@ -47,6 +47,8 @@ export interface HonorAward {
     displayName: string;
     description: string | null;
     logoUrl: string | null;
+    /** Blurhash of the logo, shown blurred while it loads. */
+    logoBlurhash?: string | null;
     websiteUrl: string | null;
     /** ISO country code of the ally (e.g. "CO"), shown under its name on the card. */
     countryCode?: string | null;

@@ -477,7 +477,7 @@ export class EnterpriseHonorAwardController {
     return this.service.claim({ enterpriseId: enterprise.id }, grantId);
   }
   @Get('recipes')
-  @ApiOperation({ summary: 'Honor awards for people this ally can give.' })
+  @ApiOperation({ summary: 'Honor awards for people this ally (or its sub-brands) can give.' })
   async grantableRecipes(
     @Req() request: FastifyRequest,
     @Headers('authorization') authorization: string | undefined,

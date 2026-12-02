@@ -6,6 +6,7 @@ import {
   loadMarketplaceEnterprise,
 } from '../MarketplaceEnterpriseDetail';
 import type { MarketplaceEnterpriseDetail } from '../types';
+import ProgressiveImage from '../../common/ProgressiveImage';
 
 jest.mock('@alternun/ui', () => ({
   useTheme: () => ({
@@ -50,7 +51,10 @@ const detail: MarketplaceEnterpriseDetail = {
   projects: [],
 };
 
-async function renderDetail(enterprise: MarketplaceEnterpriseDetail): Promise<ReactTestRenderer> {
+async function renderDetail(
+  enterprise: MarketplaceEnterpriseDetail,
+  props: Partial<React.ComponentProps<typeof MarketplaceEnterpriseDetailView>> = {}
+): Promise<ReactTestRenderer> {
   let renderer: ReactTestRenderer | undefined;
   await act(async () => {
     renderer = create(
@@ -62,12 +66,15 @@ async function renderDetail(enterprise: MarketplaceEnterpriseDetail): Promise<Re
         loader={() => Promise.resolve(enterprise)}
         onBack={() => undefined}
         onOpenProject={jest.fn()}
+        {...props}
       />
     );
     await Promise.resolve();
   });
   return renderer!;
 }
+
+const HASH = 'LEHV6nWB2yk8pyo0adR*.7kCMdnj';
 
 describe('Enterprise page gallery', () => {
   afterEach(() => jest.restoreAllMocks());
@@ -79,13 +86,13 @@ describe('Enterprise page gallery', () => {
         Promise.resolve({
           ...detail,
           gallery: [
-            { url: 'https://cdn.example/salida.jpg', altText: 'Salida del hoyo 1' },
+            { url: 'https://cdn.example/salida.jpg', altText: 'Salida del hoyo 1', blurhash: HASH },
             { url: 'http://cdn.example/insegura.jpg', altText: 'Insegura' },
           ],
         }),
     } as Response);
     expect((await loadMarketplaceEnterprise(detail.slug, 'en')).gallery).toEqual([
-      { url: 'https://cdn.example/salida.jpg', altText: 'Salida del hoyo 1' },
+      { url: 'https://cdn.example/salida.jpg', altText: 'Salida del hoyo 1', blurhash: HASH },
     ]);
     expect(fetchMock.mock.calls[0][0]).toContain('/v1/enterprises/swing-golf-colombia?locale=en');
 
@@ -97,7 +104,7 @@ describe('Enterprise page gallery', () => {
     const renderer = await renderDetail({
       ...detail,
       gallery: [
-        { url: 'https://cdn.example/salida.jpg', altText: 'Salida del hoyo 1' },
+        { url: 'https://cdn.example/salida.jpg', altText: 'Salida del hoyo 1', blurhash: HASH },
         { url: 'https://cdn.example/green.jpg', altText: '' },
       ],
     });
@@ -108,17 +115,152 @@ describe('Enterprise page gallery', () => {
         .findByProps({ testID: 'gallery-slider' })
         .props.onLayout({ nativeEvent: { layout: { width: 400 } } });
     });
-    const photos = gallery.findAll(
-      (node) => (node.type as unknown) === 'Image' && node.props.source?.uri
-    );
-    expect(photos.map((node) => [node.props.source.uri, node.props.accessibilityLabel])).toEqual([
-      ['https://cdn.example/salida.jpg', 'Salida del hoyo 1'],
-      ['https://cdn.example/green.jpg', 'Swing Golf Colombia'],
+    // Each photo loads with its own blurred preview when it has one.
+    const photos = gallery.findAllByType(ProgressiveImage);
+    expect(
+      photos.map((node) => [
+        node.props.source.uri,
+        node.props.accessibilityLabel,
+        node.props.blurhash,
+      ])
+    ).toEqual([
+      ['https://cdn.example/salida.jpg', 'Salida del hoyo 1', HASH],
+      ['https://cdn.example/green.jpg', 'Swing Golf Colombia', undefined],
     ]);
   });
 
   it('hides the gallery when there are no photos', async () => {
     const renderer = await renderDetail({ ...detail, gallery: [] });
     expect(renderer.root.findAllByProps({ testID: 'enterprise-detail-gallery' })).toHaveLength(0);
+  });
+});
+
+function textOf(node: { children: unknown[] }): string {
+  return node.children
+    .map((child) => (typeof child === 'string' ? child : textOf(child as { children: unknown[] })))
+    .join('');
+}
+
+describe('Enterprise page header', () => {
+  it('puts the website link on the name row, as an accessible link', async () => {
+    const openUrl = jest.fn(() => Promise.resolve());
+    const renderer = await renderDetail(
+      { ...detail, websiteUrl: 'https://swinggolf.example' },
+      { openUrl }
+    );
+    const row = renderer.root.findByProps({ testID: 'enterprise-detail-title-row' });
+    expect(textOf(row)).toContain('Swing Golf Colombia');
+    const link = row.findByProps({ testID: 'enterprise-detail-website' });
+    expect(link.props.accessibilityRole).toBe('link');
+    expect(link.props.accessibilityLabel).toBe('explorer.enterprises.detail.website');
+    expect(textOf(link)).toBe('explorer.enterprises.detail.website');
+    void act(() => {
+      link.props.onPress();
+    });
+    expect(openUrl).toHaveBeenCalledWith('https://swinggolf.example');
+  });
+
+  it('shows no website link without a website', async () => {
+    const renderer = await renderDetail(detail);
+    expect(renderer.root.findAllByProps({ testID: 'enterprise-detail-website' })).toHaveLength(0);
+  });
+});
+
+const brand = {
+  id: 'beach-1',
+  slug: 'hotel-taybo-beach',
+  displayName: 'Hotel Taybo Beach',
+  description: 'Hotel frente al mar.',
+  sector: 'Hotelería',
+  logoUrl: 'https://cdn.example/beach.png',
+  bannerUrl: null,
+  location: {},
+  websiteUrl: null,
+  publicContact: {},
+  medalCount: 2,
+  medals: [],
+};
+
+describe('Enterprise sub-brands', () => {
+  afterEach(() => jest.restoreAllMocks());
+
+  it('reads sub-brands and the parent safely, and still accepts older responses', async () => {
+    const fetchMock = jest.spyOn(globalThis, 'fetch').mockResolvedValueOnce({
+      ok: true,
+      json: () =>
+        Promise.resolve({
+          ...detail,
+          projectCount: 0,
+          subBrands: [
+            { ...brand, logoUrl: 'http://cdn.example/unsafe.png', medalCount: undefined },
+            { id: 'broken' },
+            'x',
+          ],
+          parentEnterprise: {
+            slug: 'hoteles-taybo',
+            displayName: 'Hoteles Taybo',
+            logoUrl: 'http://cdn.example/taybo.png',
+          },
+        }),
+    } as Response);
+    const loaded = await loadMarketplaceEnterprise('hotel-taybo-beach', 'es');
+    expect(loaded.subBrands).toEqual([{ ...brand, logoUrl: null, medalCount: 0 }]);
+    expect(loaded.parentEnterprise).toEqual({
+      slug: 'hoteles-taybo',
+      displayName: 'Hoteles Taybo',
+      logoUrl: null,
+    });
+
+    fetchMock.mockResolvedValueOnce({ ok: true, json: () => Promise.resolve(detail) } as Response);
+    const older = await loadMarketplaceEnterprise(detail.slug, 'es');
+    expect(older.subBrands).toEqual([]);
+    expect(older.parentEnterprise).toBeNull();
+  });
+
+  it('lists the brands of a main enterprise and opens each one', async () => {
+    const onOpenEnterprise = jest.fn();
+    const renderer = await renderDetail(
+      { ...detail, slug: 'hoteles-taybo', subBrands: [brand] },
+      { onOpenEnterprise }
+    );
+    const section = renderer.root.findByProps({ testID: 'profile-sub-brands' });
+    expect(textOf(section)).toContain('explorer.enterprises.detail.subBrands');
+    void act(() => {
+      section.findByProps({ testID: 'profile-sub-brand-hotel-taybo-beach' }).props.onPress();
+    });
+    expect(onOpenEnterprise).toHaveBeenCalledWith('hotel-taybo-beach');
+    // No projects of its own: the projects section is left out.
+    expect(renderer.root.findAllByProps({ testID: 'enterprise-detail-projects' })).toHaveLength(0);
+  });
+
+  it('links a sub-brand to its main enterprise', async () => {
+    const onOpenEnterprise = jest.fn();
+    const named = ((key: string, params?: { name?: string }) =>
+      params?.name ? `${key}:${params.name}` : key) as never;
+    const renderer = await renderDetail(
+      {
+        ...detail,
+        slug: 'hotel-taybo-beach',
+        parentEnterprise: { slug: 'hoteles-taybo', displayName: 'Hoteles Taybo', logoUrl: null },
+      },
+      { onOpenEnterprise, t: named }
+    );
+    const link = renderer.root.findByProps({ testID: 'enterprise-detail-parent' });
+    expect(link.props.accessibilityRole).toBe('link');
+    expect(textOf(link)).toBe('explorer.enterprises.detail.partOf:Hoteles Taybo');
+    void act(() => {
+      link.props.onPress();
+    });
+    expect(onOpenEnterprise).toHaveBeenCalledWith('hoteles-taybo');
+  });
+
+  it('shows no brand links when the screen cannot open other enterprise pages', async () => {
+    const renderer = await renderDetail({
+      ...detail,
+      subBrands: [brand],
+      parentEnterprise: { slug: 'hoteles-taybo', displayName: 'Hoteles Taybo', logoUrl: null },
+    });
+    expect(renderer.root.findAllByProps({ testID: 'profile-sub-brands' })).toHaveLength(0);
+    expect(renderer.root.findAllByProps({ testID: 'enterprise-detail-parent' })).toHaveLength(0);
   });
 });

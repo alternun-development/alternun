@@ -1752,7 +1752,11 @@
           "unavailable": "องค์กรนี้ไม่พร้อมใช้งาน",
           "error": "โหลดข้อมูลองค์กรไม่ได้",
           "website": "เยี่ยมชมเว็บไซต์",
-          "projects": "โครงการที่เผยแพร่"
+          "projects": "โครงการที่เผยแพร่",
+          "subBrands": "แบรนด์ของเรา",
+          "subBrandMedals_one": "เหรียญ {{count}} เหรียญ",
+          "subBrandMedals_other": "เหรียญ {{count}} เหรียญ",
+          "partOf": "ส่วนหนึ่งของ {{name}}"
         }
       },
       "filters": {

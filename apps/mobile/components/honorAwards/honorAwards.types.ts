@@ -80,6 +80,10 @@ export interface HonorPresetArt {
   frontCard?: ImageSourcePropType;
   /** The same finished front with the medal in grey, for a mission not held yet. */
   frontCardGray?: ImageSourcePropType;
+  /** A finished card back from the design file; the app writes the Airs and the date on it. */
+  backCard?: ImageSourcePropType;
+  /** Where the design's Airs chip sits on that back, as fractions of the card (0 to 1). */
+  backCardAirsBox?: { left: number; top: number; width: number; height: number };
   /** The ally's mark drawn on the card: ink for the foil, white for dark backgrounds. */
   partnerMark?: { dark: ImageSourcePropType; light: ImageSourcePropType };
 }

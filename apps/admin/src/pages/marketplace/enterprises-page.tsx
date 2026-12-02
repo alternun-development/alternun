@@ -8,6 +8,8 @@ import { ErrorPanel, LoadingPanel, SectionMessage, StatusPill } from './componen
 import {
   enterpriseCreateBody,
   enterpriseDraft,
+  ParentEnterpriseSelect,
+  parentEnterpriseName,
   validateEnterpriseDraft,
 } from './editors/enterprise-editor';
 import { OrderControls } from './order-controls';
@@ -23,7 +25,11 @@ async function loadEnterpriseList(): Promise<EnterpriseListData> {
   return { enterprises, projects };
 }
 
-function EnterpriseCreateForm({ onCancel, onCreated }: EnterpriseCreateFormProps): JSX.Element {
+function EnterpriseCreateForm({
+  enterprises,
+  onCancel,
+  onCreated,
+}: EnterpriseCreateFormProps): JSX.Element {
   const [draft, setDraft] = useState<EnterpriseDraft>(() => enterpriseDraft());
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [requestError, setRequestError] = useState<unknown>();
@@ -108,6 +114,12 @@ function EnterpriseCreateForm({ onCancel, onCreated }: EnterpriseCreateFormProps
           />
           {errors.websiteUrl ? <strong className='error-text'>{errors.websiteUrl}</strong> : null}
         </label>
+        <ParentEnterpriseSelect
+          enterprises={enterprises}
+          value={draft.parentEnterpriseId}
+          disabled={false}
+          onChange={(value) => update('parentEnterpriseId', value)}
+        />
       </div>
       <div className='marketplace-form-actions'>
         <button className='secondary-button' onClick={onCancel} type='button'>
@@ -195,6 +207,7 @@ export function MarketplaceEnterprisesPage(): JSX.Element {
 
       {showCreate ? (
         <EnterpriseCreateForm
+          enterprises={data.enterprises}
           onCancel={() => setShowCreate(false)}
           onCreated={(enterprise) => {
             setShowCreate(false);
@@ -215,28 +228,36 @@ export function MarketplaceEnterprisesPage(): JSX.Element {
           className='marketplace-card-grid'
           aria-label={marketplaceCopy.enterpriseList.title}
         >
-          {data.enterprises.map((enterprise, index) => (
-            <article className='metric-card' key={enterprise.id}>
-              <StatusPill status={enterprise.status} />
-              <h4>{enterprise.displayName}</h4>
-              <p>
-                {marketplaceCopy.enterpriseList.projectCount(
-                  data.projects.filter((project) => project.enterpriseId === enterprise.id).length
-                )}
-              </p>
-              <Link className='inline-link' to={`/marketplace/enterprises/${enterprise.id}`}>
-                {marketplaceCopy.enterpriseList.openEnterprise}
-              </Link>
-              {canReorder ? (
-                <OrderControls
-                  count={data.enterprises.length}
-                  disabled={ordering}
-                  index={index}
-                  onMove={(delta) => void move(index, delta)}
-                />
-              ) : null}
-            </article>
-          ))}
+          {data.enterprises.map((enterprise, index) => {
+            const parentName = parentEnterpriseName(data.enterprises, enterprise);
+            return (
+              <article className='metric-card' key={enterprise.id}>
+                <StatusPill status={enterprise.status} />
+                {parentName ? (
+                  <span className='endpoint-chip'>
+                    {marketplaceCopy.enterpriseList.subBrandOf(parentName)}
+                  </span>
+                ) : null}
+                <h4>{enterprise.displayName}</h4>
+                <p>
+                  {marketplaceCopy.enterpriseList.projectCount(
+                    data.projects.filter((project) => project.enterpriseId === enterprise.id).length
+                  )}
+                </p>
+                <Link className='inline-link' to={`/marketplace/enterprises/${enterprise.id}`}>
+                  {marketplaceCopy.enterpriseList.openEnterprise}
+                </Link>
+                {canReorder ? (
+                  <OrderControls
+                    count={data.enterprises.length}
+                    disabled={ordering}
+                    index={index}
+                    onMove={(delta) => void move(index, delta)}
+                  />
+                ) : null}
+              </article>
+            );
+          })}
         </section>
       )}
     </div>

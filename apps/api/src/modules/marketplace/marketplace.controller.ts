@@ -122,7 +122,10 @@ export class MarketplaceEnterprisePublicController {
   constructor(private readonly service: MarketplacePublicService) {}
 
   @Get()
-  @ApiOperation({ summary: 'List active enterprises with published marketplace projects.' })
+  @ApiOperation({
+    summary: 'List active main enterprises with published marketplace projects.',
+    description: 'Sub-brands are not listed here; they appear in their parent enterprise detail.',
+  })
   @ApiOkResponse({ description: 'Public enterprise directory.' })
   list(
     @Query() query: ListEnterprisesQueryDto,
@@ -132,7 +135,13 @@ export class MarketplaceEnterprisePublicController {
   }
 
   @Get(':slug')
-  @ApiOperation({ summary: 'Get an active enterprise and its published projects.' })
+  @ApiOperation({
+    summary: 'Get an active enterprise, its published projects and its sub-brands.',
+    description:
+      'subBrands lists the visible brands of a main enterprise with their active medals; ' +
+      'parentEnterprise names the main enterprise of a sub-brand. A sub-brand is hidden ' +
+      'whenever it or its parent is hidden.',
+  })
   @ApiOkResponse({ description: 'Public enterprise detail.' })
   find(
     @Param('slug') slug: string,

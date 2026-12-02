@@ -72,6 +72,9 @@ export default function MarketplaceEnterpriseDetailScreen(): React.JSX.Element {
         onOpenProject={(projectSlug) =>
           router.push({ pathname: '/explore/[slug]', params: { slug: projectSlug } })
         }
+        onOpenEnterprise={(enterpriseSlug) =>
+          router.push({ pathname: '/explore/enterprise/[slug]', params: { slug: enterpriseSlug } })
+        }
       />
     </ScreenShell>
   );

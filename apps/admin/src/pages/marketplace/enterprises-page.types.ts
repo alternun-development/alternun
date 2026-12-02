@@ -6,6 +6,8 @@ export type EnterpriseListData = {
 };
 
 export type EnterpriseCreateFormProps = {
+  /** Existing enterprises, to choose the main enterprise of a new sub-brand. */
+  enterprises: readonly Enterprise[];
   onCancel: () => void;
   onCreated: (enterprise: Enterprise) => void;
 };
