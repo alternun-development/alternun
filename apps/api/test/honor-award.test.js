@@ -330,15 +330,19 @@ test('the honor awards migration keeps its tables away from client roles', () =>
 
 const { normalizeReference } = require('../src/modules/marketplace/honor-award.service.ts');
 
-function allyBuild({ recipes = [], users = {}, partnerGrants = [] } = {}) {
-  const calls = { audits: [], grants: [] };
+function allyBuild({ recipes = [], users = {}, partnerGrants = [], subBrands = {} } = {}) {
+  const calls = { audits: [], grants: [], partnerLookups: [] };
   const repository = {
     findRecipe: async (id) => recipes.find((item) => item.id === id) ?? null,
-    listRecipesForPartner: async (enterpriseId) =>
+    listSubBrandIds: async (enterpriseId) => subBrands[enterpriseId] ?? [],
+    listRecipesForPartner: async (enterpriseIds) =>
       recipes.filter(
-        (item) => item.partnerEnterpriseId === enterpriseId && item.audience === 'user'
+        (item) => enterpriseIds.includes(item.partnerEnterpriseId) && item.audience === 'user'
       ),
-    listPartnerGrantsForUser: async () => partnerGrants,
+    listPartnerGrantsForUser: async (enterpriseIds) => {
+      calls.partnerLookups.push(enterpriseIds);
+      return partnerGrants;
+    },
     findUserIdByEmail: async (email) => users[email] ?? null,
     insertGrant: async (grant) => {
       calls.grants.push(grant);
@@ -478,6 +482,100 @@ test('the ally lists only its active honor awards for people', async () => {
   assert.deepEqual(
     recipes.map((item) => item.id),
     ['hotel-1']
+  );
+});
+
+const BEACH_ID = '70000000-0000-4000-8000-000000000002';
+const BEACH = recipe({ id: 'beach-1', partnerEnterpriseId: BEACH_ID, title: 'Taybo Beach' });
+
+test("a main enterprise's desk also gives the honor awards of its sub-brands", async () => {
+  const other = recipe({ id: 'other', partnerEnterpriseId: 'someone-else' });
+  const { service, calls } = allyBuild({
+    recipes: [HOTEL, BEACH, other],
+    users: { 'ada@example.com': 'user-1' },
+    subBrands: { [ENTERPRISE_ID]: [BEACH_ID] },
+  });
+  const operator = principal('partner_operator');
+  const grantable = await service.listGrantableForEnterprise(operator, 'req', ENTERPRISE_ID);
+  assert.deepEqual(
+    grantable.map((item) => item.id),
+    ['hotel-1', 'beach-1']
+  );
+
+  const grant = await service.grantFromEnterprise(operator, 'req', ENTERPRISE_ID, {
+    recipeId: 'beach-1',
+    email: 'ada@example.com',
+    reference: 'RES-7',
+  });
+  assert.deepEqual(grant, { kind: 'grant', grantId: GRANT_ID });
+  assert.equal(calls.grants[0].recipeId, 'beach-1');
+  await assert.rejects(
+    service.grantFromEnterprise(operator, 'req', ENTERPRISE_ID, {
+      recipeId: 'other',
+      email: 'ada@example.com',
+    }),
+    code('HONOR_AWARD_NOT_FOUND')
+  );
+
+  await service.guestSummary(operator, 'req', ENTERPRISE_ID, 'ada@example.com');
+  assert.deepEqual(calls.partnerLookups, [[ENTERPRISE_ID, BEACH_ID]]);
+});
+
+test("a sub-brand's own desk gives only its own honor awards, never its parent's", async () => {
+  const { service } = allyBuild({
+    recipes: [HOTEL, BEACH],
+    users: { 'ada@example.com': 'user-1' },
+    subBrands: { [ENTERPRISE_ID]: [BEACH_ID] },
+  });
+  const operator = principal('partner_operator');
+  const grantable = await service.listGrantableForEnterprise(operator, 'req', BEACH_ID);
+  assert.deepEqual(
+    grantable.map((item) => item.id),
+    ['beach-1']
+  );
+  await assert.rejects(
+    service.grantFromEnterprise(operator, 'req', BEACH_ID, {
+      recipeId: 'hotel-1',
+      email: 'ada@example.com',
+    }),
+    code('HONOR_AWARD_NOT_FOUND')
+  );
+});
+
+test('a sub-brand page and its medals hide with its parent', async (t) => {
+  withStage(t, 'production');
+  const parent = { id: ENTERPRISE_ID, slug: 'hoteles-taybo', status: 'active', testnetOnly: true };
+  const beach = {
+    id: BEACH_ID,
+    slug: 'hotel-taybo-beach',
+    status: 'active',
+    testnetOnly: false,
+    parentEnterpriseId: ENTERPRISE_ID,
+  };
+  const { service } = build({
+    enterprises: { [ENTERPRISE_ID]: parent, 'hotel-taybo-beach': beach },
+  });
+  const filters = [];
+  service.repository.listUserCatalog = async (filter) => {
+    filters.push(filter);
+    return [];
+  };
+  await assert.rejects(
+    service.listPublicCatalogForEnterprise('hotel-taybo-beach'),
+    /ENTERPRISE_NOT_FOUND/
+  );
+  await assert.rejects(
+    service.listPublicForEnterprise('hotel-taybo-beach'),
+    /ENTERPRISE_NOT_FOUND/
+  );
+
+  parent.testnetOnly = false;
+  await service.listPublicCatalogForEnterprise('hotel-taybo-beach');
+  assert.deepEqual(filters, [{ enterpriseId: BEACH_ID }]);
+  parent.status = 'archived';
+  await assert.rejects(
+    service.listPublicCatalogForEnterprise('hotel-taybo-beach'),
+    /ENTERPRISE_NOT_FOUND/
   );
 });
 

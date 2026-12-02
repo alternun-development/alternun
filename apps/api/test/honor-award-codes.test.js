@@ -43,6 +43,7 @@ function operator(overrides = {}) {
 
 function build({
   recipes = [TORNEO],
+  subBrands = {},
   users = {},
   medal = { id: 'medal-1', name: 'Manglar Verde', imageUrl: 'https://cdn.example/m.png' },
   holds = false,
@@ -59,6 +60,7 @@ function build({
   const calls = { audits: [], submits: [], codes: [], redeems: [], notified: [], grants: [] };
   const repository = {
     findRecipe: async (id) => recipes.find((item) => item.id === id) ?? null,
+    listSubBrandIds: async (enterpriseId) => subBrands[enterpriseId] ?? [],
     findUserIdByEmail: async (email) => users[email] ?? null,
     findHonorMedal: async () => medal,
     holdsRecipe: async () => holds,
@@ -242,6 +244,24 @@ test('claim codes need a granting role, a verified creator email and sane limits
   await assert.rejects(
     service.revokeClaimCode(operator(), 'r', ENTERPRISE_ID, 'missing'),
     code('HONOR_CODE_NOT_FOUND')
+  );
+});
+
+test('a main enterprise creates claim codes for the honor awards of its sub-brands', async () => {
+  const HOTEL_ID = '0b6f2a4e-5d0c-4a59-9a0e-2f7f1e0c9b11';
+  const stay = { ...TORNEO, id: 'stay-1', airsAmount: 0, partnerEnterpriseId: HOTEL_ID };
+  const { service, calls } = build({
+    recipes: [stay],
+    subBrands: { [ENTERPRISE_ID]: [HOTEL_ID] },
+  });
+  const input = { recipeId: 'stay-1', maxRedemptions: 5, validDays: 7 };
+  await service.createClaimCode(operator(), 'req', ENTERPRISE_ID, input);
+  // The code belongs to the main enterprise, whose team created it.
+  assert.equal(calls.codes[0].enterpriseId, ENTERPRISE_ID);
+  assert.equal(calls.codes[0].recipeId, 'stay-1');
+  await assert.rejects(
+    service.createClaimCode(operator(), 'req', 'another-enterprise', input),
+    code('HONOR_AWARD_NOT_FOUND')
   );
 });
 

@@ -56,6 +56,17 @@ function isEmail(value: string): boolean {
 const ART_PRESET_PATTERN = /^[a-z0-9_]{1,40}$/;
 const REFERENCE_MAX = 80;
 
+/** Whether an enterprise's public page shows here: active, and not testnet-only in production. */
+function isPublicEnterprise<T extends { status: string; testnetOnly: boolean }>(
+  enterprise: T | null
+): enterprise is T {
+  return (
+    !!enterprise &&
+    enterprise.status === 'active' &&
+    !(enterprise.testnetOnly && hidesTestnetOnly())
+  );
+}
+
 function invalid(): never {
   return marketplaceError('HONOR_AWARD_INPUT_INVALID');
 }
@@ -324,14 +335,19 @@ export class HonorAwardService {
     marketplaceError('PERMISSION_DENIED');
   }
 
-  /** The honor awards for people that this ally backs, which its team can give. */
+  /** The ally and its sub-brands: a main enterprise's desk serves every one of its brands. */
+  private async allyEnterpriseIds(enterpriseId: string): Promise<string[]> {
+    return [enterpriseId, ...(await this.repository.listSubBrandIds(enterpriseId))];
+  }
+
+  /** The honor awards for people that this ally or its sub-brands back, which its team can give. */
   async listGrantableForEnterprise(
     principal: AdminPrincipal,
     requestId: string,
     enterpriseId: string
   ): Promise<HonorAwardRecipeRecord[]> {
     await this.requireAllyGranter(principal, requestId, enterpriseId);
-    return this.repository.listRecipesForPartner(enterpriseId);
+    return this.repository.listRecipesForPartner(await this.allyEnterpriseIds(enterpriseId));
   }
 
   /**
@@ -421,13 +437,18 @@ export class HonorAwardService {
     return { kind: 'grant', grantId: created.id };
   }
 
-  /** An active award for people backed by this ally, or a not-found error. */
+  /** An active award for people backed by this ally or one of its sub-brands, or not-found. */
   private async requireAllyRecipe(
     enterpriseId: string,
     recipeId: string
   ): Promise<HonorAwardRecipeRecord> {
     const recipe = await this.repository.findRecipe(recipeId);
-    if (!recipe || recipe.partnerEnterpriseId !== enterpriseId || recipe.audience !== 'user') {
+    const partnerId = recipe?.partnerEnterpriseId;
+    const backed =
+      !!partnerId &&
+      (partnerId === enterpriseId ||
+        (await this.repository.listSubBrandIds(enterpriseId)).includes(partnerId));
+    if (!recipe || !backed || recipe.audience !== 'user') {
       marketplaceError('HONOR_AWARD_NOT_FOUND');
     }
     if (!recipe.isActive) marketplaceError('HONOR_AWARD_NOT_CLAIMABLE');
@@ -558,7 +579,7 @@ export class HonorAwardService {
     };
   }
 
-  /** How many of this ally's honor awards a person holds, e.g. stays at its hotels. */
+  /** How many honor awards of this ally and its sub-brands a person holds, e.g. hotel stays. */
   async guestSummary(
     principal: AdminPrincipal,
     requestId: string,
@@ -570,7 +591,10 @@ export class HonorAwardService {
     if (!isEmail(normalized)) invalid();
     const userId = await this.repository.findUserIdByEmail(normalized);
     if (!userId) return { found: false, total: 0, byRecipe: [] };
-    const grants = await this.repository.listPartnerGrantsForUser(enterpriseId, userId);
+    const grants = await this.repository.listPartnerGrantsForUser(
+      await this.allyEnterpriseIds(enterpriseId),
+      userId
+    );
     const counts = new Map<string, { recipeId: string; title: string; count: number }>();
     for (const grant of grants) {
       const current = counts.get(grant.recipeId) ?? { ...grant, count: 0 };
@@ -608,29 +632,30 @@ export class HonorAwardService {
     return catalog.filter((item) => !heldRecipes.has(item.recipe.id));
   }
 
-  /** What anyone can see on an enterprise page: only the awards it already claimed. */
-  async listPublicForEnterprise(slug: string): Promise<HonorAwardView[]> {
+  /** An enterprise whose public page shows here; a sub-brand is hidden with its parent. */
+  private async requirePublicEnterprise(slug: string): Promise<{ id: string }> {
     const enterprise = await this.repository.findEnterprise({ slug });
+    if (!isPublicEnterprise(enterprise)) marketplaceError('ENTERPRISE_NOT_FOUND');
     if (
-      !enterprise ||
-      enterprise.status !== 'active' ||
-      (enterprise.testnetOnly && hidesTestnetOnly())
+      enterprise.parentEnterpriseId &&
+      !isPublicEnterprise(
+        await this.repository.findEnterprise({ id: enterprise.parentEnterpriseId })
+      )
     ) {
       marketplaceError('ENTERPRISE_NOT_FOUND');
     }
+    return enterprise;
+  }
+
+  /** What anyone can see on an enterprise page: only the awards it already claimed. */
+  async listPublicForEnterprise(slug: string): Promise<HonorAwardView[]> {
+    const enterprise = await this.requirePublicEnterprise(slug);
     return this.repository.listViews({ enterpriseId: enterprise.id }, true);
   }
 
   /** Medals people can earn with an ally, for its public page. */
   async listPublicCatalogForEnterprise(slug: string): Promise<HonorAwardCatalogItem[]> {
-    const enterprise = await this.repository.findEnterprise({ slug });
-    if (
-      !enterprise ||
-      enterprise.status !== 'active' ||
-      (enterprise.testnetOnly && hidesTestnetOnly())
-    ) {
-      marketplaceError('ENTERPRISE_NOT_FOUND');
-    }
+    const enterprise = await this.requirePublicEnterprise(slug);
     return this.repository.listUserCatalog({ enterpriseId: enterprise.id });
   }
 

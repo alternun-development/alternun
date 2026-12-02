@@ -21,6 +21,7 @@ import {
   Max,
   Min,
   MinLength,
+  ValidateIf,
   ValidateNested,
 } from 'class-validator';
 import {
@@ -203,6 +204,14 @@ class EnterpriseProfileDto {
   @MaxLength(500, { each: true })
   pendingItems?: string[];
   @IsOptional() @IsString() @MaxLength(4000) internalNotes?: string;
+  /**
+   * Main enterprise when this one is a sub-brand (global admins only). It must be a main
+   * enterprise itself; an empty string makes this one a main enterprise again.
+   */
+  @IsOptional()
+  @ValidateIf((_, value) => value !== '')
+  @IsUUID('4')
+  parentEnterpriseId?: string;
 }
 
 export class CreateEnterpriseDto extends EnterpriseProfileDto {
