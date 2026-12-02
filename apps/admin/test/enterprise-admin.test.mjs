@@ -211,15 +211,15 @@ void test('the "Sub-brand of" select offers main enterprises and explains when i
     );
 
   const editing = render({ enterpriseId: 'enterprise-1', value: 'group-1' });
-  assert.match(editing, new RegExp(copy.parent));
-  assert.match(editing, new RegExp(copy.parentNone.replace(/[()]/g, '\\$&')));
+  assert.ok(editing.includes(copy.parent));
+  assert.ok(editing.includes(copy.parentNone));
   assert.match(editing, /<option value="group-1" selected="">Hoteles Taybo<\/option>/);
   assert.doesNotMatch(editing, /Hotel Taybo Beach|<option value="enterprise-1"/);
-  assert.match(editing, new RegExp(copy.parentHint));
+  assert.ok(editing.includes(copy.parentHint));
 
-  assert.match(render({ disabled: true }), new RegExp(copy.parentReadOnly));
+  assert.ok(render({ disabled: true }).includes(copy.parentReadOnly));
   // A main enterprise with sub-brands cannot become one.
   const locked = render({ enterpriseId: 'group-1' });
   assert.match(locked, /<select disabled=""/);
-  assert.match(locked, new RegExp(copy.parentHasSubBrands));
+  assert.ok(locked.includes(copy.parentHasSubBrands));
 });
