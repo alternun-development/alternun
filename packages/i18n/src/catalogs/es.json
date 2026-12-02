@@ -1747,7 +1747,11 @@
           "unavailable": "Empresa no disponible",
           "error": "No se pudo cargar la empresa.",
           "website": "Visitar sitio web",
-          "projects": "Proyectos publicados"
+          "projects": "Proyectos publicados",
+          "subBrands": "Nuestras marcas",
+          "subBrandMedals_one": "{{count}} medalla",
+          "subBrandMedals_other": "{{count}} medallas",
+          "partOf": "Parte de {{name}}"
         }
       },
       "filters": {

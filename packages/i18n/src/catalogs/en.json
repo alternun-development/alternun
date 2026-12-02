@@ -1747,7 +1747,11 @@
           "unavailable": "Enterprise unavailable",
           "error": "The enterprise could not be loaded.",
           "website": "Visit website",
-          "projects": "Published projects"
+          "projects": "Published projects",
+          "subBrands": "Our brands",
+          "subBrandMedals_one": "{{count}} medal",
+          "subBrandMedals_other": "{{count}} medals",
+          "partOf": "Part of {{name}}"
         }
       },
       "filters": {
