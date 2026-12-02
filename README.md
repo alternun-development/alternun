@@ -120,22 +120,17 @@ Routine production releases must use `pnpm release:patch` followed by `pnpm rele
 The root README is kept aligned with the current release state by the local README maintenance hook. `pnpm version:validate` now includes the README guard, and the release flow refreshes the version line, latest changes block, and support contact automatically.
 The CI test job now generates `apps/mobile/coverage/lcov.info` and uploads it to Codecov.
 
-Current version: **1.2.34**
+Current version: **1.2.35**
 
-## 📋 Latest Changes (v1.2.34)
-
-### Bug Fixes
-
-- **repo:** feat(admin): activity report tab, sent by email to admins and other recipients
-- **repo:** fix(app): client list counters use plural keys
+## 📋 Latest Changes (v1.2.35)
 
 ### Bug Fixes
 
-- **app:** client list counters use plural keys ([64a17db](https://github.com/alternun-development/alternun/commit/64a17dbfef1d884b72f0ad2896c6d240a09e7dd1))
+- **repo:** feat(reports): enterprise and project reports; one Clients view in the app
 
 ### Features
 
-- **admin:** activity report tab, sent by email to admins and other recipients ([38b1c6d](https://github.com/alternun-development/alternun/commit/38b1c6da490c34ffe6cf1d6ca96b303ef88187ef))
+- **reports:** enterprise and project reports; one Clients view in the app ([711b33c](https://github.com/alternun-development/alternun/commit/711b33cbece7881c44d5b70e1b9f034914612bdc))
 
 For full version history, see [CHANGELOG.md](./CHANGELOG.md) and [GitHub releases](https://github.com/alternun-development/alternun/releases)
 

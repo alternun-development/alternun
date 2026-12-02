@@ -1,3 +1,13 @@
+## [1.2.35](https://github.com/alternun-development/alternun/compare/v1.2.34-dev.0...v1.2.35) (2026-12-02)
+
+### Bug Fixes
+
+- **repo:** feat(reports): enterprise and project reports; one Clients view in the app
+
+### Features
+
+- **reports:** enterprise and project reports; one Clients view in the app ([711b33c](https://github.com/alternun-development/alternun/commit/711b33cbece7881c44d5b70e1b9f034914612bdc))
+
 ## [1.2.34](https://github.com/alternun-development/alternun/compare/v1.2.33-dev.0...v1.2.34) (2026-12-02)
 
 ### Bug Fixes
