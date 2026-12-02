@@ -88,7 +88,7 @@ describe('EnterpriseClientList', () => {
       <EnterpriseClientList load={load} enterpriseName='Hoteles Taybo' palette={palette} t={t} />
     );
     expect(load).toHaveBeenCalledTimes(1);
-    expect(textOf(byId(r, 'enterprise-client-list-count')[0])).toContain('"count":2');
+    expect(textOf(byId(r, 'enterprise-client-list-page-range')[0])).toContain('"count":2');
     const ada = textOf(byId(r, 'enterprise-client-ada@example.com')[0]);
     expect(ada).toContain('Ada');
     expect(ada).toContain('Hotel Taybo Beach');
@@ -124,7 +124,7 @@ describe('EnterpriseClientList', () => {
     expect(JSON.stringify(r.toJSON())).toContain('manage.enterprise.clients.noMatch');
   });
 
-  it('shows the first page and loads more on demand', async () => {
+  it('pages the clients with the range shown and a choice of page size', async () => {
     const many = Array.from({ length: 30 }, (_, index) => person(`p${index}@example.com`));
     const r = await render(
       <EnterpriseClientList
@@ -138,14 +138,27 @@ describe('EnterpriseClientList', () => {
       r.root.findAll(
         (node) => /^enterprise-client-p\d+@/.test(node.props.testID ?? '') && node.type === 'View'
       ).length;
+    const range = () => textOf(byId(r, 'enterprise-client-list-page-range')[0]);
+    const press = async (id) => {
+      const target = r.root.findAll(
+        (node) => node.props.testID === id && typeof node.props.onPress === 'function'
+      )[0];
+      await act(async () => target.props.onPress());
+    };
+    expect(rows()).toBe(10);
+    expect(range()).toContain('"count":30');
+    expect(range()).toContain('"from":1');
+    expect(range()).toContain('"to":10');
+    await press('enterprise-client-list-page-next');
+    expect(rows()).toBe(10);
+    expect(range()).toContain('"from":11');
+    // A new page size starts over from the first page.
+    await press('enterprise-client-list-page-size-25');
     expect(rows()).toBe(25);
-    const more = r.root.findAll(
-      (node) =>
-        node.props.testID === 'enterprise-client-list-more' &&
-        typeof node.props.onPress === 'function'
-    )[0];
-    await act(async () => more.props.onPress());
-    expect(rows()).toBe(30);
+    expect(range()).toContain('"to":25');
+    await press('enterprise-client-list-page-next');
+    expect(rows()).toBe(5);
+    expect(range()).toContain('"to":30');
   });
 
   it('explains an empty list and retries after a failure', async () => {

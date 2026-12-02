@@ -86,7 +86,7 @@ describe('TipsSlider', () => {
     expect(wrapIndex(5, 0)).toBe(0);
   });
 
-  it('runs the tip action and moves with the arrows and the timer', async () => {
+  it('runs the tip action and moves with the dots and the timer', async () => {
     jest.useFakeTimers();
     try {
       const r = await render(<TipsSlider tips={tips} palette={palette} t={t} intervalMs={1000} />);
@@ -97,13 +97,22 @@ describe('TipsSlider', () => {
         jest.advanceTimersByTime(1500);
       });
       expect(r.root.findAll((n) => n.props.testID === 'explorer-tip-b').length).toBeGreaterThan(0);
+      // A dot on the left goes back to its tip, one on the right goes forward.
       act(() => {
-        host(r, 'explorer-tips-next').props.onPress();
+        host(r, 'explorer-tips-dot-a').props.onPress();
         // The tip changes right away; stay short of the next timer tick.
         jest.advanceTimersByTime(300);
       });
-      // Past the last tip it starts over.
       expect(r.root.findAll((n) => n.props.testID === 'explorer-tip-a').length).toBeGreaterThan(0);
+      act(() => {
+        host(r, 'explorer-tips-dot-b').props.onPress();
+        jest.advanceTimersByTime(300);
+      });
+      expect(r.root.findAll((n) => n.props.testID === 'explorer-tip-b').length).toBeGreaterThan(0);
+      // The current dot leaves the tip as it is.
+      act(() => host(r, 'explorer-tips-dot-b').props.onPress());
+      expect(r.root.findAll((n) => n.props.testID === 'explorer-tip-b').length).toBeGreaterThan(0);
+      expect(r.root.findAll((n) => n.props.testID === 'explorer-tips-previous')).toHaveLength(0);
     } finally {
       jest.useRealTimers();
     }

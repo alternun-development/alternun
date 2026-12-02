@@ -2,12 +2,13 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { RotateCcw } from 'lucide-react-native';
 import SearchFilterBar, { type SearchFilterOption } from '../common/SearchFilterBar';
+import { DirectoryPagination } from '../marketplace/DirectoryControls';
+import { CLIENT_PAGE_SIZES, ClientPageSummary, pageOf } from './ClientPager';
 import { manageStyles } from './styles';
 import type { EnterpriseClientListProps } from './types';
 import { formatClientDate } from '../../utils/projectClients';
 import type { EnterpriseClient } from '../../utils/enterpriseManage';
 
-const PAGE = 25;
 const ALL = 'all';
 
 function matches(client: EnterpriseClient, query: string): boolean {
@@ -31,7 +32,8 @@ export function EnterpriseClientList({
   const [failed, setFailed] = useState(false);
   const [query, setQuery] = useState('');
   const [venue, setVenue] = useState(ALL);
-  const [shown, setShown] = useState(PAGE);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState<number>(CLIENT_PAGE_SIZES[0]);
 
   const refresh = useCallback(() => {
     setFailed(false);
@@ -65,6 +67,8 @@ export function EnterpriseClientList({
         (venue === ALL || client.venues.some((item) => item.enterpriseId === venue))
     );
   }, [clients, query, venue]);
+
+  const { pageItems, pageCount, currentPage } = pageOf(visible, page, pageSize);
 
   if (failed) {
     return (
@@ -108,7 +112,7 @@ export function EnterpriseClientList({
           value={query}
           onChangeText={(value) => {
             setQuery(value);
-            setShown(PAGE);
+            setPage(1);
           }}
           placeholder={t('manage.enterprise.clients.search')}
           clearLabel={t('manage.clients.clear')}
@@ -117,12 +121,21 @@ export function EnterpriseClientList({
           activeFilter={venue}
           onChangeFilter={(key) => {
             setVenue(key);
-            setShown(PAGE);
+            setPage(1);
           }}
         />
-        <Text testID='enterprise-client-list-count' style={[styles.count, { color: palette.text }]}>
-          {t('manage.enterprise.clients.count', { count: visible.length })}
-        </Text>
+        <ClientPageSummary
+          idPrefix='enterprise-client-list'
+          total={visible.length}
+          page={currentPage}
+          pageSize={pageSize}
+          onPageSize={(size) => {
+            setPageSize(size);
+            setPage(1);
+          }}
+          palette={palette}
+          t={t}
+        />
         {visible.length === 0 ? (
           <Text style={{ color: palette.muted }}>
             {t(
@@ -132,7 +145,7 @@ export function EnterpriseClientList({
             )}
           </Text>
         ) : null}
-        {visible.slice(0, shown).map((client) => (
+        {pageItems.map((client) => (
           <View
             key={client.email}
             testID={`enterprise-client-${client.email}`}
@@ -192,18 +205,15 @@ export function EnterpriseClientList({
             </Text>
           </View>
         ))}
-        {visible.length > shown ? (
-          <Pressable
-            testID='enterprise-client-list-more'
-            accessibilityRole='button'
-            onPress={() => setShown((value) => value + PAGE)}
-            style={[styles.more, { borderColor: palette.border }]}
-          >
-            <Text style={{ color: palette.primaryDeep, fontWeight: '700' }}>
-              {t('manage.enterprise.clients.more', { count: visible.length - shown })}
-            </Text>
-          </Pressable>
-        ) : null}
+        <DirectoryPagination
+          idPrefix='enterprise-client-list'
+          label={t('manage.clients.pagination')}
+          page={currentPage}
+          pageCount={pageCount}
+          palette={palette}
+          t={t}
+          onChange={setPage}
+        />
       </View>
     </View>
   );
@@ -211,7 +221,6 @@ export function EnterpriseClientList({
 
 const styles = StyleSheet.create({
   root: { gap: 12 },
-  count: { fontWeight: '700' },
   row: { borderTopWidth: 1, paddingTop: 12, gap: 8 },
   rowHead: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
   who: { flex: 1, minWidth: 0, gap: 2 },
@@ -235,5 +244,4 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   meta: { fontSize: 13 },
-  more: { borderWidth: 1, borderRadius: 14, paddingVertical: 10, alignItems: 'center' },
 });

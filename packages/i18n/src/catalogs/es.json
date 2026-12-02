@@ -1348,8 +1348,6 @@
           "search": "Buscar por nombre, correo o sede",
           "venueLabel": "Sede",
           "allVenues": "Todas las sedes",
-          "count_one": "{{count}} cliente",
-          "count_other": "{{count}} clientes",
           "empty": "Aún no hay clientes. Aparecen al entregar una medalla desde el mostrador, cuando alguien canjea un código o cuando el equipo agrega un cliente.",
           "noMatch": "Ningún cliente coincide con la búsqueda.",
           "hasAccount": "Con cuenta Airs",
@@ -1361,8 +1359,6 @@
           },
           "seen_one": "1 registro · {{first}}",
           "seen_other": "{{count}} registros · primero {{first}} · último {{last}}",
-          "more_one": "Ver 1 más",
-          "more_other": "Ver {{count}} más",
           "error": "No pudimos cargar los clientes."
         }
       },
@@ -1559,6 +1555,12 @@
         "reportsAll": "Ver todas las asignaciones ({{count}})",
         "reportsLess": "Ver solo las más recientes",
         "pagination": "Páginas de clientes",
+        "pager": {
+          "range_one": "{{count}} cliente",
+          "range_other": "Mostrando {{from}}–{{to}} de {{count}} clientes",
+          "perPage": "Por página",
+          "perPageOption": "{{size}} por página"
+        },
         "confirmCancel": "Confirmar: cancela también {{count}} asignaciones pendientes",
         "keepInvitation": "No, mantener"
       },
@@ -1627,8 +1629,7 @@
       },
       "tips": {
         "label": "Ideas para sumar en Airs",
-        "previous": "Anterior",
-        "next": "Siguiente",
+        "goTo": "Ir a la idea {{index}} de {{total}}",
         "items": {
           "reputation": {
             "title": "Tu trayectoria cuenta",

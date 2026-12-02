@@ -1348,8 +1348,6 @@
           "search": "Search by name, email or venue",
           "venueLabel": "Venue",
           "allVenues": "All venues",
-          "count_one": "{{count}} client",
-          "count_other": "{{count}} clients",
           "empty": "No clients yet. They appear when the desk gives a medal, when someone redeems a code or when the team adds a client.",
           "noMatch": "No client matches the search.",
           "hasAccount": "Has an Airs account",
@@ -1361,8 +1359,6 @@
           },
           "seen_one": "1 record · {{first}}",
           "seen_other": "{{count}} records · first {{first}} · last {{last}}",
-          "more_one": "Show 1 more",
-          "more_other": "Show {{count}} more",
           "error": "We could not load the clients."
         }
       },
@@ -1559,6 +1555,12 @@
         "reportsAll": "See all assignments ({{count}})",
         "reportsLess": "See only the latest",
         "pagination": "Client pages",
+        "pager": {
+          "range_one": "{{count}} client",
+          "range_other": "Showing {{from}}–{{to}} of {{count}} clients",
+          "perPage": "Per page",
+          "perPageOption": "{{size}} per page"
+        },
         "confirmCancel": "Confirm: also cancels {{count}} pending assignments",
         "keepInvitation": "No, keep it"
       },
@@ -1627,8 +1629,7 @@
       },
       "tips": {
         "label": "Ideas to grow on Airs",
-        "previous": "Previous",
-        "next": "Next",
+        "goTo": "Go to tip {{index}} of {{total}}",
         "items": {
           "reputation": {
             "title": "Your track record counts",

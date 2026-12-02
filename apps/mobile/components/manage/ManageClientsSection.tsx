@@ -5,6 +5,7 @@ import SearchFilterBar from '../common/SearchFilterBar';
 import { SectionHeading } from '../common/PageHeader';
 import { DirectoryPagination } from '../marketplace/DirectoryControls';
 import { ClientListItem } from './ClientListItem';
+import { ClientPageSummary, pageOf } from './ClientPager';
 import { ClientAirsFields, ClientAssignForm, clientFieldMessage } from './ClientAssignForm';
 import type { AssignFailure } from './ClientAssignForm.types';
 import { ProofViewer } from './ProofViewer';
@@ -172,15 +173,11 @@ export function ManageClientsSection({
           item.name.toLowerCase().includes(needle))
     );
   }, [listing, query, filter]);
-  // Pages of clients; going back to the first page whenever the search or filter changes.
+  // Pages of clients; back to the first page whenever the search, filter or page size changes.
   const [page, setPage] = useState(1);
-  useEffect(() => setPage(1), [query, filter]);
-  const pageCount = Math.max(1, Math.ceil(visible.length / CLIENTS_PAGE_SIZE));
-  const currentPage = Math.min(page, pageCount);
-  const pageItems = visible.slice(
-    (currentPage - 1) * CLIENTS_PAGE_SIZE,
-    currentPage * CLIENTS_PAGE_SIZE
-  );
+  const [pageSize, setPageSize] = useState(CLIENTS_PAGE_SIZE);
+  useEffect(() => setPage(1), [query, filter, pageSize]);
+  const { pageItems, pageCount, currentPage } = pageOf(visible, page, pageSize);
   const filters = useMemo(
     () =>
       CLIENT_FILTERS.map((key) => ({
@@ -498,6 +495,15 @@ export function ManageClientsSection({
           activeFilter={filter}
           onChangeFilter={(key) => setFilter(key as ClientFilter)}
           style={styles.bar}
+        />
+        <ClientPageSummary
+          idPrefix='manage-clients'
+          total={visible.length}
+          page={currentPage}
+          pageSize={pageSize}
+          onPageSize={setPageSize}
+          palette={palette}
+          t={t}
         />
         {listing && visible.length === 0 ? (
           <Text style={[manageStyles.muted, { color: palette.muted }]}>

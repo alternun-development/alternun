@@ -85,6 +85,16 @@ export interface ManageTeamSectionProps {
 
 export type EnterpriseManageTab = 'info' | 'images' | 'products' | 'team' | 'clients' | 'honors';
 
+export interface ClientPageSummaryProps {
+  idPrefix: string;
+  total: number;
+  page: number;
+  pageSize: number;
+  onPageSize: (size: number) => void;
+  palette: DetailPalette;
+  t: Translate;
+}
+
 /** The two views of an enterprise's "Clients" tab. */
 export type EnterpriseClientsView = 'list' | 'projects';
 
