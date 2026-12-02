@@ -157,6 +157,21 @@ describe('EnterpriseManageView', () => {
     ).toBeGreaterThan(0);
   });
 
+  it("opens the enterprise's report from its tab", async () => {
+    const c = client({
+      overview: jest.fn(async () => ({ ...overview, can: { ...overview.can, report: true } })),
+      getReport: jest.fn(async () => {
+        throw new Error('offline');
+      }),
+    });
+    const r = await render(
+      <EnterpriseManageView client={c} palette={palette} t={t} onBack={jest.fn()} canPickFiles />
+    );
+    await press(r, 'enterprise-manage-tab-report');
+    expect(c.getReport).toHaveBeenCalledWith(30);
+    expect(JSON.stringify(r.toJSON())).toContain('manage.report.intro.enterprise');
+  });
+
   it('shows the role badge at the top right of the header', async () => {
     const r = await render(
       <EnterpriseManageView

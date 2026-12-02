@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { requestMarketplace } from '../../marketplace/api';
 import {
   activityReportKpis,
@@ -176,19 +176,21 @@ export function ReportsPage(): JSX.Element {
   const [extraText, setExtraText] = useState('');
   const [send, setSend] = useState<SendState>({ kind: 'idle' });
 
-  const loadReport = useCallback(
-    (period: ActivityReportPeriod, chosen: ActivityReportScopeChoice) => {
-      setReport({ kind: 'loading' });
-      requestMarketplace<ActivityReport>(activityReportUrl(period, chosen))
-        .then((data) => setReport({ kind: 'success', data }))
-        .catch((error: unknown) => setReport({ kind: 'error', error }));
-    },
-    []
-  );
-
   useEffect(() => {
-    loadReport(days, scope);
-  }, [days, scope, loadReport]);
+    // A slower answer for an earlier scope or period must not replace the one chosen now.
+    let current = true;
+    setReport({ kind: 'loading' });
+    requestMarketplace<ActivityReport>(activityReportUrl(days, scope))
+      .then((data) => {
+        if (current) setReport({ kind: 'success', data });
+      })
+      .catch((error: unknown) => {
+        if (current) setReport({ kind: 'error', error });
+      });
+    return () => {
+      current = false;
+    };
+  }, [days, scope]);
 
   useEffect(() => {
     // Without the list the report still works for the whole platform.
@@ -207,7 +209,14 @@ export function ReportsPage(): JSX.Element {
   const everyone = reportRecipients(chosenAdmins, extra.emails);
   const tooMany = everyone.length > activityReportMaxRecipients;
   const sending = send.kind === 'sending';
-  const canSend = everyone.length > 0 && extra.invalid.length === 0 && !tooMany && !sending;
+  // Only once the report on screen is the one for the current scope and period: that is what
+  // the email carries.
+  const canSend =
+    report.kind === 'success' &&
+    everyone.length > 0 &&
+    extra.invalid.length === 0 &&
+    !tooMany &&
+    !sending;
 
   function toggleAdmin(email: string): void {
     setChosenAdmins((current) =>

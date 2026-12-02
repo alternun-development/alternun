@@ -167,4 +167,49 @@ describe('ManageReportSection', () => {
     expect(json).toContain('manage.report.detail.project');
     expect(r.root.findAll((node) => node.props.testID === 'enterprise-report-kpi-codes')).toHaveLength(0);
   });
+
+  it('keeps the numbers of the period chosen last when an earlier answer arrives late', async () => {
+    const answers = {};
+    const client = setup({
+      getReport: jest.fn(
+        (days) =>
+          new Promise((resolve) => {
+            answers[days] = resolve;
+          })
+      ),
+    });
+    const r = await render(client);
+    // Still loading: nothing to send yet, even with a recipient.
+    await act(async () => byId(r, 'enterprise-report-team-gloria@taybo.co')[0].props.onPress());
+    expect(byId(r, 'enterprise-report-send')[0].props.disabled).toBe(true);
+
+    await act(async () => byId(r, 'enterprise-report-period-7')[0].props.onPress());
+    await act(async () => answers[7](report({ periodDays: 7, totals: { ...report().totals, airsIssued: 70 } })));
+    await act(async () => answers[30](report()));
+    expect(textOf(r, 'enterprise-report-kpi-airs')).toBe('70 (+300)');
+    expect(byId(r, 'enterprise-report-send')[0].props.disabled).toBe(false);
+  });
+
+  it('lists who could not get it, caps the recipients and explains unknown errors', async () => {
+    const client = setup({
+      sendReport: jest.fn(async () => ({ sent: [], failed: ['socio@hotel.co'] })),
+    });
+    const r = await render(client);
+    const extra = () =>
+      r.root.findAll(
+        (node) => node.props.testID === 'enterprise-report-extra' && node.props.onChangeText
+      )[0];
+    const many = Array.from({ length: 21 }, (_, index) => `p${index}@hotel.co`).join(', ');
+    await act(async () => extra().props.onChangeText(many));
+    expect(JSON.stringify(r.toJSON())).toContain('manage.report.tooMany');
+    expect(byId(r, 'enterprise-report-send')[0].props.disabled).toBe(true);
+
+    await act(async () => extra().props.onChangeText('socio@hotel.co'));
+    await act(async () => byId(r, 'enterprise-report-send')[0].props.onPress());
+    expect(JSON.stringify(r.toJSON())).toContain('manage.report.failed');
+
+    client.sendReport.mockRejectedValueOnce(new Error('offline'));
+    await act(async () => byId(r, 'enterprise-report-send')[0].props.onPress());
+    expect(JSON.stringify(r.toJSON())).toContain('manage.report.errors.send');
+  });
 });

@@ -49,6 +49,8 @@ describe('createManageClient', () => {
     await client.listComments('pending');
     await client.moderateComment('c1', 'hide', 'spam');
     await client.retireMedia('md1');
+    await client.getReport(30);
+    await client.sendReport(7, ['team@x.test']);
     const calls = fetcher.mock.calls.map(([url, init]) => [url, init.method, init.body]);
     expect(calls).toEqual([
       [`${base}/team`, 'POST', JSON.stringify({ email: 'mod@x.test', role: 'project_moderator' })],
@@ -56,6 +58,8 @@ describe('createManageClient', () => {
       [`${base}/comments?status=pending`, 'GET', undefined],
       [`${base}/comments/c1/hide`, 'POST', JSON.stringify({ reason: 'spam' })],
       [`${base}/media/md1`, 'DELETE', undefined],
+      [`${base}/report?days=30`, 'GET', undefined],
+      [`${base}/report/send`, 'POST', JSON.stringify({ days: 7, emails: ['team@x.test'] })],
     ]);
   });
 

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { ManageField } from './ManageField';
 import { manageStyles } from './styles';
@@ -94,21 +94,23 @@ export function ManageReportSection({
   const [result, setResult] = useState<{ sent: string[]; failed: string[] } | null>(null);
   const [sendError, setSendError] = useState<string | null>(null);
 
-  const load = useCallback(
-    (period: EnterpriseReportPeriod) => {
-      setReport(null);
-      setLoadError(false);
-      client
-        .getReport(period)
-        .then(setReport)
-        .catch(() => setLoadError(true));
-    },
-    [client]
-  );
-
   useEffect(() => {
-    load(days);
-  }, [days, load]);
+    // A slower answer for an earlier period must not replace the one chosen now.
+    let current = true;
+    setReport(null);
+    setLoadError(false);
+    client
+      .getReport(days)
+      .then((next) => {
+        if (current) setReport(next);
+      })
+      .catch(() => {
+        if (current) setLoadError(true);
+      });
+    return () => {
+      current = false;
+    };
+  }, [client, days]);
 
   useEffect(() => {
     client
@@ -130,7 +132,9 @@ export function ManageReportSection({
   const extra = parseEmails(extraText);
   const recipients = Array.from(new Set<string>([...chosen, ...extra.emails]));
   const tooMany = recipients.length > REPORT_MAX_RECIPIENTS;
-  const canSend = recipients.length > 0 && extra.invalid.length === 0 && !tooMany && !sending;
+  // Only once the numbers on screen are the period's: that is what the email carries.
+  const canSend =
+    report !== null && recipients.length > 0 && extra.invalid.length === 0 && !tooMany && !sending;
 
   function toggle(email: string): void {
     setChosen((current) =>
