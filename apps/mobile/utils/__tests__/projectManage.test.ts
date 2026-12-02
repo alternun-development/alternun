@@ -6,6 +6,7 @@ import {
   pickImageFile,
   uploadProblem,
 } from '../projectManage';
+import * as blurhash from '../imageBlurhash';
 
 function response(body: unknown, status = 200): Response {
   return {
@@ -87,6 +88,31 @@ describe('createManageClient', () => {
         'x'
       )
     ).rejects.toMatchObject({ code: 'UPLOAD_TYPE' });
+  });
+
+  it('saves the blurhash computed from the picked image with the media', async () => {
+    const hash = jest
+      .spyOn(blurhash, 'imageBlurhash')
+      .mockResolvedValue('LEHV6nWB2yk8pyo0adR*.7kCMdnj');
+    const fetcher = jest
+      .fn()
+      .mockResolvedValueOnce(
+        response({ uploadUrl: 'https://storage.test/up', publicUrl: 'https://cdn.test/a.png' })
+      )
+      .mockResolvedValueOnce(response({}))
+      .mockResolvedValueOnce(response({ project: { defaultLocale: 'es' } }))
+      .mockResolvedValueOnce(response({ id: 'md1' }));
+    const client = createManageClient('p1', async () => 'tok', fetcher, 'http://api.test');
+    const file = { type: 'image/png', size: 1000 } as Blob & { type: string };
+    await client.uploadImage('gallery_image', file, 'Playa');
+    expect(hash).toHaveBeenCalledWith(file);
+    expect(JSON.parse(fetcher.mock.calls[3][1].body)).toEqual({
+      kind: 'gallery_image',
+      url: 'https://cdn.test/a.png',
+      altText: { es: 'Playa' },
+      blurhash: 'LEHV6nWB2yk8pyo0adR*.7kCMdnj',
+    });
+    hash.mockRestore();
   });
 });
 

@@ -107,9 +107,15 @@ function mapEnterprise(row: Row): EnterpriseRecord {
     publicContact: record(row.public_contact),
     logoUrl: nullableText(row.logo_url),
     bannerUrl: nullableText(row.banner_url),
+    logoBlurhash: nullableText(row.logo_blurhash),
+    bannerBlurhash: nullableText(row.banner_blurhash),
     gallery: rowArray(row.gallery)
       .filter((image) => typeof image.url === 'string')
-      .map((image) => ({ url: text(image.url), altText: text(image.altText) })),
+      .map((image) => ({
+        url: text(image.url),
+        altText: text(image.altText),
+        ...(typeof image.blurhash === 'string' ? { blurhash: image.blurhash } : {}),
+      })),
     translations: translations(row.translations),
     eventDetails: record(row.event_details),
     sites: rowArray(row.sites) as unknown as EnterpriseRecord['sites'],
@@ -172,6 +178,8 @@ const ENTERPRISE_COLUMNS: Record<string, string> = {
   publicContact: 'public_contact',
   logoUrl: 'logo_url',
   bannerUrl: 'banner_url',
+  logoBlurhash: 'logo_blurhash',
+  bannerBlurhash: 'banner_blurhash',
   gallery: 'gallery',
   translations: 'translations',
   parentEnterpriseId: 'parent_enterprise_id',
@@ -277,6 +285,7 @@ function mapMedia(row: Row): ProjectMediaRecord {
     caption: record(row.caption) as Record<string, string>,
     sortOrder: Number(row.sort_order ?? 0),
     isActive: row.is_active === true,
+    blurhash: nullableText(row.blurhash),
     createdAt: text(row.created_at),
     updatedAt: text(row.updated_at),
   };
@@ -957,6 +966,7 @@ export class MarketplaceAdminRepository {
         alt_text: input.altText ?? {},
         caption: input.caption ?? {},
         sort_order: input.sortOrder ?? 0,
+        ...(input.blurhash ? { blurhash: input.blurhash } : {}),
         created_by_issuer: actor.issuer,
         created_by_subject: actor.subject,
         updated_by_issuer: actor.issuer,
@@ -983,6 +993,7 @@ export class MarketplaceAdminRepository {
       caption: 'caption',
       sortOrder: 'sort_order',
       isActive: 'is_active',
+      blurhash: 'blurhash',
     }))
       if (camel in input) values[snake] = input[camel];
     const { data, error } = await this.client

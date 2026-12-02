@@ -293,7 +293,15 @@ test('award views carry the recipe, the project title and the ally, without admi
           },
         },
       },
-      partner: [{ id: ENTERPRISE_ID, slug: 'swing', display_name: 'Swing Golf', logo_url: null }],
+      partner: [
+        {
+          id: ENTERPRISE_ID,
+          slug: 'swing',
+          display_name: 'Swing Golf',
+          logo_url: null,
+          logo_blurhash: 'LEHV6nWB2yk8pyo0adR*.7kCMdnj',
+        },
+      ],
     },
   });
   assert.equal(view.recipe.tier, 'silver');
@@ -307,6 +315,7 @@ test('award views carry the recipe, the project title and the ally, without admi
     description: 'Bosque de mangle rojo.',
   });
   assert.equal(view.partner.displayName, 'Swing Golf');
+  assert.equal(view.partner.logoBlurhash, 'LEHV6nWB2yk8pyo0adR*.7kCMdnj');
 });
 
 test('the honor awards migration keeps its tables away from client roles', () => {

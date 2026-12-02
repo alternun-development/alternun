@@ -1,4 +1,5 @@
 import { resolveMobileApiBaseUrl } from './runtimeConfig';
+import { imageBlurhash } from './imageBlurhash';
 
 /** Client for the in-app "Manage project" API (GET/PATCH /v1/me/projects/:id/manage, ...). */
 
@@ -60,6 +61,7 @@ export interface ManagedMedia {
   altText: Record<string, string>;
   sortOrder: number;
   isActive: boolean;
+  blurhash?: string | null;
 }
 
 export interface TeamMember {
@@ -162,6 +164,8 @@ export function createManageClient(
       const problem = uploadProblem({ type: file.type, size: file.size });
       if (problem)
         throw new ManageRequestError(400, problem === 'type' ? 'UPLOAD_TYPE' : 'UPLOAD_SIZE');
+      // Computed while the file uploads; it never fails the upload (null when it cannot be).
+      const blurhash = imageBlurhash(file);
       const signed = await request<{ uploadUrl: string; publicUrl: string }>('/media/upload-url', {
         method: 'POST',
         body: { kind, contentType: file.type },
@@ -173,12 +177,14 @@ export function createManageClient(
       });
       if (!upload.ok) throw new ManageRequestError(upload.status, 'UPLOAD_FAILED');
       const overview = await this.overview();
+      const hash = await blurhash;
       return request<ManagedMedia>('/media', {
         method: 'POST',
         body: {
           kind,
           url: signed.publicUrl,
           altText: { [overview.project.defaultLocale]: altText.trim() },
+          ...(hash ? { blurhash: hash } : {}),
         },
       });
     },

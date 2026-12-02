@@ -1,16 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import {
-  Image,
-  Linking,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { ArrowLeft, Building2, ExternalLink, Leaf, MapPin, RotateCcw } from 'lucide-react-native';
 import AirsIntroVideoCard from '../onboarding/AirsIntroVideoCard';
+import ProgressiveImage from '../common/ProgressiveImage';
 import MarketplaceProjectComments from './MarketplaceProjectComments';
 import type {
   CanvaEmbedSource,
@@ -224,7 +216,15 @@ export function MarketplaceProjectDetailView({
   // Same slider as the enterprise page: one photo at a time, with arrows and dots.
   const galleryImages = gallery.flatMap((item) => {
     const url = safeHttpsUrl(item.url);
-    return url ? [{ url, altText: localizedValue(item.altText, project?.locale ?? locale) }] : [];
+    return url
+      ? [
+          {
+            url,
+            altText: localizedValue(item.altText, project?.locale ?? locale),
+            blurhash: item.blurhash,
+          },
+        ]
+      : [];
   });
   const video = media.find((item) => item.kind === 'video');
   const resolvedVideo = videoTarget(video);
@@ -305,24 +305,26 @@ export function MarketplaceProjectDetailView({
               />
             ) : null}
             {cover ? (
-              <Image
+              <ProgressiveImage
                 testID='project-detail-cover'
                 source={{ uri: safeHttpsUrl(cover.url)! }}
+                blurhash={cover.blurhash}
                 accessibilityLabel={localizedValue(cover.altText, project.locale) || project.title}
                 style={styles.cover}
-                resizeMode='cover'
+                contentFit='cover'
               />
             ) : null}
             <View style={styles.heroCopy}>
               {logo ? (
-                <Image
+                <ProgressiveImage
                   testID='project-detail-logo'
                   source={{ uri: safeHttpsUrl(logo.url)! }}
+                  blurhash={logo.blurhash}
                   accessibilityLabel={
                     localizedValue(logo.altText, project.locale) || project.enterprise.displayName
                   }
                   style={styles.logo}
-                  resizeMode='contain'
+                  contentFit='contain'
                 />
               ) : null}
               {project.enterprise.listed !== false ? (

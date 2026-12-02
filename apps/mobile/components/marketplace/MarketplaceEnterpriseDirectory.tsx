@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Building2, ChevronRight, MapPin, RotateCcw } from 'lucide-react-native';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import ProgressiveImage from '../common/ProgressiveImage';
 import { resolveMobileApiBaseUrl } from '../../utils/runtimeConfig';
 import { DirectoryControls, DirectoryPagination } from './DirectoryControls';
 import {
@@ -90,11 +91,12 @@ function EnterpriseLogo({
 }): React.JSX.Element {
   const frame = { width: size, height: size, borderRadius: Math.round(size / 4) };
   return enterprise.logo ? (
-    <Image
+    <ProgressiveImage
       source={{ uri: enterprise.logo.url }}
+      blurhash={enterprise.logo.blurhash}
       accessibilityLabel={enterprise.logo.altText || enterprise.displayName}
       style={frame}
-      resizeMode='contain'
+      contentFit='contain'
     />
   ) : (
     <View style={[styles.logoFallback, frame, { backgroundColor: palette.mist }]}>
