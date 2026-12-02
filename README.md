@@ -120,26 +120,23 @@ Routine production releases must use `pnpm release:patch` followed by `pnpm rele
 The root README is kept aligned with the current release state by the local README maintenance hook. `pnpm version:validate` now includes the README guard, and the release flow refreshes the version line, latest changes block, and support contact automatically.
 The CI test job now generates `apps/mobile/coverage/lcov.info` and uploads it to Codecov.
 
-Current version: **1.2.31**
+Current version: **1.2.32**
 
-## 📋 Latest Changes (v1.2.31)
+## 📋 Latest Changes (v1.2.32)
+
+### Bug Fixes
+
+- **repo:** test(admin): check sub-brand copy as plain text, not a built regex
+- **repo:** fix(mobile): Metro ignores git worktrees inside the repo
+- **repo:** feat(explore): the project page shows the enterprises that back it
+
+### Bug Fixes
+
+- **mobile:** Metro ignores git worktrees inside the repo ([38e634e](https://github.com/alternun-development/alternun/commit/38e634e0194f4fd4defc63d1c4d0967338f22d4f))
 
 ### Features
 
-- **honor-awards:** final Viajero del Gaira art from the design team ([bd8bdfc](https://github.com/alternun-development/alternun/commit/bd8bdfcac6b7486cb03cfa16e2df8fcd430488fd))
-- **scripts:** backfill blurhash for existing marketplace images ([aedbfb4](https://github.com/alternun-development/alternun/commit/aedbfb4577170bbfc197b901e0702d3fb81ca364))
-- **mobile:** blur-up loading for remote marketplace images ([5f17909](https://github.com/alternun-development/alternun/commit/5f17909326124f0540a36891d4a79cd9633c9c22))
-- **mobile:** compute image blurhash at upload time ([4ca0910](https://github.com/alternun-development/alternun/commit/4ca09108386c875f7bf5d5f4867049c267d55055))
-- **api:** read and accept image blurhash on marketplace media ([ab9954e](https://github.com/alternun-development/alternun/commit/ab9954ec9f2b1ca181aecd43bbbf17df3378d6bf))
-- **db:** per-image blurhash columns for marketplace media ([df92083](https://github.com/alternun-development/alternun/commit/df920830053b4c11bbbd1147b439f5f30c43a73c))
-- **mobile:** sub-brands on the enterprise page ([5de9c4c](https://github.com/alternun-development/alternun/commit/5de9c4c3c2f9e7fa04d169582b1b4e8dea8b57c3))
-- **admin:** choose the main enterprise of a sub-brand ([7712ce0](https://github.com/alternun-development/alternun/commit/7712ce023f9bc91d43e1ac9126c06faf829a0b07))
-- **marketplace:** enterprise sub-brands in the API ([0d317fd](https://github.com/alternun-development/alternun/commit/0d317fdbaea0d0ff0a0edcae073a34682c46a8c3))
-- **db:** enterprise sub-brands (parent_enterprise_id, one level deep) ([7909922](https://github.com/alternun-development/alternun/commit/79099220b40a7164e95140a5a5dc1aa45b6636f0))
-
-### Changes
-
-- **admin:** format the sub-brand fixture ([e579cbb](https://github.com/alternun-development/alternun/commit/e579cbbe3f358a313a3e301a23d50249ee6e989e))
+- **explore:** the project page shows the enterprises that back it ([9b8a289](https://github.com/alternun-development/alternun/commit/9b8a289a897da3b19eb5e6794f1a5cd3bb56d266))
 
 For full version history, see [CHANGELOG.md](./CHANGELOG.md) and [GitHub releases](https://github.com/alternun-development/alternun/releases)
 

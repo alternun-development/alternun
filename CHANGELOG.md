@@ -1,3 +1,19 @@
+## [1.2.32](https://github.com/alternun-development/alternun/compare/v1.2.31...v1.2.32) (2026-12-02)
+
+### Bug Fixes
+
+- **repo:** test(admin): check sub-brand copy as plain text, not a built regex
+- **repo:** fix(mobile): Metro ignores git worktrees inside the repo
+- **repo:** feat(explore): the project page shows the enterprises that back it
+
+### Bug Fixes
+
+- **mobile:** Metro ignores git worktrees inside the repo ([38e634e](https://github.com/alternun-development/alternun/commit/38e634e0194f4fd4defc63d1c4d0967338f22d4f))
+
+### Features
+
+- **explore:** the project page shows the enterprises that back it ([9b8a289](https://github.com/alternun-development/alternun/commit/9b8a289a897da3b19eb5e6794f1a5cd3bb56d266))
+
 ## [1.2.31](https://github.com/alternun-development/alternun/compare/v1.2.30...v1.2.31) (2026-12-02)
 
 ### Features
