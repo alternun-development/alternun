@@ -1,4 +1,5 @@
 import { resolveMobileApiBaseUrl } from './runtimeConfig';
+import { imageBlurhash } from './imageBlurhash';
 import {
   ManageRequestError,
   mergeEdited,
@@ -19,6 +20,8 @@ export const GALLERY_MAX = 12;
 export interface GalleryImage {
   url: string;
   altText: string;
+  /** Blurhash of the photo, shown blurred while it loads. */
+  blurhash?: string;
 }
 
 /** Text in other languages, keyed by locale; Spanish stays in the base fields. */
@@ -49,6 +52,8 @@ export interface ManagedEnterprise {
   >;
   logoUrl?: string | null;
   bannerUrl?: string | null;
+  logoBlurhash?: string | null;
+  bannerBlurhash?: string | null;
   gallery?: GalleryImage[];
   translations?: Translations<'sector' | 'description'>;
 }
@@ -140,15 +145,21 @@ export function createEnterpriseManageClient(
 
   const imageField = (kind: EnterpriseImageKind): 'logoUrl' | 'bannerUrl' =>
     kind === 'logo' ? 'logoUrl' : 'bannerUrl';
+  const blurhashField = (kind: EnterpriseImageKind): 'logoBlurhash' | 'bannerBlurhash' =>
+    kind === 'logo' ? 'logoBlurhash' : 'bannerBlurhash';
 
-  /** Uploads the file through a signed URL and returns the public URL to save. */
+  /**
+   * Uploads the file through a signed URL and returns the public URL to save, with the image's
+   * blurhash when it could be computed (null otherwise; it never fails the upload).
+   */
   async function uploadFile(
     kind: EnterpriseImageKind | 'gallery',
     file: Blob & { type: string; size: number }
-  ): Promise<string> {
+  ): Promise<{ url: string; blurhash: string | null }> {
     const problem = uploadProblem({ type: file.type, size: file.size });
     if (problem)
       throw new ManageRequestError(400, problem === 'type' ? 'UPLOAD_TYPE' : 'UPLOAD_SIZE');
+    const blurhash = imageBlurhash(file);
     const signed = await request<{ uploadUrl: string; publicUrl: string }>('/upload-url', {
       method: 'POST',
       body: { kind, contentType: file.type },
@@ -159,7 +170,7 @@ export function createEnterpriseManageClient(
       body: file,
     });
     if (!upload.ok) throw new ManageRequestError(upload.status, 'UPLOAD_FAILED');
-    return signed.publicUrl;
+    return { url: signed.publicUrl, blurhash: await blurhash };
   }
 
   // The API saves the gallery whole, so each change starts from the stored list.
@@ -172,14 +183,20 @@ export function createEnterpriseManageClient(
     overview: () => request<EnterpriseManageOverview>(''),
     updateEnterprise: (patch) => request<ManagedEnterprise>('', { method: 'PATCH', body: patch }),
     async uploadImage(kind, file) {
-      const url = await uploadFile(kind, file);
-      await request('', { method: 'PATCH', body: { [imageField(kind)]: url } });
+      const { url, blurhash } = await uploadFile(kind, file);
+      await request('', {
+        method: 'PATCH',
+        body: { [imageField(kind)]: url, ...(blurhash ? { [blurhashField(kind)]: blurhash } : {}) },
+      });
     },
     // An empty string clears the image on the API.
     removeImage: (kind) => request<void>('', { method: 'PATCH', body: { [imageField(kind)]: '' } }),
     async addGalleryImage(file, altText) {
-      const url = await uploadFile('gallery', file);
-      await saveGallery((gallery) => [...gallery, { url, altText: altText.trim() }]);
+      const { url, blurhash } = await uploadFile('gallery', file);
+      await saveGallery((gallery) => [
+        ...gallery,
+        { url, altText: altText.trim(), ...(blurhash ? { blurhash } : {}) },
+      ]);
     },
     removeGalleryImage: (url) =>
       saveGallery((gallery) => gallery.filter((image) => image.url !== url)),
