@@ -22,12 +22,12 @@ const DESCRIPTIONS: Record<AirsTier | 'green', string> = {
   green:
     'Green is your base level: every account starts here. Each positive-impact action adds Airs and brings you closer to Bronze.',
   bronze:
-    'Your AIRS journey starts here. Build a visible track record through eligible, verified actions that contribute to the regenerative ecosystem.',
+    'Your Airs journey starts here. Build a visible track record through eligible, verified actions that contribute to the regenerative ecosystem.',
   silver:
-    'A growing track record of contribution. Silver recognizes the verified actions that have brought your cumulative AIRS score to this milestone.',
+    'A growing track record of contribution. Silver recognizes the verified actions that have brought your cumulative Airs score to this milestone.',
   gold: 'A significant milestone in your regenerative journey. Gold makes your accumulated contribution and commitment visible within the ecosystem.',
   platinum:
-    'The highest tier in the current AIRS journey. Platinum recognizes an extensive track record of verified contribution, built over time.',
+    'The highest tier in the current Airs journey. Platinum recognizes an extensive track record of verified contribution, built over time.',
 };
 
 export function TierDetailsModal({
@@ -62,7 +62,7 @@ export function TierDetailsModal({
     ? t(
         'profile.tierDetails.remaining',
         { amount: remaining.toLocaleString(locale) },
-        '{{amount}} AIRS to reach this tier'
+        '{{amount}} Airs to reach this tier'
       )
     : t('profile.tierDetails.reached', undefined, 'Milestone reached');
   // The person's own balance, and what is left for this tier when it is still ahead.
@@ -109,7 +109,7 @@ export function TierDetailsModal({
     t(
       'profile.tierDetails.rbi',
       undefined,
-      'Your AIRS track record informs participation in Regenerative Basic Income (RBI), when eligible.'
+      'Your Airs track record informs participation in Regenerative Basic Income (RBI), when eligible.'
     ),
   ];
 
@@ -165,7 +165,7 @@ export function TierDetailsModal({
                     {t(
                       'profile.tierDetails.threshold',
                       { amount: spec.min.toLocaleString(locale) },
-                      '{{amount}}+ AIRS'
+                      '{{amount}}+ Airs'
                     )}
                   </Text>
                 </View>
@@ -179,7 +179,7 @@ export function TierDetailsModal({
                 </Text>
                 <View style={styles.benefits}>
                   <Text style={styles.benefitsTitle}>
-                    {t('profile.tierDetails.benefits', undefined, 'What AIRS opens up')}
+                    {t('profile.tierDetails.benefits', undefined, 'What Airs opens up')}
                   </Text>
                   {perks.map((perk) => (
                     <View key={perk} style={styles.perk}>

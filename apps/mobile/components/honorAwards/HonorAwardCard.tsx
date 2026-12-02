@@ -5,7 +5,7 @@ import HonorAwardEmblem from './HonorAwardEmblem';
 import HonorAwardPartnerMark from './HonorAwardPartnerMark';
 import HonorAwardStamp from './HonorAwardStamp';
 import { HONOR_AIRS_LOGO, HONOR_FOIL, presetArt, presetBack } from './honorAwardArt';
-import { formatObtainedDate, HONOR_CARD_COLORS, honorText } from './honorAwardTheme';
+import { formatObtainedDate, GRAY_FILTER, HONOR_CARD_COLORS, honorText } from './honorAwardTheme';
 import type { HonorAwardCardProps } from './honorAwards.types';
 
 const NAVY = '#34377d';
@@ -45,9 +45,28 @@ export default function HonorAwardCard({
   const missionLabel = honorText(t, 'profile.honorAwards.missionLabel', 'Misión:').toUpperCase();
 
   if (side === 'front' && recipe.frontImageUrl) {
+    // A finished front image has no grey file: a mission not held yet uses the grey filter.
     return (
-      <View style={[styles.card, frame]}>
+      <View style={[styles.card, frame, grayscale ? GRAY_FILTER : null]}>
         <Image source={{ uri: recipe.frontImageUrl }} style={StyleSheet.absoluteFill} />
+      </View>
+    );
+  }
+
+  const finished = side === 'front' ? presetArt(recipe.artPreset)?.frontCard : undefined;
+  if (finished) {
+    // A finished front from the design file; its grey file shows a mission not held yet.
+    const grayCard = presetArt(recipe.artPreset)?.frontCardGray;
+    return (
+      <View
+        style={[styles.card, frame, grayscale && !grayCard ? GRAY_FILTER : null]}
+        testID='honor-card-front-art'
+      >
+        <Image
+          source={grayscale && grayCard ? grayCard : finished}
+          style={styles.fill}
+          resizeMode='cover'
+        />
       </View>
     );
   }
@@ -58,11 +77,7 @@ export default function HonorAwardCard({
     const ink = light ? { color: '#ffffff' } : null;
     return (
       <View style={[styles.card, frame]}>
-        <Image
-          source={art?.front ?? HONOR_FOIL}
-          style={StyleSheet.absoluteFill}
-          resizeMode='cover'
-        />
+        <Image source={art?.front ?? HONOR_FOIL} style={styles.fill} resizeMode='cover' />
         <View
           style={[
             styles.front,
@@ -152,6 +167,57 @@ export default function HonorAwardCard({
         value: obtained,
       }
     : null;
+  const finishedBack = presetArt(recipe.artPreset);
+  if (finishedBack?.backCard) {
+    // A finished back from the design file: its Airs chip is redrawn with the award's amount,
+    // and the obtained date goes next to it.
+    const box = finishedBack.backCardAirsBox;
+    return (
+      <View style={[styles.card, frame]} testID='honor-card-back-art'>
+        <Image source={finishedBack.backCard} style={styles.fill} resizeMode='cover' />
+        {box && recipe.airsAmount > 0 ? (
+          <View
+            style={[
+              styles.airsChip,
+              styles.backArtChip,
+              {
+                left: box.left * width,
+                top: box.top * height,
+                width: box.width * width,
+                height: box.height * height,
+              },
+            ]}
+          >
+            <Text style={[styles.airsChipText, { fontSize: 13 * s }]}>
+              {honorText(t, 'profile.honorAwards.airsAmount', '+{{amount}} Airs', {
+                amount: recipe.airsAmount,
+              })}
+            </Text>
+          </View>
+        ) : null}
+        {box && dateLine ? (
+          <Text
+            numberOfLines={1}
+            style={[
+              styles.obtained,
+              styles.backArtDate,
+              {
+                left: (box.left + box.width + 0.03) * width,
+                right: 0.06 * width,
+                top: box.top * height,
+                height: box.height * height,
+                lineHeight: box.height * height,
+                fontSize: 9.5 * s,
+              },
+            ]}
+          >
+            <Text style={styles.obtainedLabel}>{dateLine.label}</Text> {dateLine.value}
+          </Text>
+        ) : null}
+      </View>
+    );
+  }
+
   const stampText = honorText(
     t,
     'profile.honorAwards.card.stamp',
@@ -164,10 +230,10 @@ export default function HonorAwardCard({
   ).toUpperCase();
   return (
     <View style={[styles.card, frame]}>
-      <Image source={HONOR_FOIL} style={StyleSheet.absoluteFill} resizeMode='cover' />
+      <Image source={HONOR_FOIL} style={styles.fill} resizeMode='cover' />
       <View style={[styles.header, { height: height * 0.25 }]}>
         {backPhoto ? (
-          <Image source={backPhoto} style={StyleSheet.absoluteFill} resizeMode='cover' />
+          <Image source={backPhoto} style={styles.fill} resizeMode='cover' />
         ) : (
           <View style={[StyleSheet.absoluteFill, { backgroundColor: '#1f5f3a' }]} />
         )}
@@ -270,6 +336,8 @@ export default function HonorAwardCard({
 
 const styles = StyleSheet.create({
   card: { overflow: 'hidden', backgroundColor: '#e9e1ff' },
+  // Bundled images carry their own size on web; the explicit 100% keeps them covering the box.
+  fill: { ...StyleSheet.absoluteFillObject, width: '100%', height: '100%' },
   front: { flex: 1, alignItems: 'center' },
   overline: { color: NAVY, fontFamily: 'Sculpin-Medium' },
   title: { fontFamily: 'Sculpin-Bold', textAlign: 'center' },
@@ -301,6 +369,14 @@ const styles = StyleSheet.create({
   venueLocation: { color: NAVY, fontFamily: 'Sculpin-Regular', textAlign: 'center' },
   metaRow: { flexDirection: 'row', alignItems: 'center', alignSelf: 'stretch' },
   airsChip: { borderRadius: 999 },
+  // Covers the design's own chip, in its green, so the amount always matches the award.
+  backArtChip: {
+    position: 'absolute',
+    backgroundColor: '#4d8645',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  backArtDate: { position: 'absolute' },
   airsChipText: { color: '#ffffff', fontFamily: 'Sculpin-Bold' },
   // "Fecha:" / "Obtenida:" sits between two rules, as in the V4 cards.
   obtainedBox: {

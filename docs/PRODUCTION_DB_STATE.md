@@ -64,7 +64,7 @@ All 52 migration files in `supabase/migrations/` are now recorded in `_migration
 | 20260425_0003 | registration_bonus_tracking               | ✅ applied                   | `registration_bonus_claimed` column on users                                                                                                           |
 | 20260425_0004 | welcome_email_tracking                    | ✅ applied                   | `welcome_email_sent`, `welcome_email_sent_at` columns on users                                                                                         |
 | 20260426_0001 | create_user_achievements                  | ✅ applied                   | `user_achievements` table                                                                                                                              |
-| 20260426_0002 | fix_airs_text_user_id_overloads           | ✅ applied                   | Text overloads for AIRS RPCs                                                                                                                           |
+| 20260426_0002 | fix_airs_text_user_id_overloads           | ✅ applied                   | Text overloads for Airs RPCs                                                                                                                           |
 | 20260426_0003 | fix_airs_uuid_functions_for_text_users    | ✅ applied                   |                                                                                                                                                        |
 | 20260426_0004 | fix_airs_ledger_idempotency_upsert        | ✅ applied                   |                                                                                                                                                        |
 | 20260426_0005 | fix_airs_apply_ledger_entry_text_user_id  | ✅ applied                   |                                                                                                                                                        |
@@ -76,7 +76,7 @@ All 52 migration files in `supabase/migrations/` are now recorded in `_migration
 | 20260626_0001 | airs_leaderboard_and_referral_bonus       | ✅ applied                   | `airs_get_leaderboard`, `airs_award_referral_bonus` RPCs                                                                                               |
 | 20260626_0002 | user_country_city_and_positions           | ✅ applied                   | `country`, `city` columns on users; `airs_update_user_profile`, `airs_get_user_positions` RPCs                                                         |
 | 20260626_0003 | leaderboard_full_names                    | ✅ applied                   | Updated leaderboard display name logic                                                                                                                 |
-| 20260626_0004 | drop_uuid_overloads_fix_pgrst203          | ✅ applied                   | Dropped UUID overloads; fixed PGRST203 ambiguity on 5 AIRS RPCs                                                                                        |
+| 20260626_0004 | drop_uuid_overloads_fix_pgrst203          | ✅ applied                   | Dropped UUID overloads; fixed PGRST203 ambiguity on 5 Airs RPCs                                                                                        |
 | 20260626_0005 | fix_dashboard_visit_user_id_ambiguity     | ✅ applied                   | Fixed `airs_record_dashboard_visit` variable conflict                                                                                                  |
 | 20260626_0006 | default_country_city_colombia_medellin    | ✅ applied                   | Default country/city backfill                                                                                                                          |
 | 20260627_0001 | mark_incompatible_migrations_as_applied   | ✅ applied                   | Marker migration recording the 6 skipped/partial migrations above                                                                                      |
@@ -136,7 +136,7 @@ ALTER TABLE public.users ADD CONSTRAINT users_sub_iss_uq UNIQUE USING INDEX user
 
 ---
 
-## AIRS API RPC Functions (current in prod)
+## Airs API RPC Functions (current in prod)
 
 | Function                              | Signature                                                                       | Status  |
 | ------------------------------------- | ------------------------------------------------------------------------------- | ------- |

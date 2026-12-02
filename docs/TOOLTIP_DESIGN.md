@@ -31,7 +31,7 @@ No footer "Close" pill button. The `×` is the close control and keeps the `clos
 ## Current users
 
 - `components/dashboard/MetricInfoTooltip.tsx` (RBI / ATN summary cards)
-- `components/landing/PublicLandingPage.tsx` (community AIRS total)
+- `components/landing/PublicLandingPage.tsx` (community Airs total)
 - `packages/ui/.../HeroPanel.tsx` (reference implementation)
 
 New tooltips must reuse these tokens. If the hero look changes, update `TOOLTIP_MODAL` and this page together.

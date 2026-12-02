@@ -757,7 +757,7 @@ const RELEASE_SURFACE_DEFINITIONS = [
   },
   {
     prefix: 'apps/mobile/',
-    name: 'AIRS client',
+    name: 'Airs client',
     resources: 'Mobile/web client experience and localized UI',
   },
   { prefix: 'apps/admin/', name: 'Admin console', resources: 'Admin web application' },

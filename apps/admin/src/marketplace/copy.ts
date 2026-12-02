@@ -16,6 +16,7 @@ export const marketplaceCopy = {
     openEnterprise: 'Open enterprise',
     projectCount: (count: number) => (count === 1 ? '1 project' : `${count} projects`),
     created: 'Enterprise created.',
+    subBrandOf: (parent: string) => `Sub-brand of ${parent}`,
   },
   enterpriseForm: {
     createTitle: 'Create an enterprise',
@@ -29,6 +30,12 @@ export const marketplaceCopy = {
     countryHint: 'Two letters, for example CO.',
     website: 'Website',
     websitePlaceholder: 'https://example.com',
+    parent: 'Sub-brand of',
+    parentNone: 'None (main enterprise)',
+    parentHint:
+      'A sub-brand has its own public page and medals, and shows on the page of its main enterprise.',
+    parentReadOnly: 'Only the Alternun team can change the main enterprise.',
+    parentHasSubBrands: 'This enterprise has sub-brands, so it cannot be a sub-brand itself.',
     cancel: 'Cancel',
     create: 'Create enterprise',
     validation: {
@@ -228,7 +235,7 @@ export const marketplaceCopy = {
     activities: {
       heading: 'Activities',
       empty: 'No activities have been added yet.',
-      points: 'AIRS points',
+      points: 'Airs points',
     },
     team: {
       heading: 'Team',
@@ -416,8 +423,8 @@ export const marketplaceCopy = {
     edit: 'Edit',
     title: 'Activity name',
     description: 'Description',
-    defaultPoints: 'Default AIRS points',
-    maximumPoints: 'Maximum AIRS points',
+    defaultPoints: 'Default Airs points',
+    maximumPoints: 'Maximum Airs points',
     save: 'Save activity',
     cancel: 'Cancel',
     publish: 'Publish activity',
@@ -456,14 +463,14 @@ export const marketplaceCopy = {
     empty: 'No participants have been added to this project yet.',
     joined: 'Joined',
     summary: (completed: number, airs: number) =>
-      `${completed} ${completed === 1 ? 'activity' : 'activities'} completed, ${airs} AIRS`,
+      `${completed} ${completed === 1 ? 'activity' : 'activities'} completed, ${airs} Airs`,
     viewHistory: 'View history',
-    historyHeading: 'Activity and AIRS history',
+    historyHeading: 'Activity and Airs history',
     historyEmpty: 'This participant has no activity history yet.',
     historyLoading: 'Loading history…',
     activity: 'Activity',
     result: 'Result',
-    points: 'AIRS',
+    points: 'Airs',
     date: 'Date',
     closeHistory: 'Close history',
     remove: 'Remove',
@@ -598,7 +605,7 @@ export const marketplaceCopy = {
       scopeType: 'Access scope',
       isActive: 'Visibility',
       sortOrder: 'Display order',
-      awardedAirs: 'AIRS points',
+      awardedAirs: 'Airs points',
     },
   },
   teamEditor: {
@@ -719,6 +726,10 @@ export const marketplaceCopy = {
       golf_mangrove: 'Golf · Mangrove (Manglar Verde)',
       golf_mangrove_community: 'Golf · Mangrove, community (grass front)',
       coast: 'Coast · Hotel stay',
+      gaira_taybo_beach: 'Viajero del Gaira · Hotel Taybo Beach',
+      gaira_villa_roca: 'Viajero del Gaira · Villa Roca',
+      gaira_hoteles_taybo: 'Viajero del Gaira · Hoteles Taybo',
+      gaira_taybo_kai: 'Viajero del Gaira · Hotel Taybo Kai',
     },
     kinds: { medal: 'Medal', trophy: 'Trophy' },
     tiers: { generic: 'Generic', gold: 'Gold', silver: 'Silver', bronze: 'Bronze' },
@@ -981,6 +992,8 @@ export const marketplaceCopy = {
     PARTICIPANT_NOT_FOUND: 'This participant could not be found.',
     USER_NOT_FOUND: 'No verified account exists with that email.',
     ENTERPRISE_SLUG_CONFLICT: 'An enterprise already uses that address.',
+    ENTERPRISE_PARENT_INVALID:
+      'Choose a main enterprise other than this one. Sub-brands cannot have sub-brands.',
     SORT_ORDER_INVALID:
       'The list changed while you were ordering it. Reload the page and try again.',
     ENTERPRISE_NOT_ACTIVE: 'The enterprise must be active before continuing.',

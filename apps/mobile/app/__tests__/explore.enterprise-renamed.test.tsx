@@ -3,10 +3,11 @@ import React from 'react';
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 
 const mockReplace = jest.fn();
+const mockPush = jest.fn();
 let mockParams: Record<string, string> = {};
 
 jest.mock('expo-router', () => ({
-  useRouter: () => ({ replace: mockReplace, push: jest.fn(), back: jest.fn() }),
+  useRouter: () => ({ replace: mockReplace, push: mockPush, back: jest.fn() }),
   useLocalSearchParams: () => mockParams,
 }));
 
@@ -70,4 +71,19 @@ it('keeps any other slug as it is', () => {
     'swing-golf-colombia'
   );
   expect(mockReplace).not.toHaveBeenCalled();
+});
+
+it('opens a sub-brand or its main enterprise on its own enterprise page', () => {
+  mockParams = { slug: 'hoteles-taybo' };
+  const renderer = render();
+
+  act(() => {
+    renderer.root
+      .findByType('MockEnterpriseDetail' as never)
+      .props.onOpenEnterprise('hotel-taybo-beach');
+  });
+  expect(mockPush).toHaveBeenCalledWith({
+    pathname: '/explore/enterprise/[slug]',
+    params: { slug: 'hotel-taybo-beach' },
+  });
 });

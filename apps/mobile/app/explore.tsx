@@ -2,7 +2,6 @@ import React, { useMemo, useRef, useState } from 'react';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import {
   Animated,
-  Image,
   Linking,
   Platform,
   Pressable,
@@ -40,6 +39,7 @@ import { useAppTranslation } from '../components/i18n/useAppTranslation';
 import { useAppPreferences } from '../components/settings/AppPreferencesProvider';
 import { useAppTheme } from '../components/theme/useAppTheme';
 import ScreenShell from '../components/common/ScreenShell';
+import ProgressiveImage from '../components/common/ProgressiveImage';
 import { MarketplaceEnterpriseBrowser } from '../components/marketplace/MarketplaceEnterpriseDirectory';
 import {
   DirectoryControls,
@@ -108,16 +108,18 @@ const RefreshIcon = RefreshCw as React.FC<LucideProps>;
 const ShieldCheckIcon = ShieldCheck as React.FC<LucideProps>;
 const ClipboardCheckIcon = ClipboardCheck as React.FC<LucideProps>;
 
-function safeImageUrl(
+/** The first safe https image of the preferred kinds, with its blurhash when it has one. */
+function safeImage(
   media: MarketplaceMedia[],
   preferredKinds: readonly string[] = ['cover', 'gallery_image']
-): string | null {
+): { url: string; blurhash: string | null } | null {
   for (const kind of preferredKinds) {
     const item = media.find((candidate) => candidate.isActive && candidate.kind === kind);
     if (!item) continue;
     try {
       const url = new URL(item.url);
-      if (url.protocol === 'https:' && !url.username && !url.password) return url.toString();
+      if (url.protocol === 'https:' && !url.username && !url.password)
+        return { url: url.toString(), blurhash: item.blurhash ?? null };
     } catch {
       // Ignore malformed media; the card keeps its existing icon treatment.
     }
@@ -126,17 +128,24 @@ function safeImageUrl(
 }
 
 /** Card icon: the project's logo when it has one, the leaf otherwise. */
-function ProjectMark({ logoUrl, size, color, style }: ProjectMarkProps): React.JSX.Element {
+function ProjectMark({
+  logoUrl,
+  logoBlurhash,
+  size,
+  color,
+  style,
+}: ProjectMarkProps): React.JSX.Element {
   const [failed, setFailed] = useState(false);
   const content =
     logoUrl && !failed ? (
-      <Image
+      <ProgressiveImage
         testID='explorer-project-logo'
         source={{ uri: logoUrl }}
+        blurhash={logoBlurhash}
         accessibilityIgnoresInvertColors
         onError={() => setFailed(true)}
         style={{ width: size * 1.9, height: size * 1.9, borderRadius: 10 }}
-        resizeMode='contain'
+        contentFit='contain'
       />
     ) : (
       <LeafIcon size={size} color={color} strokeWidth={1.8} />
@@ -189,20 +198,26 @@ export const loadMarketplaceProjects: LoadMarketplaceProjects = async (locale, s
     throw new Error('Marketplace response is invalid.');
   const projects = (payload as { data: unknown[] }).data;
   if (!projects.every(isMarketplaceProject)) throw new Error('Marketplace response is invalid.');
-  return projects.map((project) => ({
-    id: project.id,
-    slug: project.slug,
-    title: project.title,
-    place: project.location,
-    categoryCode: project.categoryCode,
-    status: 'active',
-    theme: project.theme,
-    description: project.description,
-    waysToContribute: project.waysToContribute,
-    imageUrl: safeImageUrl(project.media),
-    logoUrl: safeImageUrl(project.media, ['logo']),
-    ...presentationUrls(project.media),
-  }));
+  return projects.map((project) => {
+    const image = safeImage(project.media);
+    const logo = safeImage(project.media, ['logo']);
+    return {
+      id: project.id,
+      slug: project.slug,
+      title: project.title,
+      place: project.location,
+      categoryCode: project.categoryCode,
+      status: 'active',
+      theme: project.theme,
+      description: project.description,
+      waysToContribute: project.waysToContribute,
+      imageUrl: image?.url ?? null,
+      logoUrl: logo?.url ?? null,
+      ...(image?.blurhash ? { imageBlurhash: image.blurhash } : {}),
+      ...(logo?.blurhash ? { logoBlurhash: logo.blurhash } : {}),
+      ...presentationUrls(project.media),
+    };
+  });
 };
 
 function getFilters(
@@ -404,7 +419,12 @@ function HeroSlideMedia({
   }
   const image = project?.imageUrl ?? project?.logoUrl;
   return image ? (
-    <Image source={{ uri: image }} style={styles.projectImage} resizeMode='cover' />
+    <ProgressiveImage
+      source={{ uri: image }}
+      blurhash={project?.imageUrl ? project.imageBlurhash : project?.logoBlurhash}
+      style={styles.projectImage}
+      contentFit='cover'
+    />
   ) : (
     <View style={[styles.heroMediaFallback, { backgroundColor: palette.mist }]}>
       <LeafIcon size={42} color={palette.primary} strokeWidth={1.5} />
@@ -559,15 +579,17 @@ function ProjectCard({
       ]}
     >
       {project.imageUrl ? (
-        <Image
+        <ProgressiveImage
           source={{ uri: project.imageUrl }}
+          blurhash={project.imageBlurhash}
           style={styles.projectCardImage}
-          resizeMode='cover'
+          contentFit='cover'
         />
       ) : null}
       <View style={styles.projectTopline}>
         <ProjectMark
           logoUrl={project.logoUrl}
+          logoBlurhash={project.logoBlurhash}
           size={22}
           style={[styles.projectMark, { backgroundColor: palette.mist }]}
           color={palette.primary}
@@ -646,10 +668,11 @@ function ProjectGridCard({
       ]}
     >
       {project.imageUrl ? (
-        <Image
+        <ProgressiveImage
           source={{ uri: project.imageUrl }}
+          blurhash={project.imageBlurhash}
           style={styles.projectGridImage}
-          resizeMode='cover'
+          contentFit='cover'
         />
       ) : (
         <View
@@ -659,7 +682,12 @@ function ProjectGridCard({
             { backgroundColor: palette.mist },
           ]}
         >
-          <ProjectMark logoUrl={project.logoUrl} size={22} color={palette.primary} />
+          <ProjectMark
+            logoUrl={project.logoUrl}
+            logoBlurhash={project.logoBlurhash}
+            size={22}
+            color={palette.primary}
+          />
         </View>
       )}
       <View style={[styles.typePill, styles.projectGridPill, { borderColor: palette.border }]}>
@@ -704,6 +732,7 @@ function ProjectCompactRow({
     >
       <ProjectMark
         logoUrl={project.logoUrl}
+        logoBlurhash={project.logoBlurhash}
         size={16}
         style={[styles.projectCompactMark, { backgroundColor: palette.mist }]}
         color={palette.primary}
@@ -1428,6 +1457,8 @@ export default function ExplorarScreen(): React.JSX.Element {
           >
             {(['projects', 'enterprises'] as const).map((item) => {
               const selected = directory === item;
+              const tone = DIRECTORY_TONES[item];
+              const Icon = item === 'projects' ? Sprout : Building2;
               return (
                 <Pressable
                   key={item}
@@ -1435,16 +1466,45 @@ export default function ExplorarScreen(): React.JSX.Element {
                   accessibilityRole='tab'
                   accessibilityState={{ selected }}
                   onPress={() => setDirectory(item)}
-                  style={[styles.directoryTab, selected && { backgroundColor: palette.fill }]}
+                  style={({ pressed }) => [
+                    styles.directoryTab,
+                    selected
+                      ? [
+                          styles.directoryTabSelected,
+                          { backgroundColor: tone.accent, shadowColor: tone.accent },
+                        ]
+                      : { borderColor: `${tone.accent}33` },
+                    pressed && !selected ? { backgroundColor: `${tone.accent}14` } : null,
+                  ]}
                 >
-                  <Text
+                  <View
                     style={[
-                      styles.directoryTabText,
-                      { color: selected ? '#effff7' : palette.muted },
+                      styles.directoryTabIcon,
+                      { backgroundColor: selected ? 'rgba(0,0,0,0.12)' : `${tone.accent}24` },
                     ]}
                   >
-                    {t(`explorer.directory.${item}`)}
-                  </Text>
+                    <Icon size={18} color={selected ? tone.ink : tone.accent} strokeWidth={2.2} />
+                  </View>
+                  <View style={styles.directoryTabCopy}>
+                    <Text
+                      numberOfLines={1}
+                      style={[
+                        styles.directoryTabText,
+                        { color: selected ? tone.ink : palette.text },
+                      ]}
+                    >
+                      {t(`explorer.directory.${item}`)}
+                    </Text>
+                    <Text
+                      numberOfLines={2}
+                      style={[
+                        styles.directoryTabHint,
+                        { color: selected ? tone.ink : palette.muted, opacity: selected ? 0.8 : 1 },
+                      ]}
+                    >
+                      {t(`explorer.directory.${item}Hint`)}
+                    </Text>
+                  </View>
                 </Pressable>
               );
             })}
@@ -1560,19 +1620,45 @@ const CARD_SHADOW = {
   elevation: 3,
 } as const;
 
+/** Each directory keeps its own color: mint for projects, blue for enterprises. */
+const DIRECTORY_TONES = {
+  projects: { accent: '#1de9b6', ink: '#04211b' },
+  enterprises: { accent: '#7aa2ff', ink: '#0b1640' },
+} as const;
+
 const styles = StyleSheet.create({
   root: { flex: 1 },
   scrollContent: { paddingHorizontal: 16, paddingBottom: 116, gap: 24 },
   projectBrowser: { gap: 24 },
-  directoryTabs: { borderWidth: 1, borderRadius: 16, padding: 4, flexDirection: 'row', gap: 4 },
+  directoryTabs: { borderWidth: 1, borderRadius: 22, padding: 6, flexDirection: 'row', gap: 6 },
   directoryTab: {
     flex: 1,
-    minHeight: 44,
-    borderRadius: 12,
+    minHeight: 68,
+    borderRadius: 17,
+    borderWidth: 1,
+    borderColor: 'transparent',
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+  directoryTabSelected: {
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.45,
+    shadowRadius: 14,
+    elevation: 6,
+  },
+  directoryTabIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  directoryTabText: { fontSize: 14, fontWeight: '900' },
+  directoryTabCopy: { flex: 1, minWidth: 0 },
+  directoryTabText: { fontSize: 16, fontWeight: '900' },
+  directoryTabHint: { fontSize: 11.5, lineHeight: 15, fontWeight: '600', marginTop: 1 },
   heroBlock: { gap: 12, borderWidth: 1, borderRadius: 26, padding: 12 },
   cardShadow: CARD_SHADOW,
   intentCard: { borderWidth: 1, borderRadius: 19, padding: 15 },

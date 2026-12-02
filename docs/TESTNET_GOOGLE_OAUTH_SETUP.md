@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document covers the current Google OAuth setup for testnet and production. Google must redirect to the API-origin callback, and the browser returns to the AIRS callback route on the web origin.
+This document covers the current Google OAuth setup for testnet and production. Google must redirect to the API-origin callback, and the browser returns to the Airs callback route on the web origin.
 
 **Key changes**:
 
@@ -53,7 +53,7 @@ http://localhost:8082
 
 **Consent screen**:
 
-- Application name: "AIRS (Testnet)"
+- Application name: "Airs (Testnet)"
 - Application logo: (use the same logo as prod)
 - User support email: support@alternun.co
 - Developer contact: your email

@@ -7,5 +7,5 @@ export interface RoleChipsProps {
   showScopes?: boolean;
   accent: string;
   muted: string;
-  align?: 'center' | 'flex-start';
+  align?: 'center' | 'flex-start' | 'flex-end';
 }

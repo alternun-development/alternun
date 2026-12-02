@@ -50,7 +50,7 @@ it('shows completed badges first, account badges first within each state, and re
   expect(new Set(seen).size).toBe(seen.length);
 });
 
-it('resets pagination when changing type and includes all eight numbered AIRS badges', () => {
+it('resets pagination when changing type and includes all eight numbered Airs badges', () => {
   act(() => next().props.onPress());
   act(() => tree.root.findByType(SearchFilterBar).props.onChangeFilter('airs'));
   expect(keys()).toEqual([

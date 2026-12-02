@@ -1,4 +1,4 @@
-# Issue #88: Define AIRS smart-contract MVP and backend integration contract
+# Issue #88: Define Airs smart-contract MVP and backend integration contract
 
 **Status:** open
 **Created:** 2026-03-12T23:19:48Z
@@ -10,7 +10,7 @@
 
 ## Summary
 
-Define the AIRS on-chain MVP contract surface and the off-chain backend integration contract required to support token, pool, certificate, and ledger flows.
+Define the Airs on-chain MVP contract surface and the off-chain backend integration contract required to support token, pool, certificate, and ledger flows.
 
 Parent: #84
 
@@ -18,7 +18,7 @@ Parent: #84
 
 - define MVP responsibilities for ImpactToken, PoolVault, PositionNFT, and SBT/certificate contracts
 - define emitted events and the off-chain data that backend/indexing flows must consume
-- define how wallet ownership, compensation flows, and AIRS ledger entries connect to chain activity
+- define how wallet ownership, compensation flows, and Airs ledger entries connect to chain activity
 - define MVP assumptions for chain environment, deployment sequencing, and trust boundaries
 - keep the smart-contract scope explicit enough that backend and wallet work can integrate without guessing
 
@@ -26,7 +26,7 @@ Parent: #84
 
 - reviewed smart-contract surface for MVP
 - event and indexing contract for backend/off-chain consumers
-- clear mapping between on-chain actions and AIRS ledger / certificate behavior
+- clear mapping between on-chain actions and Airs ledger / certificate behavior
 
 ## Acceptance Criteria
 

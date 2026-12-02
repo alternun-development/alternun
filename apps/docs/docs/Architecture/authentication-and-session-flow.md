@@ -4,7 +4,7 @@ sidebar_position: 2.5
 
 # Authentication and Session Flow
 
-This is the current AIRS auth architecture.
+This is the current Airs auth architecture.
 
 It is intentionally split by runtime and execution layer:
 
@@ -29,7 +29,7 @@ It owns:
 - the Google redirect target on the API-origin `/auth/callback/google` route
 - provider-specific execution tokens before issuer exchange
 
-It does **not** own the canonical AIRS session authority.
+It does **not** own the canonical Airs session authority.
 
 ### Authentik
 
@@ -43,7 +43,7 @@ It owns:
 - identity-side app/provider configuration
 - issuer-aligned session exchange for the canonical application session
 
-It does **not** own the AIRS web callback page or AIRS route state.
+It does **not** own the Airs web callback page or Airs route state.
 
 ### Supabase
 
@@ -56,7 +56,7 @@ It owns:
 - row-level authorization and app data access
 - email/password auth and wallet auth
 
-For AIRS web social login, Supabase is not the visible identity broker. Better Auth currently executes the browser sign-in on the API origin when selected, while Authentik remains the issuer boundary for the canonical application session.
+For Airs web social login, Supabase is not the visible identity broker. Better Auth currently executes the browser sign-in on the API origin when selected, while Authentik remains the issuer boundary for the canonical application session.
 
 ## Runtime Split
 
@@ -119,7 +119,7 @@ The package contract is deliberately explicit:
 
 ## Web Flow
 
-The deployed AIRS web flow is:
+The deployed Airs web flow is:
 
 ```mermaid
 sequenceDiagram
@@ -183,7 +183,7 @@ It is responsible for:
 - receiving the redirect from Authentik
 - finalizing the OIDC callback
 - handling callback errors
-- restoring the AIRS app session
+- restoring the Airs app session
 - redirecting the browser to the intended destination
 
 This is intentionally cleaner than embedding callback handling inside `AppAuthProvider` or the sign-in screen.
@@ -242,7 +242,7 @@ App-owned relay entry through `/auth-relay`.
 - `supabase`
   - bypass Authentik social login entirely
 
-For deployed AIRS web builds, the intended default is:
+For deployed Airs web builds, the intended default is:
 
 - `EXPO_PUBLIC_AUTHENTIK_LOGIN_ENTRY_MODE=source`
 - `EXPO_PUBLIC_AUTHENTIK_SOCIAL_LOGIN_MODE=authentik`
@@ -250,7 +250,7 @@ For deployed AIRS web builds, the intended default is:
 `EXPO_PUBLIC_PRIMARY_OAUTH_PROVIDER` is a legacy alias for the Authentik fallback path only. When `AUTH_EXECUTION_PROVIDER=better-auth`, the social login code resolves the Google branch regardless of that alias so the Better Auth migration path cannot be hijacked by a stale `keycloak` value.
 If the Better Auth URL is present but the execution flag is missing, the runtime promotes to `better-auth` automatically, which keeps the rollout aligned with the deployed URL config instead of a stale local alias.
 
-For deployed frontend bundles, do not rely on repo-local env files or that runtime promotion as the deployment contract. `EXPO_PUBLIC_AUTH_EXECUTION_PROVIDER` and `EXPO_PUBLIC_BETTER_AUTH_URL` must be present in AWS SSM Parameter Store for each frontend stage, especially `dev`/testnet and `production`, so CodeBuild exports the intended browser config into the AIRS bundle.
+For deployed frontend bundles, do not rely on repo-local env files or that runtime promotion as the deployment contract. `EXPO_PUBLIC_AUTH_EXECUTION_PROVIDER` and `EXPO_PUBLIC_BETTER_AUTH_URL` must be present in AWS SSM Parameter Store for each frontend stage, especially `dev`/testnet and `production`, so CodeBuild exports the intended browser config into the Airs bundle.
 
 ## Redirect URI Contract
 
@@ -276,7 +276,7 @@ Custom provider flow slugs are supported, but they are now explicit-only and gat
 - `INFRA_ALLOW_CUSTOM_AUTHENTIK_PROVIDER_FLOW_SLUGS`
 - `INFRA_IDENTITY_GOOGLE_LOGIN_FLOW_SLUG`
 
-If the allow flag is unset or false, AIRS uses the direct source-login path even if a custom slug is present.
+If the allow flag is unset or false, Airs uses the direct source-login path even if a custom slug is present.
 
 There is no hidden automatic custom Google starter flow assumption anymore.
 
@@ -284,7 +284,7 @@ That matters because implicit source-stage flows were creating hard-to-debug loo
 
 ## Current Deployed State
 
-The current deployed AIRS web mode is:
+The current deployed Airs web mode is:
 
 - `EXPO_PUBLIC_AUTH_EXECUTION_PROVIDER=better-auth`
 - `EXPO_PUBLIC_BETTER_AUTH_URL` points at the stage API origin `/auth` base
@@ -295,7 +295,7 @@ The current deployed AIRS web mode is:
 - `INFRA_ALLOW_CUSTOM_AUTHENTIK_PROVIDER_FLOW_SLUGS` false
 - `INFRA_IDENTITY_GOOGLE_LOGIN_FLOW_SLUG` empty unless a custom starter flow is being tested deliberately
 - the default internal application tile opens the stage-specific admin dashboard origin unless you override `INFRA_IDENTITY_DEFAULT_APPLICATION_LAUNCH_URL`
-- the `Alternun Mobile` Authentik application tile uses a stage-specific launch URL that points at the AIRS auth entrypoint, so the user enters the app instead of staying on the Authentik library page
+- the `Alternun Mobile` Authentik application tile uses a stage-specific launch URL that points at the Airs auth entrypoint, so the user enters the app instead of staying on the Authentik library page
 
 On the Authentik side, the expected direct-source configuration is still:
 
@@ -307,27 +307,27 @@ On the Authentik side, the expected direct-source configuration is still:
 
 If those login stages are present, Google can complete upstream auth but fail to resume the source flow cleanly, which shows up as loops or `token.flow` crashes instead of dashboard redirects.
 
-For deployed AIRS web, custom outer starter flows such as `alternun-google-login` are not the default operating mode.
+For deployed Airs web, custom outer starter flows such as `alternun-google-login` are not the default operating mode.
 
 ## Smoothing the Browser Flow
 
 The current architecture reduces browser friction by keeping the path short:
 
-- AIRS web starts from `/auth`
+- Airs web starts from `/auth`
 - the browser posts to `/auth/sign-in/social`
 - Google returns to `/auth/callback/google` on the API origin
 - the browser callback finalization happens on `/auth/callback`
-- AIRS restores the intended destination after callback completion
+- Airs restores the intended destination after callback completion
 - first-time Google enrollments should auto-fill the username from the upstream Google email instead of stopping on the username screen
 
 That means the normal web path should be:
 
-1. AIRS `/auth?next=...`
+1. Airs `/auth?next=...`
 2. `POST /auth/sign-in/social`
 3. Google Accounts
 4. API-origin `/auth/callback/google`
-5. AIRS `/auth/callback`
-6. final AIRS route
+5. Airs `/auth/callback`
+6. final Airs route
 
 If the browser bounces through additional provider screens or returns to the wrong callback URI, treat that as a regression and inspect the identity bootstrap state first.
 
@@ -335,10 +335,10 @@ If the browser bounces through additional provider screens or returns to the wro
 
 These are the concrete regressions that have already happened in this repo:
 
-- Google redirect URI registered against the AIRS callback instead of the API-origin `/auth/callback/google`
+- Google redirect URI registered against the Airs callback instead of the API-origin `/auth/callback/google`
 - direct-source mode with `default-source-authentication` or `default-source-enrollment` still carrying `UserLoginStage`
-- custom outer source-stage flow enabled in Authentik while the AIRS app bundle is already in direct-source mode
-- AIRS bundle built from stale shared package output rather than current auth package source
+- custom outer source-stage flow enabled in Authentik while the Airs app bundle is already in direct-source mode
+- Airs bundle built from stale shared package output rather than current auth package source
 - deployed or exported bundle still containing stale `/better-auth/*` web login paths
 - web callback state handled inside UI components instead of a dedicated callback route
 - local loopback redirect URIs leaking into deployed web assumptions
@@ -361,7 +361,7 @@ When debugging, verify the live browser bundle and the live Authentik source con
 | `EXPO_PUBLIC_AUTHENTIK_ALLOW_CUSTOM_PROVIDER_FLOW_SLUGS` | Explicit opt-in for custom provider-flow slugs   | `false`                                                                        |
 | `INFRA_ALLOW_CUSTOM_AUTHENTIK_PROVIDER_FLOW_SLUGS`       | Infra-side opt-in for custom provider-flow slugs | `false`                                                                        |
 
-For deployed AIRS web, the two Better Auth rows above should come from AWS SSM Parameter Store instead of only local `.env` files. Keep them explicitly populated for `dev`/testnet and `production` so the frontend bundle cannot drift between auth execution modes during deploys.
+For deployed Airs web, the two Better Auth rows above should come from AWS SSM Parameter Store instead of only local `.env` files. Keep them explicitly populated for `dev`/testnet and `production` so the frontend bundle cannot drift between auth execution modes during deploys.
 
 ## Supabase Custom OIDC Checks
 
@@ -371,7 +371,7 @@ When Supabase is configured to trust Authentik as a custom OIDC provider, verify
 - Authentik uses the Supabase callback URI shown when the provider was created
 - the app’s final `redirectTo` URL is allow-listed in Supabase URL configuration
 
-Those checks matter for Supabase-side integrations, but they are separate from the AIRS web Authentik-first social entry flow.
+Those checks matter for Supabase-side integrations, but they are separate from the Airs web Authentik-first social entry flow.
 
 ## Source of Truth
 
@@ -392,7 +392,7 @@ If you need to change the current flow, start here:
 
 ## Troubleshooting
 
-- If AIRS web shows the Supabase social path on testnet, check the deployed bundle env first, especially `EXPO_PUBLIC_AUTHENTIK_SOCIAL_LOGIN_MODE`.
+- If Airs web shows the Supabase social path on testnet, check the deployed bundle env first, especially `EXPO_PUBLIC_AUTHENTIK_SOCIAL_LOGIN_MODE`.
 - If Authentik shows "Flow does not apply to current user", the live source auth flow is stale or was re-locked. Redeploy identity so `default-source-authentication.authentication=none` is restored, then confirm the web build is still forcing a fresh Authentik-managed social session.
 - If Google loops between Authentik and Google, check whether a custom provider flow slug is enabled unintentionally.
 - If Authentik returns to the wrong place, check the effective redirect URI and make sure `/auth/callback` is allowed on the provider.

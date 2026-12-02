@@ -43,10 +43,12 @@ function operator(overrides = {}) {
 
 function build({
   recipes = [TORNEO],
+  subBrands = {},
   users = {},
   medal = { id: 'medal-1', name: 'Manglar Verde', imageUrl: 'https://cdn.example/m.png' },
   holds = false,
   openReport = false,
+  usedReferences = [],
   redeem = {
     ok: true,
     recipeId: TORNEO.id,
@@ -59,10 +61,13 @@ function build({
   const calls = { audits: [], submits: [], codes: [], redeems: [], notified: [], grants: [] };
   const repository = {
     findRecipe: async (id) => recipes.find((item) => item.id === id) ?? null,
+    listSubBrandIds: async (enterpriseId) => subBrands[enterpriseId] ?? [],
     findUserIdByEmail: async (email) => users[email] ?? null,
     findHonorMedal: async () => medal,
     holdsRecipe: async () => holds,
     hasOpenMedalReport: async () => openReport,
+    medalReferenceUsed: async (medalId, reference) =>
+      usedReferences.includes(`${medalId}:${reference}`),
     insertGrant: async (grant) => {
       calls.grants.push(grant);
       return { id: 'grant-x', ...grant };
@@ -155,6 +160,59 @@ test('people without an account can be sent the award with their name', async ()
   assert.equal(calls.submits[0].input.documentNumber, 'FAC-77');
 });
 
+test('a stay of several nights gives the Airs per night and the medal once', async () => {
+  const { service, calls } = build();
+  const result = await service.grantFromEnterprise(operator(), 'req', ENTERPRISE_ID, {
+    recipeId: TORNEO.id,
+    email: 'guest@example.com',
+    recipientName: 'Ana',
+    reference: 'RES-300',
+    nights: 3,
+  });
+  assert.equal(calls.submits.length, 1);
+  assert.equal(calls.submits[0].input.amount, TORNEO.airsAmount * 3);
+  assert.equal(calls.submits[0].input.medalId, 'medal-1');
+  assert.match(calls.submits[0].input.concept, / · 3 noches$/);
+  assert.equal(result.airsAmount, TORNEO.airsAmount * 3);
+
+  for (const nights of [0, 31, 1.5]) {
+    await assert.rejects(
+      service.grantFromEnterprise(operator(), 'req', ENTERPRISE_ID, {
+        recipeId: TORNEO.id,
+        email: 'guest@example.com',
+        reference: `RES-${nights}`,
+        nights,
+      }),
+      code('HONOR_AWARD_INPUT_INVALID')
+    );
+  }
+  assert.equal(calls.submits.length, 1);
+});
+
+test('a reference (reservation) gives an award with Airs only once', async () => {
+  const { service, calls } = build({
+    users: { 'ada@example.com': 'user-1' },
+    holds: true,
+    usedReferences: ['medal-1:RES-100'],
+  });
+  await assert.rejects(
+    service.grantFromEnterprise(operator(), 'req', ENTERPRISE_ID, {
+      recipeId: TORNEO.id,
+      email: 'other@example.com',
+      reference: ' RES-100 ',
+    }),
+    code('HONOR_AWARD_ALREADY_GRANTED')
+  );
+  assert.equal(calls.submits.length, 0);
+  // A new stay of someone who already holds the medal is still given.
+  await service.grantFromEnterprise(operator(), 'req', ENTERPRISE_ID, {
+    recipeId: TORNEO.id,
+    email: 'ada@example.com',
+    reference: 'RES-101',
+  });
+  assert.equal(calls.submits[0].input.documentNumber, 'RES-101');
+});
+
 test('an award with Airs is not sent twice without a reference, nor without its medal', async () => {
   const held = build({ users: { 'ada@example.com': 'user-1' }, holds: true });
   await assert.rejects(
@@ -242,6 +300,24 @@ test('claim codes need a granting role, a verified creator email and sane limits
   await assert.rejects(
     service.revokeClaimCode(operator(), 'r', ENTERPRISE_ID, 'missing'),
     code('HONOR_CODE_NOT_FOUND')
+  );
+});
+
+test('a main enterprise creates claim codes for the honor awards of its sub-brands', async () => {
+  const HOTEL_ID = '0b6f2a4e-5d0c-4a59-9a0e-2f7f1e0c9b11';
+  const stay = { ...TORNEO, id: 'stay-1', airsAmount: 0, partnerEnterpriseId: HOTEL_ID };
+  const { service, calls } = build({
+    recipes: [stay],
+    subBrands: { [ENTERPRISE_ID]: [HOTEL_ID] },
+  });
+  const input = { recipeId: 'stay-1', maxRedemptions: 5, validDays: 7 };
+  await service.createClaimCode(operator(), 'req', ENTERPRISE_ID, input);
+  // The code belongs to the main enterprise, whose team created it.
+  assert.equal(calls.codes[0].enterpriseId, ENTERPRISE_ID);
+  assert.equal(calls.codes[0].recipeId, 'stay-1');
+  await assert.rejects(
+    service.createClaimCode(operator(), 'req', 'another-enterprise', input),
+    code('HONOR_AWARD_NOT_FOUND')
   );
 });
 

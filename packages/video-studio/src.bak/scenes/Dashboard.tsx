@@ -20,7 +20,7 @@ export const DashboardScene: React.FC = () => {
         }}
       >
         <BrowserFrame
-          title='AIRS Dashboard'
+          title='Airs Dashboard'
           url='https://testnet.airs.alternun.co/dashboard'
           showCursor={true}
           content={<DashboardContent frame={frame} />}

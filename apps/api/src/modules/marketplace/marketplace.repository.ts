@@ -13,6 +13,7 @@ import type {
   ProjectMembershipScope,
   ProjectRecord,
   ProjectStatus,
+  PublicSubBrandMedal,
 } from './marketplace.types';
 import { hidesTestnetOnly } from './marketplace-visibility';
 
@@ -90,6 +91,7 @@ function mapEnterprise(row: Row): EnterpriseRecord {
     id: text(row.id),
     slug: text(row.slug),
     testnetOnly: row.testnet_only === true,
+    parentEnterpriseId: nullableText(row.parent_enterprise_id),
     displayName: text(row.display_name),
     legalName: nullableText(row.legal_name),
     status: text(row.status) as EnterpriseRecord['status'],
@@ -105,9 +107,15 @@ function mapEnterprise(row: Row): EnterpriseRecord {
     publicContact: record(row.public_contact),
     logoUrl: nullableText(row.logo_url),
     bannerUrl: nullableText(row.banner_url),
+    logoBlurhash: nullableText(row.logo_blurhash),
+    bannerBlurhash: nullableText(row.banner_blurhash),
     gallery: rowArray(row.gallery)
       .filter((image) => typeof image.url === 'string')
-      .map((image) => ({ url: text(image.url), altText: text(image.altText) })),
+      .map((image) => ({
+        url: text(image.url),
+        altText: text(image.altText),
+        ...(typeof image.blurhash === 'string' ? { blurhash: image.blurhash } : {}),
+      })),
     translations: translations(row.translations),
     eventDetails: record(row.event_details),
     sites: rowArray(row.sites) as unknown as EnterpriseRecord['sites'],
@@ -118,6 +126,23 @@ function mapEnterprise(row: Row): EnterpriseRecord {
     internalNotes: nullableText(row.internal_notes),
     createdAt: text(row.created_at),
     updatedAt: text(row.updated_at),
+  };
+}
+
+function mapSubBrandMedal(row: Row): { partnerEnterpriseId: string; medal: PublicSubBrandMedal } {
+  const tier = text(row.tier);
+  return {
+    partnerEnterpriseId: text(row.partner_enterprise_id),
+    medal: {
+      id: text(row.id),
+      kind: row.kind === 'trophy' ? 'trophy' : 'medal',
+      tier: tier === 'gold' || tier === 'silver' || tier === 'bronze' ? tier : 'generic',
+      title: text(row.title),
+      eventName: nullableText(row.event_name),
+      airsAmount: Number(row.airs_amount ?? 0),
+      badgeImageUrl: nullableText(row.badge_image_url),
+      artPreset: nullableText(row.art_preset),
+    },
   };
 }
 
@@ -153,8 +178,11 @@ const ENTERPRISE_COLUMNS: Record<string, string> = {
   publicContact: 'public_contact',
   logoUrl: 'logo_url',
   bannerUrl: 'banner_url',
+  logoBlurhash: 'logo_blurhash',
+  bannerBlurhash: 'banner_blurhash',
   gallery: 'gallery',
   translations: 'translations',
+  parentEnterpriseId: 'parent_enterprise_id',
   eventDetails: 'event_details',
   sites: 'sites',
   internalContacts: 'internal_contacts',
@@ -257,6 +285,7 @@ function mapMedia(row: Row): ProjectMediaRecord {
     caption: record(row.caption) as Record<string, string>,
     sortOrder: Number(row.sort_order ?? 0),
     isActive: row.is_active === true,
+    blurhash: nullableText(row.blurhash),
     createdAt: text(row.created_at),
     updatedAt: text(row.updated_at),
   };
@@ -282,6 +311,9 @@ function failDatabase(
     marketplaceError('MEDIA_HOST_NOT_ALLOWED');
   if (error?.message?.includes('MEDIA_ALT_REQUIRED')) marketplaceError('MEDIA_ALT_REQUIRED');
   if (error?.message?.includes('MEDIA_URL_INVALID')) marketplaceError('MEDIA_URL_INVALID');
+  // The sub-brand trigger, the self check and the parent foreign key.
+  if (/ENTERPRISE_PARENT_INVALID|enterprises_parent_/.test(error?.message ?? ''))
+    marketplaceError('ENTERPRISE_PARENT_INVALID');
   throw new MarketplaceApiError('MARKETPLACE_UNAVAILABLE', 'Marketplace storage is unavailable.');
 }
 
@@ -321,16 +353,17 @@ export class MarketplacePublicRepository {
   /** Non-primary enterprises (sponsors, partners, operators) related to the given projects. */
   async listAffiliations(
     projectIds: readonly string[]
-  ): Promise<Array<{ projectId: string; enterprise: EnterpriseRecord }>> {
+  ): Promise<Array<{ projectId: string; relation: string; enterprise: EnterpriseRecord }>> {
     if (projectIds.length === 0) return [];
     const { data, error } = await this.client
       .from('enterprise_projects')
-      .select('project_id, enterprises!inner(*)')
+      .select('project_id, relation, enterprises!inner(*)')
       .eq('is_primary', false)
       .in('project_id', [...projectIds]);
     if (error) failDatabase(error);
     return rowArray(data).map((row) => ({
       projectId: text(row.project_id),
+      relation: text(row.relation),
       enterprise: mapEnterprise(record(row.enterprises)),
     }));
   }
@@ -371,6 +404,48 @@ export class MarketplacePublicRepository {
       enterprise: mapEnterprise(record(relation.enterprises)),
       media: rowArray(row.project_media).map(mapMedia),
     };
+  }
+
+  /** Any enterprise by slug or id; callers decide whether it may show publicly. */
+  async findEnterprise(by: { slug: string } | { id: string }): Promise<EnterpriseRecord | null> {
+    const query = this.client.from('enterprises').select('*');
+    const { data, error } = await ('slug' in by
+      ? query.eq('slug', by.slug)
+      : query.eq('id', by.id)
+    ).maybeSingle();
+    if (error) failDatabase(error);
+    return data ? mapEnterprise(data as Row) : null;
+  }
+
+  /** Sub-brands of a main enterprise, by sort order then name; callers filter visibility. */
+  async listSubBrands(parentEnterpriseId: string): Promise<EnterpriseRecord[]> {
+    const { data, error } = await this.client
+      .from('enterprises')
+      .select('*')
+      .eq('parent_enterprise_id', parentEnterpriseId)
+      .order('sort_order')
+      .order('display_name');
+    if (error) failDatabase(error);
+    return rowArray(data).map(mapEnterprise);
+  }
+
+  /** Active honor awards for people backed by the given enterprises, in catalog order. */
+  async listActiveHonorMedals(
+    enterpriseIds: readonly string[]
+  ): Promise<Array<{ partnerEnterpriseId: string; medal: PublicSubBrandMedal }>> {
+    if (enterpriseIds.length === 0) return [];
+    const { data, error } = await this.client
+      .from('honor_award_recipes')
+      .select(
+        'id, partner_enterprise_id, kind, tier, title, event_name, airs_amount, badge_image_url, art_preset'
+      )
+      .eq('audience', 'user')
+      .eq('is_active', true)
+      .in('partner_enterprise_id', [...enterpriseIds])
+      .order('sort_order', { ascending: true })
+      .order('title', { ascending: true });
+    if (error) failDatabase(error);
+    return rowArray(data).map(mapSubBrandMedal);
   }
 }
 
@@ -454,6 +529,16 @@ export class MarketplaceAdminRepository {
       .maybeSingle();
     if (error) failDatabase(error);
     return data ? mapEnterprise(data as Row) : null;
+  }
+
+  async hasSubBrands(enterpriseId: string): Promise<boolean> {
+    const { data, error } = await this.client
+      .from('enterprises')
+      .select('id')
+      .eq('parent_enterprise_id', enterpriseId)
+      .limit(1);
+    if (error) failDatabase(error);
+    return rowArray(data).length > 0;
   }
 
   async createEnterprise(input: Row, actor: AdminActor): Promise<EnterpriseRecord> {
@@ -882,6 +967,7 @@ export class MarketplaceAdminRepository {
         alt_text: input.altText ?? {},
         caption: input.caption ?? {},
         sort_order: input.sortOrder ?? 0,
+        ...(input.blurhash ? { blurhash: input.blurhash } : {}),
         created_by_issuer: actor.issuer,
         created_by_subject: actor.subject,
         updated_by_issuer: actor.issuer,
@@ -908,6 +994,7 @@ export class MarketplaceAdminRepository {
       caption: 'caption',
       sortOrder: 'sort_order',
       isActive: 'is_active',
+      blurhash: 'blurhash',
     }))
       if (camel in input) values[snake] = input[camel];
     const { data, error } = await this.client

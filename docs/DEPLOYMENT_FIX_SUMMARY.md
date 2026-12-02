@@ -79,7 +79,7 @@ if [ -n "$detected_stage" ]; then
 
 ### Fix 7: Release Patch Stage Pinning and Auth Env Precedence (2026-04-16)
 
-**Problem**: `pnpm release patch` could build the AIRS web bundle without an explicit stage context, which let deploy-style builds drift back to `packages/infra/.env` defaults. That reintroduced the Authentik social-login path on testnet even though the manual `STACK=dev` deploy was correct.
+**Problem**: `pnpm release patch` could build the Airs web bundle without an explicit stage context, which let deploy-style builds drift back to `packages/infra/.env` defaults. That reintroduced the Authentik social-login path on testnet even though the manual `STACK=dev` deploy was correct.
 
 **Solution**:
 

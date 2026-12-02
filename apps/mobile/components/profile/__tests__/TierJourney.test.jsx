@@ -43,10 +43,10 @@ const textContent = (tree) =>
     .join(' ');
 
 it.each([
-  ['Bronze', 'bronze', '0+ AIRS'],
-  ['Silver', 'silver', '1,000+ AIRS'],
-  ['Gold', 'gold', '5,000+ AIRS'],
-  ['Platinum', 'platinum', '20,000+ AIRS'],
+  ['Bronze', 'bronze', '0+ Airs'],
+  ['Silver', 'silver', '1,000+ Airs'],
+  ['Gold', 'gold', '5,000+ Airs'],
+  ['Platinum', 'platinum', '20,000+ Airs'],
 ])(
   'opens %s from the journey, including locked tiers, and dismisses it',
   (label, tier, threshold) => {
@@ -63,7 +63,7 @@ it.each([
     });
     expect(textContent(tree)).toContain(`${label} status`);
     expect(textContent(tree)).toContain(threshold);
-    expect(textContent(tree)).toContain('What AIRS opens up');
+    expect(textContent(tree)).toContain('What Airs opens up');
     if (tier !== 'platinum') {
       expect(
         tree.root
@@ -84,7 +84,7 @@ it.each([
 
 it.each([
   [null, 'Your score is currently unavailable'],
-  [100, '4,900 AIRS to reach this tier'],
+  [100, '4,900 Airs to reach this tier'],
   [5000, 'Your current tier'],
   [20000, 'Milestone reached'],
 ])(
@@ -111,9 +111,9 @@ it.each([
 it.each([
   // Fill width in px on a 400 px line: it runs from 14 px up to the person's position.
   [null, false, 0, 0, 'Your score is currently unavailable'],
-  [0, true, 36, 1, '20,000 AIRS to reach this tier'],
-  [1000, false, 136, 2, '19,000 AIRS to reach this tier'],
-  [5000, true, 236, 3, '15,000 AIRS to reach this tier'],
+  [0, true, 36, 1, '20,000 Airs to reach this tier'],
+  [1000, false, 136, 2, '19,000 Airs to reach this tier'],
+  [5000, true, 236, 3, '15,000 Airs to reach this tier'],
   [20000, false, 336, 3, 'Your current tier'],
   [25000, true, 345, 3, 'Your current tier'],
 ])(

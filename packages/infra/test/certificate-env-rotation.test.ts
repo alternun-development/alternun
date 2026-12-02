@@ -8,7 +8,7 @@ import test from 'node:test';
 
 const infraDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-void test('build defaults preserve rotating AIRS certificates supplied by CodeBuild', () => {
+void test('build defaults preserve rotating Airs certificates supplied by CodeBuild', () => {
   const buildspec = fs.readFileSync(path.join(infraDir, 'buildspec.yml'), 'utf8');
   const defaults: Record<string, string> = {};
   const defaultPattern = /^ {4}([A-Z][A-Z0-9_]*): '([^']*)'$/gm;

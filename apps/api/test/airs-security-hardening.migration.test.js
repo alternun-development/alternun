@@ -19,7 +19,7 @@ test('security hardening revokes public execution from every SECURITY DEFINER fu
   assert.match(source, /has_function_privilege\('authenticated', procedure\.oid, 'EXECUTE'\)/i);
 });
 
-test('AIRS RPC configuration does not fall back to a public Supabase key', () => {
+test('Airs RPC configuration does not fall back to a public Supabase key', () => {
   const { resolveAirsSupabaseConfig } = require('../src/modules/airs/airs.repository.ts');
 
   assert.equal(

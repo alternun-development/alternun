@@ -470,4 +470,26 @@ describe('card template details', () => {
     expect(art.presetBack('coast')).toBeNull();
     expect(art.presetBack(undefined)).toBeNull();
   });
+
+  it('bundles the medal, the finished front (color and grey) and the back of each Viajero del Gaira', () => {
+    for (const preset of [
+      'gaira_taybo_beach',
+      'gaira_villa_roca',
+      'gaira_hoteles_taybo',
+      'gaira_taybo_kai',
+    ]) {
+      const color = art.presetBadge(preset, 'generic');
+      const gray = art.presetBadge(preset, 'generic', true);
+      expect(color).toBeTruthy();
+      expect(gray).toBeTruthy();
+      expect(gray).not.toBe(color);
+      expect(art.presetArt(preset)?.frontCard).toBeTruthy();
+      expect(art.presetArt(preset)?.frontCardGray).toBeTruthy();
+      expect(art.presetArt(preset)?.frontCardGray).not.toBe(art.presetArt(preset)?.frontCard);
+      expect(art.presetArt(preset)?.partnerMark?.dark).toBeTruthy();
+      expect(art.presetArt(preset)?.backCard).toBeTruthy();
+      expect(art.presetArt(preset)?.backCardAirsBox?.width).toBeGreaterThan(0);
+      expect(art.presetBack(preset)).toBeTruthy();
+    }
+  });
 });

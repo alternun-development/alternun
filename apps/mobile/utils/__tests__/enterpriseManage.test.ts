@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-argument, @typescript-eslint/require-await, @typescript-eslint/no-unsafe-return */
 import { createEnterpriseManageClient, productInput, withTranslation } from '../enterpriseManage';
+import * as blurhash from '../imageBlurhash';
 
 function response(body: unknown, status = 200): Response {
   return { ok: status < 400, status, json: () => Promise.resolve(body) } as unknown as Response;
@@ -110,6 +111,52 @@ describe('createEnterpriseManageClient', () => {
 
     await client.removeGalleryImage('https://cdn.test/1.jpg');
     expect(JSON.parse(fetcher.mock.calls[5][1].body)).toEqual({ gallery: [] });
+  });
+
+  it('saves the blurhash of an uploaded banner or gallery photo next to its URL', async () => {
+    const hash = jest
+      .spyOn(blurhash, 'imageBlurhash')
+      .mockResolvedValue('LKO2?U%2Tw=w]~RBVZRi};RPxuwH');
+    const stored = [{ url: 'https://cdn.test/1.jpg', altText: 'Hoyo 1', blurhash: 'L00000fQfQfQ' }];
+    const signed = response({
+      uploadUrl: 'https://storage.test/up',
+      publicUrl: 'https://cdn.test/2.jpg',
+    });
+    const fetcher = jest
+      .fn()
+      .mockResolvedValueOnce(signed)
+      .mockResolvedValueOnce(response({}))
+      .mockResolvedValueOnce(response({}))
+      .mockResolvedValueOnce(signed)
+      .mockResolvedValueOnce(response({}))
+      .mockResolvedValueOnce(response({ enterprise: { id: 'e1', gallery: stored } }))
+      .mockResolvedValueOnce(response({}));
+    const client = createEnterpriseManageClient(
+      'e1',
+      async () => 'tok',
+      fetcher,
+      'http://api.test'
+    );
+    const file = { type: 'image/jpeg', size: 10 } as Blob & { type: string; size: number };
+    await client.uploadImage('banner', file);
+    expect(JSON.parse(fetcher.mock.calls[2][1].body)).toEqual({
+      bannerUrl: 'https://cdn.test/2.jpg',
+      bannerBlurhash: 'LKO2?U%2Tw=w]~RBVZRi};RPxuwH',
+    });
+    await client.addGalleryImage(file, 'Green');
+    // Stored photos keep their own blurhash.
+    expect(JSON.parse(fetcher.mock.calls[6][1].body)).toEqual({
+      gallery: [
+        ...stored,
+        {
+          url: 'https://cdn.test/2.jpg',
+          altText: 'Green',
+          blurhash: 'LKO2?U%2Tw=w]~RBVZRi};RPxuwH',
+        },
+      ],
+    });
+    expect(hash).toHaveBeenCalledTimes(2);
+    hash.mockRestore();
   });
 });
 

@@ -4,7 +4,7 @@ title: Eliminar tu cuenta
 
 # Eliminar tu cuenta
 
-Alternun ofrece una página accesible para eliminar cuentas en la aplicación AIRS. Incluye un selector de idioma y acciones claras para iniciar sesión y abrir configuración.
+Alternun ofrece una página accesible para eliminar cuentas en la aplicación Airs. Incluye un selector de idioma y acciones claras para iniciar sesión y abrir configuración.
 
 ## Iniciar una solicitud de eliminación
 

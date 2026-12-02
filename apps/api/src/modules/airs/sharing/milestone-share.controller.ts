@@ -23,7 +23,7 @@ export class MilestoneShareController {
   @Post('share')
   @UseGuards(ThrottlerGuard)
   @ApiBearerAuth()
-  @ApiOperation({ summary: 'Publish a personalized PNG for an earned AIRS milestone.' })
+  @ApiOperation({ summary: 'Publish a personalized PNG for an earned Airs milestone.' })
   @ApiBody({
     schema: {
       type: 'object',

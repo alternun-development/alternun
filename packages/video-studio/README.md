@@ -1,10 +1,10 @@
-# AIRS Video Studio
+# Airs Video Studio
 
-Remotion-based cinematic product demo video production for AIRS by Alternun.
+Remotion-based cinematic product demo video production for Airs by Alternun.
 
 ## Overview
 
-This package generates a professional 3-minute product demo video showcasing AIRS—a regenerative finance platform that tokenizes verified gold reserves into digital gold-backed assets.
+This package generates a professional 3-minute product demo video showcasing Airs—a regenerative finance platform that tokenizes verified gold reserves into digital gold-backed assets.
 
 **Target outputs:**
 
@@ -95,8 +95,8 @@ pnpm compose-studio all
 ### Scene 1: Intro (0:00 - 0:15)
 
 - Fade in from black
-- AIRS logo reveal with glow effect
-- Tagline: "AIRS by Alternun"
+- Airs logo reveal with glow effect
+- Tagline: "Airs by Alternun"
 - Subtitle: "Regenerative Finance Infrastructure"
 - Cinematic fade transition
 
@@ -154,7 +154,7 @@ pnpm compose-studio all
 
 ### Scene 7: Outro (2:40 - 3:00)
 
-- AIRS logo return
+- Airs logo return
 - "Built by Alternun"
 - "The Future of Regenerative Finance"
 - CTA button: "Join the Revolution"
@@ -388,7 +388,7 @@ Use ElevenLabs or Whisper for AI narration:
 # Generate voiceover with ElevenLabs
 curl https://api.elevenlabs.io/v1/text-to-speech \
   -H "xi-api-key: YOUR_KEY" \
-  -d '{"text":"Welcome to AIRS...","voice_id":"..."}' \
+  -d '{"text":"Welcome to Airs...","voice_id":"..."}' \
   > voiceover.mp3
 ```
 

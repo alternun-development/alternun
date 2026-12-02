@@ -1,5 +1,6 @@
 import React from 'react';
 import { Image, Text, View } from 'react-native';
+import ProgressiveImage from '../common/ProgressiveImage';
 import { presetArt } from './honorAwardArt';
 import { honorPartnerCountry } from './honorAwardTheme';
 import type { HonorAwardPartnerMarkProps } from './honorAwards.types';
@@ -35,11 +36,12 @@ export default function HonorAwardPartnerMark({
   }
   if (partner.logoUrl) {
     return (
-      <Image
+      <ProgressiveImage
         accessibilityLabel={partner.displayName}
         source={{ uri: partner.logoUrl }}
+        blurhash={partner.logoBlurhash}
         style={{ width: 200 * scale, height: 58 * scale }}
-        resizeMode='contain'
+        contentFit='contain'
       />
     );
   }

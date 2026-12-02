@@ -9,7 +9,7 @@ const migrationPath = path.resolve(
   '../../../supabase/migrations/20260817_0001_drop_remaining_airs_uuid_overloads.sql'
 );
 
-void test('the AIRS overload repair migration removes every legacy UUID RPC overload', () => {
+void test('the Airs overload repair migration removes every legacy UUID RPC overload', () => {
   const source = fs.readFileSync(migrationPath, 'utf8');
 
   for (const signature of [
@@ -22,7 +22,7 @@ void test('the AIRS overload repair migration removes every legacy UUID RPC over
   }
 });
 
-void test('the AIRS overload repair reloads the PostgREST schema cache', () => {
+void test('the Airs overload repair reloads the PostgREST schema cache', () => {
   const migrationPath = path.resolve(
     path.dirname(fileURLToPath(import.meta.url)),
     '../../../supabase/migrations/20260818_0001_reload_postgrest_schema_after_airs_rpc_cleanup.sql'

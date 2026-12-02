@@ -55,7 +55,7 @@ function validateBetterAuthBundle(bundleContents, publicEnv) {
   if (supabaseProviderPattern.test(bundleContents)) {
     throw new Error(
       [
-        'Exported AIRS web bundle still embeds `EXPO_PUBLIC_AUTH_EXECUTION_PROVIDER:"supabase"`',
+        'Exported Airs web bundle still embeds `EXPO_PUBLIC_AUTH_EXECUTION_PROVIDER:"supabase"`',
         'while the build expects Better Auth.',
       ].join(' ')
     );
@@ -76,7 +76,7 @@ function validateBetterAuthBundle(bundleContents, publicEnv) {
     !publicEnv.publicBetterAuthUrl
   ) {
     throw new Error(
-      `Exported AIRS web bundle is missing EXPO_PUBLIC_AUTH_EXECUTION_PROVIDER="${publicEnv.publicExecutionProvider}".`
+      `Exported Airs web bundle is missing EXPO_PUBLIC_AUTH_EXECUTION_PROVIDER="${publicEnv.publicExecutionProvider}".`
     );
   }
 
@@ -85,7 +85,7 @@ function validateBetterAuthBundle(bundleContents, publicEnv) {
     !bundleContents.includes(`EXPO_PUBLIC_BETTER_AUTH_URL:"${publicEnv.publicBetterAuthUrl}"`)
   ) {
     throw new Error(
-      `Exported AIRS web bundle is missing EXPO_PUBLIC_BETTER_AUTH_URL="${publicEnv.publicBetterAuthUrl}".`
+      `Exported Airs web bundle is missing EXPO_PUBLIC_BETTER_AUTH_URL="${publicEnv.publicBetterAuthUrl}".`
     );
   }
 
@@ -96,7 +96,7 @@ function validateBetterAuthBundle(bundleContents, publicEnv) {
     )
   ) {
     throw new Error(
-      `Exported AIRS web bundle is missing EXPO_PUBLIC_AUTH_EXCHANGE_URL="${publicEnv.publicAuthExchangeUrl}".`
+      `Exported Airs web bundle is missing EXPO_PUBLIC_AUTH_EXCHANGE_URL="${publicEnv.publicAuthExchangeUrl}".`
     );
   }
 
@@ -116,7 +116,7 @@ function validateBetterAuthBundle(bundleContents, publicEnv) {
     if (productionApiMatches.length > 0) {
       throw new Error(
         [
-          'Exported AIRS web bundle still contains the production API origin in a testnet Better Auth build.',
+          'Exported Airs web bundle still contains the production API origin in a testnet Better Auth build.',
           ...productionApiMatches.map((match) => `- ${match}`),
         ].join('\n')
       );
@@ -140,7 +140,7 @@ function validateBetterAuthBundle(bundleContents, publicEnv) {
     if (staleMatches.length > 0) {
       throw new Error(
         [
-          'Exported AIRS web bundle still contains localhost Better Auth web auth env.',
+          'Exported Airs web bundle still contains localhost Better Auth web auth env.',
           ...staleMatches.map((match) => `- ${match}`),
         ].join('\n')
       );
@@ -159,7 +159,7 @@ function validateExportedAuthBundle(options = {}) {
   const bundleFiles = collectBundleFiles(distDir);
 
   if (bundleFiles.length === 0) {
-    throw new Error(`No exported AIRS web bundle files found under ${distDir}.`);
+    throw new Error(`No exported Airs web bundle files found under ${distDir}.`);
   }
 
   const bundleContents = readBundleContents(bundleFiles);

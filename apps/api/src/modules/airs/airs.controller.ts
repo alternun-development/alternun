@@ -45,8 +45,8 @@ export class AirsController {
   @Get('community-total')
   @HttpCode(200)
   @Header('Cache-Control', 'public, max-age=0, s-maxage=15')
-  @ApiOperation({ summary: 'Fetch the public total AIRS accumulated by the community.' })
-  @ApiOkResponse({ description: 'Community AIRS total.' })
+  @ApiOperation({ summary: 'Fetch the public total Airs accumulated by the community.' })
+  @ApiOkResponse({ description: 'Community Airs total.' })
   async communityTotal(): Promise<import('./airs.repository').AirsCommunityTotal> {
     return this.airsService.communityTotal();
   }
@@ -56,17 +56,17 @@ export class AirsController {
   @ApiBearerAuth()
   @ApiOperation({
     summary:
-      'Record first dashboard entry, award the AIRS welcome bonus, and send the onboarding email.',
+      'Record first dashboard entry, award the Airs welcome bonus, and send the onboarding email.',
   })
   @ApiOkResponse({
-    description: 'AIRS onboarding result.',
+    description: 'Airs onboarding result.',
   })
   async onboarding(
     @Headers('authorization') authorization: string | undefined,
     @Body() body: AirsOnboardingBody
   ): Promise<import('./airs.service').AirsOnboardingResult> {
     if (!authorization?.trim()) {
-      throw new UnauthorizedException('Missing AIRS bearer token.');
+      throw new UnauthorizedException('Missing Airs bearer token.');
     }
 
     return this.airsService.onboard({
@@ -79,17 +79,17 @@ export class AirsController {
   @HttpCode(200)
   @ApiBearerAuth()
   @ApiOperation({
-    summary: 'Fetch the current AIRS balance, lifetime earnings, and recent ledger entries.',
+    summary: 'Fetch the current Airs balance, lifetime earnings, and recent ledger entries.',
   })
   @ApiOkResponse({
-    description: 'AIRS account snapshot.',
+    description: 'Airs account snapshot.',
   })
   async me(
     @Headers('authorization') authorization: string | undefined,
     @Query() query: AirsSnapshotQuery
   ): Promise<import('./airs.service').AirsDashboardSnapshotResponse> {
     if (!authorization?.trim()) {
-      throw new UnauthorizedException('Missing AIRS bearer token.');
+      throw new UnauthorizedException('Missing Airs bearer token.');
     }
 
     return this.airsService.snapshot({
@@ -102,14 +102,14 @@ export class AirsController {
   @HttpCode(200)
   @ApiBearerAuth()
   @ApiOperation({
-    summary: "Fetch the authenticated user's AIRS rank: global, country, and city.",
+    summary: "Fetch the authenticated user's Airs rank: global, country, and city.",
   })
   @ApiOkResponse({ description: 'User position ranks.' })
   async myPosition(
     @Headers('authorization') authorization: string | undefined
   ): Promise<import('./airs.repository').AirsUserPositions> {
     if (!authorization?.trim()) {
-      throw new UnauthorizedException('Missing AIRS bearer token.');
+      throw new UnauthorizedException('Missing Airs bearer token.');
     }
     return this.airsService.myPosition(authorization);
   }
@@ -126,7 +126,7 @@ export class AirsController {
     @Body() body: { name?: string | null; country?: string | null; city?: string | null }
   ): Promise<{ userId: string; name: string | null; country: string | null; city: string | null }> {
     if (!authorization?.trim()) {
-      throw new UnauthorizedException('Missing AIRS bearer token.');
+      throw new UnauthorizedException('Missing Airs bearer token.');
     }
     return this.airsService.updateProfile(authorization, body);
   }
@@ -135,10 +135,10 @@ export class AirsController {
   @HttpCode(200)
   @ApiBearerAuth()
   @ApiOperation({
-    summary: "Fetch the AIRS leaderboard with top users and the requesting user's rank.",
+    summary: "Fetch the Airs leaderboard with top users and the requesting user's rank.",
   })
   @ApiOkResponse({
-    description: 'AIRS leaderboard.',
+    description: 'Airs leaderboard.',
   })
   async leaderboard(
     @Headers('authorization') authorization: string | undefined,
@@ -146,7 +146,7 @@ export class AirsController {
     @Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number
   ): Promise<import('./airs.repository').AirsLeaderboardResult> {
     if (!authorization?.trim()) {
-      throw new UnauthorizedException('Missing AIRS bearer token.');
+      throw new UnauthorizedException('Missing Airs bearer token.');
     }
 
     return this.airsService.leaderboard(authorization, limit, page);
@@ -155,8 +155,8 @@ export class AirsController {
   @Get('activity')
   @HttpCode(200)
   @ApiBearerAuth()
-  @ApiOperation({ summary: 'Fetch paginated AIRS ledger activity for the user or global network.' })
-  @ApiOkResponse({ description: 'Paginated AIRS activity.' })
+  @ApiOperation({ summary: 'Fetch paginated Airs ledger activity for the user or global network.' })
+  @ApiOkResponse({ description: 'Paginated Airs activity.' })
   async activity(
     @Headers('authorization') authorization: string | undefined,
     @Query('scope') scope: string | undefined,
@@ -168,7 +168,7 @@ export class AirsController {
     @Query('direction') direction: string | undefined
   ): Promise<import('./airs.repository').AirsActivityResult> {
     if (!authorization?.trim()) {
-      throw new UnauthorizedException('Missing AIRS bearer token.');
+      throw new UnauthorizedException('Missing Airs bearer token.');
     }
 
     return this.airsService.activity(authorization, {
@@ -199,7 +199,7 @@ export class AirsController {
     @Headers('authorization') authorization: string | undefined
   ): Promise<import('./airs.repository').UserAchievement[]> {
     if (!authorization?.trim()) {
-      throw new UnauthorizedException('Missing AIRS bearer token.');
+      throw new UnauthorizedException('Missing Airs bearer token.');
     }
 
     return this.airsService.achievements(authorization);

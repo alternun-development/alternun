@@ -13,7 +13,7 @@ The simplest way to understand it is to follow the trust boundaries.
 ```mermaid
 flowchart LR
   subgraph Client["Client surfaces"]
-    AIRS[AIRS app<br/>Expo / React Native / Web]
+    Airs[Airs app<br/>Expo / React Native / Web]
     Admin[Admin console<br/>Vite / React / Refine]
     Docs[Docs site<br/>Docusaurus]
   end
@@ -31,8 +31,8 @@ flowchart LR
     GitHub[GitHub and Decap]
   end
 
-  AIRS --> Authentik
-  AIRS --> Supabase
+  Airs --> Authentik
+  Airs --> Supabase
 
   Admin --> Authentik
   Admin --> API
@@ -58,9 +58,9 @@ This creates a hybrid runtime model:
 - core product data is not hard-coded into the API
 - some workflows remain service-driven while the custom API grows over time
 
-## AIRS Runtime
+## Airs Runtime
 
-For AIRS, the current runtime is centered on the Expo app:
+For Airs, the current runtime is centered on the Expo app:
 
 - the same app family supports mobile-native behavior and web publishing
 - authentication is abstracted through the shared auth package
@@ -69,11 +69,11 @@ For AIRS, the current runtime is centered on the Expo app:
 
 For the full sign-in, callback, provisioning, and logout flow, see [Authentication and Session Flow](./authentication-and-session-flow).
 
-In other words, AIRS is not just a static marketing frontend. It is the beginning of the actual application runtime.
+In other words, Airs is not just a static marketing frontend. It is the beginning of the actual application runtime.
 
 ## Admin Runtime
 
-The admin console is intentionally separate from the public AIRS app:
+The admin console is intentionally separate from the public Airs app:
 
 - it has its own deployment target
 - it uses OIDC flows through Authentik
@@ -91,20 +91,20 @@ The docs system has two modes:
 
 That means the docs are treated as a real product surface with authentication, content workflow, and infrastructure dependencies, not just a static folder of markdown files.
 
-## Example Flow: AIRS Sign-In
+## Example Flow: Airs Sign-In
 
 ```mermaid
 sequenceDiagram
   participant User
-  participant AIRS as AIRS app
+  participant Airs as Airs app
   participant Auth as Authentik
   participant Data as Supabase
 
-  User->>AIRS: Open app and request sign-in
+  User->>Airs: Open app and request sign-in
   AIRS->>Auth: Start OIDC or auth flow
-  Auth-->>AIRS: Return session and claims
+  Auth-->>Airs: Return session and claims
   AIRS->>Data: Use session-backed application access
-  Data-->>AIRS: Return user-facing state
+  Data-->>Airs: Return user-facing state
   AIRS-->>User: Render dashboard and app features
 ```
 
@@ -132,7 +132,7 @@ sequenceDiagram
 
 ### Mostly client-driven today
 
-- AIRS UI rendering
+- Airs UI rendering
 - app-side session handling
 - multilingual presentation
 - user journey and interface composition

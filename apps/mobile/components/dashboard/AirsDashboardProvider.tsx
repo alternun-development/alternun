@@ -76,7 +76,7 @@ export function AirsDashboardProvider({ children }: React.PropsWithChildren): Re
       try {
         const sessionToken = await withAirsRequestTimeout(async () => client.getSessionToken());
         if (!sessionToken) {
-          throw new Error('No AIRS session token is available.');
+          throw new Error('No Airs session token is available.');
         }
 
         const apiBaseUrl = resolveMobileApiBaseUrl();
@@ -116,7 +116,7 @@ export function AirsDashboardProvider({ children }: React.PropsWithChildren): Re
         }
       } catch (cause) {
         if (requestIdRef.current === requestId) {
-          setError(cause instanceof Error ? cause : new Error('Unable to load the AIRS balance.'));
+          setError(cause instanceof Error ? cause : new Error('Unable to load the Airs balance.'));
         }
       } finally {
         if (requestIdRef.current === requestId) {

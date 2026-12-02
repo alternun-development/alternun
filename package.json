@@ -1,6 +1,6 @@
 {
   "name": "alternun",
-  "version": "1.2.23",
+  "version": "1.2.32",
   "private": true,
   "scripts": {
     "build": "turbo run build",
@@ -19,6 +19,10 @@
     "check:component-types": "node scripts/check-component-type-boundaries.mjs",
     "check:component-types:staged": "node scripts/check-component-type-boundaries.mjs",
     "test:component-types": "node --test scripts/check-component-type-boundaries.test.mjs",
+    "check:brand": "node scripts/check-brand-name.mjs",
+    "check:brand:staged": "node scripts/check-brand-name.mjs --staged",
+    "test:brand": "node --test scripts/check-brand-name.test.mjs",
+    "test:backfill-blurhash": "node --test scripts/backfill-media-blurhash.test.mjs",
     "type-check": "turbo run type-check",
     "clean": "turbo run clean",
     "db:migrate": "bash scripts/db-migrate.sh",
@@ -98,8 +102,10 @@
       "webpack": "5.105.2",
       "readable-stream": "^4.7.0",
       "tar": "7.5.19",
-      "websocket-driver": "0.7.5",
-      "next@16.2.4": "16.3.3"
+      "websocket-driver": "0.8.3",
+      "next@16.2.4": "16.3.3",
+      "cross-spawn@<6.0.7": "6.0.10",
+      "cross-spawn@>=7.0.0 <7.1.0": "7.1.2"
     }
   },
   "dependencies": {

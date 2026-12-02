@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   Animated,
-  Image,
   Platform,
   Pressable,
   ScrollView,
@@ -14,6 +13,7 @@ import {
 } from 'react-native';
 import { ChevronLeft, ChevronRight, type LucideProps } from 'lucide-react-native';
 import type { GallerySliderProps } from './GallerySlider.types';
+import ProgressiveImage from '../common/ProgressiveImage';
 
 const ChevronLeftIcon = ChevronLeft as React.FC<LucideProps>;
 const ChevronRightIcon = ChevronRight as React.FC<LucideProps>;
@@ -137,11 +137,12 @@ export function GallerySlider({
                     focus,
                   ]}
                 >
-                  <Image
+                  <ProgressiveImage
                     source={{ uri: image.url }}
+                    blurhash={image.blurhash}
                     accessibilityLabel={image.altText || fallbackAlt}
                     style={styles.image}
-                    resizeMode='cover'
+                    contentFit='cover'
                   />
                 </Animated.View>
               );

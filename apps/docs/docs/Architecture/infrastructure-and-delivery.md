@@ -17,7 +17,7 @@ The project uses:
 
 The platform is split into several deployment families.
 
-### Public AIRS stages
+### Public Airs stages
 
 - `production`
 - `dev`
@@ -77,7 +77,7 @@ Notable detail:
 
 ### Public app delivery
 
-For AIRS, the infra package provisions:
+For Airs, the infra package provisions:
 
 - static site delivery for the Expo web build
 - asset buckets
@@ -85,7 +85,7 @@ For AIRS, the infra package provisions:
 - stage-aware redirects
 - release-update manifest and worker assets generated from the current package version
 
-Frontend deploys also depend on stage-scoped public auth config coming from AWS SSM Parameter Store. For the public AIRS bundles, `EXPO_PUBLIC_AUTH_EXECUTION_PROVIDER` and `EXPO_PUBLIC_BETTER_AUTH_URL` must be set in SSM for each frontend stage, especially `dev`/testnet and `production`, so the exported bundle stays aligned with the owning API/auth runtime instead of relying on inferred defaults.
+Frontend deploys also depend on stage-scoped public auth config coming from AWS SSM Parameter Store. For the public Airs bundles, `EXPO_PUBLIC_AUTH_EXECUTION_PROVIDER` and `EXPO_PUBLIC_BETTER_AUTH_URL` must be set in SSM for each frontend stage, especially `dev`/testnet and `production`, so the exported bundle stays aligned with the owning API/auth runtime instead of relying on inferred defaults.
 
 For `EXPO_PUBLIC_BETTER_AUTH_URL`, keep the value browser-facing on the stage API origin root such as `https://testnet.api.alternun.co` or `https://api.alternun.co`; the client and proxy layers append `/auth` internally.
 
@@ -155,7 +155,7 @@ flowchart LR
   Dev[Developer change] --> Git[Git branch push]
   Git --> Pipeline[CodePipeline and CodeBuild]
   Pipeline --> Infra[packages/infra]
-  Infra --> Expo[AIRS static site deploy]
+  Infra --> Expo[Airs static site deploy]
   Infra --> Admin[Admin static site deploy]
   Infra --> API[Lambda and API Gateway deploy]
   Infra --> Identity[Authentik infra deploy]
@@ -210,13 +210,13 @@ flowchart LR
 
 ### Deployed resources (dev)
 
-| Resource       | Name / value                                   |
-| -------------- | ---------------------------------------------- |
-| Lambda         | `alternun-status-dev` (nodejs22.x)             |
-| Schedule       | EventBridge `rate(5 minutes)`                  |
-| Storage        | S3 `alternun-status-dev-<account>` (private)   |
-| CDN            | CloudFront distribution with Origin Access Control |
-| Domain         | `status.alternun.co` (ACM cert in `us-east-1`) |
+| Resource | Name / value                                       |
+| -------- | -------------------------------------------------- |
+| Lambda   | `alternun-status-dev` (nodejs22.x)                 |
+| Schedule | EventBridge `rate(5 minutes)`                      |
+| Storage  | S3 `alternun-status-dev-<account>` (private)       |
+| CDN      | CloudFront distribution with Origin Access Control |
+| Domain   | `status.alternun.co` (ACM cert in `us-east-1`)     |
 
 Deploy, redeploy and teardown steps are in `services/status-checker/README.md`.
 

@@ -20,7 +20,7 @@ test('toActivityItem maps emoji and actor attribution', () => {
     id: 'act-1',
     user_id: 'user-1',
     activity_type: 'airs_earned',
-    message: 'Earned 20 AIRS',
+    message: 'Earned 20 Airs',
     metadata: { amount: 20 },
     visibility: 'public',
     likes_count: 5,

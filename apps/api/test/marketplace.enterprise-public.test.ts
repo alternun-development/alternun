@@ -83,12 +83,22 @@ const logo: ProjectMediaRecord = {
 function repository(
   rows: unknown[],
   affiliations: unknown[] = [],
-  products: unknown[] = []
+  products: unknown[] = [],
+  enterprises: EnterpriseRecord[] = [],
+  medals: unknown[] = []
 ): MarketplacePublicRepository {
   return {
     listPublished: async () => rows,
     listAffiliations: async () => affiliations,
     listActiveProducts: async () => products,
+    findEnterprise: async (by: { slug?: string; id?: string }) =>
+      enterprises.find((item) => item.slug === by.slug || item.id === by.id) ?? null,
+    listSubBrands: async (parentId: string) =>
+      enterprises.filter((item) => item.parentEnterpriseId === parentId),
+    listActiveHonorMedals: async (ids: readonly string[]) =>
+      (medals as Array<{ partnerEnterpriseId: string }>).filter((item) =>
+        ids.includes(item.partnerEnterpriseId)
+      ),
   } as unknown as MarketplacePublicRepository;
 }
 
@@ -172,6 +182,7 @@ test('public enterprise detail returns localized published projects without inte
     'kind',
     'location',
     'logo',
+    'parentEnterprise',
     'partnershipStatus',
     'products',
     'projectCount',
@@ -180,8 +191,11 @@ test('public enterprise detail returns localized published projects without inte
     'sector',
     'sites',
     'slug',
+    'subBrands',
     'websiteUrl',
   ]);
+  assert.deepEqual(result.subBrands, []);
+  assert.equal(result.parentEnterprise, null);
   const serialized = JSON.stringify(result);
   assert.doesNotMatch(serialized, /http:\/\/unsafe/);
   assert.doesNotMatch(
@@ -362,4 +376,184 @@ test('a project links its owner only when the owner has a public page', async (t
   );
   const sponsorPage = await hiddenOwner.findEnterpriseBySlug('swing-golf', 'en');
   assert.equal(sponsorPage.projects[0].enterprise.listed, false);
+});
+
+const group: EnterpriseRecord = {
+  ...enterprise,
+  id: 'group-1',
+  slug: 'hoteles-taybo',
+  displayName: 'Hoteles Taybo',
+  logoUrl: 'https://cdn.example/taybo.png',
+  sortOrder: 0,
+};
+function brand(overrides: Partial<EnterpriseRecord>): EnterpriseRecord {
+  return {
+    ...enterprise,
+    parentEnterpriseId: group.id,
+    logoUrl: null,
+    websiteUrl: null,
+    translations: {},
+    ...overrides,
+  };
+}
+const beach = brand({
+  id: 'beach-1',
+  slug: 'hotel-taybo-beach',
+  displayName: 'Hotel Taybo Beach',
+  sortOrder: 2,
+  description: 'Hotel frente al mar.',
+  translations: { en: { description: 'Beachfront hotel.' } },
+  logoUrl: 'https://cdn.example/beach.png',
+  bannerUrl: 'http://cdn.example/unsafe-banner.png',
+  websiteUrl: 'https://beach.example',
+  location: { municipality: 'Santa Marta' },
+  publicContact: { phone: '+57 300 000 0000' },
+});
+const kai = brand({
+  id: 'kai-1',
+  slug: 'hotel-taybo-kai',
+  displayName: 'Hotel Taybo Kai',
+  sortOrder: 1,
+});
+const roca = brand({ id: 'roca-1', slug: 'villa-roca', displayName: 'Villa Roca', sortOrder: 1 });
+function medal(id: string, partnerEnterpriseId: string) {
+  return {
+    partnerEnterpriseId,
+    medal: {
+      id,
+      kind: 'medal',
+      tier: 'gold',
+      title: `Medalla ${id}`,
+      eventName: null,
+      airsAmount: 5,
+      badgeImageUrl: null,
+      artPreset: 'coast',
+    },
+  };
+}
+
+function withStage(t: { after: (fn: () => void) => void }, stage: string): void {
+  const previous = process.env.APP_STAGE;
+  process.env.APP_STAGE = stage;
+  t.after(() => {
+    if (previous === undefined) delete process.env.APP_STAGE;
+    else process.env.APP_STAGE = previous;
+  });
+}
+
+test('the directory lists only main enterprises; sub-brands with projects stay inside', async () => {
+  const service = new MarketplacePublicService(
+    repository([
+      { project, enterprise: group, media: [] },
+      {
+        project: { ...project, id: 'project-2', slug: 'beach-stay' },
+        enterprise: beach,
+        media: [],
+      },
+    ])
+  );
+  const list = await service.listEnterprises('es');
+  assert.deepEqual(
+    list.data.map((item) => item.slug),
+    ['hoteles-taybo']
+  );
+  assert.equal(list.total, 1);
+});
+
+test('a main enterprise page lists its visible sub-brands with their medals', async (t) => {
+  withStage(t, 'production');
+  const hidden = [
+    brand({ id: 'testnet-1', slug: 'testnet-hotel', testnetOnly: true }),
+    brand({ id: 'archived-1', slug: 'archived-hotel', status: 'archived' }),
+    brand({ id: 'paused-1', slug: 'paused-hotel', status: 'paused' }),
+  ];
+  const service = new MarketplacePublicService(
+    repository(
+      [{ project, enterprise: group, media: [] }],
+      [],
+      [],
+      [group, beach, kai, roca, ...hidden],
+      [medal('m1', beach.id), medal('m2', beach.id), medal('m3', roca.id), medal('m4', 'other')]
+    )
+  );
+  const detail = await service.findEnterpriseBySlug('hoteles-taybo', 'en');
+  assert.equal(detail.parentEnterprise, null);
+  // Sort order first, then name.
+  assert.deepEqual(
+    detail.subBrands.map((item) => [item.slug, item.medalCount]),
+    [
+      ['hotel-taybo-kai', 0],
+      ['villa-roca', 1],
+      ['hotel-taybo-beach', 2],
+    ]
+  );
+  assert.deepEqual(detail.subBrands[2], {
+    id: 'beach-1',
+    slug: 'hotel-taybo-beach',
+    displayName: 'Hotel Taybo Beach',
+    description: 'Beachfront hotel.',
+    sector: 'Hotelería',
+    logoUrl: 'https://cdn.example/beach.png',
+    bannerUrl: null,
+    location: { municipality: 'Santa Marta' },
+    websiteUrl: 'https://beach.example',
+    publicContact: { phone: '+57 300 000 0000' },
+    medalCount: 2,
+    medals: [medal('m1', beach.id).medal, medal('m2', beach.id).medal],
+  });
+  assert.doesNotMatch(
+    JSON.stringify(detail.subBrands),
+    /Private|internalContacts|pendingItems|internalNotes|legalName|testnet/
+  );
+});
+
+test('a sub-brand has its own page, without projects, linked to its parent', async () => {
+  const service = new MarketplacePublicService(
+    repository([{ project, enterprise: group, media: [] }], [], [], [group, beach, kai])
+  );
+  const detail = await service.findEnterpriseBySlug('hotel-taybo-beach', 'es');
+  assert.equal(detail.slug, 'hotel-taybo-beach');
+  assert.equal(detail.description, 'Hotel frente al mar.');
+  assert.equal(detail.projectCount, 0);
+  assert.deepEqual(detail.projects, []);
+  assert.deepEqual(detail.subBrands, []);
+  assert.deepEqual(detail.parentEnterprise, {
+    slug: 'hoteles-taybo',
+    displayName: 'Hoteles Taybo',
+    logoUrl: 'https://cdn.example/taybo.png',
+  });
+});
+
+test('a sub-brand is hidden when it or its parent is hidden', async (t) => {
+  const page = (enterprises: EnterpriseRecord[]) =>
+    new MarketplacePublicService(repository([], [], [], enterprises)).findEnterpriseBySlug(
+      'hotel-taybo-beach'
+    );
+
+  withStage(t, 'production');
+  await assert.rejects(page([{ ...group, testnetOnly: true }, beach]), expectNotFound);
+  await assert.rejects(page([group, { ...beach, testnetOnly: true }]), expectNotFound);
+  await assert.rejects(page([{ ...group, status: 'archived' }, beach]), expectNotFound);
+  await assert.rejects(page([group, { ...beach, status: 'archived' }]), expectNotFound);
+  await assert.rejects(page([beach]), expectNotFound);
+  assert.equal((await page([group, beach])).slug, 'hotel-taybo-beach');
+
+  process.env.APP_STAGE = 'dev';
+  assert.equal((await page([{ ...group, testnetOnly: true }, beach])).slug, 'hotel-taybo-beach');
+});
+
+test('a main enterprise without projects has a page only while it has visible sub-brands', async () => {
+  const page = (enterprises: EnterpriseRecord[]) =>
+    new MarketplacePublicService(repository([], [], [], enterprises)).findEnterpriseBySlug(
+      'hoteles-taybo',
+      'es'
+    );
+  const detail = await page([group, beach]);
+  assert.equal(detail.projectCount, 0);
+  assert.deepEqual(
+    detail.subBrands.map((item) => item.slug),
+    ['hotel-taybo-beach']
+  );
+  await assert.rejects(page([group]), expectNotFound);
+  await assert.rejects(page([group, { ...beach, status: 'paused' }]), expectNotFound);
 });

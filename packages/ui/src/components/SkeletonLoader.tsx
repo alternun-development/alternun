@@ -82,7 +82,7 @@ export function StatCardSkeleton() {
   );
 }
 
-/** Full skeleton for an AIRS ledger entry row */
+/** Full skeleton for an Airs ledger entry row */
 export function LedgerRowSkeleton() {
   return (
     <View style={styles.ledgerRow}>

@@ -2,7 +2,7 @@
   "@context": "https://schema.org",
   "@type": "Service",
   "name": "Alternun Impact Platform",
-  "description": "Comprehensive platform for tracking, verifying, and monetizing environmental and social impact through the AIRS rating system.",
+  "description": "Comprehensive platform for tracking, verifying, and monetizing environmental and social impact through the Airs rating system.",
   "provider": {
     "@type": "Organization",
     "name": "Alternun",
@@ -20,7 +20,7 @@
     {
       "@type": "Offer",
       "name": "Individual Impact Tracking",
-      "description": "Track personal carbon footprint, renewable energy, and community contributions with real-time AIRS scoring",
+      "description": "Track personal carbon footprint, renewable energy, and community contributions with real-time Airs scoring",
       "price": "0",
       "priceCurrency": "USD"
     },
@@ -39,7 +39,7 @@
     {
       "@type": "Offer",
       "name": "Marketplace Access",
-      "description": "Trade verified AIRS tokens representing environmental and social impact",
+      "description": "Trade verified Airs tokens representing environmental and social impact",
       "price": "0",
       "priceCurrency": "USD"
     }
@@ -50,7 +50,7 @@
     "itemListElement": [
       {
         "@type": "Service",
-        "name": "Impact Scoring (AIRS)",
+        "name": "Impact Scoring (Airs)",
         "description": "Proprietary algorithm converting environmental and social actions into quantifiable tokens"
       },
       {

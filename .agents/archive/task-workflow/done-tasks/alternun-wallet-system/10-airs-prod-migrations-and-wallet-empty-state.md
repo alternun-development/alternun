@@ -1,12 +1,12 @@
 ---
 name: airs-prod-migrations-wallet-empty-state
-title: Production AIRS migrations and wallet empty state
+title: Production Airs migrations and wallet empty state
 priority: high
 status: implemented-pending-live-verification
 depends_on: [wallet-server-module-api, wallet-mobile-creation-backup-flow]
 ---
 
-# Task 10 — Production AIRS recovery + wallet empty state
+# Task 10 — Production Airs recovery + wallet empty state
 
 This follow-up tracks the live issue reported by the app:
 

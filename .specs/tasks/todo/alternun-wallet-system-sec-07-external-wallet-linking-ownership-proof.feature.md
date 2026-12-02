@@ -32,7 +32,7 @@ Ledger, etc.) as a default account for receiving ATN rewards — without Alternu
 as "their" external wallet by just supplying it in a POST request, then:
 
 - Alice can register Bob's ETH address as her default account.
-- Alice's AIRS rewards would then be paid to Bob's address.
+- Alice's Airs rewards would then be paid to Bob's address.
 - This is effectively a social-engineering / reward-redirect attack with no technical enforcement.
 
 The schema supports `walletType: 'external'` but no endpoint currently prevents this. If the `addAccount` endpoint

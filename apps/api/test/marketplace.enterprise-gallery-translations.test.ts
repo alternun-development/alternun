@@ -71,6 +71,8 @@ function publicService(
     listPublished: async () => [{ project, enterprise: listed, media: [] }],
     listAffiliations: async () => [],
     listActiveProducts: async () => products,
+    listSubBrands: async () => [],
+    listActiveHonorMedals: async () => [],
   } as unknown as MarketplacePublicRepository);
 }
 

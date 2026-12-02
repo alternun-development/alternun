@@ -33,7 +33,7 @@ function buildAuthentikIssuerForStage(stage: PipelineStage, env: NodeJS.ProcessE
 }
 
 function buildApiUrlForStage(stage: PipelineStage, env: NodeJS.ProcessEnv): string {
-  // Backend/API stacks live on api.*; the AIRS surface lives on airs.*.
+  // Backend/API stacks live on api.*; the Airs surface lives on airs.*.
   const stageUrls = buildStageUrls('api', env.INFRA_ROOT_DOMAIN ?? 'alternun.co');
   const stageUrl = stageUrls[stage];
   const explicitApiUrl = env.EXPO_PUBLIC_API_URL?.trim();

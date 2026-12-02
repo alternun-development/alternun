@@ -144,6 +144,22 @@ describe('EnterpriseManageView', () => {
     ).toBeGreaterThan(0);
   });
 
+  it('shows the role badge at the top right of the header', async () => {
+    const r = await render(
+      <EnterpriseManageView
+        client={client()}
+        palette={palette}
+        t={t}
+        onBack={jest.fn()}
+        canPickFiles
+      />
+    );
+    const heading = r.root.findAll((n) => n.props.testID === 'enterprise-manage-heading')[0];
+    expect(
+      heading.findAll((n) => n.props.testID === 'role-chip-partner_operator').length
+    ).toBeGreaterThan(0);
+  });
+
   it('saves the profile and manages products', async () => {
     const c = client();
     const r = await render(

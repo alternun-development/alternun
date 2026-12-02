@@ -17,7 +17,7 @@ El proyecto usa:
 
 La plataforma está dividida en varias familias de despliegue.
 
-### Stages Públicos de AIRS
+### Stages Públicos de Airs
 
 - `production`
 - `dev`
@@ -70,7 +70,7 @@ Detalle importante:
 
 ### Entrega de la app pública
 
-Para AIRS, el paquete de infra aprovisiona:
+Para Airs, el paquete de infra aprovisiona:
 
 - entrega de sitio estático para el build web de Expo
 - buckets de assets
@@ -133,7 +133,7 @@ flowchart LR
   Dev[Cambio del desarrollador] --> Git[Push a la rama Git]
   Git --> Pipeline[CodePipeline y CodeBuild]
   Pipeline --> Infra[packages/infra]
-  Infra --> Expo[Despliegue del sitio estático AIRS]
+  Infra --> Expo[Despliegue del sitio estático Airs]
   Infra --> Admin[Despliegue del sitio estático admin]
   Infra --> API[Despliegue de Lambda y API Gateway]
   Infra --> Identity[Despliegue de la infra de Authentik]

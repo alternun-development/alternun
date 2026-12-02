@@ -69,7 +69,7 @@ it('shows the metallic artwork and shares that prepared image with the reached m
     tree.root.findAll((node) => node.props.accessibilityLabel === 'Compartir')[0].props.onPress();
   });
   expect(mockServices.shareNative).toHaveBeenCalledWith(
-    expect.objectContaining({ message: expect.stringContaining('I just reached 10 AIRS') }),
+    expect.objectContaining({ message: expect.stringContaining('I just reached 10 Airs') }),
     { uri: 'file://badge.png', file: undefined }
   );
   // The image prepared when publishing is reused, not downloaded again.
@@ -152,14 +152,14 @@ it.each([30, null])('explains the target even when the balance is %s', async (sc
       />
     );
   });
-  expect(modalText()).toContain('Reach 100 AIRS');
-  expect(modalText()).toContain(score == null ? 'currently unavailable' : '70 more AIRS');
+  expect(modalText()).toContain('Reach 100 Airs');
+  expect(modalText()).toContain(score == null ? 'currently unavailable' : '70 more Airs');
   expect(tree.root.findByType(Image).props.source).toEqual(
     LOCKED_ACHIEVEMENT_ARTWORK.first_100_airs
   );
 });
 
-it('describes an earned account badge without presenting it as an AIRS milestone', async () => {
+it('describes an earned account badge without presenting it as an Airs milestone', async () => {
   await act(async () => {
     tree = renderer.create(
       <AchievementDetailsModal
@@ -171,7 +171,7 @@ it('describes an earned account badge without presenting it as an AIRS milestone
     );
   });
   expect(modalText()).toContain('verified participation');
-  expect(modalText()).not.toContain('more AIRS');
+  expect(modalText()).not.toContain('more Airs');
   expect(publishMilestoneImage).not.toHaveBeenCalled();
 });
 

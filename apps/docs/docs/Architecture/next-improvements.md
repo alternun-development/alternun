@@ -18,9 +18,9 @@ High-value next steps:
 - expand OpenAPI coverage so the backend contract is public and reviewable
 - add stronger integration tests for auth, health, and operational flows
 
-## 2. Mature The AIRS Runtime Contract
+## 2. Mature The Airs Runtime Contract
 
-The public AIRS app already carries meaningful product responsibility. The next step is to make its backend and identity contract more explicit.
+The public Airs app already carries meaningful product responsibility. The next step is to make its backend and identity contract more explicit.
 
 Suggested improvements:
 

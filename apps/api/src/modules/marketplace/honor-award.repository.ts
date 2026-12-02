@@ -21,7 +21,7 @@ export type HonorAwardOwner = { userId: string } | { enterpriseId: string };
 
 const RECIPE_LINKS =
   'project:projects(id, slug, status, default_locale, content), ' +
-  'partner:enterprises!partner_enterprise_id(id, slug, display_name, description, logo_url, website_url, country_code)';
+  'partner:enterprises!partner_enterprise_id(id, slug, display_name, description, logo_url, logo_blurhash, website_url, country_code)';
 const VIEW_SELECT = `id, status, awarded_at, claimed_at, recipe:honor_award_recipes!inner(*, ${RECIPE_LINKS})`;
 
 function failDatabase(error: { code?: string } | null): never {
@@ -144,6 +144,7 @@ function mapRecipeParts(recipeRow: Row): HonorAwardCatalogItem {
           displayName: String(partner.display_name ?? ''),
           description: text(partner.description),
           logoUrl: text(partner.logo_url),
+          logoBlurhash: text(partner.logo_blurhash),
           websiteUrl: text(partner.website_url),
           countryCode: text(partner.country_code),
         }
@@ -373,12 +374,12 @@ export class HonorAwardRepository {
     return ((data ?? []) as Row[]).map(mapHonorAwardCatalogItem);
   }
 
-  /** Active honor awards for people that an ally backs: the ones it can give. */
-  async listRecipesForPartner(enterpriseId: string): Promise<HonorAwardRecipeRecord[]> {
+  /** Active honor awards for people that these allies back: the ones their desk can give. */
+  async listRecipesForPartner(enterpriseIds: readonly string[]): Promise<HonorAwardRecipeRecord[]> {
     const { data, error } = await this.client
       .from('honor_award_recipes')
       .select('*')
-      .eq('partner_enterprise_id', enterpriseId)
+      .in('partner_enterprise_id', [...enterpriseIds])
       .eq('audience', 'user')
       .eq('is_active', true)
       .order('sort_order', { ascending: true })
@@ -387,9 +388,9 @@ export class HonorAwardRepository {
     return ((data ?? []) as Row[]).map(mapHonorAwardRecipe);
   }
 
-  /** Pending and claimed grants a person holds of the honor awards an ally backs. */
+  /** Pending and claimed grants a person holds of the honor awards these allies back. */
   async listPartnerGrantsForUser(
-    enterpriseId: string,
+    enterpriseIds: readonly string[],
     userId: string
   ): Promise<Array<{ recipeId: string; title: string }>> {
     const { data, error } = await this.client
@@ -397,7 +398,7 @@ export class HonorAwardRepository {
       .select('id, recipe:honor_award_recipes!inner(id, title, partner_enterprise_id)')
       .eq('user_id', userId)
       .neq('status', 'revoked')
-      .eq('recipe.partner_enterprise_id', enterpriseId);
+      .in('recipe.partner_enterprise_id', [...enterpriseIds]);
     if (error) failDatabase(error);
     return ((data ?? []) as unknown as Row[]).map((row) => {
       const recipe = record(row.recipe) ?? {};
@@ -430,10 +431,16 @@ export class HonorAwardRepository {
     return id == null ? null : String(id);
   }
 
-  async findEnterprise(
-    by: { id: string } | { slug: string }
-  ): Promise<{ id: string; slug: string; status: string; testnetOnly: boolean } | null> {
-    let query = this.client.from('enterprises').select('id, slug, status, testnet_only');
+  async findEnterprise(by: { id: string } | { slug: string }): Promise<{
+    id: string;
+    slug: string;
+    status: string;
+    testnetOnly: boolean;
+    parentEnterpriseId: string | null;
+  } | null> {
+    let query = this.client
+      .from('enterprises')
+      .select('id, slug, status, testnet_only, parent_enterprise_id');
     query = 'id' in by ? query.eq('id', by.id) : query.eq('slug', by.slug);
     const { data, error } = await query.maybeSingle();
     if (error) failDatabase(error);
@@ -444,8 +451,19 @@ export class HonorAwardRepository {
           slug: String(row.slug ?? ''),
           status: String(row.status ?? ''),
           testnetOnly: row.testnet_only === true,
+          parentEnterpriseId: text(row.parent_enterprise_id),
         }
       : null;
+  }
+
+  /** Ids of an enterprise's sub-brands (empty for a sub-brand or an ally without brands). */
+  async listSubBrandIds(enterpriseId: string): Promise<string[]> {
+    const { data, error } = await this.client
+      .from('enterprises')
+      .select('id')
+      .eq('parent_enterprise_id', enterpriseId);
+    if (error) failDatabase(error);
+    return ((data ?? []) as Row[]).map((row) => String(row.id ?? ''));
   }
 
   /** A project by slug, with what its public page needs to know. */
@@ -520,6 +538,26 @@ export class HonorAwardRepository {
       .eq('recipient_email', email)
       .eq('medal_id', medalId)
       .in('status', ['pending_approval', 'awaiting_claim'])
+      .limit(1);
+    if (error) failDatabase(error);
+    return ((data ?? []) as Row[]).length > 0;
+  }
+
+  /** A report not rejected, cancelled or reversed already gave this medal under this reference. */
+  async medalReferenceUsed(medalId: string, reference: string): Promise<boolean> {
+    const { data, error } = await this.client
+      .from('airs_reports')
+      .select('id')
+      .eq('medal_id', medalId)
+      .eq('document_number', reference)
+      .in('status', [
+        'draft',
+        'auto_approved',
+        'pending_approval',
+        'approved',
+        'awaiting_claim',
+        'released',
+      ])
       .limit(1);
     if (error) failDatabase(error);
     return ((data ?? []) as Row[]).length > 0;

@@ -43,7 +43,7 @@ export const StudioEntry: React.FC = () => {
             textShadow: '0 0 30px rgba(0, 217, 255, 0.5)',
           }}
         >
-          AIRS Studio
+          Airs Studio
         </h1>
         <p
           style={{
@@ -86,7 +86,7 @@ export const StudioEntry: React.FC = () => {
         {/* Remotion Studio Card */}
         <Card
           title='🎨 Remotion Studio'
-          description='Live preview and composition editor for AIRS demo video'
+          description='Live preview and composition editor for Airs demo video'
           features={[
             'Timeline scrubbing',
             'Hot reload',
@@ -156,7 +156,7 @@ export const StudioEntry: React.FC = () => {
         }}
       >
         <p style={{ margin: '0 0 12px 0' }}>
-          AIRS Video Studio — Production suite for demo video composition
+          Airs Video Studio — Production suite for demo video composition
         </p>
         <p style={{ margin: '0', fontSize: '12px' }}>
           Built with Remotion 4.0.206 • React 19 • TypeScript

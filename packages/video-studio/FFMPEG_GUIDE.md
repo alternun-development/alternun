@@ -1,6 +1,6 @@
 # FFmpeg Post-Processing Guide
 
-Professional video encoding and delivery optimization for AIRS demo video.
+Professional video encoding and delivery optimization for Airs demo video.
 
 ## Prerequisites
 
@@ -195,7 +195,7 @@ Create SRT file (`airs-demo.srt`):
 ```
 1
 00:00:00,000 --> 00:00:15,000
-AIRS by Alternun
+Airs by Alternun
 
 2
 00:00:15,000 --> 00:00:35,000
@@ -384,7 +384,7 @@ set -e
 INPUT="${1:-airs-demo-hd.mp4}"
 BASENAME="${INPUT%.*}"
 
-echo "📹 Exporting AIRS demo in all formats..."
+echo "📹 Exporting Airs demo in all formats..."
 echo "Input: $INPUT"
 echo ""
 

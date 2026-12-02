@@ -5,7 +5,7 @@ import { STATUS_BADGES } from '../profile/badgeAssets';
 import type { LeaderboardTierBadgeProps } from './LeaderboardTierBadge.types';
 
 /**
- * Status tier badge after a name in Top AIRS (same tier rule as the profile). Icon only; the tier
+ * Status tier badge after a name in Top Airs (same tier rule as the profile). Icon only; the tier
  * name expands on hover (web) or on press, and a second press collapses it. Nothing below Bronze.
  */
 export function LeaderboardTierBadge({

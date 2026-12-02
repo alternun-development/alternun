@@ -35,7 +35,11 @@ import {
   type ProjectStatus,
   type PublicEnterprise,
   type PublicEnterpriseDetail,
+  type PublicParentEnterprise,
   type PublicProject,
+  type PublicProjectAlly,
+  type PublicSubBrand,
+  type PublicSubBrandMedal,
   type Translations,
 } from './marketplace.types';
 import { hidesTestnetOnly } from './marketplace-visibility';
@@ -120,6 +124,11 @@ function resolveLocale(
 /** Alternun's own enterprise: a project it hosts belongs to its foundation or ally, not to it. */
 const PLATFORM_ENTERPRISE_SLUG = 'alternun';
 
+/** Whether an enterprise may show on the public pages here: active and not testnet-only. */
+function isPubliclyVisible(enterprise: EnterpriseRecord): boolean {
+  return enterprise.status === 'active' && !(hidesTestnetOnly() && enterprise.testnetOnly);
+}
+
 /** Whether a project's owner gets a link: never Alternun, and never a page hidden here. */
 function ownerHasPublicPage(enterprise: EnterpriseRecord): boolean {
   if (enterprise.slug === PLATFORM_ENTERPRISE_SLUG) return false;
@@ -198,16 +207,20 @@ function translationFor<Field extends string>(
 }
 
 function publicEnterprise(
+  enterprise: EnterpriseRecord,
   listings: EnterpriseListing[],
   products: EnterpriseProductRecord[],
   requested?: string,
   acceptLanguage?: string
 ): PublicEnterprise {
-  const enterprise = listings[0].listedEnterprise;
   const translated = translationFor(enterprise.translations, requested, acceptLanguage);
   let logo: PublicEnterprise['logo'] = null;
   if (safePublicHttpsUrl(enterprise.logoUrl)) {
-    logo = { url: enterprise.logoUrl!, altText: enterprise.displayName };
+    logo = {
+      url: enterprise.logoUrl!,
+      altText: enterprise.displayName,
+      ...(enterprise.logoBlurhash ? { blurhash: enterprise.logoBlurhash } : {}),
+    };
   } else {
     // Without its own logo, an enterprise that owns a single project (e.g. a hotel and its stay)
     // falls back to that project's logo. With several projects there is no single logo to
@@ -231,6 +244,7 @@ function publicEnterprise(
           logoRow.item.altText[logoLocale] ??
           Object.values(logoRow.item.altText).find(Boolean) ??
           enterprise.displayName,
+        ...(logoRow.item.blurhash ? { blurhash: logoRow.item.blurhash } : {}),
       };
     }
   }
@@ -249,9 +263,16 @@ function publicEnterprise(
     location: enterprise.location,
     publicContact: enterprise.publicContact,
     bannerUrl: safePublicHttpsUrl(enterprise.bannerUrl),
+    ...(enterprise.bannerBlurhash && safePublicHttpsUrl(enterprise.bannerUrl)
+      ? { bannerBlurhash: enterprise.bannerBlurhash }
+      : {}),
     gallery: (enterprise.gallery ?? [])
       .filter((image) => safePublicHttpsUrl(image.url) !== null)
-      .map(({ url, altText }) => ({ url, altText: altText || enterprise.displayName })),
+      .map(({ url, altText, blurhash }) => ({
+        url,
+        altText: altText || enterprise.displayName,
+        ...(blurhash ? { blurhash } : {}),
+      })),
     eventDetails: enterprise.eventDetails,
     sites: enterprise.sites,
     products: products
@@ -270,6 +291,50 @@ function publicEnterprise(
   };
 }
 
+function publicSubBrand(
+  enterprise: EnterpriseRecord,
+  medals: PublicSubBrandMedal[],
+  requested?: string,
+  acceptLanguage?: string
+): PublicSubBrand {
+  const translated = translationFor(enterprise.translations, requested, acceptLanguage);
+  return {
+    id: enterprise.id,
+    slug: enterprise.slug,
+    displayName: enterprise.displayName,
+    description: translated.description ?? enterprise.description,
+    sector: translated.sector ?? enterprise.sector,
+    logoUrl: safePublicHttpsUrl(enterprise.logoUrl),
+    bannerUrl: safePublicHttpsUrl(enterprise.bannerUrl),
+    location: enterprise.location,
+    websiteUrl: safePublicHttpsUrl(enterprise.websiteUrl),
+    publicContact: enterprise.publicContact,
+    medalCount: medals.length,
+    medals,
+  };
+}
+
+function publicAlly(
+  enterprise: EnterpriseRecord,
+  relation: string,
+  requested?: string,
+  acceptLanguage?: string
+): PublicProjectAlly {
+  const translated = translationFor(enterprise.translations, requested, acceptLanguage);
+  return {
+    slug: enterprise.slug,
+    displayName: enterprise.displayName,
+    sector: translated.sector ?? enterprise.sector,
+    logoUrl: safePublicHttpsUrl(enterprise.logoUrl),
+    ...(enterprise.logoBlurhash ? { logoBlurhash: enterprise.logoBlurhash } : {}),
+    relation,
+  };
+}
+
+function bySortOrderThenName(a: EnterpriseRecord, b: EnterpriseRecord): number {
+  return a.sortOrder - b.sortOrder || a.displayName.localeCompare(b.displayName);
+}
+
 function activeEnterpriseGroups(listings: EnterpriseListing[]): EnterpriseListing[][] {
   const groups = new Map<string, EnterpriseListing[]>();
   for (const listing of listings) {
@@ -284,11 +349,7 @@ function activeEnterpriseGroups(listings: EnterpriseListing[]): EnterpriseListin
   }
   const result: EnterpriseListing[][] = [];
   groups.forEach((group) => result.push(group));
-  return result.sort(
-    ([a], [b]) =>
-      a.listedEnterprise.sortOrder - b.listedEnterprise.sortOrder ||
-      a.listedEnterprise.displayName.localeCompare(b.listedEnterprise.displayName)
-  );
+  return result.sort(([a], [b]) => bySortOrderThenName(a.listedEnterprise, b.listedEnterprise));
 }
 
 function validateContent(content: ProjectContent, defaultLocale: string): void {
@@ -353,10 +414,13 @@ function pickKeys(source: object, keys: string[]): Record<string, unknown> {
 const CLEARABLE_FIELDS = [
   'logoUrl',
   'bannerUrl',
+  'logoBlurhash',
+  'bannerBlurhash',
   'sector',
   'description',
   'internalNotes',
   'alternateName',
+  'parentEnterpriseId',
 ];
 /**
  * The fields a request actually sent. A validated DTO instance declares every field of its class,
@@ -417,7 +481,20 @@ export class MarketplacePublicService {
     }
     const row = await this.repository.findPublishedBySlug(slug);
     if (!row || row.project.status !== 'published') marketplaceError('PROJECT_NOT_FOUND');
-    return publicProject(row.project, row.enterprise, row.media, locale, acceptLanguage);
+    const affiliations = await this.repository.listAffiliations([row.project.id]);
+    const allies = affiliations
+      .filter(
+        ({ enterprise }) =>
+          enterprise.id !== row.enterprise.id &&
+          enterprise.slug !== PLATFORM_ENTERPRISE_SLUG &&
+          isPubliclyVisible(enterprise)
+      )
+      .sort((a, b) => bySortOrderThenName(a.enterprise, b.enterprise))
+      .map(({ enterprise, relation }) => publicAlly(enterprise, relation, locale, acceptLanguage));
+    return {
+      ...publicProject(row.project, row.enterprise, row.media, locale, acceptLanguage),
+      allies,
+    };
   }
 
   private async enterpriseListings(): Promise<EnterpriseListing[]> {
@@ -446,7 +523,10 @@ export class MarketplacePublicService {
     page = 1,
     perPage = 20
   ): Promise<{ data: PublicEnterprise[]; page: number; perPage: number; total: number }> {
-    const groups = activeEnterpriseGroups(await this.enterpriseListings());
+    // Only main enterprises: each sub-brand shows inside its parent's page.
+    const groups = activeEnterpriseGroups(await this.enterpriseListings()).filter(
+      ([first]) => !first.listedEnterprise.parentEnterpriseId
+    );
     const start = (page - 1) * perPage;
     const pageGroups = groups.slice(start, start + perPage);
     const products = await this.repository.listActiveProducts(
@@ -454,7 +534,7 @@ export class MarketplacePublicService {
     );
     return {
       data: pageGroups.map((listings) =>
-        publicEnterprise(listings, products, locale, acceptLanguage)
+        publicEnterprise(listings[0].listedEnterprise, listings, products, locale, acceptLanguage)
       ),
       page,
       perPage,
@@ -473,13 +553,50 @@ export class MarketplacePublicService {
     const group = activeEnterpriseGroups(await this.enterpriseListings()).find(
       ([first]) => first.listedEnterprise.slug === slug
     );
-    if (!group) marketplaceError('ENTERPRISE_NOT_FOUND');
-    const products = await this.repository.listActiveProducts([group[0].listedEnterprise.id]);
+    const listings = group ?? [];
+    const enterprise =
+      group?.[0].listedEnterprise ?? (await this.repository.findEnterprise({ slug }));
+    if (!enterprise || !isPubliclyVisible(enterprise)) marketplaceError('ENTERPRISE_NOT_FOUND');
+
+    let parentEnterprise: PublicParentEnterprise | null = null;
+    let subBrands: EnterpriseRecord[] = [];
+    if (enterprise.parentEnterpriseId) {
+      // A sub-brand has a page, with or without projects, while its parent shows here too.
+      const parent = await this.repository.findEnterprise({ id: enterprise.parentEnterpriseId });
+      if (!parent || !isPubliclyVisible(parent)) marketplaceError('ENTERPRISE_NOT_FOUND');
+      parentEnterprise = {
+        slug: parent.slug,
+        displayName: parent.displayName,
+        logoUrl: safePublicHttpsUrl(parent.logoUrl),
+      };
+    } else {
+      subBrands = (await this.repository.listSubBrands(enterprise.id))
+        .filter(isPubliclyVisible)
+        .sort(bySortOrderThenName);
+      // A main enterprise needs published projects or visible sub-brands to have a page.
+      if (listings.length === 0 && subBrands.length === 0) marketplaceError('ENTERPRISE_NOT_FOUND');
+    }
+
+    const [products, medals] = await Promise.all([
+      this.repository.listActiveProducts([enterprise.id]),
+      this.repository.listActiveHonorMedals(subBrands.map(({ id }) => id)),
+    ]);
     return {
-      ...publicEnterprise(group, products, locale, acceptLanguage),
-      projects: group.map(({ row: { project, enterprise, media } }) =>
-        publicProject(project, enterprise, media, locale, acceptLanguage)
+      ...publicEnterprise(enterprise, listings, products, locale, acceptLanguage),
+      projects: listings.map(({ row: { project, enterprise: owner, media } }) =>
+        publicProject(project, owner, media, locale, acceptLanguage)
       ),
+      subBrands: subBrands.map((brand) =>
+        publicSubBrand(
+          brand,
+          medals
+            .filter(({ partnerEnterpriseId }) => partnerEnterpriseId === brand.id)
+            .map(({ medal }) => medal),
+          locale,
+          acceptLanguage
+        )
+      ),
+      parentEnterprise,
     };
   }
 }
@@ -568,6 +685,7 @@ export class MarketplaceAdminService {
     ensureMutationInput(input);
     await this.authorize(principal, 'enterprises:create', requestId, 'enterprise');
     await this.validateEnterpriseImages(input);
+    await this.validateParentEnterprise(input.parentEnterpriseId);
     const created = await this.repository.createEnterprise(
       normalizeClearable(input),
       actorFromPrincipal(principal)
@@ -606,7 +724,7 @@ export class MarketplaceAdminService {
     const before = await this.getEnterprise(principal, requestId, id);
     await this.authorize(principal, 'enterprises:update', requestId, 'enterprise', before.id);
     if (
-      ['legalName', ...INTERNAL_PROFILE_FIELDS].some((field) =>
+      ['legalName', 'parentEnterpriseId', ...INTERNAL_PROFILE_FIELDS].some((field) =>
         sentFields(input).includes(field)
       ) &&
       !hasRole(principal, 'platform_owner', 'internal_admin')
@@ -619,9 +737,23 @@ export class MarketplaceAdminService {
         before.id
       );
     await this.validateEnterpriseImages(input);
+    await this.validateParentEnterprise(input.parentEnterpriseId, before.id);
+    const changes = normalizeClearable(input);
+    // A new logo or banner sent without its blurhash drops the old one, drawn from the old image.
+    for (const [url, blurhash] of [
+      ['logoUrl', 'logoBlurhash'],
+      ['bannerUrl', 'bannerBlurhash'],
+    ] as const)
+      if (
+        before[blurhash] &&
+        url in changes &&
+        changes[url] !== before[url] &&
+        !(blurhash in changes)
+      )
+        changes[blurhash] = null;
     const after = await this.repository.updateEnterprise(
       id,
-      normalizeClearable(input),
+      changes,
       actorFromPrincipal(principal)
     );
     await this.repository.audit({
@@ -1035,6 +1167,23 @@ export class MarketplaceAdminService {
     return upload;
   }
 
+  /**
+   * A sub-brand's parent must be another main enterprise, and an enterprise that has sub-brands
+   * cannot become one (the database trigger enforces the same). An empty value clears it.
+   */
+  private async validateParentEnterprise(
+    parentEnterpriseId: string | undefined,
+    enterpriseId?: string
+  ): Promise<void> {
+    if (!parentEnterpriseId) return;
+    if (parentEnterpriseId === enterpriseId) marketplaceError('ENTERPRISE_PARENT_INVALID');
+    const parent = await this.repository.findEnterprise(parentEnterpriseId);
+    if (!parent) marketplaceError('ENTERPRISE_NOT_FOUND');
+    if (parent.parentEnterpriseId) marketplaceError('ENTERPRISE_PARENT_INVALID');
+    if (enterpriseId && (await this.repository.hasSubBrands(enterpriseId)))
+      marketplaceError('ENTERPRISE_PARENT_INVALID');
+  }
+
   // Enterprise logo, banner and gallery follow the project logo/cover/gallery host allowlist.
   private async validateEnterpriseImages(input: {
     logoUrl?: string | null;
@@ -1251,12 +1400,17 @@ export class MarketplaceAdminService {
     await this.validateMedia(project, {
       ...before,
       embedUrl: before.embedUrl ?? undefined,
+      blurhash: before.blurhash ?? undefined,
       ...input,
     });
+    const changes: Record<string, unknown> = { ...input };
+    // A new image sent without its blurhash drops the old one, drawn from the old image.
+    if (before.blurhash && input.url !== undefined && input.url !== before.url && !input.blurhash)
+      changes.blurhash = null;
     const after = await this.repository.updateMedia(
       projectId,
       mediaId,
-      input as unknown as Record<string, unknown>,
+      changes,
       actorFromPrincipal(principal)
     );
     await this.repository.audit({

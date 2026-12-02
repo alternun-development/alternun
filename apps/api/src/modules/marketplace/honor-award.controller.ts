@@ -261,6 +261,17 @@ export class EnterpriseGrantHonorAwardDto {
   @MaxLength(80)
   reference?: string;
 
+  @ApiPropertyOptional({
+    minimum: 1,
+    maximum: 30,
+    description: "Nights of the stay: the award's Airs are given per night, its medal once.",
+  })
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  @Max(30)
+  nights?: number;
+
   @ApiPropertyOptional({ maxLength: 300 })
   @IsOptional()
   @IsString()
@@ -466,7 +477,7 @@ export class EnterpriseHonorAwardController {
     return this.service.claim({ enterpriseId: enterprise.id }, grantId);
   }
   @Get('recipes')
-  @ApiOperation({ summary: 'Honor awards for people this ally can give.' })
+  @ApiOperation({ summary: 'Honor awards for people this ally (or its sub-brands) can give.' })
   async grantableRecipes(
     @Req() request: FastifyRequest,
     @Headers('authorization') authorization: string | undefined,

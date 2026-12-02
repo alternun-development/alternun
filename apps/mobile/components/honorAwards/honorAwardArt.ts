@@ -40,7 +40,87 @@ const MANGLAR_VERDE_ART: HonorPresetArt = {
   back: require('../../assets/badges/honor/manglar-verde/back.webp') as ImageSourcePropType,
 };
 
+/**
+ * "Viajero del Gaira" (Hoteles Taybo with the Fundación Río Gaira): the final files of design A
+ * ("Badges Taybo PNG", 2-Dec-2026). One enamel medal per hotel, its finished front (title, medal
+ * and hotel mark) with the medal in grey for a mission not held yet, and its finished back
+ * (hotel mark and text); the app writes the Airs and the obtained date on that back.
+ */
+const GAIRA_MARK = {
+  dark: require('../../assets/badges/honor/viajero-del-gaira/mark-taybo-dark.webp') as ImageSourcePropType,
+  light:
+    require('../../assets/badges/honor/viajero-del-gaira/mark-taybo-light.webp') as ImageSourcePropType,
+};
+
+/** The "+5 Airs" chip of the Viajero del Gaira backs, measured on the design file. */
+const GAIRA_AIRS_BOX = { left: 0.0657, top: 0.8272, width: 0.2997, height: 0.0605 };
+
+function viajeroDelGaira(art: {
+  badge: ImageSourcePropType;
+  badgeGray: ImageSourcePropType;
+  frontCard: ImageSourcePropType;
+  frontCardGray: ImageSourcePropType;
+  backCard: ImageSourcePropType;
+}): HonorPresetArt {
+  const { badge, badgeGray, frontCard, frontCardGray, backCard } = art;
+  return {
+    badge: { generic: badge, gold: badge, silver: badge, bronze: badge },
+    badgeGray: { generic: badgeGray, gold: badgeGray, silver: badgeGray, bronze: badgeGray },
+    back: require('../../assets/badges/honor/viajero-del-gaira/back.webp') as ImageSourcePropType,
+    frontCard,
+    frontCardGray,
+    backCard,
+    backCardAirsBox: GAIRA_AIRS_BOX,
+    partnerMark: GAIRA_MARK,
+  };
+}
+
 export const HONOR_PRESET_ART: Readonly<Record<string, HonorPresetArt | undefined>> = {
+  gaira_taybo_beach: viajeroDelGaira({
+    badge: require('../../assets/badges/honor/viajero-del-gaira/beach.webp') as ImageSourcePropType,
+    badgeGray:
+      require('../../assets/badges/honor/viajero-del-gaira/beach-gray.webp') as ImageSourcePropType,
+    frontCard:
+      require('../../assets/badges/honor/viajero-del-gaira/beach-front.webp') as ImageSourcePropType,
+    frontCardGray:
+      require('../../assets/badges/honor/viajero-del-gaira/beach-front-gray.webp') as ImageSourcePropType,
+    backCard:
+      require('../../assets/badges/honor/viajero-del-gaira/beach-back.webp') as ImageSourcePropType,
+  }),
+  gaira_villa_roca: viajeroDelGaira({
+    badge:
+      require('../../assets/badges/honor/viajero-del-gaira/villa-roca.webp') as ImageSourcePropType,
+    badgeGray:
+      require('../../assets/badges/honor/viajero-del-gaira/villa-roca-gray.webp') as ImageSourcePropType,
+    frontCard:
+      require('../../assets/badges/honor/viajero-del-gaira/villa-roca-front.webp') as ImageSourcePropType,
+    frontCardGray:
+      require('../../assets/badges/honor/viajero-del-gaira/villa-roca-front-gray.webp') as ImageSourcePropType,
+    backCard:
+      require('../../assets/badges/honor/viajero-del-gaira/villa-roca-back.webp') as ImageSourcePropType,
+  }),
+  gaira_hoteles_taybo: viajeroDelGaira({
+    badge: require('../../assets/badges/honor/viajero-del-gaira/taybo.webp') as ImageSourcePropType,
+    badgeGray:
+      require('../../assets/badges/honor/viajero-del-gaira/taybo-gray.webp') as ImageSourcePropType,
+    frontCard:
+      require('../../assets/badges/honor/viajero-del-gaira/taybo-front.webp') as ImageSourcePropType,
+    frontCardGray:
+      require('../../assets/badges/honor/viajero-del-gaira/taybo-front-gray.webp') as ImageSourcePropType,
+    backCard:
+      require('../../assets/badges/honor/viajero-del-gaira/taybo-back.webp') as ImageSourcePropType,
+  }),
+  gaira_taybo_kai: viajeroDelGaira({
+    badge: require('../../assets/badges/honor/viajero-del-gaira/kai.webp') as ImageSourcePropType,
+    badgeGray:
+      require('../../assets/badges/honor/viajero-del-gaira/kai-gray.webp') as ImageSourcePropType,
+    frontCard:
+      require('../../assets/badges/honor/viajero-del-gaira/kai-front.webp') as ImageSourcePropType,
+    frontCardGray:
+      require('../../assets/badges/honor/viajero-del-gaira/kai-front-gray.webp') as ImageSourcePropType,
+    backCard:
+      require('../../assets/badges/honor/viajero-del-gaira/kai-back.webp') as ImageSourcePropType,
+  }),
   /** Medalla Torneo (Medalla_Torneo_Swing_Golf_V4): holographic front. */
   golf_mangrove: MANGLAR_VERDE_ART,
   /** Medalla Comunidad Swing Golf (Medalla_Comunidad_Swing_Golf_V4): the same medal on grass. */

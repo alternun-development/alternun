@@ -34,7 +34,7 @@ flowchart TD
 
 ### `apps/mobile`
 
-Primary AIRS application codebase.
+Primary Airs application codebase.
 
 Key technologies:
 
@@ -51,7 +51,7 @@ Key technologies:
 Why it matters:
 
 - one codebase supports mobile-native patterns and web delivery
-- the public AIRS domain family is driven from this app through the infrastructure layer
+- the public Airs domain family is driven from this app through the infrastructure layer
 
 ### `apps/admin`
 
@@ -67,7 +67,7 @@ Key technologies:
 
 Why it matters:
 
-- it separates operational workflows from the public AIRS experience
+- it separates operational workflows from the public Airs experience
 - it can be deployed together with the API in dashboard stacks
 
 ### `apps/api`
@@ -112,7 +112,7 @@ Current role:
 - secondary web surface
 - not the primary public deployment target in the current infra model
 
-This is important for newcomers because the repo is **Expo-web-first** for the main AIRS deployment path, not Next.js-first.
+This is important for newcomers because the repo is **Expo-web-first** for the main Airs deployment path, not Next.js-first.
 
 ## Shared Packages
 

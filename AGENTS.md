@@ -7,7 +7,7 @@ Short entry point for all agents. Stable facts only — detailed source of truth
 | Path             | Name               | Role                      |
 | ---------------- | ------------------ | ------------------------- |
 | `apps/api`       | `@alternun/api`    | NestJS + Fastify backend  |
-| `apps/mobile`    | —                  | Expo / AIRS client        |
+| `apps/mobile`    | —                  | Expo / Airs client        |
 | `apps/admin`     | `@alternun/admin`  | Internal admin console    |
 | `apps/web`       | —                  | Secondary web surface     |
 | `apps/docs`      | `alternun-docs`    | Public Docusaurus site    |
@@ -73,6 +73,7 @@ For targeted changes use the relevant package/app command first, then broaden if
 - **Infra deploys** run via `pnpm infra:deploy:*` — confirm with user before running.
 - **Secrets**: `.env.*` files are never committed. Use AWS Secrets Manager in prod.
 - **Route names** (Expo Router files / URL paths in `apps/mobile/app`) are English only; copy stays localized via i18n. Legacy Spanish URLs redirect via `apps/mobile/utils/legacyRoutes.ts` (`app/+not-found.tsx`). Guard: `apps/mobile/app/__tests__/route-names.test.ts` (update its allowlist when adding routes).
+- **Brand name:** write **Airs**, never **AIRS** — in copy, i18n, emails, docs, comments and commit messages. All-caps looks come from styling (`textTransform`), not from the text. Guard: `scripts/check-brand-name.mjs` (pre-commit on staged files, CI on the whole repo); identifiers, file names and `AIRS-` referral codes are allowed, history (CHANGELOG, applied migrations) is skipped, and a line that must keep `AIRS` ends with `brand-guard-ignore`.
 
 ## Backend Rules
 

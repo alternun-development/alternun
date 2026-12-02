@@ -214,7 +214,7 @@
         "title": "Welcome to Airs By Alternun!",
         "subtitle": "You've received your welcome bonus",
         "description": "As a new member, we're giving you 10 Airs to kick start your sustainable journey. Use them to explore projects and make a real environmental impact.",
-        "amount": "10 AIRS",
+        "amount": "10 Airs",
         "claimButton": "Claim Bonus",
         "claimingButton": "Claiming...",
         "alreadyClaimed": "Bonus Already Claimed",
@@ -296,10 +296,10 @@
           "closeLabel": "Close",
           "atnBalanceTitle": "ATN balance",
           "atnBalance": "Your available ATN balance, reported by your rewards account.",
-          "participationFactor": "FP is the participation factor applied to your AIRS. It starts at 50% and can range from 0% to 100%, under the Terms and Conditions.",
-          "eligibleAirs": "Equivalent AIRS = AIRS × FP.",
+          "participationFactor": "FP is the participation factor applied to your Airs. It starts at 50% and can range from 0% to 100%, under the Terms and Conditions.",
+          "eligibleAirs": "Equivalent Airs = Airs × FP.",
           "eligibleUsers": "The total eligible users reported by the system for the RBI projection.",
-          "aliquot": "Allocation share = my Equivalent AIRS / community total of Equivalent AIRS × 100%."
+          "aliquot": "Allocation share = my Equivalent Airs / community total of Equivalent Airs × 100%."
         },
         "position": {
           "title": "Your Position",
@@ -314,14 +314,14 @@
         "rbi": {
           "title": "RBI Projection",
           "subtitle": "Participation factor (FP)",
-          "eligibleAirs": "Equivalent AIRS",
+          "eligibleAirs": "Equivalent Airs",
           "eligibleUsers": "Eligible users",
           "aliquot": "Allocation share",
           "notAvailable": "Not available yet",
           "estimated": "estimated",
           "participationNote": "To understand how FP works, read the",
           "whatIsRbi": "What is RBI?",
-          "explanation": "Regenerative Basic Income is a periodic income distributed among Alternun users who contribute to the ecosystem.\n\nIt doesn't depend on how much money you have, but on your participation, commitment, and impact, measured through your AIRS score.\n\nEach time Alternun facilitates a compensation, a sale from the compensation pool, or an economic activity within the platform, part of that value goes directly to the RBI fund.",
+          "explanation": "Regenerative Basic Income is a periodic income distributed among Alternun users who contribute to the ecosystem.\n\nIt doesn't depend on how much money you have, but on your participation, commitment, and impact, measured through your Airs score.\n\nEach time Alternun facilitates a compensation, a sale from the compensation pool, or an economic activity within the platform, part of that value goes directly to the RBI fund.",
           "fullDocumentation": "Full Documentation"
         },
         "atn": {
@@ -430,9 +430,9 @@
         "goToDashboard": "Go to dashboard"
       },
       "message": {
-        "regenerative": "Join AIRS: Make the impact you help create visible",
-        "welcome": "Welcome to AIRS: Your actions can build reputation",
-        "earn": "Build your AIRS Score: Turn verified actions into a track record",
+        "regenerative": "Join Airs: Make the impact you help create visible",
+        "welcome": "Welcome to Airs: Your actions can build reputation",
+        "earn": "Build your Airs Score: Turn verified actions into a track record",
         "community": "Join the Green Circle: People, businesses, and projects building a more regenerative economy",
         "impact": "Make your actions count: From individual impact to shared value"
       },
@@ -447,11 +447,11 @@
         "scrollToInteract": "Scroll to interact"
       },
       "info": {
-        "scoreLine": "AIRS — Alternun Impact & Reputation Score",
-        "summaryLine": "AIRS turns verified actions into a reputation you build over time. It makes your contribution visible and can unlock access to benefits, projects, opportunities, and new ways to participate in the value the ecosystem helps create."
+        "scoreLine": "Airs — Alternun Impact & Reputation Score",
+        "summaryLine": "Airs turns verified actions into a reputation you build over time. It makes your contribution visible and can unlock access to benefits, projects, opportunities, and new ways to participate in the value the ecosystem helps create."
       },
       "media": {
-        "subtitle": "Your actions can create impact. AIRS makes that impact visible, builds a verifiable track record, and turns your participation into reputation.",
+        "subtitle": "Your actions can create impact. Airs makes that impact visible, builds a verifiable track record, and turns your participation into reputation.",
         "title": "Impact that becomes reputation"
       },
       "nav": {
@@ -466,12 +466,12 @@
         "sectionTitle": "Your actions can build something that lasts",
         "sectionDescriptionPart1": "Many of the actions we take create impact, but that impact often disappears once the action is over. At ",
         "sectionDescriptionHighlight": "Alternun",
-        "sectionDescriptionPart2": " we turn those actions into a verifiable track record. AIRS makes your contribution visible, builds reputation over time, and connects that reputation to new opportunities within a regenerative economy.",
+        "sectionDescriptionPart2": " we turn those actions into a verifiable track record. Airs makes your contribution visible, builds reputation over time, and connects that reputation to new opportunities within a regenerative economy.",
         "moreInfo": "More info",
         "airs": {
           "overview": "is your impact and reputation score. It is built through verified actions within the ecosystem and keeps a record of your contribution over time. It cannot be bought or transferred: it is built through participation.",
           "subtitle": "Your track record, made visible",
-          "title": "AIRS"
+          "title": "Airs"
         },
         "atn": {
           "overview": "is the token that helps coordinate and move value across the ecosystem. It connects participants, projects, and opportunities, and is one of the ways value generated by the ecosystem can flow back to the community.",
@@ -479,13 +479,13 @@
           "title": "ATN"
         },
         "rbi": {
-          "overview": "is the mechanism through which part of the value generated by ecosystem activities and projects can flow back to eligible participants. Its distribution depends on the value available and on participation recognized through AIRS.",
+          "overview": "is the mechanism through which part of the value generated by ecosystem activities and projects can flow back to eligible participants. Its distribution depends on the value available and on participation recognized through Airs.",
           "subtitle": "Regenerative Basic Income",
           "title": "RBI"
         }
       },
       "comoFunciona": {
-        "sectionTitle": "How AIRS turns your actions into a track record",
+        "sectionTitle": "How Airs turns your actions into a track record",
         "subtitle": "Act. Verify. Build reputation. Unlock new possibilities.",
         "steps": {
           "s1": {
@@ -493,20 +493,20 @@
             "b2": "Choose how you want to participate",
             "b3": "Start building your track record",
             "description": "Create your account and join a community where your contribution can become part of a verifiable track record.",
-            "title": "Join AIRS"
+            "title": "Join Airs"
           },
           "s2": {
             "b1": "Participate in verified actions and missions",
             "b2": "Contribute through your choices, time, or resources",
             "b3": "Make your contribution visible",
-            "description": "Every eligible, verified action adds to your AIRS Score and becomes part of the track record you are building.",
+            "description": "Every eligible, verified action adds to your Airs Score and becomes part of the track record you are building.",
             "title": "Make your actions count"
           },
           "s3": {
-            "b1": "Your AIRS Score grows with your contribution",
+            "b1": "Your Airs Score grows with your contribution",
             "b2": "Your track record builds reputation",
             "b3": "Your reputation can unlock new levels of access",
-            "description": "AIRS turns isolated actions into cumulative reputation that can unlock benefits, opportunities, and new ways to participate in the ecosystem.",
+            "description": "Airs turns isolated actions into cumulative reputation that can unlock benefits, opportunities, and new ways to participate in the ecosystem.",
             "title": "Build your reputation"
           },
           "s4": {
@@ -521,13 +521,13 @@
       "membresia": {
         "sectionTitle": "Your track record starts on Day 1",
         "descriptionPart1": "You don't need to pay a membership fee to start building it.",
-        "descriptionPart2Bold": "Every verified action can become part of your story within AIRS.",
-        "descriptionPart3": "Your AIRS Score is cumulative and follows your participation over time.",
+        "descriptionPart2Bold": "Every verified action can become part of your story within Airs.",
+        "descriptionPart3": "Your Airs Score is cumulative and follows your participation over time.",
         "descriptionPart4": "Your score remains with you, while your level of participation and access evolves as you continue to contribute.",
         "descriptionLine1": "No monthly fees or renewals are required.",
         "descriptionLine2Bold": "Your track record starts with your first verified action.",
         "descriptionLine3Prefix": "From that moment, every eligible action can add to your ",
-        "descriptionLine3BrandBold": "AIRS Score",
+        "descriptionLine3BrandBold": "Airs Score",
         "descriptionLine3Mid": " and strengthen the ",
         "descriptionLine3TokenBold": "reputation",
         "descriptionLine3Suffix": " you build within the ecosystem. Your score is cumulative, while access to benefits and opportunities depends on your participation and the rules in effect."
@@ -538,22 +538,22 @@
           "eco": {
             "tag1": "Verified",
             "tag2": "Allied",
-            "description": "Make eligible everyday decisions part of your AIRS track record.",
+            "description": "Make eligible everyday decisions part of your Airs track record.",
             "atn": "Variable",
             "meta": "Everyday impact",
             "title": "Everyday actions",
             "cta": "Earn Airs",
-            "infoBody": "Eligible products, services, and partner merchants can turn everyday decisions into verified actions within AIRS. That way, actions that once ended with a transaction become part of your track record."
+            "infoBody": "Eligible products, services, and partner merchants can turn everyday decisions into verified actions within Airs. That way, actions that once ended with a transaction become part of your track record."
           },
           "experiencias": {
             "tag1": "Missions",
             "tag2": "Services",
-            "description": "Take part in missions that protect, restore, or strengthen territories and communities, and make your contribution part of your AIRS track record.",
+            "description": "Take part in missions that protect, restore, or strengthen territories and communities, and make your contribution part of your Airs track record.",
             "atn": "Variable",
             "meta": "Build your legacy",
             "title": "Conservation and regeneration missions",
             "cta": "Join",
-            "infoBody": "You can contribute time, resources, or direct participation. Each mission defines from the start which actions are verifiable, how they contribute to the goal, and how they are recognized within AIRS."
+            "infoBody": "You can contribute time, resources, or direct participation. Each mission defines from the start which actions are verifiable, how they contribute to the goal, and how they are recognized within Airs."
           },
           "marketplace": {
             "description": "Access a marketplace of regenerative products and services.",
@@ -568,17 +568,17 @@
             "meta": "Mitigate your ecological footprint",
             "title": "Compensation missions",
             "cta": "Compensate now",
-            "infoBody": "Not every impact created by our daily activities can be avoided. AIRS allows you to voluntarily support verified compensation initiatives and make that action part of your track record."
+            "infoBody": "Not every impact created by our daily activities can be avoided. Airs allows you to voluntarily support verified compensation initiatives and make that action part of your track record."
           },
           "cursos": {
             "tag1": "Card",
             "tag2": "Boost",
-            "description": "The AIRS Card will connect eligible purchases to your identity and automatically record verifiable activity.",
+            "description": "The Airs Card will connect eligible purchases to your identity and automatically record verifiable activity.",
             "atn": "Boost",
-            "meta": "AIRS card",
-            "title": "AIRS card",
+            "meta": "Airs card",
+            "title": "Airs card",
             "cta": "Coming soon",
-            "infoBody": "The AIRS Card will connect eligible spending, partner merchants, and impact in one experience, allowing certain everyday decisions to become part of your track record automatically."
+            "infoBody": "The Airs Card will connect eligible spending, partner merchants, and impact in one experience, allowing certain everyday decisions to become part of your track record automatically."
           },
           "services": {
             "description": "Verified services that contribute to positive impact.",
@@ -587,18 +587,18 @@
           }
         },
         "cta": "See ways to participate",
-        "sectionTitle": "How to build your AIRS Score",
+        "sectionTitle": "How to build your Airs Score",
         "subtitle": "Your reputation grows through verifiable actions: compensating for your footprint, choosing eligible products and services, contributing time or resources to missions, and participating in regenerative projects.",
         "communityTotal": {
-          "label": "Global AIRS balance accumulated by the platform",
+          "label": "Global Airs balance accumulated by the platform",
           "loading": "Loading live total…",
           "live": "Updates automatically",
-          "infoLabel": "What AIRS means",
-          "closeLabel": "Close AIRS explanation",
+          "infoLabel": "What Airs means",
+          "closeLabel": "Close Airs explanation",
           "tooltipTitle": "How to read this total",
-          "tooltipMeaning": "AIRS is Alternun's impact and reputation score. It is not money, cannot be purchased, and is not a redeemable balance: it represents a track record built through verified actions.",
-          "tooltipMoneyLoading": "For allied commerce, the earning reference is 5 AIRS for each eligible US$1. We are loading the total to show that reference.",
-          "tooltipMoney": "In allied commerce, {{amount}} is the eligible-purchase reference for earning this total at 5 AIRS per US$1. The total may also include other activities.",
+          "tooltipMeaning": "Airs is Alternun's impact and reputation score. It is not money, cannot be purchased, and is not a redeemable balance: it represents a track record built through verified actions.",
+          "tooltipMoneyLoading": "For allied commerce, the earning reference is 5 Airs for each eligible US$1. We are loading the total to show that reference.",
+          "tooltipMoney": "In allied commerce, {{amount}} is the eligible-purchase reference for earning this total at 5 Airs per US$1. The total may also include other activities.",
           "tooltipImpact": "There is no fixed AIRS-to-CO₂ conversion: each action or credit depends on a reduction or offset that has been measured and verified."
         },
         "topRated": "Verified",
@@ -848,7 +848,7 @@
         "none": "Green"
       },
       "stats": {
-        "airs": "AIRS",
+        "airs": "Airs",
         "projects": "Projects",
         "co2": "CO₂"
       },
@@ -989,8 +989,8 @@
       "achievementLocked": "Locked",
       "achievementBadges": {
         "account_confirmed": "Account Verified",
-        "first_10_airs": "10 AIRS",
-        "first_100_airs": "100 AIRS",
+        "first_10_airs": "10 Airs",
+        "first_100_airs": "100 Airs",
         "first_regenerative_action": "Green Action",
         "five_regenerative_actions": "5 Actions",
         "first_commerce_action": "Business Ally",
@@ -1000,7 +1000,7 @@
         "wallet_connected": "Wallet Connected",
         "seven_day_streak": "7 Days",
         "referral_invited": "Invite Friends",
-        "fifty_airs": "50 AIRS",
+        "fifty_airs": "50 Airs",
         "ambassador": "Ambassador"
       },
       "achievements": {
@@ -1041,7 +1041,7 @@
         "search": "Search badges…",
         "all": "All",
         "account": "Account",
-        "airs": "AIRS milestones",
+        "airs": "Airs milestones",
         "impact": "Impact",
         "community": "Community",
         "empty": "No badges match your search.",
@@ -1055,10 +1055,10 @@
         "caption": "I just reached {{milestone}} on Airs by Alternun! 🌱 https://airs.alternun.co #Airs #Alternun",
         "earned": "Achievement unlocked",
         "locked": "Not yet achieved",
-        "reached": "You reached the {{amount}} AIRS milestone. Celebrate your progress in the Alternun ecosystem.",
-        "remaining": "{{amount}} more AIRS to reach this milestone.",
-        "unavailable": "Your AIRS balance is currently unavailable.",
-        "accountInfo": "This badge recognizes your verified participation in the AIRS community.",
+        "reached": "You reached the {{amount}} Airs milestone. Celebrate your progress in the Alternun ecosystem.",
+        "remaining": "{{amount}} more Airs to reach this milestone.",
+        "unavailable": "Your Airs balance is currently unavailable.",
+        "accountInfo": "This badge recognizes your verified participation in the Airs community.",
         "shareTitle": "Share your milestone",
         "shareHint": "Share the personalized image through your device, or use its public preview link on X, Facebook and LinkedIn. For Instagram, attach the saved image and paste your caption.",
         "share": "Share image…",
@@ -1066,19 +1066,19 @@
         "retry": "Retry image",
         "imageError": "The image could not be prepared. Please retry.",
         "unlockTitle": "How to unlock",
-        "unlockAirs": "Reach {{amount}} AIRS by participating in eligible activities from the dashboard. AIRS count once credited to your balance.",
+        "unlockAirs": "Reach {{amount}} Airs by participating in eligible activities from the dashboard. Airs count once credited to your balance.",
         "recognition": "This badge unlocks after your achievement is confirmed. If you have already completed it, contact the Alternun team for help.",
         "unlockFallback": "Contact the Alternun team to learn the requirements for this achievement.",
         "unlockSteps": {
-          "account_confirmed": "Verify the email address linked to your AIRS account using the verification email.",
+          "account_confirmed": "Verify the email address linked to your Airs account using the verification email.",
           "profile_complete": "Add your name and email address to your profile, and verify your email.",
           "bio_added": "Add a biography to your profile and save your changes.",
           "avatar_uploaded": "Upload a profile photo and save your changes.",
           "wallet_connected": "Connect your wallet from the Wallet section of your profile.",
           "seven_day_streak": "Build a seven-day activity streak. This badge appears once your streak is recognized.",
-          "first_regenerative_action": "Complete your first regenerative action and have it recognized by AIRS.",
-          "five_regenerative_actions": "Complete five regenerative actions and have them recognized by AIRS.",
-          "first_commerce_action": "Participate in a qualifying commerce action with an ecosystem partner and have it recognized by AIRS.",
+          "first_regenerative_action": "Complete your first regenerative action and have it recognized by Airs.",
+          "five_regenerative_actions": "Complete five regenerative actions and have them recognized by Airs.",
+          "first_commerce_action": "Participate in a qualifying commerce action with an ecosystem partner and have it recognized by Airs.",
           "referral_invited": "Use the referral section of your profile to invite a friend.",
           "ambassador": "Contact the Alternun team to learn about the ambassador program and its eligibility requirements."
         },
@@ -1161,6 +1161,9 @@
           "email": "Airs account email",
           "reference": "Reference (optional): reservation, invoice or purchase",
           "referenceHint": "With a reference one is given per reference, for example per stay or per purchase; each reference is used only once.",
+          "nights": "Nights of the stay (or quantity)",
+          "nightsHint": "{{nights}} × {{perNight}} = {{total}} Airs and a single medal.",
+          "invalidNights": "Nights must be a number from 1 to 30.",
           "grant": "Give award",
           "granted": "Award given. The person will see it ready to claim on their profile.",
           "missing": "Pick an award and enter the email.",
@@ -1699,7 +1702,9 @@
       "directory": {
         "label": "Choose what to explore",
         "projects": "Projects",
-        "enterprises": "Enterprises"
+        "enterprises": "Enterprises",
+        "projectsHint": "Positive-impact initiatives",
+        "enterprisesHint": "Brands where you earn Airs"
       },
       "controls": {
         "searchLabel": {
@@ -1747,7 +1752,11 @@
           "unavailable": "Enterprise unavailable",
           "error": "The enterprise could not be loaded.",
           "website": "Visit website",
-          "projects": "Published projects"
+          "projects": "Published projects",
+          "subBrands": "Our brands",
+          "subBrandMedals_one": "{{count}} medal",
+          "subBrandMedals_other": "{{count}} medals",
+          "partOf": "Part of {{name}}"
         }
       },
       "filters": {
@@ -1777,6 +1786,13 @@
         "retry": "Try again",
         "waysToContribute": "Ways to contribute",
         "gallery": "Gallery",
+        "allies": "Project allies",
+        "allyRelation": {
+          "sponsor": "Backs this project",
+          "partner": "Partner",
+          "operator": "Runs the project",
+          "owner": "Owner"
+        },
         "galleryPrevious": "Previous photo",
         "galleryNext": "Next photo",
         "galleryPhoto": "Photo {{index}} of {{total}}",

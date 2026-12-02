@@ -1,7 +1,7 @@
 {
   "name": "@alternun/video-studio",
   "version": "1.0.252",
-  "description": "Remotion Three.js-based video production studio for AIRS",
+  "description": "Remotion Three.js-based video production studio for Airs",
   "type": "module",
   "scripts": {
     "dev": "node src/server/studio-server.mjs",

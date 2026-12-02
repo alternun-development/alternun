@@ -1,4 +1,4 @@
-# AIRS Studio - Project Structure
+# Airs Studio - Project Structure
 
 Clean, organized Remotion project structure for professional video production.
 

@@ -76,12 +76,20 @@ export interface HonorPresetArt {
   front?: ImageSourcePropType;
   /** Text color on that front: white and mint over a dark background. */
   frontInk?: 'light';
+  /** A finished card front from the design file (title, medal and ally mark drawn in). */
+  frontCard?: ImageSourcePropType;
+  /** The same finished front with the medal in grey, for a mission not held yet. */
+  frontCardGray?: ImageSourcePropType;
+  /** A finished card back from the design file; the app writes the Airs and the date on it. */
+  backCard?: ImageSourcePropType;
+  /** Where the design's Airs chip sits on that back, as fractions of the card (0 to 1). */
+  backCardAirsBox?: { left: number; top: number; width: number; height: number };
   /** The ally's mark drawn on the card: ink for the foil, white for dark backgrounds. */
   partnerMark?: { dark: ImageSourcePropType; light: ImageSourcePropType };
 }
 
 export interface HonorAwardStampProps {
-  /** Text that runs around the ring, e.g. "PROYECTO AIRS 2026 • IMPACTO POSITIVO AMBIENTAL". */
+  /** Text that runs around the ring, e.g. "Proyecto Airs 2026 • Impacto positivo ambiental". */
   text: string;
   size: number;
 }

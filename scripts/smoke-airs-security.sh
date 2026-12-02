@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Non-mutating AIRS API smoke test.  The onboarding endpoint is deliberately
+# Non-mutating Airs API smoke test.  The onboarding endpoint is deliberately
 # not called because it awards bonuses and sends email.  Set
 # AIRS_API_BASE_URL to the API origin and AIRS_SMOKE_BEARER_TOKEN to a test
 # user's bearer token before running this against a live environment.
@@ -34,6 +34,6 @@ for endpoint in me my-position leaderboard activity achievements; do
 done
 
 # Private routes must fail closed without a bearer token.
-check_status 'unauthenticated AIRS profile' 401 "${base_url}/v1/airs/me"
+check_status 'unauthenticated Airs profile' 401 "${base_url}/v1/airs/me"
 
-echo 'AIRS security smoke passed; no mutating endpoint was invoked.'
+echo 'Airs security smoke passed; no mutating endpoint was invoked.'

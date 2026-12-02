@@ -4,13 +4,13 @@
 
 ## About
 
-Alternun builds infrastructure for the regenerative economy. We've developed a comprehensive scoring system (AIRS - Alternun Impact Rating System) that quantifies environmental and social impact, making it measurable, verifiable, and tradeable. With 40%+ growth in impact-verified users over the past year, we're leading the shift toward proof-of-impact models that reward genuine sustainability efforts.
+Alternun builds infrastructure for the regenerative economy. We've developed a comprehensive scoring system (Airs - Alternun Impact Rating System) that quantifies environmental and social impact, making it measurable, verifiable, and tradeable. With 40%+ growth in impact-verified users over the past year, we're leading the shift toward proof-of-impact models that reward genuine sustainability efforts.
 
-Our platform integrates with existing systems to capture impact data from various sources—carbon offsets, biodiversity contributions, community work, and more. Users earn AIRS tokens that represent verified impact, creating economic incentives for regenerative behavior.
+Our platform integrates with existing systems to capture impact data from various sources—carbon offsets, biodiversity contributions, community work, and more. Users earn Airs tokens that represent verified impact, creating economic incentives for regenerative behavior.
 
 ## Features
 
-- **Impact Scoring (AIRS)**: Proprietary algorithm that converts environmental and social actions into quantifiable tokens
+- **Impact Scoring (Airs)**: Proprietary algorithm that converts environmental and social actions into quantifiable tokens
 - **Multi-Source Integration**: Aggregates data from carbon tracking apps, supply chain systems, community platforms, and IoT sensors
 - **Blockchain Verification**: Immutable records of all verified impact using distributed ledger technology
 - **Marketplace**: Trade verified impact tokens with organizations seeking to meet ESG commitments
@@ -33,7 +33,7 @@ Visit the [Alternun Dashboard](https://alternun.co) to create an account and beg
 
 - [API Documentation](https://api.alternun.co/docs) - Complete REST API reference and webhooks
 - [Integration Guide](https://docs.alternun.co/integrations) - Connect your systems to Alternun
-- [AIRS Scoring Methodology](https://docs.alternun.co/methodology) - How impact is calculated and verified
+- [Airs Scoring Methodology](https://docs.alternun.co/methodology) - How impact is calculated and verified
 - [Developer Guide](https://docs.alternun.co/developers) - Build with Alternun
 
 ## Technology

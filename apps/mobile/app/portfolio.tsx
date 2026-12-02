@@ -176,7 +176,7 @@ function BeneficiosTab({ _isDark, c }: { _isDark: boolean; c: ColorPalette }): R
     >
       {/* Subtitle */}
       <Text style={[styles.subtitle, { color: c.muted }]}>
-        Desbloquea beneficios según tu nivel AIRS
+        Desbloquea beneficios según tu nivel Airs
       </Text>
 
       {/* Benefit cards */}

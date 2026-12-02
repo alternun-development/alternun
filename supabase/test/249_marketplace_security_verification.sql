@@ -19,7 +19,7 @@ where table_schema = 'public'
   and table_name = 'users'
   and column_name = 'id';
 
--- Also confirm that the current AIRS ledger user reference matches the users
+-- Also confirm that the current Airs ledger user reference matches the users
 -- ID in each environment.
 select
   table_schema,

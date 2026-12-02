@@ -92,6 +92,8 @@ export interface EnterpriseHonorAwardGrantInput {
   /** Needed when the email has no Airs account yet: the Airs wait for them to sign up. */
   recipientName?: string;
   reference?: string;
+  /** Nights of a stay (1 to 30): the Airs are given per night, the medal once. Default 1. */
+  nights?: number;
   note?: string;
 }
 
@@ -167,6 +169,8 @@ export interface HonorAwardPartnerSummary {
   displayName: string;
   description: string | null;
   logoUrl: string | null;
+  /** Blurhash of the logo, shown blurred while it loads. */
+  logoBlurhash?: string | null;
   websiteUrl: string | null;
   /** ISO country of the ally, shown under its name on the card (e.g. "CO"). */
   countryCode: string | null;

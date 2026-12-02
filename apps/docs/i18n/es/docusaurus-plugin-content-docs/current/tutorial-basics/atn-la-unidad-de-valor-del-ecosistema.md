@@ -46,7 +46,7 @@ ATN cumple varios roles esenciales:
 
 ATN se obtiene de distintas maneras dentro de Alternun:
 
-- **Como resultado del RBI**, en función de tu [AIRS](/docs/tutorial-basics/airs-tu-huella-regenerativa)
+- **Como resultado del RBI**, en función de tu [Airs](/docs/tutorial-basics/airs-tu-huella-regenerativa)
 - **A través de recompensas** por participación en el ecosistema
 - **Mediante intercambios** dentro de la plataforma
 - **Al participar** en iniciativas o proyectos específicos
@@ -96,5 +96,5 @@ Tu primer ATN puede llegar de muchas formas: participando, apoyando proyectos, o
 ## Conceptos relacionados
 
 - [**RBI** — Regenerative Basic Income](/docs/tutorial-basics/rbi-regenerative-basic-income)
-- [**AIRS** — Tu huella regenerativa](/docs/tutorial-basics/airs-tu-huella-regenerativa)
+- [**Airs** — Tu huella regenerativa](/docs/tutorial-basics/airs-tu-huella-regenerativa)
 - [Tokenomics y economía del ecosistema](/docs/tutorial-basics/community-and-tokenomics)

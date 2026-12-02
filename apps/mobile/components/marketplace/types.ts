@@ -57,13 +57,15 @@ export interface EnterpriseEventDetails {
 export interface EnterpriseGalleryImage {
   url: string;
   altText: string;
+  /** Blurhash of the photo, shown blurred while it loads. */
+  blurhash?: string | null;
 }
 
 export interface MarketplaceEnterprise {
   id: string;
   slug: string;
   displayName: string;
-  logo: { url: string; altText: string } | null;
+  logo: { url: string; altText: string; blurhash?: string | null } | null;
   countryCode: string | null;
   websiteUrl: string | null;
   projectCount: number;
@@ -75,6 +77,7 @@ export interface MarketplaceEnterprise {
   location?: ProfileLocation;
   publicContact?: ProfileContact;
   bannerUrl?: string | null;
+  bannerBlurhash?: string | null;
   gallery?: EnterpriseGalleryImage[];
   eventDetails?: EnterpriseEventDetails;
   sites?: EnterpriseSite[];
@@ -90,6 +93,7 @@ export interface MarketplaceProjectMedia {
   caption: Record<string, string>;
   sortOrder: number;
   isActive: boolean;
+  blurhash?: string | null;
 }
 
 export interface MarketplacePublicProject {
@@ -111,6 +115,19 @@ export interface MarketplacePublicProject {
   /** `listed: false`: the owner has no public page (Alternun itself), so no link is shown. */
   enterprise: { id?: string; slug: string; displayName: string; listed?: boolean };
   media: MarketplaceProjectMedia[];
+  /** Enterprises that back the project besides its owner, e.g. a hotel group for a foundation. */
+  allies?: MarketplaceProjectAlly[];
+}
+
+/** An enterprise that backs a project, linked from the project page. */
+export interface MarketplaceProjectAlly {
+  slug: string;
+  displayName: string;
+  sector?: string | null;
+  logoUrl?: string | null;
+  logoBlurhash?: string;
+  /** owner, operator, sponsor or partner. */
+  relation: string;
 }
 
 export interface DetailPalette {
@@ -125,8 +142,46 @@ export interface DetailPalette {
   mist: string;
 }
 
+/** An active medal for people that a sub-brand backs. */
+export interface EnterpriseSubBrandMedal {
+  id: string;
+  kind: 'medal' | 'trophy';
+  tier: 'generic' | 'gold' | 'silver' | 'bronze';
+  title: string;
+  eventName: string | null;
+  airsAmount: number;
+  badgeImageUrl: string | null;
+  artPreset: string | null;
+}
+
+/** A brand of a main enterprise (e.g. a hotel of a hotel group), shown as a card on its page. */
+export interface EnterpriseSubBrand {
+  id: string;
+  slug: string;
+  displayName: string;
+  description: string | null;
+  sector: string | null;
+  logoUrl: string | null;
+  bannerUrl: string | null;
+  location: ProfileLocation;
+  websiteUrl: string | null;
+  publicContact: ProfileContact;
+  medalCount: number;
+  medals: EnterpriseSubBrandMedal[];
+}
+
+/** The main enterprise a sub-brand belongs to. */
+export interface ParentEnterprise {
+  slug: string;
+  displayName: string;
+  logoUrl: string | null;
+}
+
 export interface MarketplaceEnterpriseDetail extends MarketplaceEnterprise {
   projects: MarketplacePublicProject[];
+  // Optional so older API responses still render.
+  subBrands?: EnterpriseSubBrand[];
+  parentEnterprise?: ParentEnterprise | null;
 }
 
 export interface PublicProjectComment {

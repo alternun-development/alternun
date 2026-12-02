@@ -16,7 +16,7 @@ destination. The HTTPS source names have a valid ACM certificate in `us-east-1`.
 Both sources lacked web DNS records. The existing root redirect distribution had
 no domain alias and its previous certificate had expired on September 17.
 
-The repair restored the root distribution `E2EXT1ID9I3ZAI` and created the AIRS
+The repair restored the root distribution `E2EXT1ID9I3ZAI` and created the Airs
 redirect distribution `E2PKQ5423GDIH7`, with the function
 `alternun-air-https-redirect`. Route53 A and AAAA aliases point each source at its
 distribution. Both distributions use a replacement DNS-validated certificate
@@ -30,7 +30,7 @@ Before a future dev deployment, ensure its CI certificate override references th
 current attached certificate, and review the preview for certificate replacement.
 Do not copy private environment values or certificate ARNs into this document.
 
-The AIRS typo redirect is currently managed directly in AWS, outside SST state.
+The Airs typo redirect is currently managed directly in AWS, outside SST state.
 If bringing it into IaC, import its existing distribution and function; do not
 create another distribution claiming the same alias. Do not remove either ACM
 validation record during migration or cleanup.

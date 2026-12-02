@@ -2,7 +2,7 @@ import { UnauthorizedException } from '@nestjs/common';
 import { verifyIssuerJwt } from '../../modules/auth-exchange/auth-exchange-jwt';
 
 // Shared bearer-token -> app user id resolution, used by every module that needs to identify the
-// requesting user (AIRS, wallet, ...). Extracted from apps/api/src/modules/airs/airs.service.ts to
+// requesting user (Airs, wallet, ...). Extracted from apps/api/src/modules/airs/airs.service.ts to
 // avoid two independently-maintained copies of security-sensitive token verification drifting apart.
 
 function normalizeToken(token: string): string {

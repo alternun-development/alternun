@@ -1,3 +1,112 @@
+## [1.2.32](https://github.com/alternun-development/alternun/compare/v1.2.31...v1.2.32) (2026-12-02)
+
+### Changes
+
+- **admin:** check sub-brand copy as plain text, not a built regex ([e0f94c7](https://github.com/alternun-development/alternun/commit/e0f94c74d77b903ac46b721bff3bffc1c2d02b56))
+
+### Bug Fixes
+
+- **mobile:** Metro ignores git worktrees inside the repo ([38e634e](https://github.com/alternun-development/alternun/commit/38e634e0194f4fd4defc63d1c4d0967338f22d4f))
+
+### Features
+
+- **explore:** the project page shows the enterprises that back it ([9b8a289](https://github.com/alternun-development/alternun/commit/9b8a289a897da3b19eb5e6794f1a5cd3bb56d266))
+
+## [1.2.31](https://github.com/alternun-development/alternun/compare/v1.2.30...v1.2.31) (2026-12-02)
+
+### Features
+
+- **honor-awards:** final Viajero del Gaira art from the design team ([bd8bdfc](https://github.com/alternun-development/alternun/commit/bd8bdfcac6b7486cb03cfa16e2df8fcd430488fd))
+- **scripts:** backfill blurhash for existing marketplace images ([aedbfb4](https://github.com/alternun-development/alternun/commit/aedbfb4577170bbfc197b901e0702d3fb81ca364))
+- **mobile:** blur-up loading for remote marketplace images ([5f17909](https://github.com/alternun-development/alternun/commit/5f17909326124f0540a36891d4a79cd9633c9c22))
+- **mobile:** compute image blurhash at upload time ([4ca0910](https://github.com/alternun-development/alternun/commit/4ca09108386c875f7bf5d5f4867049c267d55055))
+- **api:** read and accept image blurhash on marketplace media ([ab9954e](https://github.com/alternun-development/alternun/commit/ab9954ec9f2b1ca181aecd43bbbf17df3378d6bf))
+- **db:** per-image blurhash columns for marketplace media ([df92083](https://github.com/alternun-development/alternun/commit/df920830053b4c11bbbd1147b439f5f30c43a73c))
+- **mobile:** sub-brands on the enterprise page ([5de9c4c](https://github.com/alternun-development/alternun/commit/5de9c4c3c2f9e7fa04d169582b1b4e8dea8b57c3))
+- **admin:** choose the main enterprise of a sub-brand ([7712ce0](https://github.com/alternun-development/alternun/commit/7712ce023f9bc91d43e1ac9126c06faf829a0b07))
+- **marketplace:** enterprise sub-brands in the API ([0d317fd](https://github.com/alternun-development/alternun/commit/0d317fdbaea0d0ff0a0edcae073a34682c46a8c3))
+- **db:** enterprise sub-brands (parent_enterprise_id, one level deep) ([7909922](https://github.com/alternun-development/alternun/commit/79099220b40a7164e95140a5a5dc1aa45b6636f0))
+
+### Changes
+
+- **admin:** format the sub-brand fixture ([e579cbb](https://github.com/alternun-development/alternun/commit/e579cbbe3f358a313a3e301a23d50249ee6e989e))
+
+## [1.2.30](https://github.com/alternun-development/alternun/compare/v1.2.29...v1.2.30) (2026-12-02)
+
+### Features
+
+- **explore:** project gallery uses the enterprise photo slider ([963789b](https://github.com/alternun-development/alternun/commit/963789bff98e187eefec2f8b4828c8c318292a0f))
+- **explore:** a bolder projects / enterprises switcher ([b0c482c](https://github.com/alternun-development/alternun/commit/b0c482cd27372a73cf2a08cc621bb008a96dba91))
+- **honor-awards:** Viajero del Gaira cards from design A ([ceb7665](https://github.com/alternun-development/alternun/commit/ceb7665be8dda1b8db316ed456a016b2188cf27d))
+- **email:** referral reward email v2 with the Email03Airs design ([38afa98](https://github.com/alternun-development/alternun/commit/38afa9812b9dc5aeaaba11245de00638a62ff2c0))
+
+### Changes
+
+- **api:** activity message fixture writes Airs ([0f83ec1](https://github.com/alternun-development/alternun/commit/0f83ec1237f86fd551342dd56ec13e45cc39d8fc))
+
+### Bug Fixes
+
+- **brand:** write the brand as Airs everywhere, with an editorial guard ([88f0ae6](https://github.com/alternun-development/alternun/commit/88f0ae67372474706cd62bd53c06810a90ef146c))
+
+## [1.2.29](https://github.com/alternun-development/alternun/compare/v1.2.28...v1.2.29) (2026-12-02)
+
+### Features
+
+- **honor-awards:** a hotel stay gives the Airs per night and one medal ([cce42e7](https://github.com/alternun-development/alternun/commit/cce42e78eafef5bf23ed71a33172dd66cb721d3b))
+
+### Bug Fixes
+
+- **email:** the referral reward email writes the brand as Airs ([c8cfe42](https://github.com/alternun-development/alternun/commit/c8cfe426e62d62bfb2316f09cb338fb445418667))
+
+## [1.2.28](https://github.com/alternun-development/alternun/compare/v1.2.27...v1.2.28) (2026-12-02)
+
+### Bug Fixes
+
+- **honor-awards:** card art covers the whole card on web ([94ec35a](https://github.com/alternun-development/alternun/commit/94ec35a152b049c031bb44a37f55cf499a4763df))
+
+## [1.2.27](https://github.com/alternun-development/alternun/compare/v1.2.25...v1.2.27) (2026-12-02)
+
+### Features
+
+- **honor-awards:** Viajero del Gaira medals as bundled art, grey until held ([22104c4](https://github.com/alternun-development/alternun/commit/22104c46f7804fc73c44c8b376adc0851ced3f5b))
+
+### Bug Fixes
+
+- **security:** resolve new critical cross-spawn and websocket-driver advisories ([7675233](https://github.com/alternun-development/alternun/commit/7675233990a5c6863fa0ba16c18f94a5f9420db0))
+- **manage:** role badge at the top right of the manage header ([6998084](https://github.com/alternun-development/alternun/commit/6998084a59f4e6311fba3bb070a379ac8276dd61))
+- **honor-awards:** a reservation gives an ally medal with Airs only once ([d7ef975](https://github.com/alternun-development/alternun/commit/d7ef975b8b2870aec5b2c090d95f9402c6036f67))
+
+## [1.2.26](https://github.com/alternun-development/alternun/compare/v1.2.25...v1.2.26) (2026-12-02)
+
+### Bug Fixes
+
+- **repo:** fix(security): resolve new critical cross-spawn and websocket-driver advisories
+- **repo:** fix(manage): role badge at the top right of the manage header
+- **repo:** fix(honor-awards): a reservation gives an ally medal with Airs only once
+
+### Bug Fixes
+
+- **honor-awards:** a reservation gives an ally medal with Airs only once ([d7ef975](https://github.com/alternun-development/alternun/commit/d7ef975b8b2870aec5b2c090d95f9402c6036f67))
+- **manage:** role badge at the top right of the manage header ([6998084](https://github.com/alternun-development/alternun/commit/6998084a59f4e6311fba3bb070a379ac8276dd61))
+- **security:** resolve new critical cross-spawn and websocket-driver advisories ([7675233](https://github.com/alternun-development/alternun/commit/7675233990a5c6863fa0ba16c18f94a5f9420db0))
+
+## [1.2.25](https://github.com/alternun-development/alternun/compare/v1.2.23...v1.2.25) (2026-12-02)
+
+### Features
+
+- **auth:** full-color Google and Discord logos on the sign-in buttons ([c2e82ed](https://github.com/alternun-development/alternun/commit/c2e82ed76fb353ce79a909c5c5f8104bbb2af92b))
+- **admin:** @alternun.io people administer every project ([f664383](https://github.com/alternun-development/alternun/commit/f664383ac245b2c5914f5e3ab9c824247842827b))
+
+## [1.2.24](https://github.com/alternun-development/alternun/compare/v1.2.23...v1.2.24) (2026-12-02)
+
+### Bug Fixes
+
+- **repo:** feat(admin): @alternun.io people administer every project
+
+### Features
+
+- **admin:** [@alternun](https://github.com/alternun).io people administer every project ([f664383](https://github.com/alternun-development/alternun/commit/f664383ac245b2c5914f5e3ab9c824247842827b))
+
 ## [1.2.23](https://github.com/alternun-development/alternun/compare/v1.2.22...v1.2.23) (2026-11-21)
 
 ### Bug Fixes

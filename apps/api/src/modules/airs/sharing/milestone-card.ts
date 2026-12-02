@@ -111,10 +111,10 @@ export function milestoneShareHtml(card: {
           "'": '&#39;',
         }[char]!)
     );
-  const title = escape(`${card.displayName} reached ${card.amount.toLocaleString('en-US')} AIRS`);
+  const title = escape(`${card.displayName} reached ${card.amount.toLocaleString('en-US')} Airs`);
   const image = escape(card.imageUrl);
   const url = escape(card.shareUrl);
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title>
-<meta property="og:type" content="website"><meta property="og:title" content="${title}"><meta property="og:description" content="Celebrate a milestone on AIRS by Alternun."><meta property="og:url" content="${url}"><meta property="og:image" content="${image}"><meta property="og:image:width" content="1080"><meta property="og:image:height" content="1080"><meta property="og:image:alt" content="${title}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:image" content="${image}">
-<style>body{margin:0;padding:24px;background:#071d19;color:#f3e8cf;font-family:system-ui;text-align:center}img{width:100%;max-width:600px;border-radius:24px}a{color:#18d9ac}</style></head><body><h1>${title}</h1><img src="${image}" alt="${title}"><p><a href="https://airs.alternun.co">Explore AIRS by Alternun</a></p></body></html>`;
+<meta property="og:type" content="website"><meta property="og:title" content="${title}"><meta property="og:description" content="Celebrate a milestone on Airs by Alternun."><meta property="og:url" content="${url}"><meta property="og:image" content="${image}"><meta property="og:image:width" content="1080"><meta property="og:image:height" content="1080"><meta property="og:image:alt" content="${title}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:image" content="${image}">
+<style>body{margin:0;padding:24px;background:#071d19;color:#f3e8cf;font-family:system-ui;text-align:center}img{width:100%;max-width:600px;border-radius:24px}a{color:#18d9ac}</style></head><body><h1>${title}</h1><img src="${image}" alt="${title}"><p><a href="https://airs.alternun.co">Explore Airs by Alternun</a></p></body></html>`;
 }

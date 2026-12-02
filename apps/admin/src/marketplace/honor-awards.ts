@@ -11,7 +11,15 @@ export const HONOR_AWARD_TIERS = ['generic', 'gold', 'silver', 'bronze'] as cons
 export const HONOR_AWARD_KINDS = ['medal', 'trophy'] as const;
 export const HONOR_AWARD_AUDIENCES = ['user', 'enterprise'] as const;
 /** Built-in art the app can draw; empty means the generic shield. */
-export const HONOR_ART_PRESETS = ['golf_mangrove', 'golf_mangrove_community', 'coast'] as const;
+export const HONOR_ART_PRESETS = [
+  'golf_mangrove',
+  'golf_mangrove_community',
+  'coast',
+  'gaira_taybo_beach',
+  'gaira_villa_roca',
+  'gaira_hoteles_taybo',
+  'gaira_taybo_kai',
+] as const;
 
 export const honorAwardRecipesPath = '/v1/admin/honor-awards/recipes';
 

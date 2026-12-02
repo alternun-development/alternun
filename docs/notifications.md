@@ -1,12 +1,12 @@
 # User Notifications
 
-The AIRS notification feed is a persistent, user-scoped activity feed. It replaces the former client-side sample notifications; no notification is created by the mobile UI.
+The Airs notification feed is a persistent, user-scoped activity feed. It replaces the former client-side sample notifications; no notification is created by the mobile UI.
 
 ## Delivery path
 
 ```text
 Completed domain action → Supabase trigger → public.user_notifications
-  → authenticated API (/v1/notifications) → AIRS notification UI
+  → authenticated API (/v1/notifications) → Airs notification UI
 ```
 
 The mobile client fetches after authentication, after a relevant successful action, and every 15 seconds while the user is signed in. This is near-real-time delivery with an authenticated API boundary; it is deliberately not a public Supabase Realtime subscription.
@@ -18,7 +18,7 @@ The API resolves the bearer token to an application user ID before using the Sup
 | Event type               | Created when                                        | Recipient      |
 | ------------------------ | --------------------------------------------------- | -------------- |
 | `registration_completed` | An application user record is created               | New user       |
-| `airs_credited`          | A positive AIRS ledger entry is recorded            | AIRS recipient |
+| `airs_credited`          | A positive Airs ledger entry is recorded            | Airs recipient |
 | `referral_confirmed`     | An invitee becomes confirmed                        | Referrer       |
 | `wallet_connected`       | A wallet with an application-user link is connected | Wallet owner   |
 | `profile_completed`      | The profile-completion lifecycle event is recorded  | Profile owner  |

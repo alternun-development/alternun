@@ -47,6 +47,8 @@ export interface HonorAward {
     displayName: string;
     description: string | null;
     logoUrl: string | null;
+    /** Blurhash of the logo, shown blurred while it loads. */
+    logoBlurhash?: string | null;
     websiteUrl: string | null;
     /** ISO country code of the ally (e.g. "CO"), shown under its name on the card. */
     countryCode?: string | null;
@@ -83,6 +85,8 @@ export interface HonorAwardGrantInput {
   recipientName?: string;
   /** For example the reservation number: one medal per stay. */
   reference?: string;
+  /** Nights of the stay (1 to 30): the Airs are given per night, the medal once. */
+  nights?: number;
 }
 
 /**
@@ -221,6 +225,7 @@ export function createHonorAwardClient(
                 email: input.email.trim().toLowerCase(),
                 ...(recipientName ? { recipientName } : {}),
                 ...(reference ? { reference } : {}),
+                ...(input.nights && input.nights > 1 ? { nights: input.nights } : {}),
               });
             },
             listCodes: () => request<HonorAwardClaimCode[]>('/codes'),

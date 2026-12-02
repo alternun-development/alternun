@@ -395,7 +395,7 @@ function ProfileHeader({
     [getToken]
   );
   const profileStats = {
-    airs: t('profile.stats.airs', undefined, 'AIRS'),
+    airs: t('profile.stats.airs', undefined, 'Airs'),
     projects: t('profile.stats.projects', undefined, 'Projects'),
     co2: t('profile.stats.co2', undefined, 'CO₂'),
   };
@@ -1800,7 +1800,7 @@ function RankingTab({ isDark, c }: { isDark: boolean; c: ColorPalette }): React.
                 {(myEntry?.score ?? 0).toLocaleString(locale)}
               </Text>
               <Text style={[rankingStyles.myPosScoreLabel, { color: c.muted }]}>
-                {t('profile.stats.airs', undefined, 'AIRS')}
+                {t('profile.stats.airs', undefined, 'Airs')}
               </Text>
             </View>
           </View>
@@ -1875,7 +1875,7 @@ function RankingTab({ isDark, c }: { isDark: boolean; c: ColorPalette }): React.
                     ) : null}
                   </View>
                   <Text style={[rankingStyles.userScore, { color: c.muted }]}>
-                    {row.score.toLocaleString(locale)} {t('profile.stats.airs', undefined, 'AIRS')}
+                    {row.score.toLocaleString(locale)} {t('profile.stats.airs', undefined, 'Airs')}
                   </Text>
                 </View>
                 {row.rank <= 3 ? <TrophyIcon size={16} color={row.color ?? c.accent} /> : null}

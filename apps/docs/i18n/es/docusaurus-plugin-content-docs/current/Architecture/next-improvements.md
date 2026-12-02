@@ -18,9 +18,9 @@ Siguientes pasos de alto valor:
 - ampliar la cobertura de OpenAPI para que el contrato backend sea público y revisable
 - agregar pruebas de integración más fuertes para auth, salud y flujos operativos
 
-## 2. Madurar El Contrato De Runtime De AIRS
+## 2. Madurar El Contrato De Runtime De Airs
 
-La app pública AIRS ya tiene una responsabilidad real de producto. El siguiente paso es hacer más explícito su contrato con backend e identity.
+La app pública Airs ya tiene una responsabilidad real de producto. El siguiente paso es hacer más explícito su contrato con backend e identity.
 
 Mejoras sugeridas:
 

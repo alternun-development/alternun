@@ -16,7 +16,7 @@ revision_note: >
 
 # Task 02 — Server wallet module
 
-See `00-SPEC.md` §5. Mirrors the existing module shape used by AIRS (controller → service → repository), reusing
+See `00-SPEC.md` §5. Mirrors the existing module shape used by Airs (controller → service → repository), reusing
 bearer-token auth exactly like `airs.controller.ts:58-79`.
 
 ## What was built

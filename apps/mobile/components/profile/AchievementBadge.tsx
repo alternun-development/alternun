@@ -47,14 +47,14 @@ export function isAchievementUnlocked(key: string, score: number | null, earned:
 }
 
 export const ACHIEVEMENT_CATALOG = {
-  first_10_airs: { label: '10 AIRS', color: '#d4b96a', icon: TrophyIcon },
-  fifty_airs: { label: '50 AIRS', color: '#d4b96a', icon: TrophyIcon },
-  first_100_airs: { label: '100 AIRS', color: '#d4b96a', icon: TrophyIcon },
-  first_500_airs: { label: '500 AIRS', color: '#d4b96a', icon: TrophyIcon },
-  first_1000_airs: { label: '1,000 AIRS', color: '#d4b96a', icon: TrophyIcon },
-  first_5000_airs: { label: '5,000 AIRS', color: '#d4b96a', icon: TrophyIcon },
-  first_10000_airs: { label: '10,000 AIRS', color: '#d4b96a', icon: TrophyIcon },
-  first_50000_airs: { label: '50,000 AIRS', color: '#d4b96a', icon: TrophyIcon },
+  first_10_airs: { label: '10 Airs', color: '#d4b96a', icon: TrophyIcon },
+  fifty_airs: { label: '50 Airs', color: '#d4b96a', icon: TrophyIcon },
+  first_100_airs: { label: '100 Airs', color: '#d4b96a', icon: TrophyIcon },
+  first_500_airs: { label: '500 Airs', color: '#d4b96a', icon: TrophyIcon },
+  first_1000_airs: { label: '1,000 Airs', color: '#d4b96a', icon: TrophyIcon },
+  first_5000_airs: { label: '5,000 Airs', color: '#d4b96a', icon: TrophyIcon },
+  first_10000_airs: { label: '10,000 Airs', color: '#d4b96a', icon: TrophyIcon },
+  first_50000_airs: { label: '50,000 Airs', color: '#d4b96a', icon: TrophyIcon },
 
   account_confirmed: {
     label: 'Cuenta Verificada',

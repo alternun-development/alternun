@@ -34,7 +34,7 @@ export default function AboutPage() {
             verify, and incentivize environmental and social contributions.
           </p>
           <p className='text-lg text-gray-700'>
-            With our AIRS (Alternun Impact Rating System), we've achieved{' '}
+            With our Airs (Alternun Impact Rating System), we've achieved{' '}
             <strong>+40% growth</strong> in impact-verified users over the past year, establishing
             ourselves as a leader in the regenerative economy movement.
           </p>
@@ -51,7 +51,7 @@ export default function AboutPage() {
               <span className='text-blue-500 mr-4 font-bold'>•</span>
               <span>
                 <strong>Impact Scoring:</strong> Convert environmental and social actions into
-                quantifiable AIRS tokens through our proprietary algorithm
+                quantifiable Airs tokens through our proprietary algorithm
               </span>
             </li>
             <li className='flex items-start'>
@@ -91,7 +91,7 @@ export default function AboutPage() {
             <div>
               <h3 className='text-xl font-semibold mb-3 text-gray-900'>Innovation</h3>
               <p className='text-gray-700'>
-                We continuously improve our AIRS methodology and integrate new data sources to
+                We continuously improve our Airs methodology and integrate new data sources to
                 capture a more complete picture of impact across all domains.
               </p>
             </div>

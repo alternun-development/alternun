@@ -60,7 +60,7 @@ export const StudioDashboard: React.FC = () => {
         {/* Header */}
         <div style={{ marginBottom: '40px' }}>
           <h1 style={{ margin: '0 0 8px 0', color: '#00d9ff', fontSize: '32px' }}>
-            🎬 AIRS Studio
+            🎬 Airs Studio
           </h1>
           <p style={{ margin: '0', color: '#a0a0a0', fontSize: '14px' }}>
             Professional video production & recording management

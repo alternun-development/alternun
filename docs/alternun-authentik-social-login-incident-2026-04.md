@@ -1,10 +1,10 @@
 # Alternun Authentik Social Login Incident - April 2026
 
-This document records the Authentik social-login instability that affected AIRS web on testnet during April 2026.
+This document records the Authentik social-login instability that affected Airs web on testnet during April 2026.
 
 It exists because the root problem was not a single bug. It was configuration drift across:
 
-- the AIRS web bundle
+- the Airs web bundle
 - the shared auth package
 - Authentik source-flow bootstrap logic
 - deployment/runtime env propagation
@@ -13,8 +13,8 @@ It exists because the root problem was not a single bug. It was configuration dr
 
 The visible symptoms were:
 
-- Google login looping between AIRS, Authentik, and Google
-- AIRS web showing Supabase-looking social fallback instead of the intended Authentik-first path
+- Google login looping between Airs, Authentik, and Google
+- Airs web showing Supabase-looking social fallback instead of the intended Authentik-first path
 - stale Authentik screens such as custom starter flows, direct source callback failures, or repeated account chooser screens
 - local and testnet behaving differently for reasons that were not obvious from repo env files alone
 
@@ -29,7 +29,7 @@ The final stable direction is:
 
 Affected surface:
 
-- `apps/mobile` web delivery for AIRS
+- `apps/mobile` web delivery for Airs
 - `packages/auth`
 - `packages/infra` Authentik bootstrap
 
@@ -57,7 +57,7 @@ The fix was to keep:
 
 ### 2. Shared auth package and deployed bundle could drift
 
-The AIRS app consumes compiled shared package output.
+The Airs app consumes compiled shared package output.
 
 At several points the source code and the emitted runtime artifacts did not match, so the deployed web bundle behaved differently from the current repo source.
 
@@ -74,9 +74,9 @@ The problem was switching between them incompletely.
 
 Examples:
 
-- AIRS web in direct-source mode while Authentik still expected `alternun-google-login`
+- Airs web in direct-source mode while Authentik still expected `alternun-google-login`
 - Authentik source callback path active while the source `authentication_flow` had been cleared
-- custom starter flow active while the AIRS bundle no longer referenced it
+- custom starter flow active while the Airs bundle no longer referenced it
 
 ### 4. Direct-source bootstrap stripped required login stages
 
@@ -99,7 +99,7 @@ The fix was:
 
 ## Final Expected State
 
-### AIRS web bundle
+### Airs web bundle
 
 - `EXPO_PUBLIC_AUTHENTIK_LOGIN_ENTRY_MODE=source`
 - `EXPO_PUBLIC_AUTHENTIK_SOCIAL_LOGIN_MODE=authentik`
@@ -118,10 +118,10 @@ The fix was:
 
 ### Browser routing
 
-- AIRS login page: `/auth`
-- AIRS callback page: `/auth/callback`
-- AIRS relay page: `/auth-relay` only when explicitly chosen
-- mobile logout returns to the AIRS app root via the mobile launch URL origin when no explicit post-logout redirect list is set
+- Airs login page: `/auth`
+- Airs callback page: `/auth/callback`
+- Airs relay page: `/auth-relay` only when explicitly chosen
+- mobile logout returns to the Airs app root via the mobile launch URL origin when no explicit post-logout redirect list is set
 
 ## What We Changed
 
@@ -138,13 +138,13 @@ The main durable changes were:
 - removal of hidden custom-flow derivation
 - Authentik bootstrap fix to prune `UserLoginStage` from direct-source mode
 - the identity deploy template now reapplies the Authentik source-stage runtime hotfix on every identity rollout so the live container does not regress to the `FlowToken` delete crash after redeploys
-- export and predeploy guards now fail builds that still embed stale Better Auth web login paths into AIRS web bundles or env
+- export and predeploy guards now fail builds that still embed stale Better Auth web login paths into Airs web bundles or env
 
 ## Operational Checks
 
 When debugging this path again, verify in this order:
 
-1. the live AIRS web bundle being served by testnet
+1. the live Airs web bundle being served by testnet
 2. the effective public auth env embedded into that bundle
 3. Authentik Google source `authentication_flow` and `enrollment_flow`
 4. bindings on `default-source-authentication`
@@ -155,7 +155,7 @@ Do not stop at checking repo `.env` files. The broken state can live in the depl
 
 ## Preventive Rules
 
-- deployed AIRS web must stay on direct source login unless a custom starter flow is explicitly being tested
+- deployed Airs web must stay on direct source login unless a custom starter flow is explicitly being tested
 - changes to auth behavior must update both public architecture docs and internal incident/operating notes
 - live Authentik flow bindings must be inspected whenever browser redirects loop after upstream social login succeeds
 - release and deployment validation should check both the bundle and the Authentik source-flow state

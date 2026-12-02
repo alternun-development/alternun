@@ -38,7 +38,7 @@ void test('stage-aware migration sync wrapper resolves the backend secret and su
   );
 });
 
-void test('dashboard pipeline deploys apply pending AIRS migrations before SST deployment', () => {
+void test('dashboard pipeline deploys apply pending Airs migrations before SST deployment', () => {
   const buildspecSource = fs.readFileSync(buildspecPath, 'utf8');
   const dashboardPipelineSource = fs.readFileSync(dashboardPipelineSpecPath, 'utf8');
 

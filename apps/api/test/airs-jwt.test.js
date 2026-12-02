@@ -6,7 +6,7 @@ const {
   verifyIssuerJwt,
 } = require('../src/modules/auth-exchange/auth-exchange-jwt.ts');
 
-test('verifyIssuerJwt validates AIRS session tokens signed by the backend', () => {
+test('verifyIssuerJwt validates Airs session tokens signed by the backend', () => {
   const { token, claims } = mintIssuerJwt({
     issuer: 'https://testnet.sso.alternun.co/application/o/alternun-mobile/',
     audience: 'alternun-app',

@@ -22,7 +22,7 @@ jest.mock('../../i18n/useAppTranslation', () => {
   const translationMap: Record<string, string> = {
     'dashboard.summaryCards.rbi.title': 'Proyección RBI',
     'dashboard.summaryCards.rbi.subtitle': 'Factor de participación (FP)',
-    'dashboard.summaryCards.rbi.eligibleAirs': 'AIRS equivalentes',
+    'dashboard.summaryCards.rbi.eligibleAirs': 'Airs equivalentes',
     'dashboard.summaryCards.rbi.eligibleUsers': 'Usuarios elegibles',
     'dashboard.summaryCards.rbi.aliquot': 'Alícuota',
     'dashboard.summaryCards.rbi.notAvailable': 'Aún no disponible',
@@ -37,12 +37,12 @@ jest.mock('../../i18n/useAppTranslation', () => {
     'dashboard.summaryCards.metricInfo.atnBalance':
       'Es tu saldo ATN disponible, informado por tu cuenta de recompensas.',
     'dashboard.summaryCards.metricInfo.participationFactor':
-      'Es el factor de participación aplicado a tus AIRS según los Términos y Condiciones.',
-    'dashboard.summaryCards.metricInfo.eligibleAirs': 'AIRS equivalentes = AIRS × FP.',
+      'Es el factor de participación aplicado a tus Airs según los Términos y Condiciones.',
+    'dashboard.summaryCards.metricInfo.eligibleAirs': 'Airs equivalentes = Airs × FP.',
     'dashboard.summaryCards.metricInfo.eligibleUsers':
       'Es el total de usuarios elegibles informado por el sistema para la proyección RBI.',
     'dashboard.summaryCards.metricInfo.aliquot':
-      'Alícuota = mis AIRS elegibles / suma de AIRS elegibles × 100 %.',
+      'Alícuota = mis Airs elegibles / suma de Airs elegibles × 100 %.',
     'dashboard.summaryCards.atn.title': 'Mis ATN y recompensas regenerativas',
     'dashboard.summaryCards.atn.subtitle': 'Tus saldos de recompensas',
     'dashboard.summaryCards.atn.assetName': 'ATN',
@@ -553,9 +553,9 @@ describe('DashboardSummaryCards render', () => {
     const metrics = [
       ['atn-balance', 'Es tu saldo ATN disponible'],
       ['participation-factor', 'factor de participación aplicado'],
-      ['eligible-airs', 'AIRS equivalentes = AIRS × FP'],
+      ['eligible-airs', 'Airs equivalentes = Airs × FP'],
       ['eligible-users', 'total de usuarios elegibles'],
-      ['aliquot', 'mis AIRS elegibles / suma de AIRS elegibles × 100 %'],
+      ['aliquot', 'mis Airs elegibles / suma de Airs elegibles × 100 %'],
     ] as const;
 
     for (const [metric, explanation] of metrics) {

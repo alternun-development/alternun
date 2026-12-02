@@ -1,11 +1,12 @@
 import React from 'react';
-import { CalendarDays, Leaf, MapPin } from 'lucide-react-native';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Building2, CalendarDays, ChevronRight, Leaf, MapPin, Medal } from 'lucide-react-native';
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import type {
   DetailPalette,
   EnterpriseEventDetails,
   EnterpriseProduct,
   EnterpriseSite,
+  EnterpriseSubBrand,
   PartnershipStatus,
   ProfileContact,
   ProfileLocation,
@@ -270,6 +271,84 @@ export function ProductsSection({
   );
 }
 
+/** "Our brands": a card per sub-brand of a main enterprise, opening the brand's own page. */
+export function SubBrandsSection({
+  subBrands,
+  palette,
+  t,
+  onOpen,
+}: {
+  subBrands: EnterpriseSubBrand[] | undefined;
+  palette: DetailPalette;
+  t: Translate;
+  onOpen: (slug: string) => void;
+}): React.JSX.Element | null {
+  if (!subBrands?.length) return null;
+  return (
+    <Section
+      testID='profile-sub-brands'
+      title={t('explorer.enterprises.detail.subBrands')}
+      palette={palette}
+    >
+      {subBrands.map((brand) => {
+        const description = publicValue(brand.description);
+        const medals =
+          brand.medalCount > 0
+            ? t(pluralKey('explorer.enterprises.detail.subBrandMedals', brand.medalCount), {
+                count: brand.medalCount,
+              })
+            : null;
+        return (
+          <Pressable
+            key={brand.id}
+            testID={`profile-sub-brand-${brand.slug}`}
+            accessibilityRole='link'
+            accessibilityLabel={[brand.displayName, medals].filter(Boolean).join(', ')}
+            onPress={() => onOpen(brand.slug)}
+            style={[styles.brandCard, { borderColor: palette.border }]}
+          >
+            {brand.logoUrl ? (
+              <Image
+                source={{ uri: brand.logoUrl }}
+                accessibilityLabel={brand.displayName}
+                style={styles.brandLogo}
+                resizeMode='contain'
+              />
+            ) : (
+              <View
+                style={[
+                  styles.brandLogo,
+                  styles.brandLogoFallback,
+                  { backgroundColor: palette.mist },
+                ]}
+              >
+                <Building2 size={22} color={palette.primary} />
+              </View>
+            )}
+            <View style={styles.brandCopy}>
+              <Text numberOfLines={1} style={[styles.itemTitle, { color: palette.text }]}>
+                {brand.displayName}
+              </Text>
+              {description ? (
+                <Text numberOfLines={1} style={[styles.body, { color: palette.muted }]}>
+                  {description}
+                </Text>
+              ) : null}
+              {medals ? (
+                <View style={styles.row}>
+                  <Medal size={14} color={palette.primary} />
+                  <Text style={[styles.airs, { color: palette.primaryDeep }]}>{medals}</Text>
+                </View>
+              ) : null}
+            </View>
+            <ChevronRight size={20} color={palette.primaryDeep} />
+          </Pressable>
+        );
+      })}
+    </Section>
+  );
+}
+
 const styles = StyleSheet.create({
   section: { borderWidth: 1, borderRadius: 20, padding: 18, gap: 10 },
   sectionTitle: { fontFamily: 'Sculpin-Bold', fontSize: 20 },
@@ -283,4 +362,16 @@ const styles = StyleSheet.create({
   airs: { fontSize: 14, fontWeight: '800' },
   badge: { alignSelf: 'center', borderRadius: 999, paddingHorizontal: 12, paddingVertical: 5 },
   badgeText: { fontSize: 12, fontWeight: '900' },
+  brandCard: {
+    minHeight: 72,
+    borderWidth: 1,
+    borderRadius: 16,
+    padding: 12,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  brandLogo: { width: 48, height: 48, borderRadius: 12 },
+  brandLogoFallback: { alignItems: 'center', justifyContent: 'center' },
+  brandCopy: { flex: 1, gap: 3 },
 });

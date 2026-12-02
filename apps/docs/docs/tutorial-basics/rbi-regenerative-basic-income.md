@@ -14,7 +14,7 @@ RBI is not a future promise or external subsidy. **It's a natural consequence of
 
 Regenerative Basic Income is periodic income distributed among Alternun users who contribute to the ecosystem.
 
-It doesn't depend on how much money you have, but on your **participation, commitment, and impact**, measured through your [AIRS](/docs/tutorial-basics/airs-tu-huella-regenerativa) score.
+It doesn't depend on how much money you have, but on your **participation, commitment, and impact**, measured through your [Airs](/docs/tutorial-basics/airs-tu-huella-regenerativa) score.
 
 Every time Alternun facilitates a compensation, a sale from the compensation pool, or any economic activity within the platform, a portion of that value goes directly to the RBI fund.
 
@@ -38,10 +38,10 @@ RBI is paid **monthly, in [ATN](/docs/tutorial-basics/atn-la-unidad-de-valor-del
 At the close of each monthly cycle, the system calculates:
 
 1. The total funds available in the RBI Pool
-2. The total active AIRS belonging to eligible users
-3. A **rate**: how many ATN correspond to each AIRS point
+2. The total active Airs belonging to eligible users
+3. A **rate**: how many ATN correspond to each Airs point
 
-Each user can then claim their proportional share, based exclusively on their accumulated AIRS.
+Each user can then claim their proportional share, based exclusively on their accumulated Airs.
 
 **There are no lotteries, no discretionary decisions, no favoritism.**
 
@@ -51,9 +51,9 @@ The calculation is **mathematical, auditable, and fair.**
 
 To participate in RBI, you must meet simple and clear rules:
 
-- **Have an active AIRS account**
+- **Have an active Airs account**
 - **Maintain minimum participation** in the ecosystem, which may include:
-  - Having accumulated AIRS
+  - Having accumulated Airs
   - Maintaining minimum ATN staking during the period
   - Complying with current cycle eligibility rules
 
@@ -77,20 +77,20 @@ RBI **does not replace work** or promise instant wealth.
 
 It's something deeper: **economic recognition of sustained commitment to regeneration.**
 
-- More participation = higher AIRS
-- Higher AIRS = greater RBI participation
+- More participation = higher Airs
+- Higher Airs = greater RBI participation
 - **At Alternun, regenerating also generates value for you**
 
 ---
 
 ## Start building your RBI regenerating the planet
 
-Your participation in Alternun is the first step. Every action, every project you support, every compensation you make builds your AIRS and, with it, your future RBI.
+Your participation in Alternun is the first step. Every action, every project you support, every compensation you make builds your Airs and, with it, your future RBI.
 
 Ready to have your impact generate value? [Open your Alternun account](/docs/intro) and start today.
 
 ## Related concepts
 
-- [**AIRS** — Your regenerative footprint](/docs/tutorial-basics/airs-tu-huella-regenerativa)
+- [**Airs** — Your regenerative footprint](/docs/tutorial-basics/airs-tu-huella-regenerativa)
 - [**ATN** — The unit of ecosystem value](/docs/tutorial-basics/atn-la-unidad-de-valor-del-ecosistema)
 - [Tokenomics and ecosystem economics](/docs/tutorial-basics/community-and-tokenomics)

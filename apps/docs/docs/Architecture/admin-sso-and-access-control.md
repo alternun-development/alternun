@@ -4,7 +4,7 @@ sidebar_position: 2.6
 
 # Admin SSO and Access Control
 
-This describes the current, intended architecture for admin login (`admin.alternun.co`), as distinct from the AIRS mobile/web consumer login covered in [Authentication and Session Flow](./authentication-and-session-flow). Both share the same Authentik instance, but the admin path uses a different flow shape and its own access-control gate.
+This describes the current, intended architecture for admin login (`admin.alternun.co`), as distinct from the Airs mobile/web consumer login covered in [Authentication and Session Flow](./authentication-and-session-flow). Both share the same Authentik instance, but the admin path uses a different flow shape and its own access-control gate.
 
 ## Outer-Flow Source Stage
 

@@ -467,6 +467,76 @@ describe('Swing Golf cards (V4 designs)', () => {
     act(() => tree.unmount());
   });
 
+  it('bundled front and back art cover the whole card, also on web', () => {
+    for (const side of ['front', 'back']) {
+      const tree = render(torneo, side);
+      const images = tree.root.findAll(
+        (node) => node.type === 'Image' && node.props.resizeMode === 'cover'
+      );
+      expect(images.length).toBeGreaterThan(0);
+      for (const image of images) {
+        expect(StyleSheet.flatten(image.props.style)).toEqual(
+          expect.objectContaining({ position: 'absolute', width: '100%', height: '100%' })
+        );
+      }
+      act(() => tree.unmount());
+    }
+  });
+
+  it('a finished design back writes the award Airs and the obtained date on it', () => {
+    const gaira = {
+      ...torneo,
+      awardedAt: '2026-11-30T15:00:00Z',
+      claimedAt: '2026-11-30T15:00:00Z',
+      recipe: { ...torneo.recipe, artPreset: 'gaira_villa_roca', airsAmount: 15, eventDates: null },
+    };
+    const tree = render(gaira, 'back');
+    expect(
+      tree.root.findAll((node) => node.props.testID === 'honor-card-back-art').length
+    ).toBeGreaterThan(0);
+    expect(allText(tree)).toMatch(/\+15 Airs/);
+    expect(allText(tree)).toMatch(/Obtenida:/);
+    act(() => tree.unmount());
+  });
+
+  it('a finished design front shows as is, and in its grey file for a mission not held yet', () => {
+    const gaira = { ...torneo, recipe: { ...torneo.recipe, artPreset: 'gaira_taybo_beach' } };
+    const source = (tree) =>
+      tree.root
+        .findAll((node) => node.props.testID === 'honor-card-front-art')[0]
+        .findAll((node) => node.type === 'Image')[0].props.source;
+    const held = render(gaira, 'front');
+    const color = source(held);
+    expect(texts(held)).toEqual([]);
+    act(() => held.unmount());
+    let locked;
+    act(() => {
+      locked = renderer.create(<HonorAwardCard award={gaira} side='front' width={316} grayscale />);
+    });
+    expect(source(locked)).toBeTruthy();
+    expect(source(locked)).not.toBe(color);
+    act(() => locked.unmount());
+  });
+
+  it('a finished front image turns grey for a mission not held yet', () => {
+    const withFront = {
+      ...torneo,
+      recipe: { ...torneo.recipe, frontImageUrl: 'https://cdn/front.png' },
+    };
+    const style = (tree) => StyleSheet.flatten(tree.toJSON().props.style);
+    const held = render(withFront, 'front');
+    expect(style(held).filter).toBeUndefined();
+    act(() => held.unmount());
+    let locked;
+    act(() => {
+      locked = renderer.create(
+        <HonorAwardCard award={withFront} side='front' width={316} grayscale />
+      );
+    });
+    expect(style(locked).filter).toBe('grayscale(1)');
+    act(() => locked.unmount());
+  });
+
   it('community front: grass, white text and the community event line', () => {
     const tree = render(comunidad, 'front');
     expect(texts(tree)).toEqual(
@@ -495,7 +565,8 @@ describe('Swing Golf cards (V4 designs)', () => {
       partner: { ...comunidad.partner, logoUrl: 'https://cdn.example/logo.png' },
     };
     const tree = render(withLogo, 'front');
-    const images = tree.root.findAll((node) => node.type === 'Image');
+    // Any image element (a plain one or a ProgressiveImage) showing the uploaded logo.
+    const images = tree.root.findAll((node) => node.props.source?.uri !== undefined);
     expect(images.some((node) => node.props.source?.uri === 'https://cdn.example/logo.png')).toBe(
       false
     );

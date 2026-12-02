@@ -1,8 +1,8 @@
-# AIRS certificate expiry incident — September 17, 2026
+# Airs certificate expiry incident — September 17, 2026
 
 ## Status
 
-Production AIRS and AIRS testnet recovered on September 18, 2026, following explicit
+Production Airs and Airs testnet recovered on September 18, 2026, following explicit
 maintainer approval. Both now serve replacement Amazon-issued certificates valid
 through **April 3, 2027, 23:59:59 UTC**. Strict TLS and HTTP 200 were verified against
 all four resolved CloudFront addresses for each host. Both distributions reached
@@ -42,7 +42,7 @@ is historical and does not establish current renewal health.
 | `ed.alternun.co`            | November 2, 23:59:59     | Eligible; matching public validation CNAME |
 | `admin.alternun.co`         | November 4, 23:59:59     | Eligible; matching public validation CNAME |
 
-The AIRS testnet is **not protected from this incident**: it has the same missing-DNS
+The Airs testnet is **not protected from this incident**: it has the same missing-DNS
 condition and expires one day later. The separate dashboard at `testnet.alternun.co`
 has a different certificate issued in April and an intact validation record. Its
 current certificate and renewal prerequisites are healthy.
@@ -57,7 +57,7 @@ ACM's pending renewal validation and the eventual expiry.
 
 The exact deletion event and actor are **not established**. A read-only search of the
 available 90-day CloudTrail Route53 history returned 36 changes, no pagination, and no
-deletion of these validation records. The only AIRS changes in that window were A and
+deletion of these validation records. The only Airs changes in that window were A and
 AAAA UPSERTs on August 20. Older retained CloudTrail/S3 or deployment logs are needed
 to attribute the deletion.
 
@@ -120,7 +120,7 @@ the three affected hosts; this is evidence that detection works, not a completed
 
 ## Applied recovery and deployment safeguards
 
-- Restored the exact validation CNAMEs for production AIRS, AIRS testnet and admin
+- Restored the exact validation CNAMEs for production Airs, Airs testnet and admin
   testnet with Route53 UPSERT; no traffic-routing records were changed.
 - Issued and attached replacement production and AIRS-testnet certificates to their
   existing distributions. Preserved aliases, origins, caching and TLS policy. The
@@ -142,7 +142,7 @@ the three affected hosts; this is evidence that detection works, not a completed
 
 The full infrastructure suite passed **76 tests**, and infra type-check, shell syntax
 and whitespace checks passed. Strict TLS and HTTP 200 passed on all eight resolved
-AIRS/AIRS-testnet edge addresses. Original detection correctly failed on all three
+Airs/AIRS-testnet edge addresses. Original detection correctly failed on all three
 affected hosts; admin testnet remains expected to fail the 30-day monitor until ACM
 completes its renewal. No GitHub workflow activation or notification delivery has
 been performed. Existing codebase-memory working-tree changes were left untouched.

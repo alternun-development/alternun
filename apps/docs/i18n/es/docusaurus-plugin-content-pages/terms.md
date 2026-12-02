@@ -1,23 +1,23 @@
 ---
-title: AIRS — Términos y Condiciones Consolidados
-sidebar_label: Términos y Condiciones AIRS
+title: Airs — Términos y Condiciones Consolidados
+sidebar_label: Términos y Condiciones Airs
 ---
 
-# AIRS — Términos y Condiciones Consolidados
+# Airs — Términos y Condiciones Consolidados
 
 **Versión consolidada:** 2.0
 **Fecha de vigencia:** 9 de octubre de 2026
 **Jurisdicción base:** República de Colombia
 **Estado:** Vigente
 
-Este documento único consolida las versiones vigentes del estándar AIRS, sus términos y condiciones, definiciones, reglas de acumulación, verificación, Status, RBI, misiones, badges, acciones cotidianas, gobernanza y RBI Participation Factor (RPF). En caso de contradicción, prevalece la regla más específica del apartado correspondiente, siempre que no contradiga la naturaleza general del Programa ni las normas imperativas aplicables.
+Este documento único consolida las versiones vigentes del estándar Airs, sus términos y condiciones, definiciones, reglas de acumulación, verificación, Status, RBI, misiones, badges, acciones cotidianas, gobernanza y RBI Participation Factor (RPF). En caso de contradicción, prevalece la regla más específica del apartado correspondiente, siempre que no contradiga la naturaleza general del Programa ni las normas imperativas aplicables.
 
 ## Índice del documento consolidado
 
-1. Introducción estándar AIRS y principios
+1. Introducción estándar Airs y principios
 2. Términos y condiciones del Programa de Reputación Regenerativa
-3. Definiciones AIRS
-4. Reglas de acumulación AIRS
+3. Definiciones Airs
+4. Reglas de acumulación Airs
 5. Reglamento de verificación y evidencia
 6. Status y multiplicadores
 7. RBI y distribución de recompensas
@@ -31,7 +31,7 @@ Este documento único consolida las versiones vigentes del estándar AIRS, sus t
 
 ---
 
-## AIRS Standard v1.1 --- Introducción y Principios
+## Airs Standard v1.1 --- Introducción y Principios
 
 **Estado:** V1.1
 **Fecha:** 7 de septiembre de 2026
@@ -40,9 +40,9 @@ Este documento único consolida las versiones vigentes del estándar AIRS, sus t
 
 ### 1. Propósito
 
-AIRS es un sistema de reputación regenerativa diseñado para reconocer
+Airs es un sistema de reputación regenerativa diseñado para reconocer
 una trayectoria verificable de decisiones, contribuciones y acciones
-positivas. Los Puntos AIRS resumen la reputación; los Badges preservan
+positivas. Los Puntos Airs resumen la reputación; los Badges preservan
 la historia que la construyó.
 
 **Protegemos el presente. Corregimos el pasado. Construimos el futuro.**
@@ -51,12 +51,12 @@ la historia que la construyó.
 
 #### Reputación antes que recompensa
 
-Los AIRS representan contribuciones verificadas. Una recompensa
+Los Airs representan contribuciones verificadas. Una recompensa
 económica eventual no define la legitimidad de la acción.
 
 #### Evidencia antes que emisión
 
-Toda asignación material de AIRS debe asociarse a una acción elegible y
+Toda asignación material de Airs debe asociarse a una acción elegible y
 a evidencia suficiente.
 
 #### Trayectoria y legado
@@ -66,23 +66,23 @@ Misiones Regenerativas pueden construir legado.
 
 #### Riesgo Regenerativo
 
-Las acciones proactivas pueden fracasar. AIRS reconoce la contribución
+Las acciones proactivas pueden fracasar. Airs reconoce la contribución
 legítima y verificable, no garantiza el resultado posterior.
 
 #### Sostenibilidad reputacional
 
 Misiones, campañas y reglas recurrentes podrán operar con Presupuestos
-AIRS, límites y fuentes identificables de financiación o generación de
+Airs, límites y fuentes identificables de financiación o generación de
 valor.
 
 #### Predictibilidad
 
 Antes de actuar, el usuario debe poder conocer o estimar razonablemente
-los AIRS que podrá obtener y sus condiciones de validación.
+los Airs que podrá obtener y sus condiciones de validación.
 
 #### No transferibilidad
 
-Los AIRS pertenecen a la reputación del participante. No se compran,
+Los Airs pertenecen a la reputación del participante. No se compran,
 venden ni transfieren entre usuarios.
 
 #### Trazabilidad
@@ -97,12 +97,12 @@ una Misión no alcance sus objetivos futuros.
 
 #### No promesa económica
 
-AIRS, Badges y Misiones no constituyen por sí mismos inversión, deuda,
+Airs, Badges y Misiones no constituyen por sí mismos inversión, deuda,
 depósito ni promesa de rentabilidad.
 
 #### Reputación y participación activa son variables distintas
 
-El saldo AIRS resume la trayectoria histórica de un participante y nunca disminuye por inactividad. La participación activa y reciente con la sostenibilidad económica del ecosistema se mide por separado mediante el **RBI Participation Factor (RPF)**, que sí puede aumentar o disminuir. Ambas variables cumplen funciones distintas y se combinan únicamente para efectos de calcular el peso de un usuario en una distribución RBI (ver documento _AIRS — RBI Participation Factor_).
+El saldo Airs resume la trayectoria histórica de un participante y nunca disminuye por inactividad. La participación activa y reciente con la sostenibilidad económica del ecosistema se mide por separado mediante el **RBI Participation Factor (RPF)**, que sí puede aumentar o disminuir. Ambas variables cumplen funciones distintas y se combinan únicamente para efectos de calcular el peso de un usuario en una distribución RBI (ver documento _AIRS — RBI Participation Factor_).
 
 ### 3. Arquitectura conceptual
 
@@ -113,19 +113,19 @@ El saldo AIRS resume la trayectoria histórica de un participante y nunca dismin
 - **Acciones Regenerativas Cotidianas:** convierten decisiones
   recurrentes en trayectoria.
 - **Badges:** preservan la memoria.
-- **AIRS:** cuantifica reputación acumulada.
+- **Airs:** cuantifica reputación acumulada.
 - **Status:** reconoce niveles de participación y, conforme al
   Reglamento de Status y Multiplicadores, ajusta el RBI Participation
   Factor del usuario.
 - **RBI Participation Factor (RPF):** mide la participación activa y
   reciente del usuario con la sostenibilidad económica del ecosistema.
 - **RBI:** distribuye, cuando existen, recursos disponibles bajo
-  reglas colectivas separadas, utilizando AIRS y el RPF como variables
+  reglas colectivas separadas, utilizando Airs y el RPF como variables
   combinadas.
 
 ---
 
-## AIRS — Términos y Condiciones del Programa de Reputación Regenerativa
+## Airs — Términos y Condiciones del Programa de Reputación Regenerativa
 
 **Versión:** 1.1
 **Versión anterior:** 1.0 (6 de agosto de 2026)
@@ -137,19 +137,19 @@ El saldo AIRS resume la trayectoria histórica de un participante y nunca dismin
 
 ### 1. Objeto
 
-Estos Términos y Condiciones regulan el acceso, uso y participación en AIRS, un sistema de reputación regenerativa que reconoce acciones verificables realizadas por personas y organizaciones dentro del ecosistema Alternun.
+Estos Términos y Condiciones regulan el acceso, uso y participación en Airs, un sistema de reputación regenerativa que reconoce acciones verificables realizadas por personas y organizaciones dentro del ecosistema Alternun.
 
-AIRS busca hacer visible una trayectoria de decisiones y contribuciones positivas mediante Puntos AIRS, Badges, Misiones Regenerativas, Acciones Regenerativas Cotidianas y otros mecanismos de reconocimiento.
+Airs busca hacer visible una trayectoria de decisiones y contribuciones positivas mediante Puntos Airs, Badges, Misiones Regenerativas, Acciones Regenerativas Cotidianas y otros mecanismos de reconocimiento.
 
 La filosofía del Programa puede resumirse así:
 
 **Protegemos el presente. Corregimos el pasado. Construimos el futuro.**
 
-### 2. Naturaleza de AIRS
+### 2. Naturaleza de Airs
 
-AIRS es un sistema de reputación, participación y fidelización. Los Puntos AIRS son unidades internas, personales y no transferibles que permiten registrar y resumir contribuciones verificadas dentro del Programa.
+Airs es un sistema de reputación, participación y fidelización. Los Puntos Airs son unidades internas, personales y no transferibles que permiten registrar y resumir contribuciones verificadas dentro del Programa.
 
-Los Puntos AIRS:
+Los Puntos Airs:
 
 1. no constituyen moneda de curso legal;
 2. no constituyen depósitos;
@@ -161,13 +161,13 @@ Los Puntos AIRS:
 8. no prometen rentabilidad, valorización ni retorno de capital; y
 9. no representan por sí mismos un derecho adquirido a recibir RBI.
 
-Los AIRS se obtienen por acciones elegibles y verificadas conforme a las reglas vigentes del Programa. La participación activa y reciente de un usuario con la sostenibilidad económica del ecosistema se mide de forma separada mediante el **RBI Participation Factor (RPF)** (ver Sección 14 y el documento _AIRS — RBI Participation Factor_).
+Los Airs se obtienen por acciones elegibles y verificadas conforme a las reglas vigentes del Programa. La participación activa y reciente de un usuario con la sostenibilidad económica del ecosistema se mide de forma separada mediante el **RBI Participation Factor (RPF)** (ver Sección 14 y el documento _AIRS — RBI Participation Factor_).
 
 ### 3. Principio de reputación
 
-AIRS no pretende reducir la participación de una persona a un saldo. El saldo AIRS resume una reputación; los Badges y registros asociados preservan la historia que la originó.
+Airs no pretende reducir la participación de una persona a un saldo. El saldo Airs resume una reputación; los Badges y registros asociados preservan la historia que la originó.
 
-Dos participantes con un saldo AIRS equivalente pueden haber construido trayectorias completamente distintas, e incluso tener un RPF diferente según su participación reciente.
+Dos participantes con un saldo Airs equivalente pueden haber construido trayectorias completamente distintas, e incluso tener un RPF diferente según su participación reciente.
 
 ### 4. Formas de participación
 
@@ -198,7 +198,7 @@ Las acciones cotidianas construyen la **Trayectoria Regenerativa**. Las Misiones
 
 ### 5. Contribuciones elegibles
 
-Una persona podrá construir AIRS mediante una o más de las siguientes formas, cuando hayan sido previamente habilitadas y posteriormente verificadas:
+Una persona podrá construir Airs mediante una o más de las siguientes formas, cuando hayan sido previamente habilitadas y posteriormente verificadas:
 
 - contribuciones económicas;
 - trabajo físico;
@@ -214,22 +214,22 @@ Una persona podrá construir AIRS mediante una o más de las siguientes formas, 
 - Acciones Regenerativas Cotidianas;
 - actividades de gobernanza, educación u otras acciones del ecosistema expresamente elegibles.
 
-La existencia de una contribución no implica automáticamente la asignación de AIRS. La acción debe cumplir las reglas de elegibilidad, evidencia y validación aplicables. Cuando la contribución sea económica, su clasificación como Tipo 1, Tipo 2 o Tipo 3 determinará, además de la tasa de AIRS aplicable, si puede afectar el RPF del usuario, conforme al documento _AIRS — RBI Participation Factor_.
+La existencia de una contribución no implica automáticamente la asignación de Airs. La acción debe cumplir las reglas de elegibilidad, evidencia y validación aplicables. Cuando la contribución sea económica, su clasificación como Tipo 1, Tipo 2 o Tipo 3 determinará, además de la tasa de Airs aplicable, si puede afectar el RPF del usuario, conforme al documento _AIRS — RBI Participation Factor_.
 
-### 6. Presupuesto financiero y Presupuesto AIRS
+### 6. Presupuesto financiero y Presupuesto Airs
 
 Cada Misión podrá contar con:
 
 1. un **Presupuesto Financiero**, destinado a financiar su ejecución; y
-2. un **Presupuesto AIRS**, que establece el máximo de AIRS que la Misión está autorizada a reconocer, salvo modificación debidamente aprobada conforme a las reglas del Programa.
+2. un **Presupuesto Airs**, que establece el máximo de Airs que la Misión está autorizada a reconocer, salvo modificación debidamente aprobada conforme a las reglas del Programa.
 
-El Presupuesto AIRS podrá distribuirse entre diferentes roles y tipos de contribución.
+El Presupuesto Airs podrá distribuirse entre diferentes roles y tipos de contribución.
 
-La existencia de un Presupuesto AIRS busca proteger la sostenibilidad, trazabilidad y coherencia del Programa y evitar asignaciones arbitrarias.
+La existencia de un Presupuesto Airs busca proteger la sostenibilidad, trazabilidad y coherencia del Programa y evitar asignaciones arbitrarias.
 
 ### 7. Principio de sostenibilidad
 
-Toda asignación material de AIRS deberá estar vinculada a una acción elegible, identificable y verificable y, cuando corresponda, a una fuente de financiación, patrocinio o generación de valor definida para la Misión, campaña, alianza o regla de acción correspondiente.
+Toda asignación material de Airs deberá estar vinculada a una acción elegible, identificable y verificable y, cuando corresponda, a una fuente de financiación, patrocinio o generación de valor definida para la Misión, campaña, alianza o regla de acción correspondiente.
 
 Alternun podrá establecer límites, presupuestos, tasas, multiplicadores y mecanismos de control destinados a evitar abuso, farming, fraude o dilución desproporcionada de la reputación dentro del ecosistema.
 
@@ -247,29 +247,29 @@ La contribución económica no constituye, por sí sola:
 - derecho sobre ingresos, utilidades o excedentes del proyecto; ni
 - promesa de devolución del aporte, salvo que la ficha particular establezca expresamente un mecanismo de reembolso permitido por la ley.
 
-La recompensa ofrecida podrá incluir un Badge y la asignación de AIRS conforme a reglas conocidas previamente.
+La recompensa ofrecida podrá incluir un Badge y la asignación de Airs conforme a reglas conocidas previamente.
 
 ### 9. Contribuciones de tiempo, trabajo y conocimiento
 
-AIRS podrá reconocer contribuciones no monetarias cuando hayan sido autorizadas, registradas y verificadas.
+Airs podrá reconocer contribuciones no monetarias cuando hayan sido autorizadas, registradas y verificadas.
 
 La ficha de la actividad deberá indicar, cuando resulte aplicable:
 
 - naturaleza de la tarea;
 - responsable de validación;
 - unidad de medición;
-- AIRS base;
+- Airs base;
 - límites;
 - evidencia requerida; y
 - condiciones de seguridad y participación.
 
-La asignación de AIRS por una contribución no convierte dicha actividad en una relación laboral. Sin embargo, AIRS no podrá utilizarse para encubrir, sustituir o eludir salarios, prestaciones, honorarios u obligaciones legales cuando, por las circunstancias reales, exista una relación laboral, contractual o profesional remunerada.
+La asignación de Airs por una contribución no convierte dicha actividad en una relación laboral. Sin embargo, Airs no podrá utilizarse para encubrir, sustituir o eludir salarios, prestaciones, honorarios u obligaciones legales cuando, por las circunstancias reales, exista una relación laboral, contractual o profesional remunerada.
 
 ### 10. Patrocinadores y aliados
 
 Una Misión o Acción Regenerativa Cotidiana podrá ser financiada total o parcialmente por Alternun, empresas, organizaciones, entidades públicas, fundaciones, comercios, usuarios u otros aliados elegibles.
 
-El patrocinio de una Misión no concede al patrocinador facultad para alterar evidencias, validar contribuciones inexistentes o asignar AIRS fuera de las reglas aprobadas.
+El patrocinio de una Misión no concede al patrocinador facultad para alterar evidencias, validar contribuciones inexistentes o asignar Airs fuera de las reglas aprobadas.
 
 ### 11. Badges
 
@@ -277,7 +277,7 @@ Los Badges son reconocimientos digitales asociados a hechos, acciones, Misiones 
 
 Un Badge puede contener o vincular información sobre la acción realizada, fecha, proyecto, rol, evidencia, categoría, impacto esperado y evolución posterior de la iniciativa.
 
-**AIRS resume la reputación. Los Badges preservan su historia.**
+**Airs resume la reputación. Los Badges preservan su historia.**
 
 Algunos Badges podrán ser dinámicos o "Living Badges", de manera que incorporen información posterior sobre el desarrollo de la Misión sin modificar retroactivamente la contribución histórica del participante.
 
@@ -285,7 +285,7 @@ La ficha de cada Badge indicará su naturaleza tecnológica y los derechos que i
 
 ### 12. Activos digitales y badges emitidos en blockchain
 
-Cuando un Badge sea emitido mediante blockchain, NFT, token no fungible, credencial verificable u otra tecnología digital, su función principal dentro de AIRS será acreditar o representar una participación, reconocimiento o memoria digital según las reglas particulares de emisión.
+Cuando un Badge sea emitido mediante blockchain, NFT, token no fungible, credencial verificable u otra tecnología digital, su función principal dentro de Airs será acreditar o representar una participación, reconocimiento o memoria digital según las reglas particulares de emisión.
 
 Salvo indicación expresa y jurídicamente válida en contrario, dicho activo digital no representa participación en el capital, deuda, propiedad sobre activos físicos, utilidades de un proyecto ni derecho a rentabilidad.
 
@@ -307,31 +307,31 @@ El RBI:
 - no constituye devolución del aporte realizado a una Misión; y
 - depende de la existencia efectiva de recursos disponibles y de las reglas vigentes de elegibilidad y distribución.
 
-La participación en una Misión, la adquisición de un Badge, la obtención de AIRS o el mantenimiento de un RPF elevado **no garantizan que el participante reciba RBI**.
+La participación en una Misión, la adquisición de un Badge, la obtención de Airs o el mantenimiento de un RPF elevado **no garantizan que el participante reciba RBI**.
 
-### 14. AIRS, RPF y distribución de RBI
+### 14. Airs, RPF y distribución de RBI
 
-Cuando las reglas vigentes utilicen AIRS para determinar la proporcionalidad de una distribución RBI, la variable utilizada no es el saldo AIRS crudo, sino los **AIRS Efectivos**, resultado de combinar el saldo AIRS del usuario con su **RBI Participation Factor (RPF)** vigente, incluyendo el multiplicador de Status aplicable conforme al Reglamento de Status y Multiplicadores.
+Cuando las reglas vigentes utilicen Airs para determinar la proporcionalidad de una distribución RBI, la variable utilizada no es el saldo Airs crudo, sino los **Airs Efectivos**, resultado de combinar el saldo Airs del usuario con su **RBI Participation Factor (RPF)** vigente, incluyendo el multiplicador de Status aplicable conforme al Reglamento de Status y Multiplicadores.
 
 La fórmula de referencia, desarrollada en detalle en el documento _AIRS — RBI Participation Factor_, es:
 
 ```text
 RPF ajustado   = mínimo( RPF base × Multiplicador de Status , 100% )
-Effective AIRS = AIRS acumulados × RPF ajustado
+Effective Airs = Airs acumulados × RPF ajustado
 ```
 
-La participación relativa de un usuario puede cambiar a medida que otros participantes construyen AIRS o modifican su propio RPF. Por tanto, la obtención de AIRS hoy, o un RPF elevado hoy, no fijan una alícuota futura, porcentaje, rendimiento ni derecho económico determinado.
+La participación relativa de un usuario puede cambiar a medida que otros participantes construyen Airs o modifican su propio RPF. Por tanto, la obtención de Airs hoy, o un RPF elevado hoy, no fijan una alícuota futura, porcentaje, rendimiento ni derecho económico determinado.
 
 Cualquier eventual distribución dependerá, entre otros factores, de:
 
 - existencia de recursos en el fondo correspondiente;
 - reglas vigentes;
-- AIRS Efectivos de cada usuario (AIRS × RPF ajustado);
-- AIRS Efectivos totales elegibles del sistema;
+- Airs Efectivos de cada usuario (Airs × RPF ajustado);
+- Airs Efectivos totales elegibles del sistema;
 - requisitos de actividad o verificación; y
 - demás condiciones aplicables al momento de la distribución.
 
-El RPF es una variable de participación independiente del saldo AIRS: un RPF bajo o en 0% no elimina el historial AIRS del usuario, pero reduce su peso relativo dentro de una distribución RBI mientras se mantenga en ese nivel.
+El RPF es una variable de participación independiente del saldo Airs: un RPF bajo o en 0% no elimina el historial Airs del usuario, pero reduce su peso relativo dentro de una distribución RBI mientras se mantenga en ese nivel.
 
 ### 15. Principio de Riesgo Regenerativo
 
@@ -339,13 +339,13 @@ Las Misiones Proactivas pueden financiar iniciativas cuyo resultado económico, 
 
 El éxito posterior de una iniciativa no es condición para validar una contribución realizada legítimamente.
 
-Por ello, una Misión puede no generar ingresos, no alcanzar el impacto esperado o incluso fracasar sin que ello invalide retroactivamente los AIRS y Badges correctamente asignados por contribuciones efectivamente realizadas.
+Por ello, una Misión puede no generar ingresos, no alcanzar el impacto esperado o incluso fracasar sin que ello invalide retroactivamente los Airs y Badges correctamente asignados por contribuciones efectivamente realizadas.
 
 El Programa reconoce la disposición a contribuir a la construcción de soluciones regenerativas, no una rentabilidad futura.
 
 ### 16. Ausencia de participación económica directa en las Misiones
 
-Salvo que exista un producto separado, expresamente documentado y sujeto al régimen jurídico que le corresponda, quienes participen en una Misión AIRS no adquieren derechos sobre:
+Salvo que exista un producto separado, expresamente documentado y sujeto al régimen jurídico que le corresponda, quienes participen en una Misión Airs no adquieren derechos sobre:
 
 - acciones o participaciones del operador;
 - activos construidos;
@@ -358,36 +358,36 @@ Salvo que exista un producto separado, expresamente documentado y sujeto al rég
 - derechos de voto societario; o
 - producto de una eventual venta o liquidación.
 
-Si una Misión genera excedentes y su operador ha acordado destinar parte de ellos al ecosistema AIRS o al RBI —como ocurre típicamente en las acciones clasificadas como Tipo 3—, dicha asignación se realiza a favor del mecanismo colectivo definido y no como pago individual debido a los participantes de esa Misión.
+Si una Misión genera excedentes y su operador ha acordado destinar parte de ellos al ecosistema Airs o al RBI —como ocurre típicamente en las acciones clasificadas como Tipo 3—, dicha asignación se realiza a favor del mecanismo colectivo definido y no como pago individual debido a los participantes de esa Misión.
 
 ### 17. Compensaciones y declaraciones de impacto
 
-Las herramientas de cálculo de huella, emisiones o impacto que AIRS pueda ofrecer tendrán el alcance indicado en cada metodología.
+Las herramientas de cálculo de huella, emisiones o impacto que Airs pueda ofrecer tendrán el alcance indicado en cada metodología.
 
-Cuando una compensación no esté certificada bajo un estándar específico, AIRS no deberá presentarla como crédito de carbono certificado, neutralidad climática, cumplimiento regulatorio ni declaración equivalente.
+Cuando una compensación no esté certificada bajo un estándar específico, Airs no deberá presentarla como crédito de carbono certificado, neutralidad climática, cumplimiento regulatorio ni declaración equivalente.
 
 El participante deberá describir de buena fe la actividad que pretende compensar. Alternun podrá solicitar información adicional o rechazar declaraciones manifiestamente falsas, incompletas o incompatibles con la metodología aplicable.
 
 ### 18. Acciones Regenerativas Cotidianas y aliados comerciales
 
-Los aliados podrán ofrecer AIRS por transacciones o comportamientos elegibles conforme a reglas previamente publicadas.
+Los aliados podrán ofrecer Airs por transacciones o comportamientos elegibles conforme a reglas previamente publicadas.
 
 Cada regla podrá especificar:
 
 - comercio o aliado;
 - acción elegible;
-- tasa o cantidad de AIRS;
+- tasa o cantidad de Airs;
 - fuente de financiación;
 - mecanismo de verificación;
 - límites;
 - vigencia; y
 - exclusiones.
 
-La compra de un producto o servicio no se considerará regenerativa únicamente por generar AIRS. Alternun podrá establecer criterios de curaduría, evidencia y permanencia para aliados y productos. Salvo clasificación expresa como Tipo 2 o Tipo 3, estas acciones no generan RPF Boost.
+La compra de un producto o servicio no se considerará regenerativa únicamente por generar Airs. Alternun podrá establecer criterios de curaduría, evidencia y permanencia para aliados y productos. Salvo clasificación expresa como Tipo 2 o Tipo 3, estas acciones no generan RPF Boost.
 
 ### 19. Evidencia y verificación
 
-Toda asignación de AIRS deberá poder asociarse a una evidencia suficiente según la naturaleza de la acción.
+Toda asignación de Airs deberá poder asociarse a una evidencia suficiente según la naturaleza de la acción.
 
 El registro podrá incluir:
 
@@ -396,9 +396,9 @@ El registro podrá incluir:
 - fecha y hora;
 - categoría;
 - Misión o regla de acción;
-- AIRS base;
+- Airs base;
 - multiplicador;
-- AIRS otorgados;
+- Airs otorgados;
 - referencia;
 - entidad o persona validadora;
 - comprobantes;
@@ -412,9 +412,9 @@ Alternun podrá utilizar POSH u otros mecanismos de firma, validación o trazabi
 
 ### 20. Errores, fraude y reversión administrativa
 
-Aunque AIRS está diseñado como un registro acumulativo, Alternun podrá corregir registros cuando exista error material, duplicidad, fraude, suplantación, manipulación, evidencia inválida o incumplimiento de las reglas.
+Aunque Airs está diseñado como un registro acumulativo, Alternun podrá corregir registros cuando exista error material, duplicidad, fraude, suplantación, manipulación, evidencia inválida o incumplimiento de las reglas.
 
-Una corrección administrativa no constituye una "quema" económica de AIRS, sino la rectificación del registro para reflejar la contribución realmente validada.
+Una corrección administrativa no constituye una "quema" económica de Airs, sino la rectificación del registro para reflejar la contribución realmente validada.
 
 Alternun podrá suspender preventivamente una cuenta mientras investiga irregularidades.
 
@@ -424,7 +424,7 @@ El Programa podrá utilizar niveles de Status y beneficios asociados conforme al
 
 El multiplicador de Status:
 
-- se aplica sobre el RBI Participation Factor (RPF) del usuario, no sobre la acumulación de AIRS (ver Reglamento de Status y Multiplicadores y el documento _AIRS — RBI Participation Factor_);
+- se aplica sobre el RBI Participation Factor (RPF) del usuario, no sobre la acumulación de Airs (ver Reglamento de Status y Multiplicadores y el documento _AIRS — RBI Participation Factor_);
 - se aplica en el momento de calcular el peso del usuario para un ciclo RBI;
 - no es retroactivo;
 - utiliza el Status vigente en ese momento;
@@ -443,7 +443,7 @@ Antes de realizar una contribución económica a una Misión, el participante de
 - destino previsto de los recursos;
 - meta o presupuesto;
 - recompensa;
-- AIRS aplicables y, cuando corresponda, tipo de acción económica (Tipo 1, 2 o 3) y boost de RPF aplicable;
+- Airs aplicables y, cuando corresponda, tipo de acción económica (Tipo 1, 2 o 3) y boost de RPF aplicable;
 - Badge;
 - principales riesgos;
 - tratamiento si la meta no se alcanza, cuando corresponda;
@@ -485,7 +485,7 @@ La emisión de un Badge no transfiere derechos de propiedad intelectual sobre ma
 
 ### 27. Modificaciones del Programa
 
-AIRS es un sistema evolutivo. Alternun podrá modificar reglas para mejorar sostenibilidad, seguridad, verificación, cumplimiento regulatorio o funcionamiento.
+Airs es un sistema evolutivo. Alternun podrá modificar reglas para mejorar sostenibilidad, seguridad, verificación, cumplimiento regulatorio o funcionamiento.
 
 Las modificaciones materiales deberán publicarse de forma clara y con una fecha de entrada en vigor.
 
@@ -518,11 +518,11 @@ Se prohíbe:
 - falsificar evidencias;
 - registrar acciones inexistentes;
 - suplantar participantes;
-- duplicar una misma contribución para obtener AIRS múltiples sin autorización;
+- duplicar una misma contribución para obtener Airs múltiples sin autorización;
 - fraccionar artificialmente una misma contribución para obtener múltiples incrementos de RPF;
 - manipular sistemas de validación;
-- comprar o vender cuentas AIRS;
-- transferir AIRS mediante mecanismos no autorizados;
+- comprar o vender cuentas Airs;
+- transferir Airs mediante mecanismos no autorizados;
 - utilizar Badges para afirmar derechos económicos inexistentes;
 - utilizar el Programa para lavado de activos, fraude u otras actividades ilícitas.
 
@@ -548,9 +548,9 @@ Las partes procurarán resolver inicialmente cualquier controversia mediante los
 
 ### 35. Documentos integrantes
 
-Forman parte del marco normativo de AIRS, según su versión vigente:
+Forman parte del marco normativo de Airs, según su versión vigente:
 
-- Definiciones AIRS;
+- Definiciones Airs;
 - Reglas de Acumulación;
 - Reglamento de Verificación;
 - Status y Multiplicadores;
@@ -562,7 +562,7 @@ Forman parte del marco normativo de AIRS, según su versión vigente:
 - Política de Tratamiento de Datos;
 - fichas particulares de Misiones, campañas y aliados.
 
-En caso de contradicción, la ficha particular podrá establecer reglas específicas para una Misión sin alterar la naturaleza general de AIRS ni crear derechos económicos no expresamente autorizados. En caso de contradicción entre este documento y el documento _AIRS — RBI Participation Factor_ respecto de las reglas de RPF, categorías de acción económica o el multiplicador de Status sobre el RBI, prevalecerá este último por ser la fuente única de dichas reglas.
+En caso de contradicción, la ficha particular podrá establecer reglas específicas para una Misión sin alterar la naturaleza general de Airs ni crear derechos económicos no expresamente autorizados. En caso de contradicción entre este documento y el documento _AIRS — RBI Participation Factor_ respecto de las reglas de RPF, categorías de acción económica o el multiplicador de Status sobre el RBI, prevalecerá este último por ser la fuente única de dichas reglas.
 
 ### 36. Contacto
 
@@ -570,18 +570,18 @@ Alternun Colombia SAS - info@alternun.io Tel +573006996607 Calle 35B N86-55 Mede
 
 ---
 
-## AIRS — Definiciones
+## Airs — Definiciones
 
 **Versión:** 1.1
 **Versión anterior:** 1.0 (6 de agosto de 2026)
 **Fecha:** 7 de septiembre de 2026
 **Tipo de cambio:** Económico/reputacional (nuevos términos derivados del RBI Participation Factor)
 
-Las siguientes definiciones se utilizan en los documentos del estándar AIRS. Cuando una ficha particular establezca un significado más específico, este aplicará únicamente dentro de dicha ficha siempre que no contradiga la naturaleza general del Programa.
+Las siguientes definiciones se utilizan en los documentos del estándar Airs. Cuando una ficha particular establezca un significado más específico, este aplicará únicamente dentro de dicha ficha siempre que no contradiga la naturaleza general del Programa.
 
 ### Acción Elegible
 
-Conducta, contribución, transacción o actividad previamente habilitada por AIRS que puede generar reconocimiento después de ser verificada.
+Conducta, contribución, transacción o actividad previamente habilitada por Airs que puede generar reconocimiento después de ser verificada.
 
 ### Acción Regenerativa Cotidiana
 
@@ -589,47 +589,47 @@ Comportamiento recurrente y verificable que orienta decisiones de consumo o part
 
 ### Acción Tipo 1
 
-Acción económica cuyo pago debe destinarse principalmente a ejecutar o financiar una intervención externa de restauración o compensación. Genera 5 AIRS por USD elegible y no genera RPF Boost. Definida en el documento _AIRS — RBI Participation Factor_.
+Acción económica cuyo pago debe destinarse principalmente a ejecutar o financiar una intervención externa de restauración o compensación. Genera 5 Airs por USD elegible y no genera RPF Boost. Definida en el documento _AIRS — RBI Participation Factor_.
 
 ### Acción Tipo 2
 
-Acción económica cuyo pago ya constituye, en sí mismo, una actividad positiva para el ambiente o la comunidad, por lo que su excedente puede fortalecer directamente el fondo RBI. Genera 10 AIRS por USD elegible y, cuando es Qualified Action, un RPF Boost de +2,5 puntos porcentuales. Definida en el documento _AIRS — RBI Participation Factor_.
+Acción económica cuyo pago ya constituye, en sí mismo, una actividad positiva para el ambiente o la comunidad, por lo que su excedente puede fortalecer directamente el fondo RBI. Genera 10 Airs por USD elegible y, cuando es Qualified Action, un RPF Boost de +2,5 puntos porcentuales. Definida en el documento _AIRS — RBI Participation Factor_.
 
 ### Acción Tipo 3
 
-Acción regenerativa productiva vinculada a un proyecto que asume un compromiso de destinar utilidades o excedentes futuros al ecosistema o al fondo RBI. Genera 20 AIRS por USD elegible y, cuando es Qualified Action, un RPF Boost de +25 puntos porcentuales. Definida en el documento _AIRS — RBI Participation Factor_.
+Acción regenerativa productiva vinculada a un proyecto que asume un compromiso de destinar utilidades o excedentes futuros al ecosistema o al fondo RBI. Genera 20 Airs por USD elegible y, cuando es Qualified Action, un RPF Boost de +25 puntos porcentuales. Definida en el documento _AIRS — RBI Participation Factor_.
 
 ### Activity Floor
 
-Límite mínimo al deterioro del RBI Participation Factor de un usuario, determinado por su actividad AIRS general (incluyendo acciones Tipo 1), conforme al documento _AIRS — RBI Participation Factor_. No es un mecanismo de recuperación de RPF ya perdido.
+Límite mínimo al deterioro del RBI Participation Factor de un usuario, determinado por su actividad Airs general (incluyendo acciones Tipo 1), conforme al documento _AIRS — RBI Participation Factor_. No es un mecanismo de recuperación de RPF ya perdido.
 
-### AIRS
+### Airs
 
-Sistema de reputación regenerativa de Alternun y, según el contexto, unidad interna utilizada para cuantificar contribuciones verificadas. AIRS no es un token transferible ni una moneda.
+Sistema de reputación regenerativa de Alternun y, según el contexto, unidad interna utilizada para cuantificar contribuciones verificadas. Airs no es un token transferible ni una moneda.
 
-### AIRS Activity Clock
+### Airs Activity Clock
 
-Contador que registra el tiempo transcurrido desde la última acción que generó AIRS válidos de cualquier tipo para un usuario, utilizado para determinar el Activity Floor aplicable.
+Contador que registra el tiempo transcurrido desde la última acción que generó Airs válidos de cualquier tipo para un usuario, utilizado para determinar el Activity Floor aplicable.
 
-### AIRS Efectivos (Effective AIRS)
+### Airs Efectivos (Effective Airs)
 
-Resultado de multiplicar el saldo AIRS acumulado de un usuario por su RBI Participation Factor ajustado (incluyendo el multiplicador de Status). Es la variable utilizada para calcular el peso relativo de un usuario dentro de una distribución RBI. Ver documento _AIRS — RBI Participation Factor_.
+Resultado de multiplicar el saldo Airs acumulado de un usuario por su RBI Participation Factor ajustado (incluyendo el multiplicador de Status). Es la variable utilizada para calcular el peso relativo de un usuario dentro de una distribución RBI. Ver documento _AIRS — RBI Participation Factor_.
 
-### AIRS Ledger
+### Airs Ledger
 
-Registro acumulativo de asignaciones AIRS y sus evidencias, diseñado para preservar trazabilidad, fuente, razón, fecha y referencia de cada incremento.
+Registro acumulativo de asignaciones Airs y sus evidencias, diseñado para preservar trazabilidad, fuente, razón, fecha y referencia de cada incremento.
 
-### AIRS Base
+### Airs Base
 
-Cantidad de AIRS correspondiente a una acción antes de aplicar un multiplicador.
+Cantidad de Airs correspondiente a una acción antes de aplicar un multiplicador.
 
-### AIRS Otorgados
+### Airs Otorgados
 
 Cantidad final registrada después de aplicar las reglas y multiplicadores vigentes.
 
 ### Aliado
 
-Persona jurídica, organización, comercio, entidad o proyecto autorizado para participar en una Misión, financiar AIRS, verificar acciones u ofrecer Acciones Regenerativas Cotidianas.
+Persona jurídica, organización, comercio, entidad o proyecto autorizado para participar en una Misión, financiar Airs, verificar acciones u ofrecer Acciones Regenerativas Cotidianas.
 
 ### Badge
 
@@ -661,7 +661,7 @@ Contribución cuya realización ha sido comprobada conforme al Reglamento de Ver
 
 ### Curaduría
 
-Proceso mediante el cual AIRS evalúa la elegibilidad de proyectos, aliados, actividades o reglas antes de incorporarlos al ecosistema.
+Proceso mediante el cual Airs evalúa la elegibilidad de proyectos, aliados, actividades o reglas antes de incorporarlos al ecosistema.
 
 ### Economía Regenerativa
 
@@ -681,7 +681,7 @@ Huella de largo plazo asociada a aquello que una persona u organización ayudó 
 
 ### Misión Regenerativa
 
-Iniciativa organizada alrededor de un objetivo específico, con reglas, responsables, mecanismos de verificación y, cuando corresponda, Presupuesto Financiero y Presupuesto AIRS.
+Iniciativa organizada alrededor de un objetivo específico, con reglas, responsables, mecanismos de verificación y, cuando corresponda, Presupuesto Financiero y Presupuesto Airs.
 
 ### Misión de Conservación
 
@@ -697,27 +697,27 @@ Misión orientada a crear nueva capacidad regenerativa futura. Puede implicar ri
 
 ### Multiplicador
 
-Factor aplicable a determinadas categorías de AIRS conforme a reglas de campaña, misión u otras reglas autorizadas. No debe confundirse con el Multiplicador de Status, que se aplica al RPF y no a la acumulación de AIRS (ver definición siguiente).
+Factor aplicable a determinadas categorías de Airs conforme a reglas de campaña, misión u otras reglas autorizadas. No debe confundirse con el Multiplicador de Status, que se aplica al RPF y no a la acumulación de Airs (ver definición siguiente).
 
 ### Multiplicador de Status
 
-Factor definido en el Reglamento de Status y Multiplicadores que se aplica sobre el RBI Participation Factor (RPF) base de un usuario, conforme al Status vigente, hasta un tope de 100%. No se aplica a la acumulación de AIRS. Ver documento _AIRS — RBI Participation Factor_.
+Factor definido en el Reglamento de Status y Multiplicadores que se aplica sobre el RBI Participation Factor (RPF) base de un usuario, conforme al Status vigente, hasta un tope de 100%. No se aplica a la acumulación de Airs. Ver documento _AIRS — RBI Participation Factor_.
 
 ### Participante
 
-Persona u organización que realiza una Acción Elegible dentro de AIRS.
+Persona u organización que realiza una Acción Elegible dentro de Airs.
 
 ### Patrocinador
 
-Persona u organización que financia total o parcialmente una Misión, campaña, actividad o presupuesto AIRS.
+Persona u organización que financia total o parcialmente una Misión, campaña, actividad o presupuesto Airs.
 
 ### POSH
 
-Sistema o mecanismo de firma y validación utilizado por AIRS para registrar determinadas contribuciones verificadas, según la implementación tecnológica vigente.
+Sistema o mecanismo de firma y validación utilizado por Airs para registrar determinadas contribuciones verificadas, según la implementación tecnológica vigente.
 
-### Presupuesto AIRS
+### Presupuesto Airs
 
-Cantidad máxima de AIRS autorizada para una Misión o campaña, distribuible conforme a reglas previamente definidas.
+Cantidad máxima de Airs autorizada para una Misión o campaña, distribuible conforme a reglas previamente definidas.
 
 ### Presupuesto Financiero
 
@@ -729,7 +729,7 @@ Iniciativa, organización o activo real relacionado con una Misión o con la gen
 
 ### Proyecto Curado
 
-Proyecto que ha superado los criterios de elegibilidad definidos por AIRS.
+Proyecto que ha superado los criterios de elegibilidad definidos por Airs.
 
 ### Qualified Action
 
@@ -741,17 +741,17 @@ Contador que registra el tiempo transcurrido desde la última Qualified Action T
 
 ### RBI Participation Factor (RPF)
 
-Porcentaje entre 0% y 100%, independiente del saldo AIRS, que determina qué proporción de los AIRS de un usuario participa efectivamente en el cálculo de su peso relativo dentro de un ciclo de recompensas RBI. Aumenta mediante Qualified Actions Tipo 2 o Tipo 3, disminuye por inactividad conforme a reglas de decay, y está protegido por un Activity Floor. Definido en el documento _AIRS — RBI Participation Factor_.
+Porcentaje entre 0% y 100%, independiente del saldo Airs, que determina qué proporción de los Airs de un usuario participa efectivamente en el cálculo de su peso relativo dentro de un ciclo de recompensas RBI. Aumenta mediante Qualified Actions Tipo 2 o Tipo 3, disminuye por inactividad conforme a reglas de decay, y está protegido por un Activity Floor. Definido en el documento _AIRS — RBI Participation Factor_.
 
 ### Regenerative Basic Income (RBI)
 
-Mecanismo de distribución colectiva de recursos efectivamente disponibles dentro del ecosistema, calculado con base en los AIRS Efectivos (AIRS × RPF ajustado) de los usuarios elegibles. No es salario, renta garantizada, interés, dividendo ni contraprestación prometida por una contribución.
+Mecanismo de distribución colectiva de recursos efectivamente disponibles dentro del ecosistema, calculado con base en los Airs Efectivos (Airs × RPF ajustado) de los usuarios elegibles. No es salario, renta garantizada, interés, dividendo ni contraprestación prometida por una contribución.
 
 ### Reputación Regenerativa
 
 Representación acumulativa de la trayectoria verificable de decisiones y contribuciones de una persona u organización dentro del ecosistema.
 
-### Status AIRS
+### Status Airs
 
 Nivel de reconocimiento alcanzado conforme a las reglas de acumulación aplicables durante un periodo. Determina, entre otros beneficios, el Multiplicador de Status aplicable al RPF del usuario.
 
@@ -761,7 +761,7 @@ Historia acumulada de acciones, decisiones, Misiones, contribuciones y Badges qu
 
 ### Validación
 
-Proceso mediante el cual una evidencia es revisada y aceptada para efectos de AIRS.
+Proceso mediante el cual una evidencia es revisada y aceptada para efectos de Airs.
 
 ### Validador
 
@@ -773,7 +773,7 @@ Conjunto de procedimientos utilizados para establecer si una acción ocurrió y 
 
 ---
 
-## AIRS --- Reglas de Acumulación
+## Airs --- Reglas de Acumulación
 
 **Versión:** 2.0
 **Versión anterior:** 1.0 (6 de agosto de 2026)
@@ -782,27 +782,27 @@ Conjunto de procedimientos utilizados para establecer si una acción ocurrió y 
 
 ### 1. Principio general
 
-AIRS se acumula como resultado de acciones verificables. **Más impacto
-real y más compromiso sostenido = más AIRS.**
+Airs se acumula como resultado de acciones verificables. **Más impacto
+real y más compromiso sostenido = más Airs.**
 
-AIRS es acumulativo. Una vez correctamente reconocido, permanece en el
+Airs es acumulativo. Una vez correctamente reconocido, permanece en el
 historial salvo rectificación por fraude, duplicidad o error.
 
 ### 2. Reglas fundamentales
 
-1. AIRS no se compra directamente.
-2. AIRS no se transfiere ni vende.
-3. AIRS no se quema como mecanismo económico ordinario.
-4. AIRS se obtiene por acciones elegibles y verificadas.
+1. Airs no se compra directamente.
+2. Airs no se transfiere ni vende.
+3. Airs no se quema como mecanismo económico ordinario.
+4. Airs se obtiene por acciones elegibles y verificadas.
 5. Las reglas deben ser públicas y razonablemente predecibles.
-6. Una acción puede estar sujeta a Presupuesto AIRS, límites o cupos.
-7. Los AIRS no garantizan RBI.
+6. Una acción puede estar sujeta a Presupuesto Airs, límites o cupos.
+7. Los Airs no garantizan RBI.
 8. La legitimidad de una contribución no depende del éxito futuro de la
    Misión.
 
-### 3. AIRS por acciones económicas: Tipo 1, Tipo 2 y Tipo 3
+### 3. Airs por acciones económicas: Tipo 1, Tipo 2 y Tipo 3
 
-Las acciones económicas del ecosistema se clasifican en tres categorías según cómo aportan al fondo RBI. Las tasas de AIRS, los porcentajes de destino del pago y el eventual efecto sobre el RBI Participation Factor (RPF) de cada tipo están definidos en el documento **AIRS — RBI Participation Factor**, que es la fuente única para estas reglas.
+Las acciones económicas del ecosistema se clasifican en tres categorías según cómo aportan al fondo RBI. Las tasas de Airs, los porcentajes de destino del pago y el eventual efecto sobre el RBI Participation Factor (RPF) de cada tipo están definidos en el documento **Airs — RBI Participation Factor**, que es la fuente única para estas reglas.
 
 **Regla de clasificación (sentido común):**
 
@@ -813,52 +813,52 @@ Las acciones económicas del ecosistema se clasifican en tres categorías según
 Resumen de tasas vigentes (ver documento _AIRS — RBI Participation Factor_ para el detalle de splits, Qualified Actions y boost de RPF):
 
 ```text
-Tipo 1 — Compensación o restauración:                5 AIRS por USD elegible
-Tipo 2 — Actividad positiva que fortalece el RBI:    10 AIRS por USD elegible
-Tipo 3 — Acción productiva con excedentes futuros:   20 AIRS por USD elegible
+Tipo 1 — Compensación o restauración:                5 Airs por USD elegible
+Tipo 2 — Actividad positiva que fortalece el RBI:    10 Airs por USD elegible
+Tipo 3 — Acción productiva con excedentes futuros:   20 Airs por USD elegible
 ```
 
-Solo las acciones Tipo 2 y Tipo 3 pueden generar un incremento del RPF, y únicamente cuando cumplen los criterios de Qualified Action. Las acciones Tipo 1 generan AIRS y cuentan como actividad para efectos del Activity Floor, pero no generan RPF Boost.
+Solo las acciones Tipo 2 y Tipo 3 pueden generar un incremento del RPF, y únicamente cuando cumplen los criterios de Qualified Action. Las acciones Tipo 1 generan Airs y cuentan como actividad para efectos del Activity Floor, pero no generan RPF Boost.
 
-### 4. AIRS por Misiones Regenerativas
+### 4. Airs por Misiones Regenerativas
 
-Cada Misión tendrá un Presupuesto AIRS y reglas de distribución
-publicadas. Los AIRS pueden reconocer contribuciones económicas,
+Cada Misión tendrá un Presupuesto Airs y reglas de distribución
+publicadas. Los Airs pueden reconocer contribuciones económicas,
 trabajo, conocimiento, logística, materiales, coordinación u otras
 contribuciones verificables.
 
 Cuando una Misión admita contribuciones económicas, su ficha deberá indicar si estas se clasifican como Tipo 1, Tipo 2 o Tipo 3 conforme a la Sección 3.
 
-En una Misión Proactiva, los AIRS se reconocen por la contribución
+En una Misión Proactiva, los Airs se reconocen por la contribución
 realizada y no se condicionan a utilidades o resultados futuros. Las Misiones Proactivas con compromiso de excedentes futuros al RBI son, por regla general, el escenario típico de una acción Tipo 3.
 
 ### 5. Contribución económica
 
-La ficha particular establecerá la relación entre contribución y AIRS
-antes de participar, incluyendo su clasificación como Tipo 1, 2 o 3 cuando aplique. La contribución financia la Misión; AIRS es
+La ficha particular establecerá la relación entre contribución y Airs
+antes de participar, incluyendo su clasificación como Tipo 1, 2 o 3 cuando aplique. La contribución financia la Misión; Airs es
 reconocimiento reputacional y no participación en el proyecto.
 
-Podrán existir boosts de campaña o misión (sobre AIRS) para Misiones prioritarias si están definidos previamente y respetan el Presupuesto AIRS. Estos boosts son distintos del Multiplicador de Status, que se aplica al RPF y no a la acumulación de AIRS (ver Reglamento de Status y Multiplicadores).
+Podrán existir boosts de campaña o misión (sobre Airs) para Misiones prioritarias si están definidos previamente y respetan el Presupuesto Airs. Estos boosts son distintos del Multiplicador de Status, que se aplica al RPF y no a la acumulación de Airs (ver Reglamento de Status y Multiplicadores).
 
 ### 6. Trabajo y contribución directa
 
 Las contribuciones de trabajo deberán estar asignadas, registradas y
 validadas.
 
-**Regla de referencia inicial: 20 AIRS por hora validada.**
+**Regla de referencia inicial: 20 Airs por hora validada.**
 
 La tasa podrá variar por categoría, especialidad, Misión o Presupuesto
-AIRS. Las horas podrán requerir firma mediante POSH y estar sujetas a
+Airs. Las horas podrán requerir firma mediante POSH y estar sujetas a
 topes.
 
-El trabajo validado no se clasifica como Tipo 1, 2 o 3 y, por tanto, no genera RPF Boost, aunque sí cuenta como actividad AIRS para efectos del Activity Floor.
+El trabajo validado no se clasifica como Tipo 1, 2 o 3 y, por tanto, no genera RPF Boost, aunque sí cuenta como actividad Airs para efectos del Activity Floor.
 
 ### 7. Participación en proyectos elegibles
 
 Cuando se habiliten mecanismos de participación o permanencia en
-proyectos curados, sus reglas podrán reconocer AIRS por compromiso
+proyectos curados, sus reglas podrán reconocer Airs por compromiso
 sostenido. Cualquier activo o token subyacente deberá mantenerse
-jurídicamente separado de AIRS.
+jurídicamente separado de Airs.
 
 Cuando dicha participación corresponda a un proyecto con compromiso de excedentes futuros al RBI, podrá clasificarse como Tipo 3 conforme a la Sección 3 y al documento _AIRS — RBI Participation Factor_.
 
@@ -873,19 +873,19 @@ vigencia. Salvo que Alternun clasifique expresamente una regla como Tipo 2 o Tip
 
 ### 9. Participación estructural
 
-Podrán otorgarse AIRS fijos y de bajo peso por onboarding, votaciones
+Podrán otorgarse Airs fijos y de bajo peso por onboarding, votaciones
 elegibles, educación, campañas oficiales, referencias verificadas o
 eventos. No deben desplazar las fuentes basadas en impacto real. Estas acciones no generan RPF Boost.
 
 ### 10. Multiplicadores de campaña o misión
 
-Los multiplicadores de campaña o misión amplifican AIRS base en categorías elegibles. No se
+Los multiplicadores de campaña o misión amplifican Airs base en categorías elegibles. No se
 aplican normalmente a acciones triviales y no se acumulan entre sí salvo
-regla expresa. Estos multiplicadores son independientes del Multiplicador de Status, que afecta el RPF y no la acumulación de AIRS (ver Reglamento de Status y Multiplicadores y documento _AIRS — RBI Participation Factor_).
+regla expresa. Estos multiplicadores son independientes del Multiplicador de Status, que afecta el RPF y no la acumulación de Airs (ver Reglamento de Status y Multiplicadores y documento _AIRS — RBI Participation Factor_).
 
-### 11. Presupuesto AIRS
+### 11. Presupuesto Airs
 
-Una Misión o campaña no podrá asignar más AIRS que los autorizados,
+Una Misión o campaña no podrá asignar más Airs que los autorizados,
 salvo ampliación formal registrada. El presupuesto no utilizado no debe
 emitirse.
 
@@ -902,7 +902,7 @@ al momento de su ejecución, salvo fraude o error. Los cambios a las tasas Tipo 
 
 ---
 
-## AIRS --- Reglamento de Verificación y Evidencia
+## Airs --- Reglamento de Verificación y Evidencia
 
 **Versión:** 1.1
 **Versión anterior:** 1.0 (6 de agosto de 2026)
@@ -911,7 +911,7 @@ al momento de su ejecución, salvo fraude o error. Los cambios a las tasas Tipo 
 
 ### 1. Objeto
 
-Define cómo AIRS determina que una acción ocurrió y cumple las
+Define cómo Airs determina que una acción ocurrió y cumple las
 condiciones necesarias para formar parte de la reputación.
 
 ### 2. Principio
@@ -919,12 +919,12 @@ condiciones necesarias para formar parte de la reputación.
 **No existe reputación verificable sin evidencia verificable.**
 
 El nivel de evidencia será proporcional al tipo de acción, valor, riesgo
-de fraude y AIRS involucrados.
+de fraude y Airs involucrados.
 
 ### 3. Estados
 
 Una acción podrá estar Registrada, Pendiente, Validada, Rechazada,
-Observada o Rectificada. Solo una acción validada genera AIRS
+Observada o Rectificada. Solo una acción validada genera Airs
 definitivos.
 
 ### 4. Registro mínimo
@@ -945,7 +945,7 @@ solo.
 ### 6. Contribuciones económicas
 
 Se confirmará cuenta del participante, monto, Misión, pago, ausencia de
-reversión cuando corresponda y regla AIRS aplicable.
+reversión cuando corresponda y regla Airs aplicable.
 
 #### 6.1 Verificación adicional para Qualified Actions (Tipo 2 y Tipo 3)
 
@@ -958,7 +958,7 @@ Cuando la contribución económica sea Tipo 2 o Tipo 3 y la misión, proyecto o 
 - ausencia de reversos o reembolsos al momento de otorgar el RPF Boost;
 - si la transacción debe agruparse con otras relacionadas por corresponder a una misma operación económica, para evitar fraccionamiento artificial.
 
-Una acción Tipo 2 o Tipo 3 que no cumpla estos criterios podrá seguir generando AIRS conforme a la tasa aplicable, pero no generará RPF Boost.
+Una acción Tipo 2 o Tipo 3 que no cumpla estos criterios podrá seguir generando Airs conforme a la tasa aplicable, pero no generará RPF Boost.
 
 ### 7. Trabajo y tiempo
 
@@ -975,7 +975,7 @@ ubicación general y resultado básico, minimizando datos personales.
 
 Se distinguirá entre declaración del impacto, cálculo, contribución,
 proyecto seleccionado y evidencia de aplicación. Sin certificación
-formal, AIRS no presentará la acción como neutralidad certificada.
+formal, Airs no presentará la acción como neutralidad certificada.
 
 ### 10. Misiones Proactivas
 
@@ -985,7 +985,7 @@ de una iniciativa no invalida una contribución legítima, ni revierte un RPF Bo
 ### 11. Acciones Cotidianas
 
 Se preferirán integraciones automáticas auditables: POS, API, factura o
-código de transacción. El aliado no puede autoasignar AIRS fuera de
+código de transacción. El aliado no puede autoasignar Airs fuera de
 reglas autorizadas, ni clasificar por su cuenta una acción como Tipo 2 o Tipo 3.
 
 ### 12. Validadores
@@ -1003,11 +1003,11 @@ Misión y responsable.
 
 Se controlarán duplicidad, evidencia reutilizada, colusión, identidades
 falsas, manipulación de ubicación, transacciones reversadas, creación
-artificial de AIRS y fraccionamiento artificial de una misma operación económica para obtener múltiples incrementos de RPF.
+artificial de Airs y fraccionamiento artificial de una misma operación económica para obtener múltiples incrementos de RPF.
 
 ### 15. Auditoría
 
-El sistema deberá permitir reconstruir por qué una persona recibió AIRS y, cuando aplique, por qué recibió o no un RPF Boost.
+El sistema deberá permitir reconstruir por qué una persona recibió Airs y, cuando aplique, por qué recibió o no un RPF Boost.
 Toda rectificación dejará historial.
 
 ### 16. Privacidad
@@ -1022,21 +1022,21 @@ cuando una acción sea rechazada o rectificada, incluyendo el rechazo de un RPF 
 
 ---
 
-## AIRS --- Status y Multiplicadores
+## Airs --- Status y Multiplicadores
 
 **Versión:** 2.0
 **Versión anterior:** 1.0 (6 de agosto de 2026)
 **Fecha:** 7 de septiembre de 2026
-**Tipo de cambio:** Económico/reputacional (el multiplicador de Status cambia su función: ahora se aplica al RBI Participation Factor y no a la acumulación de AIRS)
+**Tipo de cambio:** Económico/reputacional (el multiplicador de Status cambia su función: ahora se aplica al RBI Participation Factor y no a la acumulación de Airs)
 
 ### 1. Propósito
 
-El Status AIRS reconoce consistencia y profundidad de participación. No
+El Status Airs reconoce consistencia y profundidad de participación. No
 representa riqueza, solvencia ni categoría financiera.
 
 ### 2. Niveles
 
-| Status   | AIRS acumulados en el año calendario | Rol                       |
+| Status   | Airs acumulados en el año calendario | Rol                       |
 | -------- | -----------------------------------: | ------------------------- |
 | Green    |                                 Base | Entrada / descubrimiento  |
 | Silver   |                                3.000 | Participación activa      |
@@ -1044,11 +1044,11 @@ representa riqueza, solvencia ni categoría financiera.
 | Platinum |                               12.000 | Soporte estructural       |
 | Diamond  |                               18.000 | Pilar del ecosistema      |
 
-Los nombres y los umbrales AIRS para alcanzar cada Status pueden cambiar en cualquier momento conforme al Reglamento de Gobernanza. Estos umbrales se mantienen sin cambios en esta versión: el mercado y la velocidad real de acumulación determinarán si ameritan ajuste en el futuro.
+Los nombres y los umbrales Airs para alcanzar cada Status pueden cambiar en cualquier momento conforme al Reglamento de Gobernanza. Estos umbrales se mantienen sin cambios en esta versión: el mercado y la velocidad real de acumulación determinarán si ameritan ajuste en el futuro.
 
 ### 3. Multiplicador de Status sobre el RBI Participation Factor (RPF)
 
-A partir de esta versión, el multiplicador de Status **ya no se aplica a la acumulación de AIRS**. Se aplica exclusivamente sobre el **RBI Participation Factor (RPF)** del usuario, conforme al documento _AIRS — RBI Participation Factor_, que es la fuente única de esta regla.
+A partir de esta versión, el multiplicador de Status **ya no se aplica a la acumulación de Airs**. Se aplica exclusivamente sobre el **RBI Participation Factor (RPF)** del usuario, conforme al documento _AIRS — RBI Participation Factor_, que es la fuente única de esta regla.
 
 | Status   | Multiplicador sobre RPF |
 | -------- | ----------------------: |
@@ -1066,7 +1066,7 @@ Ejemplo: un usuario Silver con RPF base de 50% obtiene un RPF ajustado de 51% (5
 
 ### 4. Aplicación
 
-1. El multiplicador se aplica en el momento de calcular el peso del usuario para un ciclo RBI, no en el momento de una acción individual de acumulación de AIRS.
+1. El multiplicador se aplica en el momento de calcular el peso del usuario para un ciclo RBI, no en el momento de una acción individual de acumulación de Airs.
 2. No es retroactivo.
 3. Se utiliza el Status vigente en ese momento.
 4. Al ascender de Status, el nuevo multiplicador aplica desde ese momento hacia adelante.
@@ -1074,9 +1074,9 @@ Ejemplo: un usuario Silver con RPF base de 50% obtiene un RPF ajustado de 51% (5
 6. El multiplicador de Status no modifica los límites de incremento (+25 pp/trimestre), decay (−25 pp/6 meses sin Tipo 2/3) ni el Activity Floor del RPF base: estos límites se calculan siempre sobre el RPF base, antes de aplicar el multiplicador.
 7. El RPF ajustado nunca supera 100%, sin importar el Status o el RPF base del usuario.
 
-### 5. Multiplicadores de campaña o misión sobre AIRS
+### 5. Multiplicadores de campaña o misión sobre Airs
 
-Independientemente del multiplicador de Status, podrán existir multiplicadores de campaña o misión que amplifiquen la acumulación de AIRS base en categorías elegibles, conforme a las Reglas de Acumulación (Sección 10). Estos multiplicadores de AIRS son distintos y no reemplazan al Multiplicador de Status descrito en la Sección 3, que actúa exclusivamente sobre el RPF.
+Independientemente del multiplicador de Status, podrán existir multiplicadores de campaña o misión que amplifiquen la acumulación de Airs base en categorías elegibles, conforme a las Reglas de Acumulación (Sección 10). Estos multiplicadores de Airs son distintos y no reemplazan al Multiplicador de Status descrito en la Sección 3, que actúa exclusivamente sobre el RPF.
 
 ### 6. Vigencia del Status
 
@@ -1100,30 +1100,30 @@ Gold podrá convertirse en su nueva base.
 
 ### 8. Protección
 
-El multiplicador de Status ajusta el RPF del usuario, pero no garantiza una recompensa RBI ni un monto determinado: sigue dependiendo de los recursos efectivamente disponibles en cada ciclo (ver AIRS — RBI y Distribución de Recompensas). Podrán existir topes adicionales en categorías con riesgo de abuso.
+El multiplicador de Status ajusta el RPF del usuario, pero no garantiza una recompensa RBI ni un monto determinado: sigue dependiendo de los recursos efectivamente disponibles en cada ciclo (ver Airs — RBI y Distribución de Recompensas). Podrán existir topes adicionales en categorías con riesgo de abuso.
 
 ### 9. Cambios
 
-Umbrales AIRS para Status podrán modificarse para periodos futuros
+Umbrales Airs para Status podrán modificarse para periodos futuros
 conforme al Reglamento de Gobernanza y deberán publicarse antes de
 entrar en vigor. Cambios al multiplicador de Status sobre el RPF se gestionan y publican en el documento _AIRS — RBI Participation Factor_.
 
 ---
 
-## AIRS — RBI y Distribución de Recompensas
+## Airs — RBI y Distribución de Recompensas
 
 **Versión:** 1.2
 **Versión anterior:** 1.1
 **Fecha:** 7 de septiembre de 2026
-**Tipo de cambio:** Económico/reputacional (la fórmula de distribución pasa de usar AIRS elegibles a usar AIRS Efectivos, incorporando el RBI Participation Factor)
+**Tipo de cambio:** Económico/reputacional (la fórmula de distribución pasa de usar Airs elegibles a usar Airs Efectivos, incorporando el RBI Participation Factor)
 
 ### 1. Propósito
 
-El **Regenerative Basic Income (RBI)** es el mecanismo de recompensas del ecosistema AIRS.
+El **Regenerative Basic Income (RBI)** es el mecanismo de recompensas del ecosistema Airs.
 
-A diferencia de los programas tradicionales de fidelización, donde la recompensa suele estar asociada directamente a una transacción —por ejemplo, puntos, millas o cashback—, en AIRS la recompensa se determina principalmente en función de la **reputación acumulada** y de la **participación activa y reciente** del participante dentro del ecosistema.
+A diferencia de los programas tradicionales de fidelización, donde la recompensa suele estar asociada directamente a una transacción —por ejemplo, puntos, millas o cashback—, en Airs la recompensa se determina principalmente en función de la **reputación acumulada** y de la **participación activa y reciente** del participante dentro del ecosistema.
 
-AIRS registra la reputación a partir de acciones verificables. El **RBI Participation Factor (RPF)** mide la participación activa y reciente. El RBI utiliza ambas variables combinadas —los **AIRS Efectivos**— como base para determinar la participación relativa de cada usuario en las recompensas disponibles.
+Airs registra la reputación a partir de acciones verificables. El **RBI Participation Factor (RPF)** mide la participación activa y reciente. El RBI utiliza ambas variables combinadas —los **Airs Efectivos**— como base para determinar la participación relativa de cada usuario en las recompensas disponibles.
 
 Por diseño, las recompensas RBI se distribuirán **principalmente en ATN**, sin perjuicio de que el ecosistema pueda distribuir otras especies, beneficios, activos digitales, productos, servicios, experiencias u otras recompensas cuando existan campañas, alianzas o promociones específicas.
 
@@ -1131,7 +1131,7 @@ Por diseño, las recompensas RBI se distribuirán **principalmente en ATN**, sin
 
 **Primero se construye reputación. Luego, la participación activa determina cuánto de esa reputación cuenta. Finalmente, cuando existen recompensas disponibles, estas se distribuyen de acuerdo con las reglas del RBI.**
 
-La tenencia de AIRS, incluso con un RPF elevado, no implica por sí sola que exista una recompensa disponible en un periodo determinado.
+La tenencia de Airs, incluso con un RPF elevado, no implica por sí sola que exista una recompensa disponible en un periodo determinado.
 
 El RBI no debe interpretarse como una promesa de ingreso, rentabilidad o retorno económico. Es un **mecanismo de recompensa variable**, condicionado a la existencia de recursos o beneficios disponibles dentro del ecosistema.
 
@@ -1170,15 +1170,15 @@ El sistema de recompensas podrá nutrirse de fuentes autorizadas, incluyendo:
 
 Una fuente potencial no se considera disponible hasta que el recurso o beneficio haya sido efectivamente recibido, habilitado o puesto a disposición del mecanismo de recompensas.
 
-### 5. AIRS, RPF y base reputacional
+### 5. Airs, RPF y base reputacional
 
-AIRS no es la recompensa. AIRS es la **medida de reputación** que permite al ecosistema reconocer cuánto y cómo ha participado una persona a lo largo del tiempo.
+Airs no es la recompensa. Airs es la **medida de reputación** que permite al ecosistema reconocer cuánto y cómo ha participado una persona a lo largo del tiempo.
 
 El **RBI Participation Factor (RPF)** mide, por separado, qué tan activa y reciente ha sido la participación de esa persona con la sostenibilidad económica del ecosistema, conforme al documento _AIRS — RBI Participation Factor_.
 
-El RBI utiliza el resultado combinado de ambas variables —los **AIRS Efectivos**— para determinar la participación relativa de los usuarios en las recompensas disponibles.
+El RBI utiliza el resultado combinado de ambas variables —los **Airs Efectivos**— para determinar la participación relativa de los usuarios en las recompensas disponibles.
 
-**Acciones verificadas → AIRS → RPF (participación activa) → AIRS Efectivos → Elegibilidad y proporcionalidad → Recompensas RBI**
+**Acciones verificadas → Airs → RPF (participación activa) → Airs Efectivos → Elegibilidad y proporcionalidad → Recompensas RBI**
 
 ### 6. Elegibilidad
 
@@ -1186,39 +1186,39 @@ La versión operativa del RBI podrá requerir:
 
 - cuenta activa;
 - identidad o verificación cuando corresponda;
-- umbral mínimo de AIRS;
+- umbral mínimo de Airs;
 - un RPF superior a cero, u otro umbral mínimo de RPF que se publique para el ciclo;
 - cumplimiento de las reglas del ecosistema;
 - participación reciente;
 - claim dentro del periodo;
 - otros requisitos previamente publicados.
 
-La elegibilidad puede variar dependiendo de la naturaleza de la recompensa. Un usuario con RPF de 0% conserva su saldo AIRS, pero su peso en el ciclo (Sección 7) será igualmente 0% hasta que recupere RPF.
+La elegibilidad puede variar dependiendo de la naturaleza de la recompensa. Un usuario con RPF de 0% conserva su saldo Airs, pero su peso en el ciclo (Sección 7) será igualmente 0% hasta que recupere RPF.
 
 ### 7. Distribución proporcional de referencia
 
-Cuando una recompensa se distribuya proporcionalmente, el sistema utiliza los **AIRS Efectivos** de cada usuario, calculados conforme al documento _AIRS — RBI Participation Factor_:
+Cuando una recompensa se distribuya proporcionalmente, el sistema utiliza los **Airs Efectivos** de cada usuario, calculados conforme al documento _AIRS — RBI Participation Factor_:
 
 ```text
 RPF ajustado   = mínimo( RPF base × Multiplicador de Status , 100% )
-Effective AIRS = AIRS acumulados × RPF ajustado
+Effective Airs = Airs acumulados × RPF ajustado
 
-Recompensa del usuario = (Effective AIRS del usuario / Effective AIRS totales elegibles) × Recompensa distribuible
+Recompensa del usuario = (Effective Airs del usuario / Effective Airs totales elegibles) × Recompensa distribuible
 ```
 
 Esta fórmula expresa proporcionalidad reputacional y de participación activa; no representa un rendimiento financiero.
 
 ### 8. Dilución relativa y variación del RPF
 
-Los AIRS acumulados por un usuario pueden permanecer constantes mientras aumenta el total de AIRS Efectivos elegibles del ecosistema. En consecuencia, la participación relativa de un usuario en una distribución futura puede disminuir.
+Los Airs acumulados por un usuario pueden permanecer constantes mientras aumenta el total de Airs Efectivos elegibles del ecosistema. En consecuencia, la participación relativa de un usuario en una distribución futura puede disminuir.
 
-Adicionalmente, el peso de un usuario puede cambiar entre ciclos por variaciones en su propio RPF: un decay por inactividad reduce sus AIRS Efectivos incluso si su saldo AIRS no cambia, y una recuperación mediante Qualified Actions puede aumentarlos.
+Adicionalmente, el peso de un usuario puede cambiar entre ciclos por variaciones en su propio RPF: un decay por inactividad reduce sus Airs Efectivos incluso si su saldo Airs no cambia, y una recuperación mediante Qualified Actions puede aumentarlos.
 
-Ninguna asignación de AIRS, ningún nivel de RPF y ningún Status fijan una alícuota perpetua, porcentaje mínimo o derecho garantizado sobre recompensas futuras.
+Ninguna asignación de Airs, ningún nivel de RPF y ningún Status fijan una alícuota perpetua, porcentaje mínimo o derecho garantizado sobre recompensas futuras.
 
 ### 9. Misiones Proactivas y acciones Tipo 3
 
-Si una Misión Proactiva clasificada como Tipo 3, como un Fruver o una granja solar, no genera excedentes, los AIRS obtenidos por contribuciones legítimas permanecen como parte de la reputación del participante, y el RPF Boost ya otorgado por una Qualified Action tampoco se revierte.
+Si una Misión Proactiva clasificada como Tipo 3, como un Fruver o una granja solar, no genera excedentes, los Airs obtenidos por contribuciones legítimas permanecen como parte de la reputación del participante, y el RPF Boost ya otorgado por una Qualified Action tampoco se revierte.
 
 Si una Misión genera excedentes y parte de ellos se destina al RBI conforme al compromiso asumido, estos ingresan al mecanismo colectivo de recompensas y se distribuyen conforme a las reglas generales vigentes.
 
@@ -1245,7 +1245,7 @@ Ejemplos:
 - recompensa condicionada a mantener un RPF mínimo;
 - productos o servicios entregados por un aliado.
 
-Estas campañas podrán utilizar AIRS, RPF, Badges, Status, trayectoria u otros criterios del ecosistema para determinar elegibilidad.
+Estas campañas podrán utilizar Airs, RPF, Badges, Status, trayectoria u otros criterios del ecosistema para determinar elegibilidad.
 
 ### 12. Periodicidad
 
@@ -1257,7 +1257,7 @@ Cada periodo deberá identificar, cuando corresponda:
 - especie de la recompensa;
 - fuente;
 - usuarios elegibles;
-- AIRS Efectivos elegibles (AIRS × RPF ajustado);
+- Airs Efectivos elegibles (Airs × RPF ajustado);
 - fórmula o criterio;
 - fecha de corte;
 - ventana de claim;
@@ -1269,7 +1269,7 @@ Cuando una recompensa requiera claim, el usuario deberá realizarlo dentro de la
 
 ### 14. Transparencia
 
-AIRS procurará publicar información agregada suficiente para comprender qué recompensas están disponibles, de dónde provienen, qué especie se distribuye, quiénes son elegibles y qué metodología se utiliza, incluyendo cómo se calculan los AIRS Efectivos.
+Airs procurará publicar información agregada suficiente para comprender qué recompensas están disponibles, de dónde provienen, qué especie se distribuye, quiénes son elegibles y qué metodología se utiliza, incluyendo cómo se calculan los Airs Efectivos.
 
 ### 15. Lenguaje de comunicación
 
@@ -1292,11 +1292,11 @@ La palabra **recompensa** será el concepto rector de comunicación.
 
 Las reglas del RBI podrán ajustarse para preservar sostenibilidad, claridad, cumplimiento regulatorio y coherencia con el sistema de reputación.
 
-Las modificaciones materiales deberán publicarse antes de entrar en vigor y no podrán transformar retroactivamente una contribución pasada en una promesa económica. Los cambios a la fórmula de AIRS Efectivos, al RPF o al multiplicador de Status sobre el RPF se gestionan en el documento _AIRS — RBI Participation Factor_.
+Las modificaciones materiales deberán publicarse antes de entrar en vigor y no podrán transformar retroactivamente una contribución pasada en una promesa económica. Los cambios a la fórmula de Airs Efectivos, al RPF o al multiplicador de Status sobre el RPF se gestionan en el documento _AIRS — RBI Participation Factor_.
 
 ---
 
-## AIRS — Reglamento de Misiones Regenerativas
+## Airs — Reglamento de Misiones Regenerativas
 
 **Versión:** 1.1
 **Versión anterior:** 1.0 (6 de agosto de 2026)
@@ -1339,7 +1339,7 @@ Cuando el pago del participante deba destinarse principalmente a ejecutar o fina
 
 Ejemplos: Fruver, granjas solares, infraestructura circular, agricultura regenerativa, cadenas de abastecimiento inclusivas o proyectos capaces de crear nueva capacidad ambiental, social o económica.
 
-Estas Misiones pueden fracasar. AIRS reconoce la contribución verificada y la disposición a construir; no promete el resultado.
+Estas Misiones pueden fracasar. Airs reconoce la contribución verificada y la disposición a construir; no promete el resultado.
 
 Cuando el operador de la Misión asuma un compromiso de destinar utilidades o excedentes futuros al ecosistema o al fondo RBI, la contribución económica se clasifica como **Acción Tipo 3**, conforme al documento _AIRS — RBI Participation Factor_.
 
@@ -1363,9 +1363,9 @@ Toda Misión deberá contar, como mínimo, con:
 - participantes elegibles;
 - roles;
 - Presupuesto Financiero;
-- Presupuesto AIRS;
+- Presupuesto Airs;
 - fuente(s) de financiación;
-- reglas AIRS;
+- reglas Airs;
 - cuando el tipo de acción sea Tipo 2 o Tipo 3: criterios de Qualified Action y el RPF Boost aplicable;
 - Badge(s);
 - evidencia requerida;
@@ -1393,16 +1393,16 @@ Una Misión puede incluir:
 
 Una misma persona puede desempeñar más de un rol cuando no exista conflicto de interés incompatible.
 
-### 5. Presupuesto AIRS
+### 5. Presupuesto Airs
 
-El Presupuesto AIRS es una herramienta de control reputacional.
+El Presupuesto Airs es una herramienta de control reputacional.
 
 Antes de abrir una Misión debe definirse:
 
 1. cantidad máxima autorizada;
 2. categorías de contribución y, cuando aplique, tipo económico (Tipo 1/2/3);
-3. AIRS base por categoría;
-4. multiplicadores de campaña o misión aplicables sobre AIRS;
+3. Airs base por categoría;
+4. multiplicadores de campaña o misión aplicables sobre Airs;
 5. límites por participante;
 6. reservas para contingencias, si existen.
 
@@ -1412,7 +1412,7 @@ Las asignaciones no utilizadas no tienen que emitirse.
 
 El resultado futuro no determina retroactivamente la validez de una contribución.
 
-Una Misión Proactiva que fracasa puede haber producido contribuciones legítimas, aprendizaje, coordinación y disposición al riesgo. Los AIRS correctamente otorgados permanecen como parte de la trayectoria, y un RPF Boost Tipo 3 legítimamente otorgado por una Qualified Action tampoco se revierte, salvo fraude o error.
+Una Misión Proactiva que fracasa puede haber producido contribuciones legítimas, aprendizaje, coordinación y disposición al riesgo. Los Airs correctamente otorgados permanecen como parte de la trayectoria, y un RPF Boost Tipo 3 legítimamente otorgado por una Qualified Action tampoco se revierte, salvo fraude o error.
 
 El riesgo debe explicarse antes de participar y nunca convertirse en una promesa implícita de rentabilidad.
 
@@ -1426,7 +1426,7 @@ Esta circunstancia:
 - no crea un derecho individual sobre esos excedentes;
 - no fija una rentabilidad;
 - no garantiza que existan excedentes; y
-- no vincula la cantidad de AIRS otorgada, ni el RPF Boost recibido, al desempeño económico futuro.
+- no vincula la cantidad de Airs otorgada, ni el RPF Boost recibido, al desempeño económico futuro.
 
 ### 8. Cierre y memoria
 
@@ -1435,7 +1435,7 @@ Al finalizar una Misión se deberá registrar, en la medida razonablemente posib
 - recursos utilizados;
 - actividades ejecutadas;
 - participantes;
-- AIRS asignados;
+- Airs asignados;
 - RPF Boosts otorgados, cuando aplique;
 - resultados observados;
 - desviaciones;
@@ -1446,13 +1446,13 @@ Los Badges podrán seguir recibiendo actualizaciones posteriores sobre la evoluc
 
 ---
 
-## AIRS --- Badges, Trayectoria y Memoria Regenerativa
+## Airs --- Badges, Trayectoria y Memoria Regenerativa
 
 **Versión:** 1.0
 
 ### 1. Principio
 
-**AIRS resume tu reputación. Los Badges preservan su historia.**
+**Airs resume tu reputación. Los Badges preservan su historia.**
 
 Un Badge no es simplemente un premio visual. Es un fragmento
 estructurado de la historia regenerativa de una persona u organización.
@@ -1473,7 +1473,7 @@ contribución, hito, Status, aniversario, aliado y Living Badge.
 
 Cuando corresponda, podrá contener badgeId, userId o referencia
 pseudónima, nombre, categoría, missionId/actionId, fecha, rol,
-descripción, contribución, evidencia o referencia, AIRS asociados,
+descripción, contribución, evidencia o referencia, Airs asociados,
 territorio, entidad validadora, estado, referencias de impacto,
 hash/txHash y versión.
 
@@ -1486,7 +1486,7 @@ permite añadir información sobre lo que ocurrió después: operación de
 una granja solar, hitos de un Fruver, evolución de un bosque, fracaso de
 una Misión o contribuciones posteriores al RBI.
 
-Las actualizaciones no alteran los AIRS originales ni crean derechos
+Las actualizaciones no alteran los Airs originales ni crean derechos
 económicos.
 
 ### 6. Trayectoria Regenerativa
@@ -1537,7 +1537,7 @@ expresamente y no confundirse con una credencial reputacional.
 
 ### 12. Integridad histórica
 
-AIRS no deberá reescribir el pasado para mostrar únicamente éxitos.
+Airs no deberá reescribir el pasado para mostrar únicamente éxitos.
 
 Una Misión fallida puede permanecer en la trayectoria como evidencia de
 participación legítima y riesgo regenerativo.
@@ -1547,7 +1547,7 @@ aquello que se intentó responsablemente.
 
 ---
 
-## AIRS — Acciones Regenerativas Cotidianas
+## Airs — Acciones Regenerativas Cotidianas
 
 **Versión:** 1.1
 **Versión anterior:** 1.0 (6 de agosto de 2026)
@@ -1562,7 +1562,7 @@ La reputación no se construye únicamente en grandes Misiones. También se cons
 
 ### 2. Naturaleza
 
-Una Acción Regenerativa Cotidiana es una conducta repetible y verificable previamente aprobada por AIRS.
+Una Acción Regenerativa Cotidiana es una conducta repetible y verificable previamente aprobada por Airs.
 
 No necesita convertirse en una Misión independiente.
 
@@ -1583,7 +1583,7 @@ Cada acción recurrente deberá definir:
 - aliado;
 - acción;
 - criterio de elegibilidad;
-- AIRS;
+- Airs;
 - fuente de financiación;
 - evidencia;
 - integración POS/API cuando corresponda;
@@ -1594,29 +1594,29 @@ Cada acción recurrente deberá definir:
 
 ### 4. Financiación
 
-Los AIRS asociados a acciones cotidianas podrán financiarse mediante contribuciones del aliado, campañas, presupuestos específicos u otras fuentes autorizadas.
+Los Airs asociados a acciones cotidianas podrán financiarse mediante contribuciones del aliado, campañas, presupuestos específicos u otras fuentes autorizadas.
 
-La existencia de una compra no obliga a AIRS a otorgar puntos si la regla no se encuentra activa o no existe financiación/presupuesto suficiente conforme a las condiciones publicadas.
+La existencia de una compra no obliga a Airs a otorgar puntos si la regla no se encuentra activa o no existe financiación/presupuesto suficiente conforme a las condiciones publicadas.
 
 ### 5. Relación con el RBI Participation Factor
 
-Las Acciones Regenerativas Cotidianas generan AIRS y cuentan como actividad para efectos del Activity Floor del usuario, pero **no generan RPF Boost**, salvo que Alternun clasifique expresamente una regla específica como Acción Tipo 2 o Tipo 3, conforme al documento _AIRS — RBI Participation Factor_. Cuando una regla de acción cotidiana sea clasificada de esa forma, la ficha de la regla (Sección 3) deberá indicarlo expresamente junto con los criterios de Qualified Action aplicables.
+Las Acciones Regenerativas Cotidianas generan Airs y cuentan como actividad para efectos del Activity Floor del usuario, pero **no generan RPF Boost**, salvo que Alternun clasifique expresamente una regla específica como Acción Tipo 2 o Tipo 3, conforme al documento _AIRS — RBI Participation Factor_. Cuando una regla de acción cotidiana sea clasificada de esa forma, la ficha de la regla (Sección 3) deberá indicarlo expresamente junto con los criterios de Qualified Action aplicables.
 
 ### 6. Curaduría
 
-AIRS podrá exigir evidencia sobre las características ambientales, sociales o económicas que justifican la inclusión de un aliado o producto.
+Airs podrá exigir evidencia sobre las características ambientales, sociales o económicas que justifican la inclusión de un aliado o producto.
 
 La curaduría podrá considerar certificaciones, trazabilidad, materiales, modelo de negocio, cadena de suministro, circularidad, impacto local u otros criterios.
 
 ### 7. Prevención de greenwashing
 
-El otorgamiento de AIRS no equivale a certificar que una empresa, producto o servicio sea integralmente "sostenible", "verde", "carbono neutral" o "regenerativo".
+El otorgamiento de Airs no equivale a certificar que una empresa, producto o servicio sea integralmente "sostenible", "verde", "carbono neutral" o "regenerativo".
 
-AIRS reconoce únicamente la Acción Elegible y el criterio específico validado.
+Airs reconoce únicamente la Acción Elegible y el criterio específico validado.
 
 ---
 
-## AIRS --- Gobernanza, Versionado y Actualizaciones
+## Airs --- Gobernanza, Versionado y Actualizaciones
 
 **Versión:** 1.1
 **Versión anterior:** 1.0 (6 de agosto de 2026)
@@ -1625,7 +1625,7 @@ AIRS reconoce únicamente la Acción Elegible y el criterio específico validado
 
 ### 1. Propósito
 
-AIRS debe evolucionar sin perder predictibilidad, trazabilidad ni
+Airs debe evolucionar sin perder predictibilidad, trazabilidad ni
 confianza.
 
 ### 2. Versionado
@@ -1638,14 +1638,14 @@ reemplaza.
 
 ### 3. Tipos de cambio
 
-- **Editorial:** no modifica derechos, AIRS, elegibilidad ni economía.
+- **Editorial:** no modifica derechos, Airs, elegibilidad ni economía.
 - **Operativo:** ajusta procedimientos sin alterar materialmente la
   naturaleza de una acción.
-- **Económico/reputacional:** modifica tasas AIRS, multiplicadores de
-  AIRS o de Status, categorías de acción económica (Tipo 1/2/3),
+- **Económico/reputacional:** modifica tasas Airs, multiplicadores de
+  Airs o de Status, categorías de acción económica (Tipo 1/2/3),
   presupuestos, límites, el RBI Participation Factor (incluyendo su
   incremento, decay o Activity Floor), criterios de Qualified Action, o
-  fórmulas de cálculo de AIRS Efectivos.
+  fórmulas de cálculo de Airs Efectivos.
 - **Material:** modifica elegibilidad, RBI, naturaleza de productos,
   derechos o riesgos relevantes.
 
@@ -1658,7 +1658,7 @@ riesgo grave.
 ### 5. No retroactividad reputacional
 
 Como regla general, una acción se evalúa con las condiciones vigentes al
-realizarse. Las reglas futuras no deben reducir retroactivamente AIRS
+realizarse. Las reglas futuras no deben reducir retroactivamente Airs
 legítimamente obtenidos, ni revertir un RPF Boost legítimamente otorgado
 por una Qualified Action pasada. Esto no impide rectificar fraude, error
 o duplicidad.
@@ -1666,7 +1666,7 @@ o duplicidad.
 ### 6. Autoridad inicial
 
 Durante la etapa inicial, Alternun administrará parámetros, curaduría y
-actualizaciones necesarias para operar AIRS. Las decisiones materiales
+actualizaciones necesarias para operar Airs. Las decisiones materiales
 deberán documentarse.
 
 ### 7. Gobernanza comunitaria futura
@@ -1684,9 +1684,9 @@ consumidor, vulnerabilidades y obligaciones contractuales.
 
 Una votación comunitaria no puede obligar a ejecutar una acción ilegal.
 
-### 9. Presupuestos AIRS
+### 9. Presupuestos Airs
 
-La creación o ampliación de Presupuestos AIRS deberá ser trazable.
+La creación o ampliación de Presupuestos Airs deberá ser trazable.
 Podrán existir límites por Misión, campaña, aliado, categoría, periodo o
 usuario.
 
@@ -1698,8 +1698,8 @@ integridad de la decisión.
 
 ### 11. Cambios de RBI
 
-Las modificaciones a la fórmula RBI, incluyendo la fórmula de AIRS
-Efectivos (AIRS × RPF ajustado), al RPF mismo, o al multiplicador de
+Las modificaciones a la fórmula RBI, incluyendo la fórmula de Airs
+Efectivos (Airs × RPF ajustado), al RPF mismo, o al multiplicador de
 Status sobre el RPF, deberán publicarse, indicar fecha de corte y
 explicar su efecto. No deberán presentarse como alteración de una
 rentabilidad prometida. Estos cambios se gestionan y publican en el
@@ -1714,7 +1714,7 @@ vigor.
 
 ### 13. Principio de evolución responsable
 
-**AIRS puede cambiar sus reglas, pero no su historia.**
+**Airs puede cambiar sus reglas, pero no su historia.**
 
 La evolución debe preservar la capacidad de reconstruir qué regla
 existía cuando una persona realizó una acción y por qué recibió su
@@ -1722,23 +1722,23 @@ reconocimiento, incluyendo cualquier RPF Boost.
 
 ---
 
-## AIRS — RBI Participation Factor (RPF)
+## Airs — RBI Participation Factor (RPF)
 
 **Versión:** 1.0
 **Fecha:** 7 de septiembre de 2026
 **Estado:** Vigente
 
-> **Nota de arquitectura documental:** Este documento es la **fuente única y autoritativa** de las reglas del RBI Participation Factor (RPF), las categorías de acción económica (Tipo 1, Tipo 2 y Tipo 3) y el cálculo de AIRS Efectivos. Los demás documentos del estándar AIRS remiten a este documento en lugar de repetir sus reglas numéricas. Cualquier ajuste futuro a tasas, límites, decay, floors o al multiplicador de Status sobre el RPF debe hacerse únicamente aquí.
+> **Nota de arquitectura documental:** Este documento es la **fuente única y autoritativa** de las reglas del RBI Participation Factor (RPF), las categorías de acción económica (Tipo 1, Tipo 2 y Tipo 3) y el cálculo de Airs Efectivos. Los demás documentos del estándar Airs remiten a este documento en lugar de repetir sus reglas numéricas. Cualquier ajuste futuro a tasas, límites, decay, floors o al multiplicador de Status sobre el RPF debe hacerse únicamente aquí.
 
 ---
 
 ### 1. Propósito
 
-AIRS registra la trayectoria de un participante. El RBI Participation Factor (RPF) mide su participación actual y sostenida con la sostenibilidad económica del ecosistema, particularmente con el fondo RBI.
+Airs registra la trayectoria de un participante. El RBI Participation Factor (RPF) mide su participación actual y sostenida con la sostenibilidad económica del ecosistema, particularmente con el fondo RBI.
 
-**AIRS recuerda la trayectoria. El RPF refleja la participación presente.**
+**Airs recuerda la trayectoria. El RPF refleja la participación presente.**
 
-Por diseño: AIRS nunca disminuye por inactividad; el RPF puede aumentar o disminuir entre 0% y 100%; un usuario puede conservar todos sus AIRS aunque su RPF llegue a 0%; recuperar RPF requiere nueva participación cualificada, no solo el paso del tiempo ni el tamaño de un aporte.
+Por diseño: Airs nunca disminuye por inactividad; el RPF puede aumentar o disminuir entre 0% y 100%; un usuario puede conservar todos sus Airs aunque su RPF llegue a 0%; recuperar RPF requiere nueva participación cualificada, no solo el paso del tiempo ni el tamaño de un aporte.
 
 ### 2. Categorías de acción económica
 
@@ -1753,43 +1753,43 @@ La clasificación de una acción en Tipo 1, 2 o 3 depende de qué ocurre económ
 Ejemplo: un usuario compensa la huella de un viaje y ese pago se destina a ejecutar una intervención de restauración concreta.
 
 - 80% del pago elegible se destina a ejecutar la intervención correspondiente; 20% restante se distribuye conforme a las reglas publicadas.
-- **5 AIRS por cada USD elegible**, sujeto a validación y multiplicadores de campaña o misión aplicables.
+- **5 Airs por cada USD elegible**, sujeto a validación y multiplicadores de campaña o misión aplicables.
 - No genera incremento directo del RPF.
-- Cuenta como actividad AIRS para efectos del Activity Floor (Sección 8).
+- Cuenta como actividad Airs para efectos del Activity Floor (Sección 8).
 
 #### 2.2 Tipo 2 — Actividad que ya es positiva y fortalece el fondo RBI
 
 Ejemplo: un usuario paga por una experiencia que ya es, en sí misma, una acción positiva (por ejemplo, un avistamiento de aves guiado en un territorio de conservación). Como el pago no financia una intervención adicional, el excedente fortalece directamente el fondo RBI.
 
 - 80% del pago elegible se destina al fondo RBI; 20% se destina a Alternun.
-- **10 AIRS por cada USD elegible**, sujeto a validación y multiplicadores aplicables.
+- **10 Airs por cada USD elegible**, sujeto a validación y multiplicadores aplicables.
 - Cada acción que cumpla los criterios de Qualified Action (Sección 6) puede incrementar el RPF base en **+2,5 puntos porcentuales**.
 
 #### 2.3 Tipo 3 — Acción regenerativa productiva con compromiso de excedentes futuros
 
 Ejemplo: un proyecto (por ejemplo, un Fruver o una granja solar) cuyo operador asume el compromiso de destinar utilidades o excedentes futuros al ecosistema o al fondo RBI.
 
-- **20 AIRS por cada USD elegible**, sujeto a validación y multiplicadores aplicables.
+- **20 Airs por cada USD elegible**, sujeto a validación y multiplicadores aplicables.
 - Una acción Tipo 3 que cumpla los criterios de Qualified Action puede incrementar el RPF base en **+25 puntos porcentuales**.
 - Esta clasificación no implica garantía de éxito, rentabilidad o generación futura de ingresos del proyecto. El compromiso de aportar excedentes futuros no obliga a que dichos excedentes existan.
 
 #### 2.4 Resumen de tasas
 
 ```text
-Tipo 1: AIRS base = USD elegibles × 5   · RPF Boost: no aplica
-Tipo 2: AIRS base = USD elegibles × 10  · RPF Boost: +2,5 pp por Qualified Action
-Tipo 3: AIRS base = USD elegibles × 20  · RPF Boost: +25 pp por Qualified Action
+Tipo 1: Airs base = USD elegibles × 5   · RPF Boost: no aplica
+Tipo 2: Airs base = USD elegibles × 10  · RPF Boost: +2,5 pp por Qualified Action
+Tipo 3: Airs base = USD elegibles × 20  · RPF Boost: +25 pp por Qualified Action
 ```
 
 #### 2.5 Acciones no clasificadas como Tipo 1, 2 o 3
 
-Trabajo validado, Acciones Regenerativas Cotidianas, onboarding, votaciones, referidos y educación siguen generando AIRS conforme a las Reglas de Acumulación, pero no generan RPF Boost salvo clasificación expresa como Tipo 2 o 3.
+Trabajo validado, Acciones Regenerativas Cotidianas, onboarding, votaciones, referidos y educación siguen generando Airs conforme a las Reglas de Acumulación, pero no generan RPF Boost salvo clasificación expresa como Tipo 2 o 3.
 
 ---
 
 ### 3. Qué es el RPF
 
-Porcentaje entre 0% y 100% que determina qué proporción de los AIRS de un usuario participa efectivamente en el cálculo de su peso relativo dentro de un ciclo de recompensas RBI. Es independiente del saldo AIRS: una reducción del RPF no elimina AIRS.
+Porcentaje entre 0% y 100% que determina qué proporción de los Airs de un usuario participa efectivamente en el cálculo de su peso relativo dentro de un ciclo de recompensas RBI. Es independiente del saldo Airs: una reducción del RPF no elimina Airs.
 
 ### 4. RPF inicial
 
@@ -1797,7 +1797,7 @@ Salvo condición diferente establecida por una campaña, un nuevo usuario elegib
 
 ### 5. Límite de incremento del RPF
 
-Máximo **+25 puntos porcentuales por trimestre calendario**, sin importar cantidad de acciones, monto aportado, combinación de Tipo 2/3, o nivel de AIRS/Status. De 0% a 100% se requieren mínimo cuatro trimestres; de 50% a 100%, mínimo dos.
+Máximo **+25 puntos porcentuales por trimestre calendario**, sin importar cantidad de acciones, monto aportado, combinación de Tipo 2/3, o nivel de Airs/Status. De 0% a 100% se requieren mínimo cuatro trimestres; de 50% a 100%, mínimo dos.
 
 ### 6. Qualified Actions
 
@@ -1817,20 +1817,20 @@ El holding pasivo no reinicia este período.
 
 ### 8. Activity Floor
 
-Medido por un **AIRS Activity Clock** separado (tiempo desde la última acción que generó AIRS de cualquier tipo):
+Medido por un **Airs Activity Clock** separado (tiempo desde la última acción que generó Airs de cualquier tipo):
 
 | Estado de actividad                                              | Activity Floor |
 | ---------------------------------------------------------------- | -------------: |
-| Usuario activo mediante cualquier acción AIRS, incluyendo Tipo 1 |            15% |
-| 6 meses sin acumular AIRS                                        |            10% |
-| 12 meses sin acumular AIRS                                       |             5% |
-| 24 meses consecutivos sin acumular AIRS                          |             0% |
+| Usuario activo mediante cualquier acción Airs, incluyendo Tipo 1 |            15% |
+| 6 meses sin acumular Airs                                        |            10% |
+| 12 meses sin acumular Airs                                       |             5% |
+| 24 meses consecutivos sin acumular Airs                          |             0% |
 
 El floor solo limita el deterioro futuro; no recupera RPF ya perdido. Una nueva acción Tipo 1 restablece la actividad para el floor, pero no eleva el RPF.
 
 ### 9. Recuperación del RPF
 
-Tipo 2: hasta **+2,5 pp** por Qualified Action. Tipo 3: hasta **+25 pp** por Qualified Action. Sin exceder +25pp/trimestre en conjunto. No modifica AIRS históricos.
+Tipo 2: hasta **+2,5 pp** por Qualified Action. Tipo 3: hasta **+25 pp** por Qualified Action. Sin exceder +25pp/trimestre en conjunto. No modifica Airs históricos.
 
 Ejemplo desde 0% con Tipo 3: Q1 → 25%, Q2 → 50%, Q3 → 75%, Q4 → 100%.
 
@@ -1838,7 +1838,7 @@ Ejemplo desde 0% con Tipo 3: Q1 → 25%, Q2 → 50%, Q3 → 75%, Q4 → 100%.
 
 ### 10. Multiplicador de Status sobre el RPF
 
-El multiplicador de Status **no se aplica a la acumulación de AIRS**. Se aplica exclusivamente sobre el **RPF base**, conforme al Reglamento de Status y Multiplicadores vigente.
+El multiplicador de Status **no se aplica a la acumulación de Airs**. Se aplica exclusivamente sobre el **RPF base**, conforme al Reglamento de Status y Multiplicadores vigente.
 
 | Status   | Multiplicador sobre RPF |
 | -------- | ----------------------: |
@@ -1858,47 +1858,47 @@ Se aplica en el momento de calcular el peso del usuario para un ciclo RBI, usand
 
 ---
 
-### 11. Cálculo de AIRS Efectivos para RBI
+### 11. Cálculo de Airs Efectivos para RBI
 
 ```text
 RPF ajustado   = mínimo( RPF base × Multiplicador de Status , 100% )
-Effective AIRS = AIRS acumulados × RPF ajustado
-User Reward Weight = User Effective AIRS / Total Eligible Effective AIRS
+Effective Airs = Airs acumulados × RPF ajustado
+User Reward Weight = User Effective Airs / Total Eligible Effective Airs
 ```
 
 La recompensa se determina aplicando ese peso al monto efectivamente disponible en el ciclo. No garantiza monto ni continuidad de RPF/Status futuros.
 
-Ejemplo: Total AIRS = 20.000; RPF base = 50%; Status Gold (1,05x) → RPF ajustado = 52,5%; Effective AIRS = 10.500.
+Ejemplo: Total Airs = 20.000; RPF base = 50%; Status Gold (1,05x) → RPF ajustado = 52,5%; Effective Airs = 10.500.
 
-El RPF, con o sin multiplicador de Status, no elimina ni modifica los AIRS históricos.
+El RPF, con o sin multiplicador de Status, no elimina ni modifica los Airs históricos.
 
 ---
 
 ### 12. Regla de precedencia
 
-Estas reglas reemplazan, para todo lo relativo al RPF, las categorías de acción económica y la función del multiplicador de Status sobre el RBI, cualquier disposición anterior incompatible de los demás documentos del estándar AIRS.
+Estas reglas reemplazan, para todo lo relativo al RPF, las categorías de acción económica y la función del multiplicador de Status sobre el RBI, cualquier disposición anterior incompatible de los demás documentos del estándar Airs.
 
 ### 13. Modificaciones futuras
 
-Alternun puede modificar tasas, criterios de Qualified Action, límites de incremento/decay, Activity Floors o el multiplicador de Status sobre el RPF para preservar sostenibilidad, prevenir abuso o cumplir requisitos regulatorios. Los cambios se publican antes de su aplicación y no reducen retroactivamente AIRS legítimamente acreditados.
+Alternun puede modificar tasas, criterios de Qualified Action, límites de incremento/decay, Activity Floors o el multiplicador de Status sobre el RPF para preservar sostenibilidad, prevenir abuso o cumplir requisitos regulatorios. Los cambios se publican antes de su aplicación y no reducen retroactivamente Airs legítimamente acreditados.
 
 ### 14. Resumen operativo no contractual
 
 | Concepto                     |                                                             Regla actual |
 | ---------------------------- | -----------------------------------------------------------------------: |
-| Tipo 1                       |                                               5 AIRS/USD · sin RPF Boost |
-| Tipo 2                       |                               10 AIRS/USD · +2,5 pp por Qualified Action |
-| Tipo 3                       |                                20 AIRS/USD · +25 pp por Qualified Action |
+| Tipo 1                       |                                               5 Airs/USD · sin RPF Boost |
+| Tipo 2                       |                               10 Airs/USD · +2,5 pp por Qualified Action |
+| Tipo 3                       |                                20 Airs/USD · +25 pp por Qualified Action |
 | RPF inicial                  |                                                                      50% |
 | Incremento máximo            |                                                         +25 pp/trimestre |
 | Decay                        |                                         −25 pp cada 6 meses sin Tipo 2/3 |
 | Activity Floor activo        |                                                                      15% |
-| Floor tras 6 meses sin AIRS  |                                                                      10% |
-| Floor tras 12 meses sin AIRS |                                                                       5% |
-| Floor tras 24 meses sin AIRS |                                                                       0% |
+| Floor tras 6 meses sin Airs  |                                                                      10% |
+| Floor tras 12 meses sin Airs |                                                                       5% |
+| Floor tras 24 meses sin Airs |                                                                       0% |
 | Multiplicador Status → RPF   | Green 1,00x · Silver 1,02x · Gold 1,05x · Platinum 1,08x · Diamond 1,12x |
 | Tope tras multiplicador      |                                                                     100% |
-| AIRS históricos              |                                                         Nunca disminuyen |
+| Airs históricos              |                                                         Nunca disminuyen |
 
 ---
 

@@ -50,7 +50,10 @@
         "BOOTSTRAP_DOCS_CMS_",
         "ALTERNUN_BOOTSTRAP_",
         "INFRA_BACKEND_API_BETTER_AUTH_SECRET",
-        "BETTER_AUTH_SECRET:"
+        "BETTER_AUTH_SECRET:",
+        "process.env.ACTIVITY_INTERNAL_API_KEY = originalKey",
+        "ACTIVITY_INTERNAL_API_KEY: process.env.ACTIVITY_INTERNAL_API_KEY",
+        "process.env.ACTIVITY_INTERNAL_API_KEY = 'internal-key'"
       ]
     }
   },

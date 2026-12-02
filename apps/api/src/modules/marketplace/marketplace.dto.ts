@@ -21,6 +21,7 @@ import {
   Max,
   Min,
   MinLength,
+  ValidateIf,
   ValidateNested,
 } from 'class-validator';
 import {
@@ -35,6 +36,10 @@ import {
 
 export const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const LOCALE_PATTERN = /^[a-z]{2}(?:-[A-Z]{2})?$/;
+/** Blurhash of an image: 6 to 100 characters of the base83 alphabet. */
+export const BLURHASH_PATTERN = /^[0-9A-Za-z#$%*+,\-.:;=?@[\]^_{|}~]{6,100}$/;
+/** A blurhash, or an empty string that clears it. */
+const CLEARABLE_BLURHASH_PATTERN = /^(?:[0-9A-Za-z#$%*+,\-.:;=?@[\]^_{|}~]{6,100})?$/;
 export const PROJECT_MEMBERSHIP_ROLES = [
   'partner_operator',
   'sub_admin',
@@ -113,6 +118,8 @@ export class EnterpriseGalleryImageDto {
   /** https URL on an allowed gallery image host. */
   @IsString() @MinLength(1) @MaxLength(2048) url!: string;
   @IsString() @MaxLength(240) altText!: string;
+  /** Blurhash of the photo, shown blurred while it loads. */
+  @IsOptional() @IsString() @Matches(BLURHASH_PATTERN) blurhash?: string;
 }
 
 // Translations hold the other languages (Spanish stays in the base fields), with the same limits
@@ -167,6 +174,10 @@ class EnterpriseProfileDto {
   @IsOptional() @IsString() @MaxLength(2048) logoUrl?: string;
   /** https URL on an allowed cover host; an empty string clears it. */
   @IsOptional() @IsString() @MaxLength(2048) bannerUrl?: string;
+  /** Blurhash of the logo; an empty string clears it, and so does a new logo sent without one. */
+  @IsOptional() @IsString() @Matches(CLEARABLE_BLURHASH_PATTERN) logoBlurhash?: string;
+  /** Blurhash of the banner; an empty string clears it, and so does a new banner sent without one. */
+  @IsOptional() @IsString() @Matches(CLEARABLE_BLURHASH_PATTERN) bannerBlurhash?: string;
   /** Photos of the public page, in display order; replaces the stored list. */
   @IsOptional()
   @IsArray()
@@ -203,6 +214,14 @@ class EnterpriseProfileDto {
   @MaxLength(500, { each: true })
   pendingItems?: string[];
   @IsOptional() @IsString() @MaxLength(4000) internalNotes?: string;
+  /**
+   * Main enterprise when this one is a sub-brand (global admins only). It must be a main
+   * enterprise itself; an empty string makes this one a main enterprise again.
+   */
+  @IsOptional()
+  @ValidateIf((_, value) => value !== '')
+  @IsUUID('4')
+  parentEnterpriseId?: string;
 }
 
 export class CreateEnterpriseDto extends EnterpriseProfileDto {
@@ -306,6 +325,8 @@ export class CreateProjectMediaDto {
   @IsOptional() @IsObject() altText?: Record<string, string>;
   @IsOptional() @IsObject() caption?: Record<string, string>;
   @IsOptional() @Type(() => Number) @IsInt() @Min(0) sortOrder?: number;
+  /** Blurhash of the image, shown blurred while it loads; a new url sent without one clears it. */
+  @IsOptional() @IsString() @Matches(BLURHASH_PATTERN) blurhash?: string;
 }
 
 export class UpdateProjectMediaDto extends PartialType(CreateProjectMediaDto) {

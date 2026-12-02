@@ -555,7 +555,7 @@ export default function Dashboard({
                 isLoading={isLoading || isRefreshing || airsLoading}
                 errorMessage={
                   settledAirsError
-                    ? 'Unable to refresh your AIRS balance. Tap reload to try again.'
+                    ? 'Unable to refresh your Airs balance. Tap reload to try again.'
                     : undefined
                 }
                 onReload={handleRefresh}

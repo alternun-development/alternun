@@ -323,7 +323,7 @@ export function createBetterAuthDevAuth(config: BetterAuthDevConfig) {
             });
           },
           after: async (user: Record<string, unknown>) => {
-            // Send AIRS welcome email after user creation
+            // Send Airs welcome email after user creation
             const { sendAirsWelcomeEmail } = await import('../auth-exchange/airs-welcome.email');
             const userId = user?.id;
             const locale = user?.locale;
@@ -348,7 +348,7 @@ export function createBetterAuthDevAuth(config: BetterAuthDevConfig) {
                   }
                 }
               } catch (error) {
-                console.error('Failed to send AIRS welcome email:', error);
+                console.error('Failed to send Airs welcome email:', error);
               }
             }
           },

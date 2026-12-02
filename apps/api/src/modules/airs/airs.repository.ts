@@ -274,7 +274,7 @@ export async function supabaseRpc<T = Record<string, unknown>>(
 ): Promise<T> {
   const config = resolveAirsSupabaseConfig(env);
   if (!config) {
-    throw new Error(`Supabase is not configured for AIRS RPC ${rpcName}.`);
+    throw new Error(`Supabase is not configured for Airs RPC ${rpcName}.`);
   }
 
   const response = await fetch(`${config.url.replace(/\/$/, '')}/rest/v1/rpc/${rpcName}`, {
@@ -304,7 +304,7 @@ export async function supabaseRpcArray<T extends Record<string, unknown> = Recor
 ): Promise<T[]> {
   const config = resolveAirsSupabaseConfig(env);
   if (!config) {
-    throw new Error(`Supabase is not configured for AIRS RPC ${rpcName}.`);
+    throw new Error(`Supabase is not configured for Airs RPC ${rpcName}.`);
   }
 
   const response = await fetch(`${config.url.replace(/\/$/, '')}/rest/v1/rpc/${rpcName}`, {
@@ -885,7 +885,7 @@ async function supabaseSelect(
 ): Promise<Record<string, unknown>[]> {
   const config = resolveAirsSupabaseConfig(env);
   if (!config) {
-    throw new Error(`Supabase is not configured for AIRS table ${table}.`);
+    throw new Error(`Supabase is not configured for Airs table ${table}.`);
   }
   const url = new URL(`${config.url.replace(/\/$/, '')}/rest/v1/${table}`);
   for (const [key, value] of Object.entries(query)) url.searchParams.set(key, value);
