@@ -9,6 +9,23 @@ function response(body: unknown, status = 200): Response {
 const base = 'http://api.test/v1/me/enterprises/e1/manage';
 
 describe('createEnterpriseManageClient', () => {
+  it('reads the client list of the enterprise, empty when the answer has none', async () => {
+    const ada = { email: 'ada@example.com', venues: [], sources: ['desk'] };
+    const fetcher = jest
+      .fn()
+      .mockResolvedValueOnce(response({ clients: [ada] }))
+      .mockResolvedValueOnce(response({}));
+    const client = createEnterpriseManageClient(
+      'e1',
+      async () => 'tok',
+      fetcher,
+      'http://api.test'
+    );
+    await expect(client.listClientList()).resolves.toEqual([ada]);
+    await expect(client.listClientList()).resolves.toEqual([]);
+    expect(fetcher.mock.calls[0][0]).toBe(`${base}/client-list`);
+  });
+
   it('builds product, team and profile requests with the session token', async () => {
     const fetcher = jest.fn().mockResolvedValue(response({}));
     const client = createEnterpriseManageClient(

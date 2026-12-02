@@ -198,6 +198,18 @@ export class EnterpriseManageController {
     return this.memberships.revoke(principal, requestId(request), membershipId, body.reason);
   }
 
+  @Get('client-list')
+  @ApiOperation({
+    summary: 'People the enterprise and its sub-brands served (desk, claim codes, its team).',
+  })
+  async listEnterpriseClients(
+    @Headers('authorization') authorization: string | undefined,
+    @Param('enterpriseId', new ParseUUIDPipe({ version: '4' })) enterpriseId: string
+  ) {
+    const { principal } = await this.access.resolveEnterprise(bearer(authorization), enterpriseId);
+    return this.clients.listEnterpriseClients(principal, enterpriseId);
+  }
+
   @Get('clients')
   @ApiOperation({ summary: "Clients of the enterprise's projects, with the project names." })
   async listClients(

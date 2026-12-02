@@ -84,6 +84,7 @@ function client(extra: Partial<EnterpriseManageClient> = {}): EnterpriseManageCl
     listTeam: jest.fn(async () => []),
     addTeamMember: jest.fn(async () => undefined),
     revokeTeamMember: jest.fn(async () => undefined),
+    listClientList: jest.fn(async () => []),
     ...extra,
   };
 }

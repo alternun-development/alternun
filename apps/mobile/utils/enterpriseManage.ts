@@ -85,6 +85,22 @@ export type ProductInput = Partial<
 
 export type EnterpriseImageKind = 'logo' | 'banner';
 
+/** How a person became a client: the ally desk, a claim code or added by the team. */
+export type EnterpriseClientSource = 'desk' | 'code' | 'manual';
+
+/** A person the enterprise or one of its sub-brands served, once per person. */
+export interface EnterpriseClient {
+  email: string;
+  name: string | null;
+  hasAccount: boolean;
+  /** Where they were served: the enterprise itself and/or its sub-brands. */
+  venues: Array<{ enterpriseId: string; name: string }>;
+  sources: EnterpriseClientSource[];
+  firstSeenAt: string;
+  lastSeenAt: string;
+  interactions: number;
+}
+
 export interface EnterpriseManageClient {
   overview(): Promise<EnterpriseManageOverview>;
   updateEnterprise(patch: Record<string, unknown>): Promise<ManagedEnterprise>;
@@ -103,6 +119,8 @@ export interface EnterpriseManageClient {
   listTeam(): Promise<TeamMember[]>;
   addTeamMember(email: string, role: ManageRole): Promise<void>;
   revokeTeamMember(membershipId: string, reason: string): Promise<void>;
+  /** The people the enterprise and its sub-brands served, most recent first. */
+  listClientList(): Promise<EnterpriseClient[]>;
 }
 
 export function createEnterpriseManageClient(
@@ -222,6 +240,8 @@ export function createEnterpriseManageClient(
         method: 'POST',
         body: { reason },
       }),
+    listClientList: async () =>
+      (await request<{ clients?: EnterpriseClient[] }>('/client-list')).clients ?? [],
   };
 }
 

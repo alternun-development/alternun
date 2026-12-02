@@ -1338,6 +1338,32 @@
         },
         "honors": {
           "intro": "Reclama los galardones que recibió tu organización; los reclamados se muestran en su página pública."
+        },
+        "clients": {
+          "views": {
+            "list": "Lista de clientes",
+            "projects": "Por proyecto"
+          },
+          "intro": "Personas que atendió {{name}} y sus marcas: medallas del mostrador, códigos canjeados y clientes que agregó su equipo.",
+          "search": "Buscar por nombre, correo o sede",
+          "venueLabel": "Sede",
+          "allVenues": "Todas las sedes",
+          "count_one": "{{count}} cliente",
+          "count_other": "{{count}} clientes",
+          "empty": "Aún no hay clientes. Aparecen al entregar una medalla desde el mostrador, cuando alguien canjea un código o cuando el equipo agrega un cliente.",
+          "noMatch": "Ningún cliente coincide con la búsqueda.",
+          "hasAccount": "Con cuenta Airs",
+          "noAccount": "Sin cuenta aún",
+          "sources": {
+            "desk": "Mostrador",
+            "code": "Código",
+            "manual": "Agregado por el equipo"
+          },
+          "seen_one": "1 registro · {{first}}",
+          "seen_other": "{{count}} registros · primero {{first}} · último {{last}}",
+          "more_one": "Ver 1 más",
+          "more_other": "Ver {{count}} más",
+          "error": "No pudimos cargar los clientes."
         }
       },
       "title": "Administrar proyecto",

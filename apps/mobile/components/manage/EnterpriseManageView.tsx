@@ -7,11 +7,16 @@ import { HEADER_BUTTON_SIZE, PageHeader } from '../common/PageHeader';
 import { useToasts } from '../common/useToasts';
 import { EnterpriseImagesSection } from './EnterpriseImagesSection';
 import { EnterpriseInfoSection } from './EnterpriseInfoSection';
+import { EnterpriseClientList } from './EnterpriseClientList';
 import { EnterpriseProductsSection } from './EnterpriseProductsSection';
 import { ManageClientsSection } from './ManageClientsSection';
 import { ManageTeamSection } from './ManageTeamSection';
 import { manageStyles } from './styles';
-import type { EnterpriseManageTab, EnterpriseManageViewProps } from './types';
+import type {
+  EnterpriseClientsView,
+  EnterpriseManageTab,
+  EnterpriseManageViewProps,
+} from './types';
 import HonorAwardsSection from '../honorAwards/HonorAwardsSection';
 import HonorAwardsAllyDesk from '../honorAwards/HonorAwardsAllyDesk';
 import { ManageRequestError } from '../../utils/projectManage';
@@ -51,6 +56,9 @@ export function EnterpriseManageView({
   const toasts = useToasts();
   const [state, setState] = useState<'loading' | 'ready' | 'denied' | 'error'>('loading');
   const [tab, setTab] = useState<EnterpriseManageTab | null>(null);
+  const [clientsView, setClientsView] = useState<EnterpriseClientsView>('list');
+  // Stable, so the list loads once per enterprise and not on every render.
+  const loadClientList = useCallback(() => client.listClientList(), [client]);
   const [version, setVersion] = useState(0);
 
   const load = useCallback(() => {
@@ -202,15 +210,55 @@ export function EnterpriseManageView({
               </>
             ) : null}
             {clientsClient && tab === 'clients' ? (
-              <ManageClientsSection
-                client={clientsClient}
-                can={overview.can}
-                palette={palette}
-                t={t}
-                canPickFiles={canPickFiles}
-                multiProject
-                onToast={toasts.show}
-              />
+              <>
+                {/* The people this enterprise served, and the clients of its projects. */}
+                <View accessibilityRole='tablist' style={styles.subTabs}>
+                  {(['list', 'projects'] as const).map((item) => {
+                    const selected = item === clientsView;
+                    return (
+                      <Pressable
+                        key={item}
+                        testID={`enterprise-clients-view-${item}`}
+                        accessibilityRole='tab'
+                        accessibilityState={{ selected }}
+                        onPress={() => setClientsView(item)}
+                        style={[
+                          styles.subTab,
+                          { borderColor: selected ? palette.primary : palette.border },
+                          selected && { backgroundColor: palette.mist },
+                        ]}
+                      >
+                        <Text
+                          style={[
+                            styles.subTabText,
+                            { color: selected ? palette.primaryDeep : palette.muted },
+                          ]}
+                        >
+                          {t(`manage.enterprise.clients.views.${item}`)}
+                        </Text>
+                      </Pressable>
+                    );
+                  })}
+                </View>
+                {clientsView === 'list' ? (
+                  <EnterpriseClientList
+                    load={loadClientList}
+                    enterpriseName={overview.enterprise.displayName}
+                    palette={palette}
+                    t={t}
+                  />
+                ) : (
+                  <ManageClientsSection
+                    client={clientsClient}
+                    can={overview.can}
+                    palette={palette}
+                    t={t}
+                    canPickFiles={canPickFiles}
+                    multiProject
+                    onToast={toasts.show}
+                  />
+                )}
+              </>
             ) : null}
             {honorAwardsClient && tab === 'honors' ? (
               <>
@@ -255,6 +303,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   retry: { flexDirection: 'row', gap: 8 },
+  subTabs: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  subTab: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 16, paddingVertical: 8 },
+  subTabText: { fontWeight: '700', fontSize: 14 },
   tabs: {
     flexDirection: 'row',
     flexWrap: 'wrap',

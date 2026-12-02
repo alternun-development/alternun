@@ -99,3 +99,35 @@ export interface ProjectClientProofUploadResponse {
   uploadUrl: string;
   path: string;
 }
+
+/** How a person became a client of an enterprise. */
+export type EnterpriseClientSource = 'desk' | 'code' | 'manual';
+
+/** One row of an enterprise's client list, as stored (per enterprise or sub-brand). */
+export interface EnterpriseClientRow {
+  enterpriseId: string;
+  enterpriseName: string;
+  email: string;
+  name: string | null;
+  hasAccount: boolean;
+  firstSource: EnterpriseClientSource;
+  lastSource: EnterpriseClientSource;
+  firstSeenAt: string;
+  lastSeenAt: string;
+  interactions: number;
+}
+
+// GET /v1/me/enterprises/:enterpriseId/manage/client-list
+/** A person the enterprise (or one of its sub-brands) served, once per person. */
+export interface EnterpriseClientRecord {
+  email: string;
+  name: string | null;
+  hasAccount: boolean;
+  /** Where they were served: the enterprise itself and/or its sub-brands. */
+  venues: Array<{ enterpriseId: string; name: string }>;
+  /** How they became a client, in the order they first happened. */
+  sources: EnterpriseClientSource[];
+  firstSeenAt: string;
+  lastSeenAt: string;
+  interactions: number;
+}

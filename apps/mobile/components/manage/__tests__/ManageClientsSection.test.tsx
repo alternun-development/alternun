@@ -929,7 +929,12 @@ describe('Clients tab', () => {
     };
     const r = await render(
       <EnterpriseManageView
-        client={{ overview: jest.fn(async () => overview) } as never}
+        client={
+          {
+            overview: jest.fn(async () => overview),
+            listClientList: jest.fn(async () => []),
+          } as never
+        }
         clientsClient={clientsClient()}
         palette={palette}
         t={t}
@@ -937,6 +942,18 @@ describe('Clients tab', () => {
         canPickFiles
       />
     );
+    // The tab opens on the enterprise's own client list; the projects view is one tap away.
+    await act(async () => {
+      r.root
+        .findAll(
+          (n) =>
+            n.props.testID === 'enterprise-clients-view-projects' &&
+            typeof n.props.onPress === 'function'
+        )[0]
+        .props.onPress();
+      await Promise.resolve();
+      await Promise.resolve();
+    });
     expect(byId(r, 'manage-clients-project-p2').length).toBeGreaterThan(0);
   });
 

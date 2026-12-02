@@ -10,6 +10,7 @@ import type {
 } from '../../utils/projectManage';
 import type { ClientsClient, ProjectClient, ProofFile } from '../../utils/projectClients';
 import type {
+  EnterpriseClient,
   EnterpriseLocale,
   EnterpriseManageClient,
   EnterpriseManageOverview,
@@ -83,6 +84,16 @@ export interface ManageTeamSectionProps {
 }
 
 export type EnterpriseManageTab = 'info' | 'images' | 'products' | 'team' | 'clients' | 'honors';
+
+/** The two views of an enterprise's "Clients" tab. */
+export type EnterpriseClientsView = 'list' | 'projects';
+
+export interface EnterpriseClientListProps {
+  load: () => Promise<EnterpriseClient[]>;
+  enterpriseName: string;
+  palette: DetailPalette;
+  t: Translate;
+}
 
 export interface EnterpriseSectionProps {
   client: EnterpriseManageClient;

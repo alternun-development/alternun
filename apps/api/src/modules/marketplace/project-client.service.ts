@@ -22,6 +22,8 @@ import {
   AIRS_REPORT_PROOF_TYPES,
   type AddProjectClientRequest,
   type AddProjectClientResponse,
+  type EnterpriseClientRecord,
+  type EnterpriseClientRow,
   type ProjectClientInvitationRecord,
   type ProjectClientProof,
   type ProjectClientProofFile,
@@ -98,6 +100,20 @@ export class ProjectClientService {
       }
     }
     return { projects: readable, clients };
+  }
+
+  /**
+   * The people this enterprise served (desk medals, its claim codes, clients added by its team),
+   * with its sub-brands' clients for a group: one entry per person with where they were served.
+   */
+  async listEnterpriseClients(
+    principal: AdminPrincipal,
+    enterpriseId: string
+  ): Promise<{ clients: EnterpriseClientRecord[] }> {
+    if (!hasPermission(principal, 'participants:read')) marketplaceError('ENTERPRISE_SCOPE_DENIED');
+    return {
+      clients: groupEnterpriseClients(await this.repository.listEnterpriseClients(enterpriseId)),
+    };
   }
 
   async add(
@@ -590,4 +606,48 @@ export class ProjectClientService {
       return false;
     }
   }
+}
+
+/** One entry per person (a group sees a guest of two hotels once), most recent first. */
+export function groupEnterpriseClients(
+  rows: readonly EnterpriseClientRow[]
+): EnterpriseClientRecord[] {
+  const byEmail = new Map<string, EnterpriseClientRecord & { firsts: Array<[string, string]> }>();
+  for (const row of rows) {
+    const current = byEmail.get(row.email);
+    if (!current) {
+      byEmail.set(row.email, {
+        email: row.email,
+        name: row.name,
+        hasAccount: row.hasAccount,
+        venues: [{ enterpriseId: row.enterpriseId, name: row.enterpriseName }],
+        sources: [],
+        firstSeenAt: row.firstSeenAt,
+        lastSeenAt: row.lastSeenAt,
+        interactions: row.interactions,
+        firsts: [
+          [row.firstSeenAt, row.firstSource],
+          [row.lastSeenAt, row.lastSource],
+        ],
+      });
+      continue;
+    }
+    current.name ??= row.name;
+    current.hasAccount ||= row.hasAccount;
+    if (!current.venues.some((venue) => venue.enterpriseId === row.enterpriseId))
+      current.venues.push({ enterpriseId: row.enterpriseId, name: row.enterpriseName });
+    if (row.firstSeenAt < current.firstSeenAt) current.firstSeenAt = row.firstSeenAt;
+    if (row.lastSeenAt > current.lastSeenAt) current.lastSeenAt = row.lastSeenAt;
+    current.interactions += row.interactions;
+    current.firsts.push([row.firstSeenAt, row.firstSource], [row.lastSeenAt, row.lastSource]);
+  }
+  return Array.from(byEmail.values())
+    .map(({ firsts, ...client }) => ({
+      ...client,
+      venues: [...client.venues].sort((a, b) => a.name.localeCompare(b.name)),
+      sources: [
+        ...new Set([...firsts].sort(([a], [b]) => a.localeCompare(b)).map(([, source]) => source)),
+      ] as EnterpriseClientRecord['sources'],
+    }))
+    .sort((a, b) => b.lastSeenAt.localeCompare(a.lastSeenAt));
 }
