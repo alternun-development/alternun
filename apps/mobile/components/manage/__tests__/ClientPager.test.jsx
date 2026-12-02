@@ -48,7 +48,9 @@ describe('ClientPageSummary', () => {
       );
     });
     const range = r.root.findAll((node) => node.props.testID === 'x-page-range')[0];
-    expect(range.props.children).toBe('manage.clients.pager.range {"count":37,"from":11,"to":20}');
+    expect(range.props.children).toBe(
+      'manage.clients.pager.range_other {"count":37,"from":11,"to":20}'
+    );
     const fifty = r.root.findAll(
       (node) => node.props.testID === 'x-page-size-50' && typeof node.props.onPress === 'function'
     )[0];

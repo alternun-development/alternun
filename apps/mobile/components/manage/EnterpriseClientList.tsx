@@ -5,6 +5,7 @@ import SearchFilterBar, { type SearchFilterOption } from '../common/SearchFilter
 import { DirectoryPagination } from '../marketplace/DirectoryControls';
 import { CLIENT_PAGE_SIZES, ClientPageSummary, pageOf } from './ClientPager';
 import { manageStyles } from './styles';
+import { pluralKey } from '../marketplace/publicDisplay';
 import type { EnterpriseClientListProps } from './types';
 import { formatClientDate } from '../../utils/projectClients';
 import type { EnterpriseClient } from '../../utils/enterpriseManage';
@@ -197,7 +198,7 @@ export function EnterpriseClientList({
               ))}
             </View>
             <Text style={[styles.meta, { color: palette.muted }]}>
-              {t('manage.enterprise.clients.seen', {
+              {t(pluralKey('manage.enterprise.clients.seen', client.interactions), {
                 count: client.interactions,
                 first: formatClientDate(client.firstSeenAt),
                 last: formatClientDate(client.lastSeenAt),

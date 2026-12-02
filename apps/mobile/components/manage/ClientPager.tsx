@@ -1,6 +1,7 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { ClientPageSummaryProps } from './types';
+import { pluralKey } from '../marketplace/publicDisplay';
 
 /** Page sizes the client lists offer. */
 export const CLIENT_PAGE_SIZES = [10, 25, 50] as const;
@@ -40,7 +41,7 @@ export function ClientPageSummary({
         accessibilityLiveRegion='polite'
         style={[styles.range, { color: palette.text }]}
       >
-        {t('manage.clients.pager.range', { count: total, from, to })}
+        {t(pluralKey('manage.clients.pager.range', total), { count: total, from, to })}
       </Text>
       <View accessibilityRole='radiogroup' style={styles.sizes}>
         <Text style={[styles.label, { color: palette.muted }]}>
