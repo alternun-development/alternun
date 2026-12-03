@@ -120,22 +120,18 @@ Routine production releases must use `pnpm release:patch` followed by `pnpm rele
 The root README is kept aligned with the current release state by the local README maintenance hook. `pnpm version:validate` now includes the README guard, and the release flow refreshes the version line, latest changes block, and support contact automatically.
 The CI test job now generates `apps/mobile/coverage/lcov.info` and uploads it to Codecov.
 
-Current version: **1.2.36**
+Current version: **1.2.37**
 
-## 📋 Latest Changes (v1.2.36)
-
-### Changes
-
-- **repo:** REENTRY, reentry.status ([946751d](https://github.com/alternun-development/alternun/commit/946751df66161afa95737480f56b620693b5f336))
+## 📋 Latest Changes (v1.2.37)
 
 ### Bug Fixes
 
-- **reports:** production totals skip test projects; late answers no longer win ([e43e5a5](https://github.com/alternun-development/alternun/commit/e43e5a5d4ab15b6a1011a5ddee7f4cab4ac86697))
+- **repo:** feat(mobile): keep the way back at the top while a page scrolls
+- **repo:** chore(repo): reentry after v1.2.36 in production
 
 ### Features
 
-- **reports:** project admins get a Report tab too ([1fce73a](https://github.com/alternun-development/alternun/commit/1fce73a3b493881255a923404ea838d97821eeea))
-- **app:** galleries play on their own, with pause and play ([d93ac5c](https://github.com/alternun-development/alternun/commit/d93ac5cc9ac0382b69f09a96703aafa55a1974b2))
+- **mobile:** keep the way back at the top while a page scrolls ([6801c8c](https://github.com/alternun-development/alternun/commit/6801c8ccb71032f4f0af3935d56bae30b687e525))
 
 For full version history, see [CHANGELOG.md](./CHANGELOG.md) and [GitHub releases](https://github.com/alternun-development/alternun/releases)
 

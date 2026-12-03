@@ -1,3 +1,14 @@
+## [1.2.37](https://github.com/alternun-development/alternun/compare/v1.2.36...v1.2.37) (2026-12-03)
+
+### Bug Fixes
+
+- **repo:** feat(mobile): keep the way back at the top while a page scrolls
+- **repo:** chore(repo): reentry after v1.2.36 in production
+
+### Features
+
+- **mobile:** keep the way back at the top while a page scrolls ([6801c8c](https://github.com/alternun-development/alternun/commit/6801c8ccb71032f4f0af3935d56bae30b687e525))
+
 ## [1.2.36](https://github.com/alternun-development/alternun/compare/v1.2.35...v1.2.36) (2026-12-02)
 
 ### Changes
