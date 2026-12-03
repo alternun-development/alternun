@@ -113,27 +113,34 @@ export function AirsReviewView({
         showsVerticalScrollIndicator={false}
         style={{ backgroundColor: palette.background }}
         contentContainerStyle={styles.content}
+        // The header with the way back stays at the top while the page scrolls.
+        stickyHeaderIndices={[0]}
       >
-        <PageHeader
-          testID='airs-review-heading'
-          title={t('airsReview.title')}
-          subtitle={t('airsReview.subtitle')}
-          palette={palette}
-          leading={
-            <Pressable
-              testID='airs-review-back'
-              accessibilityRole='button'
-              accessibilityLabel={t('airsReview.back')}
-              onPress={onBack}
-              style={[
-                styles.back,
-                { borderColor: palette.border, backgroundColor: palette.surface },
-              ]}
-            >
-              <ArrowLeft size={18} color={palette.primaryDeep} />
-            </Pressable>
-          }
-        />
+        <View
+          testID='airs-review-header-bar'
+          style={[styles.headerBar, { backgroundColor: palette.background }]}
+        >
+          <PageHeader
+            testID='airs-review-heading'
+            title={t('airsReview.title')}
+            subtitle={t('airsReview.subtitle')}
+            palette={palette}
+            leading={
+              <Pressable
+                testID='airs-review-back'
+                accessibilityRole='button'
+                accessibilityLabel={t('airsReview.back')}
+                onPress={onBack}
+                style={[
+                  styles.back,
+                  { borderColor: palette.border, backgroundColor: palette.surface },
+                ]}
+              >
+                <ArrowLeft size={18} color={palette.primaryDeep} />
+              </Pressable>
+            }
+          />
+        </View>
 
         {state === 'loading' ? (
           <Text style={[manageStyles.muted, { color: palette.muted }]}>
@@ -203,6 +210,7 @@ export function AirsReviewView({
 const styles = StyleSheet.create({
   root: { flex: 1 },
   content: { paddingHorizontal: 16, paddingTop: 12, paddingBottom: 120, gap: 16 },
+  headerBar: { zIndex: 10, paddingVertical: 6 },
   back: {
     width: HEADER_BUTTON_SIZE,
     height: HEADER_BUTTON_SIZE,

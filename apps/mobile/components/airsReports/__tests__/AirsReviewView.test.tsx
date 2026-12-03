@@ -338,6 +338,22 @@ describe('AirsReviewView', () => {
     await press(r, 'airs-review-back');
     expect(onBack).toHaveBeenCalled();
   });
+
+  it('keeps the header with the way back at the top while the page scrolls', async () => {
+    const r = await render(reviewClient());
+    const scroll = r.root.findAll(
+      (n) => n.props.testID === 'airs-review' && n.props.stickyHeaderIndices !== undefined
+    )[0];
+    expect(scroll.props.stickyHeaderIndices).toEqual([0]);
+    const first = React.Children.toArray(
+      scroll.props.children as React.ReactNode
+    )[0] as React.ReactElement<{
+      testID?: string;
+    }>;
+    expect(first.props.testID).toBe('airs-review-header-bar');
+    const header = r.root.findAll((n) => n.props.testID === 'airs-review-header-bar')[0];
+    expect(header.findAll((n) => n.props.testID === 'airs-review-back').length).toBeGreaterThan(0);
+  });
 });
 
 describe('decisionErrorKey', () => {

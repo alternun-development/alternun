@@ -343,6 +343,24 @@ describe('Marketplace project detail', () => {
     expect(renderer.root.findAllByProps({ testID: 'project-detail-canva' })).toHaveLength(0);
   });
 
+  it('keeps the way back at the top while the page scrolls', async () => {
+    const renderer = await render(() => Promise.resolve({ ...project, media: [] }));
+    const scroll = renderer.root.findAll(
+      (n) => n.props.testID === 'project-detail' && n.props.stickyHeaderIndices !== undefined
+    )[0];
+    expect(scroll.props.stickyHeaderIndices).toEqual([0]);
+    const first = React.Children.toArray(
+      scroll.props.children as React.ReactNode
+    )[0] as React.ReactElement<{
+      testID?: string;
+    }>;
+    expect(first.props.testID).toBe('project-detail-back-bar');
+    const bar = renderer.root.findAll((n) => n.props.testID === 'project-detail-back-bar')[0];
+    expect(bar.findAll((n) => n.props.children === 'explorer.detail.back').length).toBeGreaterThan(
+      0
+    );
+  });
+
   it('shows the unavailable state for a 404', async () => {
     const renderer = await render(() => Promise.reject(new MarketplaceProjectRequestError(404)));
     expect(renderer.root.findByProps({ testID: 'project-detail-not-found' })).toBeTruthy();
