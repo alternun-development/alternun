@@ -1188,8 +1188,7 @@
           "product": "Producto",
           "productNoAirs": "Solo el galardón",
           "manualOption": "Sin producto",
-          "manualOptionHint": "Elegir el galardón",
-          "recipe": "Galardón",
+          "recipe": "Galardones disponibles",
           "airs": "Otra cantidad de Airs (opcional)",
           "airsHint": "Vacío: los Airs del galardón por cada noche. Escribe otra cantidad solo si hace falta; 0 entrega solo el galardón.",
           "previewTitle": "La persona recibe",
@@ -1206,15 +1205,12 @@
           "perNightEditHint": "Cambia los Airs por noche del galardón para todos: su tarjeta, sus productos y cada mostrador.",
           "savePerNight": "Guardar Airs por noche",
           "perNightSaved": "Listo: el galardón da {{amount}} Airs por noche en su tarjeta, sus productos y cada mostrador.",
-          "deliver": "Qué recibe la persona",
-          "deliverAward": "Galardón y Airs",
-          "deliverAirs": "Solo los Airs",
-          "deliverAirsHint": "Ya tiene el galardón, o no se entrega",
           "previewAirsOnly": "{{total}} Airs, sin galardón.",
           "airsOnlyEmpty": "Para enviar solo Airs, la cantidad debe ser mayor que 0.",
           "airsOnlyReleased": "Se enviaron +{{amount}} Airs, sin galardón. La persona recibió un correo.",
           "airsOnlyPending": "Quedó en revisión: los +{{amount}} Airs se entregan cuando un aprobador lo confirme.",
-          "airsOnlyAwaitingAccount": "La persona aún no tiene cuenta: le enviamos un correo para crearla y recibir los +{{amount}} Airs."
+          "airsOnlyAwaitingAccount": "La persona aún no tiene cuenta: le enviamos un correo para crearla y recibir los +{{amount}} Airs.",
+          "airsOnlySwitch": "Solo los Airs: la persona ya tiene el galardón"
         },
         "card": {
           "stamp": "• Proyecto Airs {{year}} • Impacto positivo ambiental",

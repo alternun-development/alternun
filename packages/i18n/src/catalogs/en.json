@@ -1188,8 +1188,7 @@
           "product": "Product",
           "productNoAirs": "Honor award only",
           "manualOption": "No product",
-          "manualOptionHint": "Choose the award",
-          "recipe": "Honor award",
+          "recipe": "Available awards",
           "airs": "Another amount of Airs (optional)",
           "airsHint": "Empty: the award's Airs for each night. Type another amount only if needed; 0 gives the award only.",
           "previewTitle": "The person gets",
@@ -1206,15 +1205,12 @@
           "perNightEditHint": "Changes the award's Airs per night for everyone: its card, its products and every desk.",
           "savePerNight": "Save Airs per night",
           "perNightSaved": "Done: the award gives {{amount}} Airs per night on its card, its products and every desk.",
-          "deliver": "What the person gets",
-          "deliverAward": "Award and Airs",
-          "deliverAirs": "Airs only",
-          "deliverAirsHint": "They already hold the award, or it is not given",
           "previewAirsOnly": "{{total}} Airs, without the award.",
           "airsOnlyEmpty": "To send Airs only, the amount must be greater than 0.",
           "airsOnlyReleased": "+{{amount}} Airs sent, without the award. The person got an email.",
           "airsOnlyPending": "In review: the +{{amount}} Airs are given once an approver confirms.",
-          "airsOnlyAwaitingAccount": "The person has no account yet: we emailed them to create one and get the +{{amount}} Airs."
+          "airsOnlyAwaitingAccount": "The person has no account yet: we emailed them to create one and get the +{{amount}} Airs.",
+          "airsOnlySwitch": "Airs only: the person already holds the award"
         },
         "card": {
           "stamp": "• Airs project {{year}} • Positive environmental impact",

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, Switch, Text, View } from 'react-native';
 import { Eye, Pencil } from 'lucide-react-native';
 import {
   HonorAwardRequestError,
@@ -211,6 +211,11 @@ export default function HonorAwardsAllyDesk({
   /** Only the Airs: the award says the mission and its Airs per night, but is not given. */
   const airsOnly = manual && options.manualAirs && !withAward;
   const total = byNights ? perNight * (stay ?? 1) : otherAirs ?? 0;
+  /** The event (a hotel) tells apart awards of one mission; alone, the title says enough. */
+  const eventOf = (item: HonorAwardRecipe): string | null =>
+    item.eventName && recipes?.some((other) => other.id !== item.id && other.title === item.title)
+      ? item.eventName
+      : null;
   const emblem = (item: HonorAwardRecipe, size: number) => (
     <HonorAwardEmblem
       tier={item.tier}
@@ -437,7 +442,7 @@ export default function HonorAwardsAllyDesk({
                       id: item.id,
                       title: item.name,
                       subtitle: given
-                        ? [given.title, given.eventName].filter(Boolean).join(' · ')
+                        ? [given.title, eventOf(given)].filter(Boolean).join(' · ')
                         : null,
                       // The award's own Airs: the same text its card shows.
                       note:
@@ -452,7 +457,6 @@ export default function HonorAwardsAllyDesk({
                         {
                           id: MANUAL,
                           title: text('manualOption', 'Sin producto'),
-                          subtitle: text('manualOptionHint', 'Elegir el galardón'),
                           icon: <Pencil size={28} color={c.muted} />,
                         },
                       ]
@@ -464,37 +468,34 @@ export default function HonorAwardsAllyDesk({
               <>
                 <FormChoiceGroup
                   testID='honor-desk-recipe'
-                  label={text('recipe', 'Galardón')}
+                  label={text('recipe', 'Galardones disponibles')}
                   selected={recipeId}
                   onSelect={setRecipeId}
                   options={recipes.map((item) => ({
                     id: item.id,
                     title: item.title,
-                    subtitle: item.eventName,
+                    subtitle: eventOf(item),
                     note: item.airsAmount > 0 ? recipeAirsText(t, item) : null,
                     icon: emblem(item, 40),
                   }))}
                 />
                 {/* Admins and Sub admins only: the award may stay out (the person holds it). */}
                 {options.manualAirs ? (
-                  <FormChoiceGroup
-                    testID='honor-desk-deliver'
-                    label={text('deliver', 'Qué recibe la persona')}
-                    selected={withAward ? 'award' : 'airs'}
-                    onSelect={(id) => setWithAward(id === 'award')}
-                    options={[
-                      {
-                        id: 'award',
-                        title: text('deliverAward', 'Galardón y Airs'),
-                        icon: recipe ? emblem(recipe, 32) : undefined,
-                      },
-                      {
-                        id: 'airs',
-                        title: text('deliverAirs', 'Solo los Airs'),
-                        subtitle: text('deliverAirsHint', 'Ya tiene el galardón, o no se entrega'),
-                      },
-                    ]}
-                  />
+                  <View style={styles.switchRow}>
+                    <Switch
+                      testID='honor-desk-airs-only'
+                      accessibilityLabel={text(
+                        'airsOnlySwitch',
+                        'Solo los Airs: la persona ya tiene el galardón'
+                      )}
+                      value={!withAward}
+                      onValueChange={(on) => setWithAward(!on)}
+                      trackColor={{ true: MINT }}
+                    />
+                    <Text style={[styles.switchText, { color: c.text }]}>
+                      {text('airsOnlySwitch', 'Solo los Airs: la persona ya tiene el galardón')}
+                    </Text>
+                  </View>
                 ) : null}
                 {/* Admins and Sub admins only: another amount than the award's per night. */}
                 {options.manualAirs ? (
@@ -705,6 +706,8 @@ const styles = StyleSheet.create({
   },
   seeCardText: { fontSize: 12, fontWeight: '700' },
   perNight: { gap: 2 },
+  switchRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  switchText: { flex: 1, fontSize: 13, fontWeight: '600' },
   message: { fontSize: 13, fontWeight: '600' },
   summary: { gap: 2 },
   summaryTotal: { fontSize: 14, fontWeight: '800' },

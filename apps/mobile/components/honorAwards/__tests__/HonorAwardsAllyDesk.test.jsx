@@ -102,6 +102,10 @@ const input = (tree, label) =>
   tree.root.findAllByType(TextInput).find((node) => node.props.accessibilityLabel === label);
 const byTestID = (tree, testID) =>
   tree.root.findAll((node) => node.props.testID === testID && node.props.onPress)[0];
+const airsOnlySwitch = (tree) =>
+  tree.root.findAll(
+    (node) => node.props.testID === 'honor-desk-airs-only' && node.props.onValueChange
+  )[0];
 
 it('gives the medal and the Airs of the chosen product for the nights of a stay', async () => {
   const desk = makeDesk({
@@ -218,7 +222,7 @@ it('admins may send only the Airs, without the medal, to someone who holds it', 
   });
   const tree = await render(desk);
   await act(async () => byTestID(tree, 'honor-desk-product-manual').props.onPress());
-  await act(async () => byTestID(tree, 'honor-desk-deliver-airs').props.onPress());
+  await act(async () => airsOnlySwitch(tree).props.onValueChange(true));
   await act(async () => input(tree, 'Noches de la estadía (o cantidad)').props.onChangeText('3'));
   expect(texts(tree)).toContain('3 Airs, sin galardón.');
   // No medal to preview.
@@ -239,7 +243,7 @@ it('admins may send only the Airs, without the medal, to someone who holds it', 
   // The next person gets the medal again by default.
   expect(texts(tree)).toContain('1 Airs y una sola medalla.');
 
-  await act(async () => byTestID(tree, 'honor-desk-deliver-airs').props.onPress());
+  await act(async () => airsOnlySwitch(tree).props.onValueChange(true));
   await act(async () => input(tree, 'Otra cantidad de Airs (opcional)').props.onChangeText('0'));
   await act(async () =>
     input(tree, 'Correo de la cuenta de Airs').props.onChangeText('guest@example.com')
@@ -263,7 +267,7 @@ it('without products anyone picks the medal, and each night gives its Airs', asy
   );
   // A moderator cannot type another amount nor leave the medal out.
   expect(input(tree, 'Otra cantidad de Airs (opcional)')).toBeUndefined();
-  expect(byTestID(tree, 'honor-desk-deliver-airs')).toBeUndefined();
+  expect(airsOnlySwitch(tree)).toBeUndefined();
   await act(async () => byTestID(tree, 'honor-desk-recipe-h2').props.onPress());
   await act(async () => input(tree, 'Noches de la estadía (o cantidad)').props.onChangeText('3'));
   expect(texts(tree)).toContain('6 Airs y una sola medalla.');
