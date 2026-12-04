@@ -128,8 +128,13 @@ void test('product drafts validate Airs and build create and update bodies', () 
     airsMin: 5,
     airsMax: null,
     airsNote: 'por noche',
+    honorRecipeId: null,
     isActive: true,
   });
+  // The desk: the product names the medal; its Airs per night live only on the medal.
+  const stay = { ...draft, honorRecipeId: 'r1' };
+  assert.equal(profile.productBody(stay).honorRecipeId, 'r1');
+  assert.equal('airsPerUnit' in profile.productBody(stay), false);
   assert.deepEqual(
     profile.productDraft({
       id: 'x',
@@ -141,7 +146,15 @@ void test('product drafts validate Airs and build create and update bodies', () 
       sortOrder: 0,
       isActive: false,
     }),
-    { name: 'A', description: '', airsMin: '0', airsMax: '', airsNote: '', isActive: false }
+    {
+      name: 'A',
+      description: '',
+      airsMin: '0',
+      airsMax: '',
+      airsNote: '',
+      honorRecipeId: '',
+      isActive: false,
+    }
   );
 });
 

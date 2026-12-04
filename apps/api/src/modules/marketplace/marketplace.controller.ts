@@ -238,6 +238,18 @@ export class MarketplaceEnterpriseAdminController {
     return this.service.listProducts(request.adminPrincipal!, requestId(request), id);
   }
 
+  @Get(':id/products/honor-awards')
+  @RequireMarketplacePermission('enterprises:read', 'enterprise')
+  @ApiOperation({
+    summary: 'Honor awards of the enterprise or its sub-brands that its products can give.',
+  })
+  listProductHonorAwards(
+    @Req() request: FastifyAdminRequest,
+    @Param('id', new ParseUUIDPipe({ version: '4' })) id: string
+  ) {
+    return this.service.listProductHonorRecipes(request.adminPrincipal!, requestId(request), id);
+  }
+
   @Post(':id/products')
   @RequireMarketplacePermission('enterprises:update', 'enterprise')
   @ApiOperation({ summary: 'Add a product with its Airs to an enterprise.' })

@@ -250,7 +250,13 @@ export function EnterpriseManageView({
                 {honorAwardsClient.desk ? (
                   <HonorAwardsAllyDesk
                     desk={honorAwardsClient.desk}
-                    c={{ text: palette.text, muted: palette.muted, border: palette.border }}
+                    c={{
+                      text: palette.text,
+                      muted: palette.muted,
+                      border: palette.border,
+                      surface: palette.surface,
+                      fill: palette.fill,
+                    }}
                   />
                 ) : null}
               </>

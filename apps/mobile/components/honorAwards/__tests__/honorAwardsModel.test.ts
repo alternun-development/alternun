@@ -333,6 +333,36 @@ describe('ally desk client', () => {
     expect(summary?.total).toBe(2);
   });
 
+  it('reads the desk products and sends a stay by product or Airs typed by hand', async () => {
+    const calls: Array<[string, RequestInit]> = [];
+    const fetcher = jest.fn(async (url: string, init: RequestInit) => {
+      calls.push([url, init]);
+      return jsonResponse(200, url.endsWith('/desk') ? { products: [], manualAirs: false } : {});
+    });
+    const client = createHonorAwardClient(
+      { kind: 'enterprise-manage', enterpriseId: 'e1' },
+      async () => 'token',
+      fetcher as unknown as typeof fetch,
+      'https://api.test'
+    );
+    await expect(client.desk?.options()).resolves.toEqual({ products: [], manualAirs: false });
+    await client.desk?.grant({ productId: 'p1', email: 'guest@example.com', nights: 3 });
+    await client.desk?.grant({ recipeId: 'r1', email: 'guest@example.com', airsAmount: 0 });
+    const base = 'https://api.test/v1/me/enterprises/e1/manage/honor-awards';
+    expect(calls[0][0]).toBe(`${base}/desk`);
+    expect(JSON.parse(String(calls[1][1].body))).toEqual({
+      productId: 'p1',
+      email: 'guest@example.com',
+      nights: 3,
+    });
+    // Zero typed Airs is sent: the medal alone, on purpose.
+    expect(JSON.parse(String(calls[2][1].body))).toEqual({
+      recipeId: 'r1',
+      airsAmount: 0,
+      email: 'guest@example.com',
+    });
+  });
+
   it('sends the name for new people and manages claim codes', async () => {
     const calls: Array<[string, RequestInit]> = [];
     const fetcher = jest.fn(async (url: string, init: RequestInit) => {

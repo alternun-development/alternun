@@ -8,6 +8,7 @@ import type {
   HonorAwardAudience,
   HonorAwardCatalogItem,
   HonorAwardClaimCodeRecord,
+  HonorAwardDeskProduct,
   HonorAwardGrantRecord,
   HonorAwardRecipeInput,
   HonorAwardRecipeRecord,
@@ -358,7 +359,7 @@ export class HonorAwardRepository {
   /** Active medals for people, with their project and ally, for the legacy catalog. */
   /** Active medals for people; optionally only an ally's or a project's. */
   async listUserCatalog(
-    filter: { enterpriseId?: string; projectId?: string } = {}
+    filter: { enterpriseId?: string; enterpriseIds?: readonly string[]; projectId?: string } = {}
   ): Promise<HonorAwardCatalogItem[]> {
     let query = this.client
       .from('honor_award_recipes')
@@ -366,6 +367,7 @@ export class HonorAwardRepository {
       .eq('audience', 'user')
       .eq('is_active', true);
     if (filter.enterpriseId) query = query.eq('partner_enterprise_id', filter.enterpriseId);
+    if (filter.enterpriseIds) query = query.in('partner_enterprise_id', [...filter.enterpriseIds]);
     if (filter.projectId) query = query.eq('project_id', filter.projectId);
     const { data, error } = await query
       .order('sort_order', { ascending: true })
@@ -386,6 +388,38 @@ export class HonorAwardRepository {
       .order('title', { ascending: true });
     if (error) failDatabase(error);
     return ((data ?? []) as Row[]).map(mapHonorAwardRecipe);
+  }
+
+  /**
+   * Active products of these enterprises that give an active honor award at the ally desk, with
+   * the Airs one unit (a night) gives: always the award's own, so the card and the send agree.
+   */
+  async listDeskProducts(enterpriseIds: readonly string[]): Promise<HonorAwardDeskProduct[]> {
+    if (enterpriseIds.length === 0) return [];
+    const { data, error } = await this.client
+      .from('enterprise_products')
+      .select(
+        'id, enterprise_id, name, honor_recipe_id, recipe:honor_award_recipes!honor_recipe_id(is_active, audience, airs_amount)'
+      )
+      .in('enterprise_id', [...enterpriseIds])
+      .eq('is_active', true)
+      .not('honor_recipe_id', 'is', null)
+      .order('sort_order', { ascending: true })
+      .order('name', { ascending: true });
+    if (error) failDatabase(error);
+    return ((data ?? []) as Row[]).flatMap((row) => {
+      const recipe = record(row.recipe);
+      if (recipe?.is_active !== true || recipe.audience !== 'user') return [];
+      return [
+        {
+          id: String(row.id ?? ''),
+          enterpriseId: String(row.enterprise_id ?? ''),
+          name: String(row.name ?? ''),
+          airsPerUnit: Number(recipe.airs_amount ?? 0),
+          recipeId: String(row.honor_recipe_id ?? ''),
+        },
+      ];
+    });
   }
 
   /** Pending and claimed grants a person holds of the honor awards these allies back. */

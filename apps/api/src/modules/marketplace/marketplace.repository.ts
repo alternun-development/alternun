@@ -6,6 +6,7 @@ import type {
   AdminActor,
   AuditInput,
   EnterpriseProductRecord,
+  ProductHonorAwardOption,
   EnterpriseRecord,
   MediaKind,
   ProjectContent,
@@ -155,6 +156,7 @@ function mapProduct(row: Row): EnterpriseProductRecord {
     airsMin: nullableNumber(row.airs_min),
     airsMax: nullableNumber(row.airs_max),
     airsNote: nullableText(row.airs_note),
+    honorRecipeId: nullableText(row.honor_recipe_id),
     translations: translations(row.translations),
     sortOrder: Number(row.sort_order ?? 0),
     isActive: row.is_active === true,
@@ -207,6 +209,7 @@ const PRODUCT_COLUMNS: Record<string, string> = {
   airsMin: 'airs_min',
   airsMax: 'airs_max',
   airsNote: 'airs_note',
+  honorRecipeId: 'honor_recipe_id',
   translations: 'translations',
   sortOrder: 'sort_order',
   isActive: 'is_active',
@@ -539,6 +542,34 @@ export class MarketplaceAdminRepository {
       .limit(1);
     if (error) failDatabase(error);
     return rowArray(data).length > 0;
+  }
+
+  /**
+   * Active honor awards for people that the enterprise or its sub-brands back: the awards its
+   * products can give, the same ones its ally desk lists (a sub-brand gives only its own).
+   */
+  async listDeskHonorRecipes(enterpriseId: string): Promise<ProductHonorAwardOption[]> {
+    const brands = await this.client
+      .from('enterprises')
+      .select('id')
+      .eq('parent_enterprise_id', enterpriseId);
+    if (brands.error) failDatabase(brands.error);
+    const ids = [enterpriseId, ...rowArray(brands.data).map((row) => text(row.id))];
+    const { data, error } = await this.client
+      .from('honor_award_recipes')
+      .select(
+        'id, partner_enterprise_id, kind, tier, title, event_name, airs_amount, badge_image_url, art_preset'
+      )
+      .eq('audience', 'user')
+      .eq('is_active', true)
+      .in('partner_enterprise_id', ids)
+      .order('sort_order', { ascending: true })
+      .order('title', { ascending: true });
+    if (error) failDatabase(error);
+    return rowArray(data).map((row) => {
+      const { partnerEnterpriseId, medal } = mapSubBrandMedal(row);
+      return { ...medal, partnerEnterpriseId };
+    });
   }
 
   async createEnterprise(input: Row, actor: AdminActor): Promise<EnterpriseRecord> {

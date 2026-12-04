@@ -27,6 +27,7 @@ import { MarketplaceAdminRepository, MarketplacePublicRepository } from './marke
 import {
   actorFromPrincipal,
   type EnterpriseProductRecord,
+  type ProductHonorAwardOption,
   type EnterpriseRecord,
   type ProjectContent,
   type ProjectContentBlock,
@@ -1037,6 +1038,28 @@ export class MarketplaceAdminService {
     return this.repository.listProducts(enterpriseId);
   }
 
+  /** The honor awards a product of this enterprise can give: its own and its sub-brands'. */
+  async listProductHonorRecipes(
+    principal: AdminPrincipal,
+    requestId: string,
+    enterpriseId: string
+  ): Promise<ProductHonorAwardOption[]> {
+    await this.getEnterprise(principal, requestId, enterpriseId);
+    return this.repository.listDeskHonorRecipes(enterpriseId);
+  }
+
+  /** A product gives only an active honor award of its enterprise or its sub-brands. */
+  private async validateProductRecipe(
+    enterpriseId: string,
+    honorRecipeId: string | null | undefined
+  ): Promise<void> {
+    if (!honorRecipeId) return;
+    const options = await this.repository.listDeskHonorRecipes(enterpriseId);
+    if (!options.some((option) => option.id === honorRecipeId)) {
+      marketplaceError('VALIDATION_FAILED');
+    }
+  }
+
   async createProduct(
     principal: AdminPrincipal,
     requestId: string,
@@ -1047,6 +1070,7 @@ export class MarketplaceAdminService {
     validateAirsRange(input);
     await this.getEnterprise(principal, requestId, enterpriseId);
     await this.authorize(principal, 'enterprises:update', requestId, 'enterprise', enterpriseId);
+    await this.validateProductRecipe(enterpriseId, input.honorRecipeId);
     const created = await this.repository.createProduct(
       enterpriseId,
       input as unknown as Record<string, unknown>,
@@ -1079,6 +1103,9 @@ export class MarketplaceAdminService {
     );
     if (!before) marketplaceError('PRODUCT_NOT_FOUND');
     validateAirsRange({ ...before, ...input });
+    if (input.honorRecipeId !== before.honorRecipeId) {
+      await this.validateProductRecipe(enterpriseId, input.honorRecipeId);
+    }
     // null clears the optional fields; keys left out stay as they are.
     const updated = await this.repository.updateProduct(
       enterpriseId,

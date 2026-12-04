@@ -4,10 +4,14 @@ import { EnterpriseLocaleTabs } from './EnterpriseLocaleTabs';
 import { ManageField } from './ManageField';
 import { manageStyles } from './styles';
 import type { EnterpriseSectionProps, ProductDraft, ProductRowProps } from './types';
+import { FormChoiceGroup } from '../common/FormChoiceGroup';
+import HonorAwardEmblem from '../honorAwards/HonorAwardEmblem';
+import { recipeAirsText } from '../honorAwards/honorAwardTheme';
 import {
   productInput,
   type EnterpriseLocale,
   type ManagedProduct,
+  type ProductHonorAwardOption,
   type ProductTextField,
 } from '../../utils/enterpriseManage';
 
@@ -17,6 +21,7 @@ const EMPTY: ProductDraft = {
   airsMin: '',
   airsMax: '',
   airsNote: '',
+  honorRecipeId: '',
   en: { name: '', description: '', airsNote: '' },
 };
 
@@ -28,6 +33,7 @@ export function productDraftFrom(product: ManagedProduct): ProductDraft {
     airsMin: product.airsMin === null ? '' : String(product.airsMin),
     airsMax: product.airsMax === null ? '' : String(product.airsMax),
     airsNote: product.airsNote ?? '',
+    honorRecipeId: product.honorRecipeId ?? '',
     en: { name: en?.name ?? '', description: en?.description ?? '', airsNote: en?.airsNote ?? '' },
   };
 }
@@ -42,6 +48,7 @@ function ProductRow({
   onSubmit,
   onDelete,
   testID,
+  honorOptions,
 }: ProductRowProps): React.JSX.Element {
   const [draft, setDraft] = useState(initial);
   // Text follows the selected language; Spanish is the base text.
@@ -81,6 +88,35 @@ function ProductRow({
         <View style={{ flex: 1, minWidth: 120 }}>{airsField('airsMax')}</View>
       </View>
       {textField('airsNote')}
+      {/* The medal the honor award desk gives with this product; each night gives its Airs. */}
+      {honorOptions.length > 0 ? (
+        <FormChoiceGroup
+          testID={`${testID}-honor`}
+          label={t('manage.enterprise.products.honorRecipe')}
+          hint={t('manage.enterprise.products.honorRecipeHint')}
+          selected={draft.honorRecipeId}
+          onSelect={(honorRecipeId) => setDraft({ ...draft, honorRecipeId })}
+          options={[
+            { id: '', title: t('manage.enterprise.products.noHonorRecipe') },
+            ...honorOptions.map((option) => ({
+              id: option.id,
+              title: option.title,
+              subtitle: option.eventName,
+              note: option.airsAmount > 0 ? recipeAirsText(t, option) : null,
+              icon: (
+                <HonorAwardEmblem
+                  tier={option.tier}
+                  kind={option.kind}
+                  title={option.title}
+                  imageUrl={option.badgeImageUrl}
+                  artPreset={option.artPreset}
+                  size={40}
+                />
+              ),
+            })),
+          ]}
+        />
+      ) : null}
       <View style={manageStyles.row}>
         <Pressable
           testID={`${testID}-submit`}
@@ -122,6 +158,7 @@ export function EnterpriseProductsSection({
   t,
 }: EnterpriseSectionProps): React.JSX.Element {
   const [products, setProducts] = useState<ManagedProduct[] | null>(null);
+  const [honorOptions, setHonorOptions] = useState<ProductHonorAwardOption[]>([]);
   const [locale, setLocale] = useState<EnterpriseLocale>('es');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -134,6 +171,20 @@ export function EnterpriseProductsSection({
   }, [client, t]);
 
   useEffect(load, [load]);
+
+  // The medals a product can give; none (or an older API) leaves the desk fields out.
+  useEffect(() => {
+    let active = true;
+    client
+      .listProductHonorAwards()
+      .then((options) => {
+        if (active) setHonorOptions(options);
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, [client]);
 
   async function run(action: () => Promise<unknown>): Promise<boolean> {
     setBusy(true);
@@ -155,7 +206,11 @@ export function EnterpriseProductsSection({
     stored?: ManagedProduct['translations']
   ) {
     return async (draft: ProductDraft): Promise<boolean> => {
-      const input = productInput(draft, stored);
+      // The medal goes only to an API that offers medals.
+      const input = productInput(
+        { ...draft, honorRecipeId: honorOptions.length ? draft.honorRecipeId : undefined },
+        stored
+      );
       if (!input) {
         setError(t('manage.enterprise.products.invalid'));
         return false;
@@ -184,13 +239,16 @@ export function EnterpriseProductsSection({
       ) : null}
       {(products ?? []).map((product) => (
         <ProductRow
-          key={`${product.id}-${product.name}-${product.airsMin}-${product.airsMax}`}
+          key={`${product.id}-${product.name}-${product.airsMin}-${product.airsMax}-${
+            product.honorRecipeId ?? ''
+          }`}
           testID={`enterprise-product-${product.id}`}
           initial={productDraftFrom(product)}
           locale={locale}
           palette={palette}
           t={t}
           busy={busy}
+          honorOptions={honorOptions}
           submitLabel={t('manage.enterprise.products.save')}
           onSubmit={submitWith(
             (input) => client.updateProduct(product.id, input),
@@ -208,6 +266,7 @@ export function EnterpriseProductsSection({
           palette={palette}
           t={t}
           busy={busy}
+          honorOptions={honorOptions}
           submitLabel={t('manage.enterprise.products.add')}
           onSubmit={submitWith((input) => client.createProduct(input))}
         />

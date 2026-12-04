@@ -236,10 +236,43 @@ export class GrantHonorAwardDto {
   note?: string;
 }
 
+export class DeskRecipeAirsDto {
+  @ApiProperty({
+    minimum: 0,
+    maximum: 1_000_000,
+    description: "The award's Airs per night: its card, its products and every desk use it.",
+  })
+  @IsInt()
+  @Min(0)
+  @Max(1_000_000)
+  airsAmount!: number;
+}
+
 export class EnterpriseGrantHonorAwardDto {
-  @ApiProperty({ description: 'Honor award recipe backed by this ally.' })
+  @ApiPropertyOptional({
+    description: 'Desk product of this ally: it gives its honor award and its Airs per night.',
+  })
+  @IsOptional()
   @IsUUID('4')
-  recipeId!: string;
+  productId?: string;
+
+  @ApiPropertyOptional({
+    description: 'Honor award recipe backed by this ally, without a product.',
+  })
+  @IsOptional()
+  @IsUUID('4')
+  recipeId?: string;
+
+  @ApiPropertyOptional({
+    minimum: 0,
+    maximum: 1_000_000,
+    description: 'Airs typed at the desk, without a product (needs the Airs report permission).',
+  })
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  @Max(1_000_000)
+  airsAmount?: number;
 
   @ApiProperty({ description: 'Account email of the person.' })
   @IsString()
@@ -488,6 +521,46 @@ export class EnterpriseHonorAwardController {
       enterpriseId
     );
     return this.service.listGrantableForEnterprise(principal, requestId(request), enterprise.id);
+  }
+
+  @Get('desk')
+  @ApiOperation({
+    summary: 'Desk products of this ally (award and Airs per night) and whether Airs can be typed.',
+  })
+  async desk(
+    @Req() request: FastifyRequest,
+    @Headers('authorization') authorization: string | undefined,
+    @Param('enterpriseId', new ParseUUIDPipe({ version: '4' })) enterpriseId: string
+  ) {
+    const { principal, enterprise } = await this.access.resolveEnterprise(
+      bearer(authorization),
+      enterpriseId
+    );
+    return this.service.deskForEnterprise(principal, requestId(request), enterprise.id);
+  }
+
+  @Patch('desk/recipes/:recipeId')
+  @ApiOperation({
+    summary: "Change the Airs per night of one of this ally's awards (Alternun admins only).",
+  })
+  async updateDeskRecipeAirs(
+    @Req() request: FastifyRequest,
+    @Headers('authorization') authorization: string | undefined,
+    @Param('enterpriseId', new ParseUUIDPipe({ version: '4' })) enterpriseId: string,
+    @Param('recipeId', new ParseUUIDPipe({ version: '4' })) recipeId: string,
+    @Body() body: DeskRecipeAirsDto
+  ) {
+    const { principal, enterprise } = await this.access.resolveEnterprise(
+      bearer(authorization),
+      enterpriseId
+    );
+    return this.service.updateDeskRecipeAirs(
+      principal,
+      requestId(request),
+      enterprise.id,
+      recipeId,
+      body.airsAmount
+    );
   }
 
   @Post('grants')

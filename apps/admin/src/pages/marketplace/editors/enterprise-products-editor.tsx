@@ -1,5 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
-import { requestMarketplace, type EnterpriseProduct } from '../../../marketplace/api';
+import {
+  requestMarketplace,
+  type EnterpriseProduct,
+  type ProductHonorAwardOption,
+} from '../../../marketplace/api';
 import { marketplaceCopy, marketplaceErrorMessage } from '../../../marketplace/copy';
 import { hasMarketplacePermission } from '../../../marketplace/permissions';
 import {
@@ -20,12 +24,15 @@ function ProductForm({
   onSubmit,
   onDelete,
   submitLabel,
+  honorOptions,
 }: {
   initial: ProductDraft;
   disabled: boolean;
   onSubmit: (draft: ProductDraft) => Promise<boolean>;
   onDelete?: () => void;
   submitLabel: string;
+  /** Honor awards of the enterprise's group the product can give at the desk. */
+  honorOptions: readonly ProductHonorAwardOption[];
 }): JSX.Element {
   const [draft, setDraft] = useState(initial);
   const [invalid, setInvalid] = useState<'name' | 'airs' | null>(null);
@@ -87,6 +94,26 @@ function ProductForm({
           onChange={(event) => update('airsNote', event.target.value)}
         />
       </label>
+      {honorOptions.length > 0 ? (
+        <label>
+          <span>{copy.honorRecipe}</span>
+          <select
+            disabled={disabled}
+            value={draft.honorRecipeId}
+            onChange={(event) => update('honorRecipeId', event.target.value)}
+          >
+            <option value=''>{copy.noHonorRecipe}</option>
+            {honorOptions.map((option) => (
+              <option key={option.id} value={option.id}>
+                {[option.title, option.eventName, `+${option.airsAmount} Airs`]
+                  .filter(Boolean)
+                  .join(' · ')}
+              </option>
+            ))}
+          </select>
+          <small>{copy.honorRecipeHint}</small>
+        </label>
+      ) : null}
       <label>
         <span>{copy.active}</span>
         <input
@@ -125,6 +152,7 @@ export function EnterpriseProductsEditor({
   const [error, setError] = useState<unknown>();
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState<EnterpriseProduct>();
+  const [honorOptions, setHonorOptions] = useState<ProductHonorAwardOption[]>([]);
   const canEdit = hasMarketplacePermission(roles, 'enterprises:update');
   const basePath = `/v1/admin/enterprises/${encodeURIComponent(enterprise.id)}/products`;
 
@@ -133,6 +161,13 @@ export function EnterpriseProductsEditor({
   }, [basePath]);
 
   useEffect(load, [load]);
+
+  // The medals a product can give at the desk; none hides those fields.
+  useEffect(() => {
+    void requestMarketplace<ProductHonorAwardOption[]>(`${basePath}/honor-awards`)
+      .then(setHonorOptions)
+      .catch(() => setHonorOptions([]));
+  }, [basePath]);
 
   async function run(action: () => Promise<unknown>): Promise<boolean> {
     setSaving(true);
@@ -160,7 +195,10 @@ export function EnterpriseProductsEditor({
         <ProductForm
           disabled={!canEdit || saving}
           initial={productDraft(product)}
-          key={`${product.id}-${product.airsMin}-${product.airsMax}-${product.name}`}
+          honorOptions={honorOptions}
+          key={`${product.id}-${product.airsMin}-${product.airsMax}-${product.name}-${
+            product.honorRecipeId ?? ''
+          }`}
           onDelete={() => setDeleting(product)}
           onSubmit={(draft) =>
             run(() =>
@@ -176,6 +214,7 @@ export function EnterpriseProductsEditor({
       {canEdit ? (
         <ProductForm
           disabled={saving}
+          honorOptions={honorOptions}
           initial={productDraft()}
           onSubmit={(draft) =>
             run(() =>

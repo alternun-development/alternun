@@ -15,6 +15,7 @@ import type {
   EnterpriseManageClient,
   EnterpriseManageOverview,
   ManagedEnterprise,
+  ProductHonorAwardOption,
   ProductTextField,
 } from '../../utils/enterpriseManage';
 
@@ -223,6 +224,8 @@ export interface ProductDraft {
   airsMin: string;
   airsMax: string;
   airsNote: string;
+  /** Honor award the desk gives with the product (each night gives its Airs); '' for none. */
+  honorRecipeId: string;
   /** English text; a blank field shows the Spanish one. */
   en: Record<ProductTextField, string>;
 }
@@ -238,4 +241,6 @@ export interface ProductRowProps {
   onSubmit: (draft: ProductDraft) => Promise<boolean>;
   onDelete?: () => void;
   testID: string;
+  /** Honor awards of the enterprise's group the product can give at the desk. */
+  honorOptions: ProductHonorAwardOption[];
 }

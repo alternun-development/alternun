@@ -133,8 +133,19 @@ export type EnterpriseProduct = {
   airsMin: number | null;
   airsMax: number | null;
   airsNote: string | null;
+  /** Honor award the desk gives with this product; each night gives that award's Airs. */
+  honorRecipeId?: string | null;
   sortOrder: number;
   isActive: boolean;
+};
+
+/** An honor award of the enterprise or its sub-brands that a product can give at the desk. */
+export type ProductHonorAwardOption = {
+  id: string;
+  title: string;
+  eventName: string | null;
+  airsAmount: number;
+  partnerEnterpriseId: string;
 };
 
 export type ProjectActivity = {

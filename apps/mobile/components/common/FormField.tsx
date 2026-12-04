@@ -6,6 +6,18 @@ import type { FormFieldProps } from './FormField.types';
 
 const ERROR_COLOR = '#f87171';
 
+/** The label above every form field (also used by FormChoiceGroup). */
+export const FORM_LABEL_STYLE = {
+  fontFamily: ANEK_EXPANDED_FAMILY,
+  fontSize: 11,
+  fontWeight: '600',
+  letterSpacing: 0.5,
+  marginLeft: 4,
+} as const;
+
+/** The error or hint under a form field. */
+export const FORM_NOTE_STYLE = { fontSize: 12.5, lineHeight: 17, marginLeft: 4 } as const;
+
 /**
  * Text field with the sign-in look: a label always visible above a rounded filled input
  * (accent while focused or filled), focus border, and an error or hint underneath.
@@ -82,13 +94,7 @@ export function FormField({
 
 const styles = StyleSheet.create({
   group: { gap: 4 },
-  label: {
-    fontFamily: ANEK_EXPANDED_FAMILY,
-    fontSize: 11,
-    fontWeight: '600',
-    letterSpacing: 0.5,
-    marginLeft: 4,
-  },
+  label: FORM_LABEL_STYLE,
   wrapper: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -111,5 +117,5 @@ const styles = StyleSheet.create({
     letterSpacing: 0.3,
   },
   inputMultiline: { minHeight: 84, textAlignVertical: 'top' },
-  note: { fontSize: 12.5, lineHeight: 17, marginLeft: 4 },
+  note: FORM_NOTE_STYLE,
 });

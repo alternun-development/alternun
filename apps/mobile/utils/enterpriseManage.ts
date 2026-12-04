@@ -74,6 +74,11 @@ export interface ManagedProduct {
   airsMin: number | null;
   airsMax: number | null;
   airsNote: string | null;
+  /**
+   * Honor award the ally desk gives with this product, with that award's Airs per night; older
+   * APIs leave it out.
+   */
+  honorRecipeId?: string | null;
   translations?: Translations<ProductTextField>;
   isActive: boolean;
 }
@@ -81,9 +86,29 @@ export interface ManagedProduct {
 export type ProductInput = Partial<
   Pick<
     ManagedProduct,
-    'name' | 'description' | 'airsMin' | 'airsMax' | 'airsNote' | 'translations' | 'isActive'
+    | 'name'
+    | 'description'
+    | 'airsMin'
+    | 'airsMax'
+    | 'airsNote'
+    | 'honorRecipeId'
+    | 'translations'
+    | 'isActive'
   >
 >;
+
+/** An honor award of the enterprise's group that a product can give at the desk. */
+export interface ProductHonorAwardOption {
+  id: string;
+  kind: 'medal' | 'trophy';
+  tier: 'generic' | 'gold' | 'silver' | 'bronze';
+  title: string;
+  eventName: string | null;
+  airsAmount: number;
+  badgeImageUrl: string | null;
+  artPreset: string | null;
+  partnerEnterpriseId: string;
+}
 
 export type EnterpriseImageKind = 'logo' | 'banner';
 
@@ -147,6 +172,8 @@ export interface EnterpriseManageClient {
   addGalleryImage(file: Blob & { type: string; size: number }, altText: string): Promise<void>;
   removeGalleryImage(url: string): Promise<void>;
   listProducts(): Promise<ManagedProduct[]>;
+  /** The honor awards of the enterprise's group its products can give at the desk. */
+  listProductHonorAwards(): Promise<ProductHonorAwardOption[]>;
   createProduct(input: ProductInput): Promise<ManagedProduct>;
   updateProduct(productId: string, input: ProductInput): Promise<ManagedProduct>;
   deleteProduct(productId: string): Promise<void>;
@@ -256,6 +283,7 @@ export function createEnterpriseManageClient(
     removeGalleryImage: (url) =>
       saveGallery((gallery) => gallery.filter((image) => image.url !== url)),
     listProducts: () => request<ManagedProduct[]>('/products'),
+    listProductHonorAwards: () => request<ProductHonorAwardOption[]>('/products/honor-awards'),
     // Creation rejects nulls, so empty optional fields are left out instead.
     createProduct: (input) =>
       request<ManagedProduct>('/products', {
@@ -304,7 +332,8 @@ export function withTranslation<Field extends string>(
 
 /**
  * API body for a product from its form fields; blank Airs or text become null (cleared). The
- * English fields are merged into the stored translations.
+ * English fields are merged into the stored translations. The honor award the desk gives is
+ * sent only when the form has it.
  */
 export function productInput(
   draft: {
@@ -313,6 +342,7 @@ export function productInput(
     airsMin: string;
     airsMax: string;
     airsNote: string;
+    honorRecipeId?: string;
     en: Record<ProductTextField, string>;
   },
   stored?: Translations<ProductTextField>
@@ -332,6 +362,7 @@ export function productInput(
     airsMin,
     airsMax,
     airsNote: draft.airsNote.trim() || null,
+    ...(draft.honorRecipeId !== undefined ? { honorRecipeId: draft.honorRecipeId || null } : {}),
     translations: withTranslation(stored, 'en', draft.en),
   };
 }

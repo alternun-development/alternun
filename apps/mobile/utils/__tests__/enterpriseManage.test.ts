@@ -243,6 +243,15 @@ describe('productInput', () => {
     ).toBeNull();
   });
 
+  it('sends the medal only when the form has it; its Airs live on the medal', () => {
+    const base = { name: 'Estadía', description: '', airsMin: '', airsMax: '', airsNote: '', en };
+    const linked = productInput({ ...base, honorRecipeId: 'r1' });
+    expect(linked).toMatchObject({ honorRecipeId: 'r1' });
+    expect(linked).not.toHaveProperty('airsPerUnit');
+    expect(productInput({ ...base, honorRecipeId: '' })).toMatchObject({ honorRecipeId: null });
+    expect(productInput(base)).not.toHaveProperty('honorRecipeId');
+  });
+
   it('keeps the stored translations of other languages', () => {
     expect(
       productInput(

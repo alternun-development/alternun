@@ -250,6 +250,11 @@ export class CreateEnterpriseProductDto {
   @IsOptional() @IsInt() @Min(0) airsMin?: number;
   @IsOptional() @IsInt() @Min(0) airsMax?: number;
   @IsOptional() @IsString() @MaxLength(160) airsNote?: string;
+  /**
+   * Honor award of the enterprise or its sub-brands the desk gives with the product, with its Airs
+   * per night: the award is the only place those Airs are set. Null clears it.
+   */
+  @IsOptional() @IsUUID('4') honorRecipeId?: string | null;
   /** Replaces the stored translations. */
   @IsOptional()
   @IsObject()

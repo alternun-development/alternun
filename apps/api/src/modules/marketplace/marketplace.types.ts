@@ -86,6 +86,8 @@ export interface EnterpriseProductRecord {
   airsMin: number | null;
   airsMax: number | null;
   airsNote: string | null;
+  /** The honor award the ally desk gives with this product, with its Airs per night. */
+  honorRecipeId: string | null;
   translations?: Translations<'name' | 'description' | 'airsNote'>;
   sortOrder: number;
   isActive: boolean;
@@ -388,6 +390,9 @@ export interface PublicSubBrandMedal {
   badgeImageUrl: string | null;
   artPreset: string | null;
 }
+
+/** An honor award a product can give: one backed by the enterprise or a sub-brand of it. */
+export type ProductHonorAwardOption = PublicSubBrandMedal & { partnerEnterpriseId: string };
 
 /** A brand of a main enterprise, as a card on the parent's page. */
 export interface PublicSubBrand {

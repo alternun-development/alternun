@@ -5,34 +5,60 @@ import HonorAwardsAllyDesk from '../HonorAwardsAllyDesk';
 import { HonorAwardRequestError } from '../../../utils/honorAwards';
 
 jest.mock('../HonorAwardEmblem', () => ({ __esModule: true, default: () => null }));
+// The card view is tested on its own: here only what the desk opens matters.
+const mockInspect = jest.fn(() => null);
+jest.mock('../HonorAwardInspectModal', () => ({
+  __esModule: true,
+  default: (props) => mockInspect(props),
+}));
+// The form fields only read colors from the theme.
+jest.mock('@alternun/ui', () => ({
+  useTheme: () => ({
+    theme: new Proxy({}, { get: (_target, key) => (key === 'isDark' ? false : '#000') }),
+  }),
+}));
 jest.mock('../../i18n/useAppTranslation', () => ({
   useAppTranslation: () => ({ locale: 'es', t: (_key, _params, fallback) => fallback }),
 }));
 
 const c = { text: '#fff', muted: '#999' };
+/** Hotel stay medals: their Airs are per night, and set only on the medal. */
 const recipes = [
   {
     id: 'h1',
     tier: 'generic',
     kind: 'medal',
     title: 'Taybo Santa Marta',
+    airsAmount: 1,
     badgeImageUrl: null,
-    artPreset: 'coast',
+    artPreset: 'gaira_taybo_beach',
   },
   {
     id: 'h2',
     tier: 'generic',
     kind: 'medal',
     title: 'Taybo Medellín',
+    airsAmount: 2,
     badgeImageUrl: null,
-    artPreset: 'coast',
+    artPreset: 'gaira_taybo_kai',
   },
 ];
 
 jest.mock('expo-clipboard', () => ({ setStringAsync: jest.fn(() => Promise.resolve(true)) }));
 
+/** Hotel stays linked to their medal; the API copies each medal's Airs per night. */
+const products = [
+  { id: 'p1', enterpriseId: 'e1', name: 'Estadía Santa Marta', airsPerUnit: 1, recipeId: 'h1' },
+  { id: 'p2', enterpriseId: 'e1', name: 'Estadía Medellín', airsPerUnit: 2, recipeId: 'h2' },
+];
+
 function makeDesk(overrides = {}) {
   return {
+    // Without products every send is a manual one (Admin or Sub admin).
+    options: jest.fn(() => Promise.resolve({ products: [], manualAirs: true })),
+    updateRecipeAirs: jest.fn((recipeId, airsAmount) =>
+      Promise.resolve({ ...recipes.find((recipe) => recipe.id === recipeId), airsAmount })
+    ),
     listCodes: jest.fn(() => Promise.resolve([])),
     createCode: jest.fn(() => Promise.resolve({ code: 'ABCD-EFGH-JKMN', record: {} })),
     revokeCode: jest.fn(() => Promise.resolve({})),
@@ -74,11 +100,23 @@ const press = (tree, label) =>
     );
 const input = (tree, label) =>
   tree.root.findAllByType(TextInput).find((node) => node.props.accessibilityLabel === label);
+const byTestID = (tree, testID) =>
+  tree.root.findAll((node) => node.props.testID === testID && node.props.onPress)[0];
 
-it('gives the selected hotel medal for a stay with the reservation number', async () => {
-  const desk = makeDesk();
+it('gives the medal and the Airs of the chosen product for the nights of a stay', async () => {
+  const desk = makeDesk({
+    options: jest.fn(() => Promise.resolve({ products, manualAirs: true })),
+  });
   const tree = await render(desk);
-  await act(async () => press(tree, 'Taybo Medellín').props.onPress());
+  expect(texts(tree)).toEqual(
+    expect.arrayContaining(['Estadía Santa Marta', '+1 Airs por noche', '+2 Airs por noche'])
+  );
+  await act(async () => byTestID(tree, 'honor-desk-product-p2').props.onPress());
+  await act(async () => input(tree, 'Noches de la estadía (o cantidad)').props.onChangeText('3'));
+  // What the person gets, before sending: the product's medal and nights × Airs per night.
+  expect(texts(tree)).toEqual(
+    expect.arrayContaining(['La persona recibe', 'Taybo Medellín', '6 Airs y una sola medalla.'])
+  );
   await act(async () =>
     input(tree, 'Correo de la cuenta de Airs').props.onChangeText('guest@example.com')
   );
@@ -87,13 +125,196 @@ it('gives the selected hotel medal for a stay with the reservation number', asyn
   );
   await act(async () => press(tree, 'Otorgar galardón').props.onPress());
   expect(desk.grant).toHaveBeenCalledWith({
-    recipeId: 'h2',
+    productId: 'p2',
+    nights: 3,
     email: 'guest@example.com',
     recipientName: '',
     reference: 'RES-9',
-    nights: 1,
   });
   expect(texts(tree)).toContain('Galardón otorgado. La persona lo verá por reclamar en su perfil.');
+
+  await act(async () =>
+    input(tree, 'Correo de la cuenta de Airs').props.onChangeText('guest@example.com')
+  );
+  await act(async () => input(tree, 'Noches de la estadía (o cantidad)').props.onChangeText('45'));
+  await act(async () => press(tree, 'Otorgar galardón').props.onPress());
+  expect(desk.grant).toHaveBeenCalledTimes(1);
+  expect(texts(tree)).toContain('Las noches deben ser un número entre 1 y 30.');
+});
+
+it('a product whose medal has no Airs gives only the medal and asks no nights', async () => {
+  const desk = makeDesk({
+    listRecipes: jest.fn(() => Promise.resolve([{ ...recipes[0], airsAmount: 0 }, recipes[1]])),
+    options: jest.fn(() =>
+      Promise.resolve({ products: [{ ...products[0], airsPerUnit: 0 }], manualAirs: false })
+    ),
+  });
+  const tree = await render(desk);
+  expect(input(tree, 'Noches de la estadía (o cantidad)')).toBeUndefined();
+  expect(texts(tree)).toEqual(
+    expect.arrayContaining(['Solo el galardón', 'Solo el galardón, sin Airs.'])
+  );
+});
+
+it('moderators give only by product: no typed Airs and no claim codes', async () => {
+  const desk = makeDesk({
+    options: jest.fn(() => Promise.resolve({ products, manualAirs: false })),
+  });
+  const tree = await render(desk);
+  expect(byTestID(tree, 'honor-desk-product-manual')).toBeUndefined();
+  expect(input(tree, 'Otra cantidad de Airs (opcional)')).toBeUndefined();
+  expect(texts(tree)).not.toContain('Códigos para reclamar');
+  expect(desk.listCodes).not.toHaveBeenCalled();
+});
+
+it('without a product, admins may type another amount than the medal per night', async () => {
+  const desk = makeDesk({
+    options: jest.fn(() => Promise.resolve({ products, manualAirs: true })),
+  });
+  const tree = await render(desk);
+  await act(async () => byTestID(tree, 'honor-desk-product-manual').props.onPress());
+  await act(async () => byTestID(tree, 'honor-desk-recipe-h2').props.onPress());
+  expect(texts(tree)).toContain('2 Airs y una sola medalla.');
+  await act(async () =>
+    input(tree, 'Otra cantidad de Airs (opcional)').props.onChangeText('12 Airs')
+  );
+  expect(texts(tree)).toContain('12 Airs y el galardón.');
+  // Another amount replaces the nights.
+  expect(input(tree, 'Noches de la estadía (o cantidad)')).toBeUndefined();
+  await act(async () =>
+    input(tree, 'Correo de la cuenta de Airs').props.onChangeText('guest@example.com')
+  );
+  await act(async () => press(tree, 'Otorgar galardón').props.onPress());
+  expect(desk.grant).toHaveBeenCalledWith({
+    recipeId: 'h2',
+    airsAmount: 12,
+    email: 'guest@example.com',
+    recipientName: '',
+    reference: '',
+  });
+
+  await act(async () =>
+    input(tree, 'Otra cantidad de Airs (opcional)').props.onChangeText('2000000')
+  );
+  await act(async () =>
+    input(tree, 'Correo de la cuenta de Airs').props.onChangeText('guest@example.com')
+  );
+  await act(async () => press(tree, 'Otorgar galardón').props.onPress());
+  expect(desk.grant).toHaveBeenCalledTimes(1);
+  expect(texts(tree)).toContain('Los Airs deben ser un número entero.');
+});
+
+it('without products anyone picks the medal, and each night gives its Airs', async () => {
+  const desk = makeDesk({
+    options: jest.fn(() => Promise.resolve({ products: [], manualAirs: false })),
+  });
+  const tree = await render(desk);
+  expect(texts(tree)).toEqual(
+    expect.arrayContaining([
+      'Elige el galardón y las noches: cada noche da los Airs del galardón.',
+      '+1 Airs por noche',
+      '+2 Airs por noche',
+    ])
+  );
+  // A moderator cannot type another amount.
+  expect(input(tree, 'Otra cantidad de Airs (opcional)')).toBeUndefined();
+  await act(async () => byTestID(tree, 'honor-desk-recipe-h2').props.onPress());
+  await act(async () => input(tree, 'Noches de la estadía (o cantidad)').props.onChangeText('3'));
+  expect(texts(tree)).toContain('6 Airs y una sola medalla.');
+  await act(async () =>
+    input(tree, 'Correo de la cuenta de Airs').props.onChangeText('guest@example.com')
+  );
+  await act(async () => press(tree, 'Otorgar galardón').props.onPress());
+  expect(desk.grant).toHaveBeenCalledWith({
+    recipeId: 'h2',
+    nights: 3,
+    email: 'guest@example.com',
+    recipientName: '',
+    reference: '',
+  });
+});
+
+it("shows the medal's Airs per night; only Alternun's admins change it", async () => {
+  const team = await render(
+    makeDesk({ options: jest.fn(() => Promise.resolve({ products, manualAirs: true })) })
+  );
+  const shown = input(team, 'Airs por noche del galardón');
+  expect(shown.props.value).toBe('1');
+  expect(shown.props.editable).toBe(false);
+  expect(texts(team)).toContain(
+    'Lo define Alternun en el galardón: es el mismo número de su tarjeta.'
+  );
+
+  const desk = makeDesk({
+    options: jest.fn(() => Promise.resolve({ products, manualAirs: true, canEditAirs: true })),
+  });
+  const tree = await render(desk);
+  await act(async () => byTestID(tree, 'honor-desk-product-p2').props.onPress());
+  expect(input(tree, 'Airs por noche del galardón').props.editable).toBe(true);
+  expect(byTestID(tree, 'honor-desk-per-night-save')).toBeUndefined();
+  await act(async () => input(tree, 'Airs por noche del galardón').props.onChangeText('3'));
+  await act(async () => byTestID(tree, 'honor-desk-per-night-save').props.onPress());
+  expect(desk.updateRecipeAirs).toHaveBeenCalledWith('h2', 3);
+  // The medal, its product card and what the person gets follow the new number.
+  expect(texts(tree)).toEqual(
+    expect.arrayContaining([
+      'Listo: el galardón da 3 Airs por noche en su tarjeta, sus productos y cada mostrador.',
+      '+3 Airs por noche',
+      '3 Airs y una sola medalla.',
+    ])
+  );
+  expect(byTestID(tree, 'honor-desk-per-night-save')).toBeUndefined();
+
+  await act(async () => input(tree, 'Airs por noche del galardón').props.onChangeText(''));
+  await act(async () => byTestID(tree, 'honor-desk-per-night-save').props.onPress());
+  expect(desk.updateRecipeAirs).toHaveBeenCalledTimes(1);
+  expect(texts(tree)).toContain('Los Airs deben ser un número entero.');
+});
+
+it('shows the card the person will get before sending it', async () => {
+  mockInspect.mockClear();
+  const partner = { id: 'e1', slug: 'taybo', displayName: 'Hotel Taybo', logoUrl: null };
+  const desk = makeDesk({
+    options: jest.fn(() =>
+      Promise.resolve({
+        products,
+        manualAirs: false,
+        awards: [{ recipe: recipes[1], project: null, partner }],
+      })
+    ),
+  });
+  const tree = await render(desk);
+  // Each product shows the medal it gives.
+  expect(texts(tree)).toEqual(expect.arrayContaining(['Taybo Santa Marta', 'Taybo Medellín']));
+  await act(async () => byTestID(tree, 'honor-desk-product-p2').props.onPress());
+  expect(mockInspect).not.toHaveBeenCalled();
+  await act(async () => byTestID(tree, 'honor-desk-see-card').props.onPress());
+  const shown = mockInspect.mock.calls.at(-1)[0];
+  expect(shown.demo).toBe(true);
+  expect(shown.award).toEqual(
+    expect.objectContaining({ recipe: recipes[1], partner, status: 'pending', claimedAt: null })
+  );
+  // A product whose award the API did not describe still shows its card, without the ally.
+  await act(async () => shown.onClose());
+  await act(async () => byTestID(tree, 'honor-desk-product-p1').props.onPress());
+  mockInspect.mockClear();
+  await act(async () => byTestID(tree, 'honor-desk-see-card').props.onPress());
+  expect(mockInspect.mock.calls.at(-1)[0].award).toEqual(
+    expect.objectContaining({ recipe: recipes[0], partner: null, project: null })
+  );
+  expect(desk.grant).not.toHaveBeenCalled();
+});
+
+it('an older API without desk products still sends by hand', async () => {
+  const desk = makeDesk({
+    options: jest.fn(() => Promise.reject(new HonorAwardRequestError(404))),
+  });
+  const tree = await render(desk);
+  await act(async () =>
+    input(tree, 'Correo de la cuenta de Airs').props.onChangeText('guest@example.com')
+  );
+  await act(async () => press(tree, 'Otorgar galardón').props.onPress());
+  expect(desk.grant).toHaveBeenCalledWith(expect.objectContaining({ recipeId: 'h1' }));
 });
 
 it('asks for an email and explains a reservation that was already used', async () => {
@@ -104,7 +325,7 @@ it('asks for an email and explains a reservation that was already used', async (
   });
   const tree = await render(desk);
   await act(async () => press(tree, 'Otorgar galardón').props.onPress());
-  expect(texts(tree)).toContain('Elige un galardón y escribe el correo.');
+  expect(texts(tree)).toContain('Escribe el correo de la persona.');
   await act(async () =>
     input(tree, 'Correo de la cuenta de Airs').props.onChangeText('guest@example.com')
   );
@@ -171,44 +392,18 @@ it('tells apart the medals of one mission by their event (Swing Golf torneo and 
   expect(texts(tree)).toEqual(
     expect.arrayContaining(['Tour Callaway Colombia', 'Comunidad Swing Golf'])
   );
-  await act(async () => press(tree, 'Manglar Verde · Comunidad Swing Golf').props.onPress());
+  await act(async () => byTestID(tree, 'honor-desk-recipe-c').props.onPress());
   await act(async () =>
     input(tree, 'Correo de la cuenta de Airs').props.onChangeText('player@example.com')
   );
   await act(async () => press(tree, 'Otorgar galardón').props.onPress());
   expect(desk.grant).toHaveBeenCalledWith({
     recipeId: 'c',
+    nights: 1,
     email: 'player@example.com',
     recipientName: '',
     reference: '',
-    nights: 1,
   });
-});
-
-it('a stay of several nights sends the nights and shows the Airs total', async () => {
-  const gaira = [{ ...recipes[0], id: 'g', title: 'Viajero del Gaira', airsAmount: 5 }];
-  const desk = makeDesk({ listRecipes: jest.fn(() => Promise.resolve(gaira)) });
-  const tree = await render(desk);
-  await act(async () =>
-    input(tree, 'Correo de la cuenta de Airs').props.onChangeText('guest@example.com')
-  );
-  await act(async () => input(tree, 'Noches de la estadía (o cantidad)').props.onChangeText('3'));
-  expect(texts(tree)).toContain('3 × 5 = 15 Airs y una sola medalla.');
-  await act(async () => press(tree, 'Otorgar galardón').props.onPress());
-  expect(desk.grant).toHaveBeenCalledWith(expect.objectContaining({ recipeId: 'g', nights: 3 }));
-
-  await act(async () =>
-    input(tree, 'Correo de la cuenta de Airs').props.onChangeText('guest@example.com')
-  );
-  await act(async () => input(tree, 'Noches de la estadía (o cantidad)').props.onChangeText('45'));
-  await act(async () => press(tree, 'Otorgar galardón').props.onPress());
-  expect(desk.grant).toHaveBeenCalledTimes(1);
-  expect(texts(tree)).toContain('Las noches deben ser un número entre 1 y 30.');
-});
-
-it('does not ask for nights when the medal gives no Airs', async () => {
-  const tree = await render(makeDesk());
-  expect(input(tree, 'Noches de la estadía (o cantidad)')).toBeUndefined();
 });
 
 it('says when the role cannot give medals instead of saying there are none', async () => {
@@ -261,7 +456,6 @@ describe('sending a medal with Airs', () => {
       reportStatus: 'released',
       airsAmount: 5,
     });
-    expect(texts(released.tree)).toContain('+5 Airs');
     expect(texts(released.tree)).toContain(
       'Galardón enviado con +5 Airs. La persona recibió un correo y lo verá por reclamar en su perfil.'
     );
@@ -371,9 +565,7 @@ describe('claim codes', () => {
       expect.arrayContaining(['Torneo · ••••-••••-4HVT', 'Activo', 'Vencido'])
     );
     expect(texts(tree).some((line) => /^3 de 120 usos · vence /.test(line))).toBe(true);
-    await act(async () =>
-      press(tree, 'Código para Manglar Verde · Comunidad Swing Golf').props.onPress()
-    );
+    await act(async () => byTestID(tree, 'honor-codes-recipe-c').props.onPress());
     await act(async () =>
       input(tree, 'Nombre del código (opcional)').props.onChangeText('Clientes')
     );
