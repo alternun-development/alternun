@@ -228,6 +228,32 @@ describe('ProjectManageView', () => {
     ).toBeGreaterThan(0);
   });
 
+  it('keeps the header with the way back at the top while the page scrolls', async () => {
+    const r = await render(
+      <ProjectManageView
+        client={client(overview(['project_moderator'], {}))}
+        palette={palette}
+        t={t}
+        onBack={jest.fn()}
+        canPickFiles
+      />
+    );
+    const scroll = r.root.findAll(
+      (n) => n.props.testID === 'project-manage' && n.props.stickyHeaderIndices !== undefined
+    )[0];
+    expect(scroll.props.stickyHeaderIndices).toEqual([0]);
+    const first = React.Children.toArray(
+      scroll.props.children as React.ReactNode
+    )[0] as React.ReactElement<{
+      testID?: string;
+    }>;
+    expect(first.props.testID).toBe('project-manage-header-bar');
+    const header = r.root.findAll((n) => n.props.testID === 'project-manage-header-bar')[0];
+    expect(header.findAll((n) => n.props.testID === 'project-manage-back').length).toBeGreaterThan(
+      0
+    );
+  });
+
   it('lets a project admin save info and manage the team', async () => {
     const c = client(
       overview(['partner_operator'], {

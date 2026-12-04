@@ -56,6 +56,9 @@ const permissionsByRole: Readonly<Record<AdminRole, readonly MarketplacePermissi
     'participants:read',
     'participants:manage',
     'airs_reports:submit',
+    // Only project moderators (the API and the database enforce it).
+    'project_memberships:assign',
+    'project_memberships:revoke',
   ],
   partner_operator: [
     'enterprises:update',
@@ -175,7 +178,8 @@ export function membershipRolesGrantedBy(
   if (roles.some((role) => role === 'platform_owner' || role === 'internal_admin')) {
     return ['partner_operator', 'sub_admin', 'project_moderator', 'partner_readonly'];
   }
-  return roles.includes('partner_operator')
-    ? ['sub_admin', 'project_moderator', 'partner_readonly']
-    : [];
+  if (roles.includes('partner_operator'))
+    return ['sub_admin', 'project_moderator', 'partner_readonly'];
+  // Sub admins name and remove project moderators, nothing else.
+  return roles.includes('sub_admin') ? ['project_moderator'] : [];
 }

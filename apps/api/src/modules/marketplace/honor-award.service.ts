@@ -1,5 +1,9 @@
 import { Injectable, Logger, Optional } from '@nestjs/common';
-import { hasPermission, type AdminPrincipal } from '../../common/admin-auth/admin-auth.guard';
+import {
+  hasPermission,
+  type AdminPermission,
+  type AdminPrincipal,
+} from '../../common/admin-auth/admin-auth.guard';
 import { marketplaceError } from './marketplace.errors';
 import { MarketplaceAdminRepository } from './marketplace.repository';
 import { actorFromPrincipal } from './marketplace.types';
@@ -24,6 +28,7 @@ import {
   type HonorAwardClaimCodeCreated,
   type HonorAwardClaimCodeInput,
   type HonorAwardClaimCodeRecord,
+  type HonorAwardDesk,
   type HonorAwardGrantRecord,
   type HonorAwardRedeemResult,
   type HonorAwardSendResult,
@@ -57,6 +62,8 @@ const ART_PRESET_PATTERN = /^[a-z0-9_]{1,40}$/;
 const REFERENCE_MAX = 80;
 /** Longest stay the ally desk gives Airs for in one go. */
 const MAX_NIGHTS = 30;
+/** Most Airs typed at the ally desk without a product, in one send. */
+const MAX_MANUAL_AIRS = 1_000_000;
 
 /** Whether an enterprise's public page shows here: active, and not testnet-only in production. */
 function isPublicEnterprise<T extends { status: string; testnetOnly: boolean }>(
@@ -318,13 +325,17 @@ export class HonorAwardService {
     return revoked;
   }
 
-  /** Reporters of an ally (who can give Airs) can also give its honor awards. */
+  /**
+   * The ally's team gives its honor awards with a product ('honor_awards:grant', moderators
+   * included); typing the Airs without a product and the claim codes need 'airs_reports:submit'.
+   */
   private async requireAllyGranter(
     principal: AdminPrincipal,
     requestId: string,
-    enterpriseId: string
+    enterpriseId: string,
+    permission: AdminPermission = 'honor_awards:grant'
   ): Promise<void> {
-    if (hasPermission(principal, 'airs_reports:submit')) return;
+    if (hasPermission(principal, permission)) return;
     await this.adminRepository.audit({
       actor: actorFromPrincipal(principal),
       action: 'authorization.denied',
@@ -353,6 +364,158 @@ export class HonorAwardService {
   }
 
   /**
+   * The desk products of the ally and its sub-brands, whether Airs can be typed by hand, and the
+   * awards with their project and ally, so the desk can show the card the person will get.
+   */
+  async deskForEnterprise(
+    principal: AdminPrincipal,
+    requestId: string,
+    enterpriseId: string
+  ): Promise<HonorAwardDesk> {
+    await this.requireAllyGranter(principal, requestId, enterpriseId);
+    const ids = await this.allyEnterpriseIds(enterpriseId);
+    const [products, awards] = await Promise.all([
+      this.repository.listDeskProducts(ids),
+      this.repository.listUserCatalog({ enterpriseIds: ids }),
+    ]);
+    return {
+      products,
+      manualAirs: hasPermission(principal, 'airs_reports:submit'),
+      awards,
+      canEditAirs: hasPermission(principal, 'medals:manage'),
+    };
+  }
+
+  /**
+   * Sends only the Airs of a desk send, without the award: for a person who already holds it, or
+   * when it is not given. The award says the mission (its project) and the Airs per night. Only
+   * those who send Airs reports may, and never with a product (a product always gives its award).
+   */
+  private async sendAirsOnly(
+    principal: AdminPrincipal,
+    requestId: string,
+    enterpriseId: string,
+    input: EnterpriseHonorAwardGrantInput,
+    send: {
+      recipe: HonorAwardRecipeRecord;
+      amount: number;
+      nights: number;
+      email: string;
+      userId: string | null;
+      recipientName: string | undefined;
+      reference: string | null;
+    }
+  ): Promise<HonorAwardSendResult> {
+    const { recipe, amount, nights, email, userId, recipientName, reference } = send;
+    if (input.productId !== undefined || amount <= 0) invalid();
+    await this.requireAllyGranter(principal, requestId, enterpriseId, 'airs_reports:submit');
+    if (!recipe.projectId || !this.airsReports) marketplaceError('HONOR_AWARD_AIRS_NOT_CONFIGURED');
+    const response = await this.airsReports.submit(principal, requestId, recipe.projectId, {
+      recipientEmail: email,
+      recipientName,
+      amount,
+      concept: honorAwardConcept(recipe, nights, 'Airs'),
+      documentNumber: reference ?? `AIRS-${recipe.id.slice(0, 8).toUpperCase()}`,
+    });
+    await this.adminRepository.audit({
+      actor: actorFromPrincipal(principal),
+      action: 'honor_award.airs_sent',
+      targetType: 'airs_report',
+      targetId: response.report.id,
+      enterpriseId,
+      requestId,
+      result: 'allowed',
+      afterState: {
+        recipeId: recipe.id,
+        withoutAward: true,
+        nights,
+        amount,
+        reportStatus: response.report.status,
+      },
+    });
+    await this.recordDeskClient(recipe, enterpriseId, email, userId, recipientName);
+    return {
+      kind: 'airs_report',
+      reportId: response.report.id,
+      reportStatus: response.report.status,
+      airsAmount: amount,
+    };
+  }
+
+  /**
+   * Changes the Airs per night of one of the ally's awards from its desk. Only Alternun's admins
+   * (who edit awards in the console) may; the award is the one place that number lives, so its
+   * card, the products linked to it and every desk follow.
+   */
+  async updateDeskRecipeAirs(
+    principal: AdminPrincipal,
+    requestId: string,
+    enterpriseId: string,
+    recipeId: string,
+    airsAmount: number
+  ): Promise<HonorAwardRecipeRecord> {
+    await this.requireManager(principal, requestId);
+    if (!Number.isInteger(airsAmount) || airsAmount < 0 || airsAmount > MAX_MANUAL_AIRS) invalid();
+    const { airsAmount: previous } = await this.requireAllyRecipe(enterpriseId, recipeId);
+    const updated = await this.repository.updateRecipe(recipeId, { airsAmount });
+    if (!updated) marketplaceError('HONOR_AWARD_NOT_FOUND');
+    await this.adminRepository.audit({
+      actor: actorFromPrincipal(principal),
+      action: 'honor_award_recipe.updated',
+      targetType: 'honor_award_recipe',
+      targetId: recipeId,
+      enterpriseId,
+      requestId,
+      result: 'allowed',
+      beforeState: { airsAmount: previous },
+      afterState: { airsAmount: updated.airsAmount },
+    });
+    return updated;
+  }
+
+  /**
+   * The award and the Airs of a desk send. A product gives its award; without one the award is
+   * chosen. Either way a night gives the award's own Airs, the number on its card. Only those
+   * who can send Airs reports may type another amount.
+   */
+  private async resolveDeskSend(
+    principal: AdminPrincipal,
+    requestId: string,
+    enterpriseId: string,
+    input: EnterpriseHonorAwardGrantInput,
+    nights: number
+  ): Promise<{ recipe: HonorAwardRecipeRecord; amount: number }> {
+    if (input.productId) {
+      if (input.airsAmount !== undefined) invalid();
+      const products = await this.repository.listDeskProducts(
+        await this.allyEnterpriseIds(enterpriseId)
+      );
+      const product = products.find((item) => item.id === input.productId);
+      if (!product) marketplaceError('HONOR_AWARD_NOT_FOUND');
+      if (input.recipeId && input.recipeId !== product.recipeId) invalid();
+      const recipe = await this.repository.findRecipe(product.recipeId);
+      if (!recipe || recipe.audience !== 'user') marketplaceError('HONOR_AWARD_NOT_FOUND');
+      if (!recipe.isActive) marketplaceError('HONOR_AWARD_NOT_CLAIMABLE');
+      // The award's own Airs per night, the same number its card shows.
+      return { recipe, amount: recipe.airsAmount * nights };
+    }
+    if (!input.recipeId) invalid();
+    if (input.airsAmount !== undefined) {
+      await this.requireAllyGranter(principal, requestId, enterpriseId, 'airs_reports:submit');
+    }
+    const recipe = await this.requireAllyRecipe(enterpriseId, input.recipeId);
+    if (input.airsAmount === undefined) return { recipe, amount: recipe.airsAmount * nights };
+    if (
+      !Number.isInteger(input.airsAmount) ||
+      input.airsAmount < 0 ||
+      input.airsAmount > MAX_MANUAL_AIRS
+    ) {
+      invalid();
+    }
+    return { recipe, amount: input.airsAmount };
+  }
+
+  /**
    * An ally gives one of its honor awards to a person by email. An award with Airs goes through
    * an Airs report of the award's project (daily and monthly limits, approvers, ledger and the
    * recipient email with the award art); the award is given when the report is released, also
@@ -366,7 +529,6 @@ export class HonorAwardService {
     input: EnterpriseHonorAwardGrantInput
   ): Promise<HonorAwardSendResult> {
     await this.requireAllyGranter(principal, requestId, enterpriseId);
-    const recipe = await this.requireAllyRecipe(enterpriseId, input.recipeId);
     const email = input.email.trim().toLowerCase();
     if (!isEmail(email)) invalid();
     const trimmedNote = input.note?.trim();
@@ -378,9 +540,28 @@ export class HonorAwardService {
     if (recipientName && recipientName.length > 120) invalid();
     const nights = input.nights ?? 1;
     if (!Number.isInteger(nights) || nights < 1 || nights > MAX_NIGHTS) invalid();
+    const { recipe, amount } = await this.resolveDeskSend(
+      principal,
+      requestId,
+      enterpriseId,
+      input,
+      nights
+    );
     const userId = await this.repository.findUserIdByEmail(email);
 
-    if (recipe.airsAmount > 0) {
+    if (input.withoutAward) {
+      return this.sendAirsOnly(principal, requestId, enterpriseId, input, {
+        recipe,
+        amount,
+        nights,
+        email,
+        userId,
+        recipientName,
+        reference,
+      });
+    }
+
+    if (amount > 0) {
       const medal = recipe.projectId
         ? await this.repository.findHonorMedal(recipe.id, recipe.projectId)
         : null;
@@ -401,7 +582,7 @@ export class HonorAwardService {
       const response = await this.airsReports.submit(principal, requestId, recipe.projectId, {
         recipientEmail: email,
         recipientName,
-        amount: recipe.airsAmount * nights,
+        amount,
         concept: honorAwardConcept(recipe, nights),
         medalId: medal.id,
         documentNumber: reference ?? `GALARDON-${recipe.id.slice(0, 8).toUpperCase()}`,
@@ -414,14 +595,20 @@ export class HonorAwardService {
         enterpriseId,
         requestId,
         result: 'allowed',
-        afterState: { recipeId: recipe.id, nights, reportStatus: response.report.status },
+        afterState: {
+          recipeId: recipe.id,
+          productId: input.productId ?? null,
+          nights,
+          amount,
+          reportStatus: response.report.status,
+        },
       });
       await this.recordDeskClient(recipe, enterpriseId, email, userId, recipientName);
       return {
         kind: 'airs_report',
         reportId: response.report.id,
         reportStatus: response.report.status,
-        airsAmount: recipe.airsAmount * nights,
+        airsAmount: amount,
       };
     }
 
@@ -501,7 +688,7 @@ export class HonorAwardService {
     requestId: string,
     enterpriseId: string
   ): Promise<HonorAwardClaimCodeRecord[]> {
-    await this.requireAllyGranter(principal, requestId, enterpriseId);
+    await this.requireAllyGranter(principal, requestId, enterpriseId, 'airs_reports:submit');
     return this.repository.listClaimCodes(enterpriseId);
   }
 
@@ -517,7 +704,7 @@ export class HonorAwardService {
     enterpriseId: string,
     input: HonorAwardClaimCodeInput
   ): Promise<HonorAwardClaimCodeCreated> {
-    await this.requireAllyGranter(principal, requestId, enterpriseId);
+    await this.requireAllyGranter(principal, requestId, enterpriseId, 'airs_reports:submit');
     const recipe = await this.requireAllyRecipe(enterpriseId, input.recipeId);
     if (recipe.airsAmount > 0) {
       const medal = recipe.projectId
@@ -570,7 +757,7 @@ export class HonorAwardService {
     enterpriseId: string,
     codeId: string
   ): Promise<HonorAwardClaimCodeRecord> {
-    await this.requireAllyGranter(principal, requestId, enterpriseId);
+    await this.requireAllyGranter(principal, requestId, enterpriseId, 'airs_reports:submit');
     const actor = actorFromPrincipal(principal);
     const revoked = await this.repository.revokeClaimCode(codeId, enterpriseId, actor);
     if (!revoked) marketplaceError('HONOR_CODE_NOT_FOUND');
@@ -720,10 +907,12 @@ export class HonorAwardService {
 /** "Galardón Manglar Verde · Tour Callaway Colombia": the reason on the Airs report. */
 export function honorAwardConcept(
   recipe: Pick<HonorAwardRecipeRecord, 'title' | 'eventName'>,
-  nights = 1
+  nights = 1,
+  /** "Airs" when only the Airs are sent, without the award. */
+  prefix = 'Galardón'
 ): string {
   return (
-    ['Galardón', recipe.title].join(' ') +
+    [prefix, recipe.title].join(' ') +
     (recipe.eventName ? ` · ${recipe.eventName}` : '') +
     (nights > 1 ? ` · ${nights} noches` : '')
   );

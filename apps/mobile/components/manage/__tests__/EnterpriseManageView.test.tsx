@@ -78,6 +78,8 @@ function client(extra: Partial<EnterpriseManageClient> = {}): EnterpriseManageCl
         isActive: true,
       },
     ]),
+    // Older APIs (and groups without medals) offer none: the desk fields stay hidden.
+    listProductHonorAwards: jest.fn(async () => []),
     createProduct: jest.fn(async () => ({} as never)),
     updateProduct: jest.fn(async () => ({} as never)),
     deleteProduct: jest.fn(async () => undefined),
@@ -188,6 +190,32 @@ describe('EnterpriseManageView', () => {
     ).toBeGreaterThan(0);
   });
 
+  it('keeps the header with the way back at the top while the page scrolls', async () => {
+    const r = await render(
+      <EnterpriseManageView
+        client={client()}
+        palette={palette}
+        t={t}
+        onBack={jest.fn()}
+        canPickFiles
+      />
+    );
+    const scroll = r.root.findAll(
+      (n) => n.props.testID === 'enterprise-manage' && n.props.stickyHeaderIndices !== undefined
+    )[0];
+    expect(scroll.props.stickyHeaderIndices).toEqual([0]);
+    const first = React.Children.toArray(
+      scroll.props.children as React.ReactNode
+    )[0] as React.ReactElement<{
+      testID?: string;
+    }>;
+    expect(first.props.testID).toBe('enterprise-manage-header-bar');
+    const header = r.root.findAll((n) => n.props.testID === 'enterprise-manage-header-bar')[0];
+    expect(
+      header.findAll((n) => n.props.testID === 'enterprise-manage-back').length
+    ).toBeGreaterThan(0);
+  });
+
   it('saves the profile and manages products', async () => {
     const c = client();
     const r = await render(
@@ -235,6 +263,45 @@ describe('EnterpriseManageView', () => {
     );
     await press(r, 'enterprise-product-p1-delete');
     expect(c.deleteProduct).toHaveBeenCalledWith('p1');
+  });
+
+  it('links a product to the medal the desk gives, whose Airs per night it shows', async () => {
+    const c = client({
+      listProductHonorAwards: jest.fn(async () => [
+        {
+          id: 'r1',
+          kind: 'medal' as const,
+          tier: 'generic' as const,
+          title: 'Viajero del Gaira',
+          eventName: 'Hotel Taybo Beach',
+          airsAmount: 1,
+          badgeImageUrl: null,
+          artPreset: 'gaira_taybo_beach',
+          partnerEnterpriseId: 'e1',
+        },
+      ]),
+    });
+    const r = await render(
+      <EnterpriseManageView client={c} palette={palette} t={t} onBack={jest.fn()} canPickFiles />
+    );
+    await press(r, 'enterprise-manage-tab-products');
+    // The Airs are the medal's own, shown on its card: the product has no Airs field of its own.
+    const medal = r.root.findAll(
+      (node) => node.props.testID === 'enterprise-product-p1-honor-r1' && node.props.onPress
+    )[0];
+    // "+1 Airs por noche": a stay mission gives its Airs per night.
+    expect(medal.props.accessibilityLabel).toContain('profile.honorAwards.airsPerNight');
+    expect(input(r, 'enterprise-product-p1-airsPerUnit')).toBeUndefined();
+    await press(r, 'enterprise-product-p1-honor-r1');
+    await press(r, 'enterprise-product-p1-submit');
+    expect(c.updateProduct).toHaveBeenCalledWith(
+      'p1',
+      expect.objectContaining({ honorRecipeId: 'r1' })
+    );
+    expect((c.updateProduct as jest.Mock).mock.calls[0][1]).not.toHaveProperty('airsPerUnit');
+    await press(r, 'enterprise-product-p1-honor-none');
+    await press(r, 'enterprise-product-p1-submit');
+    expect((c.updateProduct as jest.Mock).mock.calls[1][1]).toMatchObject({ honorRecipeId: null });
   });
 
   it('edits the English profile and product text without touching the Spanish one', async () => {

@@ -100,39 +100,46 @@ export function EnterpriseManageView({
         testID='enterprise-manage'
         style={{ backgroundColor: palette.background }}
         contentContainerStyle={styles.content}
+        // The header with the way back stays at the top while the page scrolls.
+        stickyHeaderIndices={[0]}
       >
-        <PageHeader
-          testID='enterprise-manage-heading'
-          title={overview ? overview.enterprise.displayName : t('manage.enterprise.title')}
-          subtitle={overview ? t('manage.enterprise.title') : undefined}
-          palette={palette}
-          leading={
-            <Pressable
-              testID='enterprise-manage-back'
-              accessibilityRole='button'
-              accessibilityLabel={t('manage.enterprise.back')}
-              onPress={onBack}
-              style={[
-                styles.back,
-                { borderColor: palette.border, backgroundColor: palette.surface },
-              ]}
-            >
-              <ArrowLeft size={18} color={palette.primaryDeep} />
-            </Pressable>
-          }
-          actions={
-            overview && state !== 'denied' ? (
-              <View style={styles.roles}>
-                <RoleChips
-                  roles={overview.roles}
-                  accent={palette.primary}
-                  muted={palette.muted}
-                  align='flex-end'
-                />
-              </View>
-            ) : undefined
-          }
-        />
+        <View
+          testID='enterprise-manage-header-bar'
+          style={[styles.headerBar, { backgroundColor: palette.background }]}
+        >
+          <PageHeader
+            testID='enterprise-manage-heading'
+            title={overview ? overview.enterprise.displayName : t('manage.enterprise.title')}
+            subtitle={overview ? t('manage.enterprise.title') : undefined}
+            palette={palette}
+            leading={
+              <Pressable
+                testID='enterprise-manage-back'
+                accessibilityRole='button'
+                accessibilityLabel={t('manage.enterprise.back')}
+                onPress={onBack}
+                style={[
+                  styles.back,
+                  { borderColor: palette.border, backgroundColor: palette.surface },
+                ]}
+              >
+                <ArrowLeft size={18} color={palette.primaryDeep} />
+              </Pressable>
+            }
+            actions={
+              overview && state !== 'denied' ? (
+                <View style={styles.roles}>
+                  <RoleChips
+                    roles={overview.roles}
+                    accent={palette.primary}
+                    muted={palette.muted}
+                    align='flex-end'
+                  />
+                </View>
+              ) : undefined
+            }
+          />
+        </View>
 
         {state === 'loading' && !overview ? (
           <Text style={[manageStyles.muted, { color: palette.muted }]}>{t('manage.loading')}</Text>
@@ -243,7 +250,13 @@ export function EnterpriseManageView({
                 {honorAwardsClient.desk ? (
                   <HonorAwardsAllyDesk
                     desk={honorAwardsClient.desk}
-                    c={{ text: palette.text, muted: palette.muted, border: palette.border }}
+                    c={{
+                      text: palette.text,
+                      muted: palette.muted,
+                      border: palette.border,
+                      surface: palette.surface,
+                      fill: palette.fill,
+                    }}
                   />
                 ) : null}
               </>
@@ -262,6 +275,7 @@ export function EnterpriseManageView({
 const styles = StyleSheet.create({
   root: { flex: 1 },
   content: { paddingHorizontal: 16, paddingTop: 12, paddingBottom: 120, gap: 16 },
+  headerBar: { zIndex: 10, paddingVertical: 6 },
   // The role badge sits at the top right of the header; long role lists wrap under it.
   roles: { maxWidth: 220, alignItems: 'flex-end' },
   back: {

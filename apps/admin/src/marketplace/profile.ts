@@ -115,6 +115,8 @@ export type ProductDraft = {
   airsMin: string;
   airsMax: string;
   airsNote: string;
+  /** Honor award the desk gives with the product (each night gives its Airs); '' for none. */
+  honorRecipeId: string;
   isActive: boolean;
 };
 
@@ -127,6 +129,7 @@ export function productDraft(product?: EnterpriseProduct): ProductDraft {
     airsMax:
       product?.airsMax === null || product?.airsMax === undefined ? '' : String(product.airsMax),
     airsNote: product?.airsNote ?? '',
+    honorRecipeId: product?.honorRecipeId ?? '',
     isActive: product?.isActive ?? true,
   };
 }
@@ -149,6 +152,7 @@ export function productBody(draft: ProductDraft): Record<string, unknown> {
     airsMin: number(draft.airsMin),
     airsMax: number(draft.airsMax),
     airsNote: draft.airsNote.trim() || null,
+    honorRecipeId: draft.honorRecipeId || null,
     isActive: draft.isActive,
   };
 }

@@ -44,7 +44,8 @@ const MANGLAR_VERDE_ART: HonorPresetArt = {
  * "Viajero del Gaira" (Hoteles Taybo with the Fundación Río Gaira): the final files of design A
  * ("Badges Taybo PNG", 2-Dec-2026). One enamel medal per hotel, its finished front (title, medal
  * and hotel mark) with the medal in grey for a mission not held yet, and its finished back
- * (hotel mark and text); the app writes the Airs and the obtained date on that back.
+ * (hotel mark and text, its Airs chip erased); the app draws the Airs chip and the obtained date
+ * on that back. A stay gives the Airs per night.
  */
 const GAIRA_MARK = {
   dark: require('../../assets/badges/honor/viajero-del-gaira/mark-taybo-dark.webp') as ImageSourcePropType,
@@ -52,7 +53,7 @@ const GAIRA_MARK = {
     require('../../assets/badges/honor/viajero-del-gaira/mark-taybo-light.webp') as ImageSourcePropType,
 };
 
-/** The "+5 Airs" chip of the Viajero del Gaira backs, measured on the design file. */
+/** Where the design file drew the Airs chip of the Viajero del Gaira backs. */
 const GAIRA_AIRS_BOX = { left: 0.0657, top: 0.8272, width: 0.2997, height: 0.0605 };
 
 function viajeroDelGaira(art: {
@@ -71,6 +72,7 @@ function viajeroDelGaira(art: {
     frontCardGray,
     backCard,
     backCardAirsBox: GAIRA_AIRS_BOX,
+    airsPerNight: true,
     partnerMark: GAIRA_MARK,
   };
 }

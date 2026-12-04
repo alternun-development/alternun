@@ -112,6 +112,10 @@ export const marketplaceCopy = {
     airsMax: 'Airs up to',
     airsNote: 'Airs note',
     airsNoteHint: 'For example "per night" or "to be defined".',
+    honorRecipe: 'Honor award given at the desk',
+    noHonorRecipe: 'None',
+    honorRecipeHint:
+      "Each night (or unit) gives the award's Airs, set on the honor award: the same its card shows.",
     active: 'Visible',
     add: 'Add product',
     save: 'Save',

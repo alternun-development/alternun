@@ -166,6 +166,24 @@ describe('Enterprise page header', () => {
     const renderer = await renderDetail(detail);
     expect(renderer.root.findAllByProps({ testID: 'enterprise-detail-website' })).toHaveLength(0);
   });
+
+  it('keeps the way back at the top while the page scrolls', async () => {
+    const renderer = await renderDetail(detail);
+    const scroll = renderer.root.findAll(
+      (n) => n.props.testID === 'enterprise-detail' && n.props.stickyHeaderIndices !== undefined
+    )[0];
+    expect(scroll.props.stickyHeaderIndices).toEqual([0]);
+    const first = React.Children.toArray(
+      scroll.props.children as React.ReactNode
+    )[0] as React.ReactElement<{
+      testID?: string;
+    }>;
+    expect(first.props.testID).toBe('enterprise-detail-back-bar');
+    const bar = renderer.root.findAll((n) => n.props.testID === 'enterprise-detail-back-bar')[0];
+    expect(
+      bar.findAll((n) => n.props.children === 'explorer.enterprises.detail.back').length
+    ).toBeGreaterThan(0);
+  });
 });
 
 const brand = {

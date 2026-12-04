@@ -21,3 +21,27 @@ export interface FormFieldProps {
   hint?: string | null;
   testID?: string;
 }
+
+export interface FormChoiceOption {
+  id: string;
+  title: string;
+  /** Second line, e.g. the hotel of a medal. */
+  subtitle?: string | null;
+  /** Last line in bold, e.g. "+1 Airs por noche". */
+  note?: string | null;
+  /** Drawn above the text, e.g. the medal. */
+  icon?: React.ReactNode;
+}
+
+export interface FormChoiceGroupProps {
+  /** Shown above the choices, like a field label; also the group's accessible name. */
+  label: string;
+  options: readonly FormChoiceOption[];
+  selected: string | null;
+  onSelect: (id: string) => void;
+  /** Help under the choices. */
+  hint?: string | null;
+  disabled?: boolean;
+  /** Each choice gets `${testID}-${option.id || 'none'}`. */
+  testID?: string;
+}

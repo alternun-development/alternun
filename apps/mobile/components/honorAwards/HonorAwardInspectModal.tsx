@@ -21,7 +21,7 @@ import HonorAwardMedalPocket, { HonorMedalActions } from './HonorAwardMedalPocke
 import HonorAwardPartnerMark from './HonorAwardPartnerMark';
 import ProgressiveImage from '../common/ProgressiveImage';
 import { presetArt } from './honorAwardArt';
-import { honorText } from './honorAwardTheme';
+import { honorText, recipeAirsText } from './honorAwardTheme';
 import type { HonorAwardInspectModalProps } from './honorAwards.types';
 
 const MINT = '#1de9b6';
@@ -240,11 +240,7 @@ export default function HonorAwardInspectModal({
               ) : null}
               {recipe.airsAmount > 0 ? (
                 <View style={styles.airsChip}>
-                  <Text style={styles.airsChipText}>
-                    {honorText(t, 'profile.honorAwards.airsAmount', '+{{amount}} Airs', {
-                      amount: recipe.airsAmount,
-                    })}
-                  </Text>
+                  <Text style={styles.airsChipText}>{recipeAirsText(t, recipe)}</Text>
                 </View>
               ) : null}
               {recipe.purpose ? (

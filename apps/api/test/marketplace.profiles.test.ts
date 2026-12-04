@@ -79,6 +79,7 @@ function setup(hosts: Record<string, string[]> = {}) {
     createProduct: record('createProduct', { id: 'prod2' }),
     updateProduct: record('updateProduct', { id: 'prod1' }),
     deleteProduct: record('deleteProduct'),
+    listDeskHonorRecipes: async () => [{ id: 'recipe-group', title: 'Viajero del Gaira' }],
     allowedHosts: async (kind: string) => hosts[kind] ?? [],
     createSignedUpload: record('createSignedUpload', {
       uploadUrl: `https://${STORAGE_HOST}/storage/v1/object/upload/sign/x?token=t`,
@@ -209,6 +210,31 @@ test('products validate their Airs range and are audited', async () => {
   assert.deepEqual(
     audits.map(({ action }) => action),
     ['enterprise_product.created', 'enterprise_product.updated', 'enterprise_product.deleted']
+  );
+});
+
+test('a product gives only an honor award of its group at the desk', async () => {
+  const { service, calls } = setup();
+  const admin = principal('platform_owner');
+  await service.createProduct(admin, 'r', 'e1', {
+    name: 'Estadía',
+    honorRecipeId: 'recipe-group',
+  });
+  assert.equal(calls.createProduct.length, 1);
+  await assert.rejects(
+    service.createProduct(admin, 'r', 'e1', { name: 'Estadía', honorRecipeId: 'other-recipe' }),
+    expectApiError('VALIDATION_FAILED')
+  );
+  await assert.rejects(
+    service.updateProduct(admin, 'r', 'e1', 'prod1', { honorRecipeId: 'other-recipe' }),
+    expectApiError('VALIDATION_FAILED')
+  );
+  // null unlinks the award without a lookup.
+  await service.updateProduct(admin, 'r', 'e1', 'prod1', { honorRecipeId: null });
+  assert.equal(calls.updateProduct.length, 1);
+  assert.deepEqual(
+    (await service.listProductHonorRecipes(admin, 'r', 'e1')).map((item) => item.id),
+    ['recipe-group']
   );
 });
 

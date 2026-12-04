@@ -117,6 +117,16 @@ export class EnterpriseManageController {
     return this.marketplace.listProducts(principal, requestId(request), enterpriseId);
   }
 
+  @Get('products/honor-awards')
+  async productHonorAwards(
+    @Req() request: FastifyRequest,
+    @Headers('authorization') authorization: string | undefined,
+    @Param('enterpriseId', new ParseUUIDPipe({ version: '4' })) enterpriseId: string
+  ) {
+    const { principal } = await this.access.resolveEnterprise(bearer(authorization), enterpriseId);
+    return this.marketplace.listProductHonorRecipes(principal, requestId(request), enterpriseId);
+  }
+
   @Post('products')
   async createProduct(
     @Req() request: FastifyRequest,

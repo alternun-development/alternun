@@ -266,13 +266,20 @@ export function MarketplaceProjectDetailView({
       testID='project-detail'
       style={{ backgroundColor: palette.background }}
       contentContainerStyle={styles.content}
+      // The way back stays at the top while the page scrolls.
+      stickyHeaderIndices={[0]}
     >
-      <Pressable accessibilityRole='button' onPress={onBack} style={styles.backButton}>
-        <ArrowLeft size={18} color={palette.primaryDeep} />
-        <Text style={[styles.backText, { color: palette.primaryDeep }]}>
-          {t('explorer.detail.back')}
-        </Text>
-      </Pressable>
+      <View
+        testID='project-detail-back-bar'
+        style={[styles.backBar, { backgroundColor: palette.background }]}
+      >
+        <Pressable accessibilityRole='button' onPress={onBack} style={styles.backButton}>
+          <ArrowLeft size={18} color={palette.primaryDeep} />
+          <Text style={[styles.backText, { color: palette.primaryDeep }]}>
+            {t('explorer.detail.back')}
+          </Text>
+        </Pressable>
+      </View>
 
       {state === 'loading' ? (
         <View
@@ -566,6 +573,7 @@ export function MarketplaceProjectDetailView({
 
 const styles = StyleSheet.create({
   content: { paddingHorizontal: 16, paddingTop: 12, paddingBottom: 120, gap: 24 },
+  backBar: { zIndex: 10 },
   backButton: {
     minHeight: 44,
     flexDirection: 'row',

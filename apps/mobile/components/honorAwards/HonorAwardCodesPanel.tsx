@@ -1,8 +1,12 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import { HonorAwardRequestError, type HonorAwardClaimCode } from '../../utils/honorAwards';
+import { FormChoiceGroup } from '../common/FormChoiceGroup';
+import { FormField } from '../common/FormField';
+import { manageStyles } from '../manage/styles';
 import { useAppTranslation } from '../i18n/useAppTranslation';
+import HonorAwardEmblem from './HonorAwardEmblem';
 import { formatHonorDate, honorText } from './honorAwardTheme';
 import type {
   HonorAwardCodesPanelProps,
@@ -132,75 +136,59 @@ export default function HonorAwardCodesPanel({
     }
   }
 
-  const inputStyle = [
-    styles.input,
-    { color: c.text, borderColor: c.border ?? 'rgba(255,255,255,0.2)' },
-  ];
-
   return (
     <View style={styles.panel}>
-      <Text style={[styles.title, { color: c.text }]}>
+      <Text accessibilityRole='header' style={[manageStyles.sectionTitle, { color: c.text }]}>
         {honorText(t, key('title'), 'Códigos para reclamar')}
       </Text>
-      <Text style={[styles.muted, { color: c.muted }]}>
+      <Text style={[manageStyles.muted, { color: c.muted }]}>
         {honorText(
           t,
           key('intro'),
           'Comparte un código: cada persona lo usa una sola vez en su perfil (Legado → Reclamar medalla) y recibe el galardón y sus Airs. El código completo solo se ve al crearlo.'
         )}
       </Text>
-      <View style={styles.chips}>
-        {recipes.map((recipe) => {
-          const selected = recipe.id === recipeId;
-          const name = [recipe.title, recipe.eventName].filter(Boolean).join(' · ');
-          return (
-            <Pressable
-              key={recipe.id}
-              accessibilityRole='button'
-              accessibilityState={{ selected }}
-              accessibilityLabel={`${honorText(t, key('codeFor'), 'Código para')} ${name}`}
-              onPress={() => setRecipeId(recipe.id)}
-              style={[
-                styles.chip,
-                { borderColor: selected ? MINT : c.border ?? 'rgba(255,255,255,0.2)' },
-              ]}
-            >
-              <Text style={[styles.chipText, { color: c.text }]}>{name}</Text>
-            </Pressable>
-          );
-        })}
-      </View>
-      <TextInput
-        accessibilityLabel={honorText(t, key('label'), 'Nombre del código (opcional)')}
-        onChangeText={setLabel}
-        placeholder={honorText(t, key('label'), 'Nombre del código (opcional)')}
-        placeholderTextColor={c.muted}
-        style={inputStyle}
+      <FormChoiceGroup
+        testID='honor-codes-recipe'
+        label={honorText(t, key('codeFor'), 'Código para')}
+        selected={recipeId}
+        onSelect={setRecipeId}
+        options={recipes.map((recipe) => ({
+          id: recipe.id,
+          title: recipe.title,
+          subtitle: recipe.eventName,
+          icon: (
+            <HonorAwardEmblem
+              tier={recipe.tier}
+              kind={recipe.kind}
+              title={recipe.title}
+              imageUrl={recipe.badgeImageUrl}
+              artPreset={recipe.artPreset}
+              size={40}
+            />
+          ),
+        }))}
+      />
+      <FormField
+        label={honorText(t, key('label'), 'Nombre del código (opcional)')}
         value={label}
+        onChangeText={setLabel}
       />
       <View style={styles.row}>
         <View style={styles.field}>
-          <Text style={[styles.fieldLabel, { color: c.muted }]}>
-            {honorText(t, key('maxUses'), 'Personas que pueden usarlo')}
-          </Text>
-          <TextInput
-            accessibilityLabel={honorText(t, key('maxUses'), 'Personas que pueden usarlo')}
-            keyboardType='number-pad'
-            onChangeText={setMaxUses}
-            style={inputStyle}
+          <FormField
+            label={honorText(t, key('maxUses'), 'Personas que pueden usarlo')}
             value={maxUses}
+            onChangeText={setMaxUses}
+            keyboardType='number-pad'
           />
         </View>
         <View style={styles.field}>
-          <Text style={[styles.fieldLabel, { color: c.muted }]}>
-            {honorText(t, key('days'), 'Días de vigencia')}
-          </Text>
-          <TextInput
-            accessibilityLabel={honorText(t, key('days'), 'Días de vigencia')}
-            keyboardType='number-pad'
-            onChangeText={setDays}
-            style={inputStyle}
+          <FormField
+            label={honorText(t, key('days'), 'Días de vigencia')}
             value={days}
+            onChangeText={setDays}
+            keyboardType='number-pad'
           />
         </View>
       </View>
@@ -208,9 +196,14 @@ export default function HonorAwardCodesPanel({
         accessibilityRole='button'
         disabled={busy}
         onPress={() => void create()}
-        style={[styles.primary, busy && { opacity: 0.6 }]}
+        style={[
+          manageStyles.primaryButton,
+          { backgroundColor: c.fill ?? MINT, opacity: busy ? 0.6 : 1 },
+        ]}
       >
-        <Text style={styles.primaryText}>{honorText(t, key('create'), 'Crear código')}</Text>
+        <Text style={[manageStyles.primaryButtonText, !c.fill && { color: '#04231c' }]}>
+          {honorText(t, key('create'), 'Crear código')}
+        </Text>
       </Pressable>
       {created ? (
         <View style={[styles.created, { borderColor: MINT }]}>
@@ -280,30 +273,10 @@ export default function HonorAwardCodesPanel({
 }
 
 const styles = StyleSheet.create({
-  panel: { gap: 8, marginTop: 18 },
-  title: { fontSize: 16, fontWeight: '800' },
+  panel: { gap: 12 },
   muted: { fontSize: 12, lineHeight: 17 },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { borderWidth: 1.5, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 6 },
-  chipText: { fontSize: 12, fontWeight: '700' },
-  input: {
-    borderWidth: 1,
-    borderRadius: 10,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    fontSize: 14,
-  },
-  row: { flexDirection: 'row', gap: 8 },
-  field: { flex: 1, gap: 4 },
-  fieldLabel: { fontSize: 11, fontWeight: '600' },
-  primary: {
-    alignSelf: 'flex-start',
-    backgroundColor: MINT,
-    borderRadius: 999,
-    paddingHorizontal: 18,
-    paddingVertical: 10,
-  },
-  primaryText: { color: '#04231c', fontWeight: '800' },
+  row: { flexDirection: 'row', gap: 8, flexWrap: 'wrap' },
+  field: { flex: 1, minWidth: 140 },
   created: { borderWidth: 1.5, borderRadius: 12, padding: 12, gap: 8, alignItems: 'flex-start' },
   code: { fontFamily: 'SpaceMono', fontSize: 22, letterSpacing: 2 },
   copy: {

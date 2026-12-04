@@ -5,7 +5,13 @@ import HonorAwardEmblem from './HonorAwardEmblem';
 import HonorAwardPartnerMark from './HonorAwardPartnerMark';
 import HonorAwardStamp from './HonorAwardStamp';
 import { HONOR_AIRS_LOGO, HONOR_FOIL, presetArt, presetBack } from './honorAwardArt';
-import { formatObtainedDate, GRAY_FILTER, HONOR_CARD_COLORS, honorText } from './honorAwardTheme';
+import {
+  formatObtainedDate,
+  GRAY_FILTER,
+  HONOR_CARD_COLORS,
+  honorText,
+  recipeAirsText,
+} from './honorAwardTheme';
 import type { HonorAwardCardProps } from './honorAwards.types';
 
 const NAVY = '#34377d';
@@ -169,50 +175,50 @@ export default function HonorAwardCard({
     : null;
   const finishedBack = presetArt(recipe.artPreset);
   if (finishedBack?.backCard) {
-    // A finished back from the design file: its Airs chip is redrawn with the award's amount,
-    // and the obtained date goes next to it.
+    // A finished back from the design file, without its own Airs chip: the app draws the chip
+    // with the award's amount and the obtained date next to it. The image fills the card inside
+    // its border, so the chip is placed on that inner box.
     const box = finishedBack.backCardAirsBox;
+    const innerWidth = width - 2 * frame.borderWidth;
+    const innerHeight = height - 2 * frame.borderWidth;
     return (
       <View style={[styles.card, frame]} testID='honor-card-back-art'>
         <Image source={finishedBack.backCard} style={styles.fill} resizeMode='cover' />
-        {box && recipe.airsAmount > 0 ? (
+        {box ? (
           <View
             style={[
-              styles.airsChip,
-              styles.backArtChip,
+              styles.backArtRow,
               {
-                left: box.left * width,
-                top: box.top * height,
-                width: box.width * width,
-                height: box.height * height,
+                left: box.left * innerWidth,
+                right: 0.06 * innerWidth,
+                top: box.top * innerHeight,
+                height: box.height * innerHeight,
+                gap: 0.03 * innerWidth,
               },
             ]}
           >
-            <Text style={[styles.airsChipText, { fontSize: 13 * s }]}>
-              {honorText(t, 'profile.honorAwards.airsAmount', '+{{amount}} Airs', {
-                amount: recipe.airsAmount,
-              })}
-            </Text>
+            {recipe.airsAmount > 0 ? (
+              <View
+                style={[
+                  styles.airsChip,
+                  styles.backArtChip,
+                  { minWidth: box.width * innerWidth, paddingHorizontal: 10 * s },
+                ]}
+              >
+                <Text numberOfLines={1} style={[styles.airsChipText, { fontSize: 13 * s }]}>
+                  {recipeAirsText(t, recipe)}
+                </Text>
+              </View>
+            ) : null}
+            {dateLine ? (
+              <Text
+                numberOfLines={1}
+                style={[styles.obtained, styles.backArtDate, { fontSize: 9.5 * s }]}
+              >
+                <Text style={styles.obtainedLabel}>{dateLine.label}</Text> {dateLine.value}
+              </Text>
+            ) : null}
           </View>
-        ) : null}
-        {box && dateLine ? (
-          <Text
-            numberOfLines={1}
-            style={[
-              styles.obtained,
-              styles.backArtDate,
-              {
-                left: (box.left + box.width + 0.03) * width,
-                right: 0.06 * width,
-                top: box.top * height,
-                height: box.height * height,
-                lineHeight: box.height * height,
-                fontSize: 9.5 * s,
-              },
-            ]}
-          >
-            <Text style={styles.obtainedLabel}>{dateLine.label}</Text> {dateLine.value}
-          </Text>
         ) : null}
       </View>
     );
@@ -308,9 +314,7 @@ export default function HonorAwardCard({
               ]}
             >
               <Text style={[styles.airsChipText, { fontSize: 13 * s }]}>
-                {honorText(t, 'profile.honorAwards.airsAmount', '+{{amount}} Airs', {
-                  amount: recipe.airsAmount,
-                })}
+                {recipeAirsText(t, recipe)}
               </Text>
             </View>
           ) : null}
@@ -369,14 +373,16 @@ const styles = StyleSheet.create({
   venueLocation: { color: NAVY, fontFamily: 'Sculpin-Regular', textAlign: 'center' },
   metaRow: { flexDirection: 'row', alignItems: 'center', alignSelf: 'stretch' },
   airsChip: { borderRadius: 999 },
-  // Covers the design's own chip, in its green, so the amount always matches the award.
+  // The Airs chip and the date where the design file drew its chip.
+  backArtRow: { position: 'absolute', flexDirection: 'row', alignItems: 'center' },
+  // The design's chip green, at its height; it grows with the text ("+1 Airs por noche").
   backArtChip: {
-    position: 'absolute',
+    alignSelf: 'stretch',
     backgroundColor: '#4d8645',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  backArtDate: { position: 'absolute' },
+  backArtDate: { flexShrink: 1 },
   airsChipText: { color: '#ffffff', fontFamily: 'Sculpin-Bold' },
   // "Fecha:" / "Obtenida:" sits between two rules, as in the V4 cards.
   obtainedBox: {

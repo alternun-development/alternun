@@ -41,8 +41,25 @@ function operator(overrides = {}) {
   };
 }
 
+/** A hotel medal: 1 Airs per night, set only on the award. */
+const GAIRA = {
+  ...TORNEO,
+  id: '0d4e2f6a-7b8c-4d9e-8f01-23456789abcd',
+  title: 'Viajero del Gaira',
+  eventName: 'Hotel Taybo Beach',
+  airsAmount: 1,
+};
+
+const STAY = {
+  id: 'b0c9b8f5-6f63-4bb5-9a49-3f4b1e1c2d01',
+  enterpriseId: ENTERPRISE_ID,
+  name: 'Estadía Hotel Taybo Beach',
+  recipeId: GAIRA.id,
+};
+
 function build({
-  recipes = [TORNEO],
+  recipes = [TORNEO, GAIRA],
+  products = [STAY],
   subBrands = {},
   users = {},
   medal = { id: 'medal-1', name: 'Manglar Verde', imageUrl: 'https://cdn.example/m.png' },
@@ -70,6 +87,23 @@ function build({
   };
   const repository = {
     findRecipe: async (id) => recipes.find((item) => item.id === id) ?? null,
+    updateRecipe: async (id, input) => {
+      const recipe = recipes.find((item) => item.id === id);
+      if (recipe) Object.assign(recipe, input);
+      return recipe ?? null;
+    },
+    // As the database join does: a product's Airs per night are its award's.
+    listDeskProducts: async (ids) =>
+      products
+        .filter((item) => ids.includes(item.enterpriseId))
+        .map((item) => ({
+          ...item,
+          airsPerUnit: recipes.find((recipe) => recipe.id === item.recipeId)?.airsAmount ?? 0,
+        })),
+    listUserCatalog: async ({ enterpriseIds }) =>
+      recipes
+        .filter((item) => enterpriseIds.includes(item.partnerEnterpriseId))
+        .map((recipe) => ({ recipe, project: null, partner: null })),
     listSubBrandIds: async (enterpriseId) => subBrands[enterpriseId] ?? [],
     findUserIdByEmail: async (email) => users[email] ?? null,
     findHonorMedal: async () => medal,
@@ -200,6 +234,226 @@ test('a stay of several nights gives the Airs per night and the medal once', asy
     );
   }
   assert.equal(calls.submits.length, 1);
+});
+
+test("a desk product gives its award and the award's Airs per night", async () => {
+  const { service, calls } = build();
+  const result = await service.grantFromEnterprise(operator(), 'req', ENTERPRISE_ID, {
+    productId: STAY.id,
+    email: 'guest@example.com',
+    recipientName: 'Ana',
+    reference: 'RES-400',
+    nights: 3,
+  });
+  assert.equal(calls.submits[0].input.amount, 3);
+  assert.equal(calls.submits[0].input.medalId, 'medal-1');
+  assert.equal(result.airsAmount, 3);
+
+  // The product decides the Airs and the award: none can be typed or swapped in.
+  for (const extra of [{ airsAmount: 50 }, { recipeId: '9e0a4c3e-1111-4222-8333-444455556666' }]) {
+    await assert.rejects(
+      service.grantFromEnterprise(operator(), 'req', ENTERPRISE_ID, {
+        productId: STAY.id,
+        email: 'guest@example.com',
+        reference: 'RES-401',
+        ...extra,
+      }),
+      code('HONOR_AWARD_INPUT_INVALID')
+    );
+  }
+  await assert.rejects(
+    service.grantFromEnterprise(operator(), 'req', ENTERPRISE_ID, {
+      productId: '5d1f0c7a-0000-4000-8000-000000000000',
+      email: 'guest@example.com',
+    }),
+    code('HONOR_AWARD_NOT_FOUND')
+  );
+  assert.equal(calls.submits.length, 1);
+});
+
+test("changing the award's Airs changes what every product linked to it gives", async () => {
+  const { service, calls } = build({ recipes: [TORNEO, { ...GAIRA, airsAmount: 2 }] });
+  const desk = await service.deskForEnterprise(operator(), 'req', ENTERPRISE_ID);
+  assert.equal(desk.products[0].airsPerUnit, 2);
+  await service.grantFromEnterprise(operator(), 'req', ENTERPRISE_ID, {
+    productId: STAY.id,
+    email: 'guest@example.com',
+    reference: 'RES-402',
+    nights: 3,
+  });
+  assert.equal(calls.submits[0].input.amount, 6);
+});
+
+test('project moderators give awards with their own Airs, never typed Airs nor codes', async () => {
+  const { service, calls } = build();
+  const moderator = operator({ roles: ['project_moderator'] });
+  const desk = await service.deskForEnterprise(moderator, 'req', ENTERPRISE_ID);
+  assert.deepEqual(
+    desk.products.map((item) => item.id),
+    [STAY.id]
+  );
+  assert.equal(desk.manualAirs, false);
+  // The desk shows the card the person will get: the awards of the ally come with it.
+  assert.ok(desk.awards.some((item) => item.recipe.id === STAY.recipeId));
+  await service.grantFromEnterprise(moderator, 'req', ENTERPRISE_ID, {
+    productId: STAY.id,
+    email: 'guest@example.com',
+    reference: 'RES-500',
+    nights: 2,
+  });
+  assert.equal(calls.submits[0].input.amount, 2);
+  // Without a product (an ally with none yet) the award gives its own Airs per night.
+  await service.grantFromEnterprise(moderator, 'req', ENTERPRISE_ID, {
+    recipeId: GAIRA.id,
+    email: 'guest@example.com',
+    reference: 'RES-501',
+    nights: 3,
+  });
+  assert.equal(calls.submits[1].input.amount, 3);
+
+  await assert.rejects(
+    service.grantFromEnterprise(moderator, 'req', ENTERPRISE_ID, {
+      recipeId: TORNEO.id,
+      email: 'guest@example.com',
+      airsAmount: 10,
+    }),
+    code('PERMISSION_DENIED')
+  );
+  await assert.rejects(
+    service.createClaimCode(moderator, 'req', ENTERPRISE_ID, {
+      recipeId: TORNEO.id,
+      maxRedemptions: 5,
+      validDays: 7,
+    }),
+    code('PERMISSION_DENIED')
+  );
+  assert.equal(calls.submits.length, 2);
+
+  const readonly = operator({ roles: ['partner_readonly'] });
+  await assert.rejects(
+    service.deskForEnterprise(readonly, 'req', ENTERPRISE_ID),
+    code('PERMISSION_DENIED')
+  );
+});
+
+test("only Alternun's admins change an award's Airs per night; the rest only see it", async () => {
+  const gaira = { ...GAIRA };
+  const { service, calls } = build({ recipes: [TORNEO, gaira] });
+  const owner = operator({ roles: ['platform_owner'] });
+  assert.equal((await service.deskForEnterprise(owner, 'req', ENTERPRISE_ID)).canEditAirs, true);
+  assert.equal(
+    (await service.deskForEnterprise(operator(), 'req', ENTERPRISE_ID)).canEditAirs,
+    false
+  );
+  const updated = await service.updateDeskRecipeAirs(owner, 'req', ENTERPRISE_ID, gaira.id, 2);
+  assert.equal(updated.airsAmount, 2);
+  const audit = calls.audits.find((entry) => entry.action === 'honor_award_recipe.updated');
+  assert.deepEqual([audit.beforeState, audit.afterState], [{ airsAmount: 1 }, { airsAmount: 2 }]);
+  // The products linked to it follow: a night now gives 2.
+  assert.equal(
+    (await service.deskForEnterprise(owner, 'req', ENTERPRISE_ID)).products[0].airsPerUnit,
+    2
+  );
+
+  for (const roles of [['partner_operator'], ['sub_admin'], ['project_moderator']]) {
+    await assert.rejects(
+      service.updateDeskRecipeAirs(operator({ roles }), 'req', ENTERPRISE_ID, gaira.id, 9),
+      code('PERMISSION_DENIED')
+    );
+  }
+  for (const amount of [-1, 1.5, 1_000_001]) {
+    await assert.rejects(
+      service.updateDeskRecipeAirs(owner, 'req', ENTERPRISE_ID, gaira.id, amount),
+      code('HONOR_AWARD_INPUT_INVALID')
+    );
+  }
+  await assert.rejects(
+    service.updateDeskRecipeAirs(
+      owner,
+      'req',
+      ENTERPRISE_ID,
+      '9e0a4c3e-1111-4222-8333-444455556666',
+      3
+    ),
+    code('HONOR_AWARD_NOT_FOUND')
+  );
+  assert.equal(gaira.airsAmount, 2);
+});
+
+test('admins send only the Airs, without the award, to someone who already holds it', async () => {
+  const { service, calls } = build({ holds: true });
+  const subAdmin = operator({ roles: ['sub_admin'] });
+  const result = await service.grantFromEnterprise(subAdmin, 'req', ENTERPRISE_ID, {
+    recipeId: GAIRA.id,
+    withoutAward: true,
+    email: 'guest@example.com',
+    nights: 3,
+  });
+  // No medal and no "already holds it" check: the award only says the mission and its Airs.
+  assert.equal(calls.submits[0].input.medalId, undefined);
+  assert.equal(calls.submits[0].input.amount, 3);
+  assert.equal(calls.submits[0].projectId, PROJECT_ID);
+  assert.match(calls.submits[0].input.concept, /^Airs Viajero del Gaira/);
+  assert.equal(result.airsAmount, 3);
+  assert.ok(calls.audits.some((entry) => entry.action === 'honor_award.airs_sent'));
+  await service.grantFromEnterprise(subAdmin, 'req', ENTERPRISE_ID, {
+    recipeId: GAIRA.id,
+    withoutAward: true,
+    airsAmount: 7,
+    email: 'guest@example.com',
+  });
+  assert.equal(calls.submits[1].input.amount, 7);
+
+  // A product always gives its award; zero Airs would send nothing.
+  for (const extra of [{ productId: STAY.id }, { recipeId: GAIRA.id, airsAmount: 0 }]) {
+    await assert.rejects(
+      service.grantFromEnterprise(subAdmin, 'req', ENTERPRISE_ID, {
+        recipeId: GAIRA.id,
+        withoutAward: true,
+        email: 'guest@example.com',
+        ...extra,
+      }),
+      code('HONOR_AWARD_INPUT_INVALID')
+    );
+  }
+  await assert.rejects(
+    service.grantFromEnterprise(operator({ roles: ['project_moderator'] }), 'req', ENTERPRISE_ID, {
+      recipeId: GAIRA.id,
+      withoutAward: true,
+      email: 'guest@example.com',
+    }),
+    code('PERMISSION_DENIED')
+  );
+  assert.equal(calls.submits.length, 2);
+});
+
+test('without a product, admins type the Airs of the award', async () => {
+  const { service, calls } = build();
+  const subAdmin = operator({ roles: ['sub_admin'] });
+  assert.equal((await service.deskForEnterprise(subAdmin, 'req', ENTERPRISE_ID)).manualAirs, true);
+  const result = await service.grantFromEnterprise(subAdmin, 'req', ENTERPRISE_ID, {
+    recipeId: TORNEO.id,
+    email: 'guest@example.com',
+    reference: 'RES-600',
+    airsAmount: 12,
+  });
+  assert.equal(calls.submits[0].input.amount, 12);
+  assert.equal(result.airsAmount, 12);
+  for (const airsAmount of [-1, 2.5, 1_000_001]) {
+    await assert.rejects(
+      service.grantFromEnterprise(subAdmin, 'req', ENTERPRISE_ID, {
+        recipeId: TORNEO.id,
+        email: 'guest@example.com',
+        reference: `RES-${airsAmount}`,
+        airsAmount,
+      }),
+      code('HONOR_AWARD_INPUT_INVALID')
+    );
+  }
+  await assert.rejects(
+    service.grantFromEnterprise(subAdmin, 'req', ENTERPRISE_ID, { email: 'guest@example.com' }),
+    code('HONOR_AWARD_INPUT_INVALID')
+  );
 });
 
 test('a reference (reservation) gives an award with Airs only once', async () => {

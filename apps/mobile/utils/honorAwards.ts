@@ -79,7 +79,14 @@ export interface HonorAwardGuestSummary {
 }
 
 export interface HonorAwardGrantInput {
-  recipeId: string;
+  /** A desk product: it gives its honor award and its Airs per night. */
+  productId?: string;
+  /** The award, when there is no product. */
+  recipeId?: string;
+  /** Airs typed at the desk, without a product (Admin and Sub admin only). */
+  airsAmount?: number;
+  /** Only the Airs, without the award (Admin and Sub admin, without a product). */
+  withoutAward?: boolean;
   email: string;
   /** Needed when the email has no Airs account yet. */
   recipientName?: string;
@@ -87,6 +94,26 @@ export interface HonorAwardGrantInput {
   reference?: string;
   /** Nights of the stay (1 to 30): the Airs are given per night, the medal once. */
   nights?: number;
+}
+
+/** A product the ally desk gives: its honor award and the Airs one unit (night) gives. */
+export interface HonorAwardDeskProduct {
+  id: string;
+  enterpriseId: string;
+  name: string;
+  airsPerUnit: number;
+  recipeId: string;
+}
+
+/** What the ally desk offers to the signed-in team member. */
+export interface HonorAwardDeskOptions {
+  products: HonorAwardDeskProduct[];
+  /** Whether they may give an award without a product, typing the Airs (and use claim codes). */
+  manualAirs: boolean;
+  /** The awards with their project and ally, to show the card the person will get; older APIs omit it. */
+  awards?: HonorAwardCatalogItem[];
+  /** Whether they may change an award's Airs per night (Alternun's admins); others only see it. */
+  canEditAirs?: boolean;
 }
 
 /**
@@ -131,6 +158,10 @@ export interface HonorAwardRedeemResult {
 /** What an ally's team does from its manage view: give its honor awards and look up a guest. */
 export interface HonorAwardAllyDesk {
   listRecipes(): Promise<HonorAwardRecipe[]>;
+  /** The desk products and whether Airs can be typed by hand. */
+  options(): Promise<HonorAwardDeskOptions>;
+  /** Sets an award's Airs per night: its card, its products and every desk follow. */
+  updateRecipeAirs(recipeId: string, airsAmount: number): Promise<HonorAwardRecipe>;
   grant(input: HonorAwardGrantInput): Promise<HonorAwardSendResult>;
   lookupGuest(email: string): Promise<HonorAwardGuestSummary>;
   listCodes(): Promise<HonorAwardClaimCode[]>;
@@ -217,11 +248,19 @@ export function createHonorAwardClient(
       ? {
           desk: {
             listRecipes: () => request<HonorAwardRecipe[]>('/recipes'),
+            options: () => request<HonorAwardDeskOptions>('/desk'),
+            updateRecipeAirs: (recipeId: string, airsAmount: number) =>
+              request<HonorAwardRecipe>(`/desk/recipes/${encodeURIComponent(recipeId)}`, 'PATCH', {
+                airsAmount,
+              }),
             grant: (input: HonorAwardGrantInput) => {
               const reference = input.reference?.trim();
               const recipientName = input.recipientName?.trim();
               return request<HonorAwardSendResult>('/grants', 'POST', {
-                recipeId: input.recipeId,
+                ...(input.productId ? { productId: input.productId } : {}),
+                ...(input.recipeId ? { recipeId: input.recipeId } : {}),
+                ...(input.airsAmount !== undefined ? { airsAmount: input.airsAmount } : {}),
+                ...(input.withoutAward ? { withoutAward: true } : {}),
                 email: input.email.trim().toLowerCase(),
                 ...(recipientName ? { recipientName } : {}),
                 ...(reference ? { reference } : {}),

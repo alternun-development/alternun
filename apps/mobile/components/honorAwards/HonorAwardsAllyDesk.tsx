@@ -1,18 +1,30 @@
 import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, Switch, Text, View } from 'react-native';
+import { Eye, Pencil } from 'lucide-react-native';
 import {
   HonorAwardRequestError,
+  type HonorAward,
+  type HonorAwardDeskOptions,
+  type HonorAwardGrantInput,
   type HonorAwardGuestSummary,
   type HonorAwardRecipe,
   type HonorAwardSendResult,
 } from '../../utils/honorAwards';
+import { FormChoiceGroup } from '../common/FormChoiceGroup';
+import { FormField } from '../common/FormField';
+import { manageStyles } from '../manage/styles';
 import { useAppTranslation } from '../i18n/useAppTranslation';
 import HonorAwardEmblem from './HonorAwardEmblem';
 import HonorAwardCodesPanel from './HonorAwardCodesPanel';
-import { honorText } from './honorAwardTheme';
+import HonorAwardInspectModal from './HonorAwardInspectModal';
+import { honorText, recipeAirsText } from './honorAwardTheme';
 import type { HonorAwardsAllyDeskProps } from './honorAwards.types';
 
 const MINT = '#1de9b6';
+/** The "no product" choice: the award is chosen, and gives its own Airs per night. */
+const MANUAL = 'manual';
+/** An API without desk products (older versions): every send is a manual one. */
+const NO_DESK: HonorAwardDeskOptions = { products: [], manualAirs: true };
 
 /** Error message key and fallback for each API code the desk can get. */
 const ERRORS: Record<string, [string, string]> = {
@@ -46,11 +58,46 @@ function parseNights(value: string): number | null {
   return nights >= 1 && nights <= 30 ? nights : null;
 }
 
+/**
+ * Another amount of Airs typed by an Admin: undefined when blank (the award's own per night),
+ * otherwise a whole number up to a million, or null.
+ */
+function parseAirs(value: string): number | null | undefined {
+  const trimmed = value.trim();
+  if (!trimmed) return undefined;
+  if (!/^\d{1,7}$/.test(trimmed)) return null;
+  const airs = Number(trimmed);
+  return airs <= 1_000_000 ? airs : null;
+}
+
 /** The confirmation after a send: what happened with the award and its Airs. */
 function sentMessage(
   result: HonorAwardSendResult | undefined,
-  text: (name: string, fallback: string, params?: Record<string, string | number>) => string
+  text: (name: string, fallback: string, params?: Record<string, string | number>) => string,
+  airsOnly = false
 ): string {
+  if (airsOnly && result?.kind === 'airs_report') {
+    const params = { amount: result.airsAmount };
+    if (result.reportStatus === 'pending_approval') {
+      return text(
+        'airsOnlyPending',
+        'Quedó en revisión: los +{{amount}} Airs se entregan cuando un aprobador lo confirme.',
+        params
+      );
+    }
+    if (result.reportStatus === 'awaiting_claim') {
+      return text(
+        'airsOnlyAwaitingAccount',
+        'La persona aún no tiene cuenta: le enviamos un correo para crearla y recibir los +{{amount}} Airs.',
+        params
+      );
+    }
+    return text(
+      'airsOnlyReleased',
+      'Se enviaron +{{amount}} Airs, sin galardón. La persona recibió un correo.',
+      params
+    );
+  }
   if (!result || result.kind === 'grant') {
     return text('granted', 'Galardón otorgado. La persona lo verá por reclamar en su perfil.');
   }
@@ -77,39 +124,56 @@ function sentMessage(
 }
 
 /**
- * The ally's honor award desk (for example a hotel front desk): give one of the ally's honor
- * awards to a person for a stay, and see how many of them a person already holds.
+ * The ally's honor award desk (for example a hotel front desk). Reception picks the product (or,
+ * without products, the award) and the nights, and sees what the person will get: each night
+ * gives the award's own Airs, the number on its card. Admins and Sub admins may type another
+ * amount. It also looks up how many of the ally's awards a person holds.
  */
 export default function HonorAwardsAllyDesk({
   desk,
   c,
 }: HonorAwardsAllyDeskProps): React.JSX.Element {
   const { t } = useAppTranslation('mobile');
-  const key = (name: string) => `profile.honorAwards.desk.${name}`;
+  const text = (name: string, fallback: string, params?: Record<string, string | number>) =>
+    honorText(t, `profile.honorAwards.desk.${name}`, fallback, params);
   const [recipes, setRecipes] = useState<HonorAwardRecipe[] | null>(null);
+  const [options, setOptions] = useState<HonorAwardDeskOptions>(NO_DESK);
   /** Why the medals could not be listed, e.g. a role that cannot give them. */
   const [loadError, setLoadError] = useState<unknown>(null);
+  /** The product chosen, or MANUAL to choose the award. */
+  const [choice, setChoice] = useState<string | null>(null);
   const [recipeId, setRecipeId] = useState<string | null>(null);
+  /** Without a product, an Admin may send only the Airs (the person already holds the award). */
+  const [withAward, setWithAward] = useState(true);
+  const [airs, setAirs] = useState('');
+  const [nights, setNights] = useState('1');
   const [email, setEmail] = useState('');
   const [recipientName, setRecipientName] = useState('');
   const [reference, setReference] = useState('');
-  const [nights, setNights] = useState('1');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null);
   const [lookupEmail, setLookupEmail] = useState('');
   const [summary, setSummary] = useState<HonorAwardGuestSummary | null>(null);
   const [lookupError, setLookupError] = useState<string | null>(null);
-  /** Airs per night (or unit) of the selected award; 0 when it gives none. */
-  const selectedAirs = recipes?.find((recipe) => recipe.id === recipeId)?.airsAmount ?? 0;
+  /** An Airs per night typed by an Alternun admin for one award, until saved. */
+  const [perNightDraft, setPerNightDraft] = useState<{ recipeId: string; value: string } | null>(
+    null
+  );
+  const [savingPerNight, setSavingPerNight] = useState(false);
+  /** The card the person will get, open as a preview before sending. */
+  const [cardPreview, setCardPreview] = useState<HonorAward | null>(null);
 
   useEffect(() => {
     let active = true;
-    desk
-      .listRecipes()
-      .then((items) => {
+    // An API without desk products answers 404: every send is then a manual one.
+    Promise.all([desk.listRecipes(), desk.options().catch(() => NO_DESK)])
+      .then(([items, offered]) => {
         if (!active) return;
         setRecipes(items);
+        setOptions(offered);
         setRecipeId(items[0]?.id ?? null);
+        // Without products the award is chosen, whatever the role.
+        setChoice(offered.products[0]?.id ?? MANUAL);
       })
       .catch((error: unknown) => {
         if (!active) return;
@@ -127,41 +191,152 @@ export default function HonorAwardsAllyDesk({
       'genericError',
       'No pudimos completar la acción. Inténtalo de nuevo.',
     ];
-    return honorText(t, key(name), fallback);
+    return text(name, fallback);
+  }
+
+  const product = options.products.find((item) => item.id === choice) ?? null;
+  const manual = !product && choice === MANUAL;
+  /** Whether there is something to send: a product, or an award chosen without one. */
+  const choosing = product !== null || manual;
+  const stay = parseNights(nights);
+  const typedAirs = parseAirs(airs);
+  /** The award the person will get: the product's, or the one chosen without product. */
+  const recipe =
+    recipes?.find((item) => item.id === (product ? product.recipeId : recipeId)) ?? null;
+  /** Each night gives the award's own Airs: the number on its card. */
+  const perNight = recipe?.airsAmount ?? product?.airsPerUnit ?? 0;
+  /** Another amount typed by an Admin replaces the nights. */
+  const otherAirs = manual && options.manualAirs ? typedAirs : undefined;
+  const byNights = perNight > 0 && otherAirs === undefined;
+  /** Only the Airs: the award says the mission and its Airs per night, but is not given. */
+  const airsOnly = manual && options.manualAirs && !withAward;
+  const total = byNights ? perNight * (stay ?? 1) : otherAirs ?? 0;
+  /** The event (a hotel) tells apart awards of one mission; alone, the title says enough. */
+  const eventOf = (item: HonorAwardRecipe): string | null =>
+    item.eventName && recipes?.some((other) => other.id !== item.id && other.title === item.title)
+      ? item.eventName
+      : null;
+  const emblem = (item: HonorAwardRecipe, size: number) => (
+    <HonorAwardEmblem
+      tier={item.tier}
+      kind={item.kind}
+      title={item.title}
+      imageUrl={item.badgeImageUrl}
+      artPreset={item.artPreset}
+      size={size}
+    />
+  );
+
+  /** The award as the person will see it in their legacy, with its project and ally. */
+  function showCard(item: HonorAwardRecipe): void {
+    const linked = options.awards?.find((entry) => entry.recipe.id === item.id);
+    setCardPreview({
+      recipe: item,
+      project: null,
+      partner: null,
+      ...linked,
+      id: `preview-${item.id}`,
+      status: 'pending',
+      awardedAt: new Date().toISOString(),
+      claimedAt: null,
+    });
+  }
+
+  /** Saves an award's Airs per night: the award, its products and its card use it from now on. */
+  async function savePerNight(item: HonorAwardRecipe, value: string): Promise<void> {
+    const amount = parseAirs(value);
+    if (amount === undefined || amount === null) {
+      fail(text('invalidAirs', 'Los Airs deben ser un número entero.'));
+      return;
+    }
+    setSavingPerNight(true);
+    setMessage(null);
+    try {
+      const saved = await desk.updateRecipeAirs(item.id, amount);
+      const airsAmount = saved?.airsAmount ?? amount;
+      setRecipes((list) =>
+        (list ?? []).map((entry) => (entry.id === item.id ? { ...entry, airsAmount } : entry))
+      );
+      setOptions((current) => ({
+        ...current,
+        products: current.products.map((entry) =>
+          entry.recipeId === item.id ? { ...entry, airsPerUnit: airsAmount } : entry
+        ),
+        awards: current.awards?.map((entry) =>
+          entry.recipe.id === item.id
+            ? { ...entry, recipe: { ...entry.recipe, airsAmount } }
+            : entry
+        ),
+      }));
+      setPerNightDraft(null);
+      setMessage({
+        tone: 'ok',
+        text: text(
+          'perNightSaved',
+          'Listo: el galardón da {{amount}} Airs por noche en su tarjeta, sus productos y cada mostrador.',
+          { amount: airsAmount }
+        ),
+      });
+    } catch (error) {
+      fail(errorText(error));
+    } finally {
+      setSavingPerNight(false);
+    }
+  }
+
+  function fail(textValue: string): void {
+    setMessage({ tone: 'error', text: textValue });
   }
 
   async function grant(): Promise<void> {
-    if (!recipeId || !email.trim()) {
-      setMessage({
-        tone: 'error',
-        text: honorText(t, key('missing'), 'Elige un galardón y escribe el correo.'),
-      });
+    if (!product && !manual) {
+      fail(text('chooseProduct', 'Elige un producto.'));
       return;
     }
-    const stay = selectedAirs > 0 ? parseNights(nights) : 1;
-    if (stay === null) {
-      setMessage({
-        tone: 'error',
-        text: honorText(t, key('invalidNights'), 'Las noches deben ser un número entre 1 y 30.'),
-      });
+    if (manual && !recipeId) {
+      fail(text('chooseRecipe', 'Elige el galardón.'));
       return;
     }
+    if (!email.trim()) {
+      fail(text('missingEmail', 'Escribe el correo de la persona.'));
+      return;
+    }
+    const nightsToSend = byNights ? stay : 1;
+    if (nightsToSend === null) {
+      fail(text('invalidNights', 'Las noches deben ser un número entre 1 y 30.'));
+      return;
+    }
+    if (otherAirs === null) {
+      fail(text('invalidAirs', 'Los Airs deben ser un número entero.'));
+      return;
+    }
+    if (airsOnly && total <= 0) {
+      fail(text('airsOnlyEmpty', 'Para enviar solo Airs, la cantidad debe ser mayor que 0.'));
+      return;
+    }
+    const person = { email, recipientName, reference };
+    const input: HonorAwardGrantInput = product
+      ? { ...person, productId: product.id, nights: nightsToSend }
+      : {
+          ...person,
+          recipeId: recipeId ?? undefined,
+          ...(otherAirs !== undefined ? { airsAmount: otherAirs } : { nights: nightsToSend }),
+          ...(airsOnly ? { withoutAward: true } : {}),
+        };
     setBusy(true);
     setMessage(null);
     try {
-      const result = await desk.grant({ recipeId, email, recipientName, reference, nights: stay });
-      setMessage({
-        tone: 'ok',
-        text: sentMessage(result, (name, fallback, params) =>
-          honorText(t, key(name), fallback, params)
-        ),
-      });
+      const result = await desk.grant(input);
+      setMessage({ tone: 'ok', text: sentMessage(result, text, airsOnly) });
       setEmail('');
       setRecipientName('');
       setReference('');
       setNights('1');
+      setAirs('');
+      // The next person gets the award unless an Admin says otherwise again.
+      setWithAward(true);
     } catch (error) {
-      setMessage({ tone: 'error', text: errorText(error) });
+      fail(errorText(error));
     } finally {
       setBusy(false);
     }
@@ -180,218 +355,323 @@ export default function HonorAwardsAllyDesk({
 
   if (recipes === null) return <ActivityIndicator style={styles.loader} />;
 
+  const card = [
+    manageStyles.card,
+    {
+      borderColor: c.border ?? 'rgba(255,255,255,0.2)',
+      ...(c.surface ? { backgroundColor: c.surface } : {}),
+    },
+  ];
+  const title = (value: string) => (
+    <Text accessibilityRole='header' style={[manageStyles.sectionTitle, { color: c.text }]}>
+      {value}
+    </Text>
+  );
+  const button = (label: string, onPress: () => void, disabled = false) => (
+    <Pressable
+      accessibilityRole='button'
+      accessibilityLabel={label}
+      disabled={disabled}
+      onPress={onPress}
+      style={[
+        manageStyles.primaryButton,
+        { backgroundColor: c.fill ?? MINT, opacity: disabled ? 0.6 : 1 },
+      ]}
+    >
+      <Text style={[manageStyles.primaryButtonText, !c.fill && { color: '#04231c' }]}>{label}</Text>
+    </Pressable>
+  );
+
   // Without access the lookup fails too: only say why, instead of "nothing to give".
   if (loadError) {
     return (
-      <View style={styles.desk}>
-        <Text style={[styles.title, { color: c.text }]}>
-          {honorText(t, key('grantTitle'), 'Otorgar un galardón')}
-        </Text>
-        <Text style={[styles.muted, { color: c.muted }]}>{errorText(loadError)}</Text>
+      <View style={[card, styles.desk]}>
+        {title(text('grantTitle', 'Otorgar un galardón'))}
+        <Text style={[manageStyles.muted, { color: c.muted }]}>{errorText(loadError)}</Text>
       </View>
     );
   }
 
-  const inputStyle = [
-    styles.input,
-    { color: c.text, borderColor: c.border ?? 'rgba(255,255,255,0.2)' },
-  ];
+  const airsLine = airsOnly
+    ? text('previewAirsOnly', '{{total}} Airs, sin galardón.', { total })
+    : byNights
+    ? text('nightsHint', '{{total}} Airs y una sola medalla.', {
+        nights: stay ?? 1,
+        perNight,
+        total: perNight * (stay ?? 1),
+      })
+    : otherAirs
+    ? text('previewManual', '{{total}} Airs y el galardón.', { total: otherAirs })
+    : text('previewNoAirs', 'Solo el galardón, sin Airs.');
 
   return (
     <View style={styles.desk}>
-      <Text style={[styles.title, { color: c.text }]}>
-        {honorText(t, key('grantTitle'), 'Otorgar un galardón')}
-      </Text>
-      {recipes.length === 0 ? (
-        <Text style={[styles.muted, { color: c.muted }]}>
-          {honorText(
-            t,
-            key('noRecipes'),
-            'Tu organización aún no tiene galardones para otorgar. Pídelos al equipo de Airs.'
-          )}
-        </Text>
-      ) : (
-        <>
-          <View style={styles.recipes}>
-            {recipes.map((recipe) => {
-              const selected = recipe.id === recipeId;
-              return (
-                <Pressable
-                  key={recipe.id}
-                  accessibilityRole='button'
-                  accessibilityState={{ selected }}
-                  accessibilityLabel={[recipe.title, recipe.eventName].filter(Boolean).join(' · ')}
-                  onPress={() => setRecipeId(recipe.id)}
-                  style={[
-                    styles.recipe,
-                    { borderColor: selected ? MINT : c.border ?? 'rgba(255,255,255,0.2)' },
-                  ]}
-                >
-                  <HonorAwardEmblem
-                    tier={recipe.tier}
-                    kind={recipe.kind}
-                    title={recipe.title}
-                    imageUrl={recipe.badgeImageUrl}
-                    artPreset={recipe.artPreset}
-                    size={40}
+      <View style={card}>
+        {title(text('grantTitle', 'Otorgar un galardón'))}
+        {recipes.length === 0 ? (
+          <Text style={[manageStyles.muted, { color: c.muted }]}>
+            {text(
+              'noRecipes',
+              'Tu organización aún no tiene galardones para otorgar. Pídelos al equipo de Airs.'
+            )}
+          </Text>
+        ) : (
+          <>
+            <Text style={[manageStyles.muted, { color: c.muted }]}>
+              {options.products.length > 0
+                ? text(
+                    'intro',
+                    'Elige el producto y las noches: el producto dice el galardón, y cada noche da sus Airs.'
+                  )
+                : text(
+                    'awardIntro',
+                    'Elige el galardón y las noches: cada noche da los Airs del galardón.'
+                  )}
+            </Text>
+            {options.products.length > 0 ? (
+              <FormChoiceGroup
+                testID='honor-desk-product'
+                label={text('product', 'Producto')}
+                selected={choice}
+                onSelect={setChoice}
+                options={[
+                  // Each product shows the award it gives, as the medals did at the desk.
+                  ...options.products.map((item) => {
+                    const given = recipes.find((entry) => entry.id === item.recipeId);
+                    return {
+                      id: item.id,
+                      title: item.name,
+                      subtitle: given
+                        ? [given.title, eventOf(given)].filter(Boolean).join(' · ')
+                        : null,
+                      // The award's own Airs: the same text its card shows.
+                      note:
+                        given && given.airsAmount > 0
+                          ? recipeAirsText(t, given)
+                          : text('productNoAirs', 'Solo el galardón'),
+                      icon: given ? emblem(given, 40) : undefined,
+                    };
+                  }),
+                  ...(options.manualAirs
+                    ? [
+                        {
+                          id: MANUAL,
+                          title: text('manualOption', 'Sin producto'),
+                          icon: <Pencil size={28} color={c.muted} />,
+                        },
+                      ]
+                    : []),
+                ]}
+              />
+            ) : null}
+            {manual ? (
+              <>
+                <FormChoiceGroup
+                  testID='honor-desk-recipe'
+                  label={text('recipe', 'Galardones disponibles')}
+                  selected={recipeId}
+                  onSelect={setRecipeId}
+                  options={recipes.map((item) => ({
+                    id: item.id,
+                    title: item.title,
+                    subtitle: eventOf(item),
+                    note: item.airsAmount > 0 ? recipeAirsText(t, item) : null,
+                    icon: emblem(item, 40),
+                  }))}
+                />
+                {/* Admins and Sub admins only: the award may stay out (the person holds it). */}
+                {options.manualAirs ? (
+                  <View style={styles.switchRow}>
+                    <Switch
+                      testID='honor-desk-airs-only'
+                      accessibilityLabel={text(
+                        'airsOnlySwitch',
+                        'Solo los Airs: la persona ya tiene el galardón'
+                      )}
+                      value={!withAward}
+                      onValueChange={(on) => setWithAward(!on)}
+                      trackColor={{ true: MINT }}
+                    />
+                    <Text style={[styles.switchText, { color: c.text }]}>
+                      {text('airsOnlySwitch', 'Solo los Airs: la persona ya tiene el galardón')}
+                    </Text>
+                  </View>
+                ) : null}
+                {/* Admins and Sub admins only: another amount than the award's per night. */}
+                {options.manualAirs ? (
+                  <FormField
+                    testID='honor-desk-airs'
+                    label={text('airs', 'Otra cantidad de Airs (opcional)')}
+                    value={airs}
+                    onChangeText={(value) => setAirs(value.replace(/[^\d]/g, ''))}
+                    keyboardType='number-pad'
+                    maxLength={7}
+                    hint={text(
+                      'airsHint',
+                      'Vacío: los Airs del galardón por cada noche. Escribe otra cantidad solo si hace falta; 0 entrega solo el galardón.'
+                    )}
                   />
-                  <Text numberOfLines={2} style={[styles.recipeLabel, { color: c.text }]}>
-                    {recipe.title}
-                  </Text>
-                  {/* Medals of one mission differ by event: "Tour Callaway Colombia", "Comunidad…". */}
-                  {recipe.eventName ? (
-                    <Text numberOfLines={2} style={[styles.recipeEvent, { color: c.muted }]}>
-                      {recipe.eventName}
+                ) : null}
+              </>
+            ) : null}
+            {/* The award's Airs per night: only Alternun's admins change it, the rest see it. */}
+            {recipe && choosing ? (
+              <View style={styles.perNight}>
+                <FormField
+                  testID='honor-desk-per-night'
+                  label={text('perNight', 'Airs por noche del galardón')}
+                  value={
+                    perNightDraft?.recipeId === recipe.id
+                      ? perNightDraft.value
+                      : String(recipe.airsAmount)
+                  }
+                  onChangeText={(value) =>
+                    setPerNightDraft({ recipeId: recipe.id, value: value.replace(/[^\d]/g, '') })
+                  }
+                  editable={options.canEditAirs === true && !savingPerNight}
+                  keyboardType='number-pad'
+                  maxLength={7}
+                  hint={
+                    options.canEditAirs
+                      ? text(
+                          'perNightEditHint',
+                          'Cambia los Airs por noche del galardón para todos: su tarjeta, sus productos y cada mostrador.'
+                        )
+                      : text(
+                          'perNightHint',
+                          'Lo define Alternun en el galardón: es el mismo número de su tarjeta.'
+                        )
+                  }
+                />
+                {options.canEditAirs &&
+                perNightDraft?.recipeId === recipe.id &&
+                perNightDraft.value !== String(recipe.airsAmount) ? (
+                  <Pressable
+                    testID='honor-desk-per-night-save'
+                    accessibilityRole='button'
+                    disabled={savingPerNight}
+                    onPress={() => void savePerNight(recipe, perNightDraft.value)}
+                    style={[styles.seeCard, { borderColor: MINT }]}
+                  >
+                    <Text style={[styles.seeCardText, { color: c.text }]}>
+                      {text('savePerNight', 'Guardar Airs por noche')}
                     </Text>
-                  ) : null}
-                  {recipe.airsAmount > 0 ? (
-                    <Text style={[styles.recipeAirs, { color: c.text }]}>
-                      {honorText(t, 'profile.honorAwards.airsAmount', '+{{amount}} Airs', {
-                        amount: recipe.airsAmount,
-                      })}
-                    </Text>
-                  ) : null}
-                </Pressable>
-              );
-            })}
-          </View>
-          <TextInput
-            accessibilityLabel={honorText(t, key('email'), 'Correo de la cuenta de Airs')}
-            autoCapitalize='none'
-            keyboardType='email-address'
-            onChangeText={setEmail}
-            placeholder={honorText(t, key('email'), 'Correo de la cuenta de Airs')}
-            placeholderTextColor={c.muted}
-            style={inputStyle}
-            value={email}
-          />
-          <TextInput
-            accessibilityLabel={honorText(
-              t,
-              key('recipientName'),
-              'Nombre (si aún no tiene cuenta en Airs)'
-            )}
-            onChangeText={setRecipientName}
-            placeholder={honorText(
-              t,
-              key('recipientName'),
-              'Nombre (si aún no tiene cuenta en Airs)'
-            )}
-            placeholderTextColor={c.muted}
-            style={inputStyle}
-            value={recipientName}
-          />
-          <TextInput
-            accessibilityLabel={honorText(
-              t,
-              key('reference'),
-              'Referencia (opcional): reserva, factura o compra'
-            )}
-            onChangeText={setReference}
-            placeholder={honorText(
-              t,
-              key('reference'),
-              'Referencia (opcional): reserva, factura o compra'
-            )}
-            placeholderTextColor={c.muted}
-            style={inputStyle}
-            value={reference}
-          />
-          {selectedAirs > 0 ? (
-            <>
-              <TextInput
-                accessibilityLabel={honorText(
-                  t,
-                  key('nights'),
-                  'Noches de la estadía (o cantidad)'
-                )}
+                  </Pressable>
+                ) : null}
+              </View>
+            ) : null}
+            {choosing && byNights ? (
+              <FormField
+                testID='honor-desk-nights'
+                label={text('nights', 'Noches de la estadía (o cantidad)')}
+                value={nights}
+                onChangeText={(value) => setNights(value.replace(/[^\d]/g, ''))}
                 keyboardType='number-pad'
                 maxLength={2}
-                onChangeText={setNights}
-                placeholder={honorText(t, key('nights'), 'Noches de la estadía (o cantidad)')}
-                placeholderTextColor={c.muted}
-                style={inputStyle}
-                testID='honor-desk-nights'
-                value={nights}
               />
-              <Text style={[styles.muted, { color: c.muted }]}>
-                {honorText(
-                  t,
-                  key('nightsHint'),
-                  '{{nights}} × {{perNight}} = {{total}} Airs y una sola medalla.',
-                  {
-                    nights: parseNights(nights) ?? 1,
-                    perNight: selectedAirs,
-                    total: selectedAirs * (parseNights(nights) ?? 1),
-                  }
-                )}
+            ) : null}
+            {choosing ? (
+              <View testID='honor-desk-preview' style={[styles.preview, { borderColor: MINT }]}>
+                {recipe && !airsOnly ? emblem(recipe, 52) : null}
+                <View style={styles.previewText}>
+                  <Text style={[styles.previewLabel, { color: c.muted }]}>
+                    {text('previewTitle', 'La persona recibe')}
+                  </Text>
+                  <Text style={[styles.previewTitle, { color: c.text }]}>
+                    {recipe
+                      ? [recipe.title, recipe.eventName].filter(Boolean).join(' · ')
+                      : product?.name ?? ''}
+                  </Text>
+                  <Text style={[styles.previewAirs, { color: MINT }]}>{airsLine}</Text>
+                  {recipe && !airsOnly ? (
+                    <Pressable
+                      testID='honor-desk-see-card'
+                      accessibilityRole='button'
+                      onPress={() => showCard(recipe)}
+                      style={[styles.seeCard, { borderColor: c.border ?? 'rgba(255,255,255,0.3)' }]}
+                    >
+                      <Eye size={14} color={c.text} />
+                      <Text style={[styles.seeCardText, { color: c.text }]}>
+                        {text('seeCard', 'Ver cómo lo verá la persona')}
+                      </Text>
+                    </Pressable>
+                  ) : null}
+                </View>
+              </View>
+            ) : null}
+            <FormField
+              label={text('email', 'Correo de la cuenta de Airs')}
+              value={email}
+              onChangeText={setEmail}
+              keyboardType='email-address'
+            />
+            <FormField
+              label={text('recipientName', 'Nombre (si aún no tiene cuenta en Airs)')}
+              value={recipientName}
+              onChangeText={setRecipientName}
+            />
+            <FormField
+              label={text('reference', 'Referencia (opcional): reserva, factura o compra')}
+              value={reference}
+              onChangeText={setReference}
+              autoCapitalize='characters'
+              hint={text(
+                'referenceHint',
+                'Con referencia se otorga uno por cada una, por ejemplo por estadía o por compra; cada referencia se usa una sola vez.'
+              )}
+            />
+            {button(text('grant', 'Otorgar galardón'), () => void grant(), busy)}
+            {message ? (
+              <Text style={[styles.message, { color: message.tone === 'ok' ? MINT : '#ff8a8a' }]}>
+                {message.text}
               </Text>
-            </>
-          ) : null}
-          <Text style={[styles.muted, { color: c.muted }]}>
-            {honorText(
-              t,
-              key('referenceHint'),
-              'Con referencia se otorga uno por cada una, por ejemplo por estadía o por compra; cada referencia se usa una sola vez.'
-            )}
-          </Text>
-          <Pressable
-            accessibilityRole='button'
-            disabled={busy}
-            onPress={() => void grant()}
-            style={[styles.primary, busy && { opacity: 0.6 }]}
-          >
-            <Text style={styles.primaryText}>{honorText(t, key('grant'), 'Otorgar galardón')}</Text>
-          </Pressable>
-          {message ? (
-            <Text style={[styles.message, { color: message.tone === 'ok' ? MINT : '#ff8a8a' }]}>
-              {message.text}
-            </Text>
-          ) : null}
-        </>
-      )}
+            ) : null}
+          </>
+        )}
+      </View>
 
-      {recipes.length > 0 ? <HonorAwardCodesPanel desk={desk} recipes={recipes} c={c} /> : null}
-
-      <Text style={[styles.title, { color: c.text, marginTop: 18 }]}>
-        {honorText(t, key('lookupTitle'), 'Consultar a una persona')}
-      </Text>
-      <TextInput
-        accessibilityLabel={honorText(t, key('lookupEmail'), 'Correo de la persona')}
-        autoCapitalize='none'
-        keyboardType='email-address'
-        onChangeText={setLookupEmail}
-        placeholder={honorText(t, key('lookupEmail'), 'Correo de la persona')}
-        placeholderTextColor={c.muted}
-        style={inputStyle}
-        value={lookupEmail}
-      />
-      <Pressable accessibilityRole='button' onPress={() => void lookup()} style={styles.secondary}>
-        <Text style={[styles.secondaryText, { color: c.text }]}>
-          {honorText(t, key('lookup'), 'Consultar')}
-        </Text>
-      </Pressable>
-      {lookupError ? (
-        <Text style={[styles.message, { color: '#ff8a8a' }]}>{lookupError}</Text>
-      ) : null}
-      {summary && !summary.found ? (
-        <Text style={[styles.message, { color: c.muted }]}>
-          {honorText(t, key('recipientNotFound'), 'No hay una cuenta de Airs con ese correo.')}
-        </Text>
-      ) : null}
-      {summary?.found ? (
-        <View style={styles.summary}>
-          <Text style={[styles.summaryTotal, { color: c.text }]}>
-            {honorText(t, key('total'), 'Galardones de tu organización: {{count}}', {
-              count: summary.total,
-            })}
-          </Text>
-          {summary.byRecipe.map((item) => (
-            <Text key={item.recipeId} style={[styles.muted, { color: c.muted }]}>
-              {`${item.title} × ${item.count}`}
-            </Text>
-          ))}
+      {/* Codes give Airs without a product: only those who can type Airs manage them. */}
+      {recipes.length > 0 && options.manualAirs ? (
+        <View style={card}>
+          <HonorAwardCodesPanel desk={desk} recipes={recipes} c={c} />
         </View>
+      ) : null}
+
+      <View style={card}>
+        {title(text('lookupTitle', 'Consultar a una persona'))}
+        <FormField
+          label={text('lookupEmail', 'Correo de la persona')}
+          value={lookupEmail}
+          onChangeText={setLookupEmail}
+          keyboardType='email-address'
+        />
+        {button(text('lookup', 'Consultar'), () => void lookup())}
+        {lookupError ? (
+          <Text style={[styles.message, { color: '#ff8a8a' }]}>{lookupError}</Text>
+        ) : null}
+        {summary && !summary.found ? (
+          <Text style={[styles.message, { color: c.muted }]}>
+            {text('recipientNotFound', 'No hay una cuenta de Airs con ese correo.')}
+          </Text>
+        ) : null}
+        {summary?.found ? (
+          <View style={styles.summary}>
+            <Text style={[styles.summaryTotal, { color: c.text }]}>
+              {text('total', 'Galardones de tu organización: {{count}}', {
+                count: summary.total,
+              })}
+            </Text>
+            {summary.byRecipe.map((item) => (
+              <Text key={item.recipeId} style={[manageStyles.muted, { color: c.muted }]}>
+                {`${item.title} × ${item.count}`}
+              </Text>
+            ))}
+          </View>
+        ) : null}
+      </View>
+      {/* Mounted only while open: the card view needs the router and the app settings. */}
+      {cardPreview ? (
+        <HonorAwardInspectModal award={cardPreview} demo onClose={() => setCardPreview(null)} />
       ) : null}
     </View>
   );
@@ -399,45 +679,35 @@ export default function HonorAwardsAllyDesk({
 
 const styles = StyleSheet.create({
   loader: { marginVertical: 16 },
-  desk: { marginHorizontal: 12, marginBottom: 16, gap: 8 },
-  title: { fontSize: 16, fontWeight: '800' },
-  muted: { fontSize: 12, lineHeight: 17 },
-  recipes: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  recipe: {
-    width: 112,
+  desk: { gap: 16, marginBottom: 16 },
+  preview: {
+    flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
-    borderWidth: 1.5,
-    borderRadius: 12,
-    padding: 8,
-  },
-  recipeLabel: { fontSize: 11, fontWeight: '700', textAlign: 'center' },
-  recipeEvent: { fontSize: 10, textAlign: 'center' },
-  recipeAirs: { fontSize: 11, fontWeight: '800' },
-  input: {
+    gap: 14,
     borderWidth: 1,
-    borderRadius: 10,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    fontSize: 14,
+    borderRadius: 20,
+    padding: 14,
+    backgroundColor: 'rgba(29,233,182,0.06)',
   },
-  primary: {
+  previewText: { flex: 1, minWidth: 0, gap: 2 },
+  previewLabel: { fontSize: 11, fontWeight: '700', letterSpacing: 0.5 },
+  previewTitle: { fontSize: 15, fontWeight: '800' },
+  previewAirs: { fontSize: 13, fontWeight: '800' },
+  seeCard: {
     alignSelf: 'flex-start',
-    backgroundColor: MINT,
-    borderRadius: 999,
-    paddingHorizontal: 18,
-    paddingVertical: 10,
-  },
-  primaryText: { color: '#04231c', fontWeight: '800' },
-  secondary: {
-    alignSelf: 'flex-start',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    marginTop: 6,
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.35)',
     borderRadius: 999,
-    paddingHorizontal: 18,
-    paddingVertical: 9,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
   },
-  secondaryText: { fontWeight: '700' },
+  seeCardText: { fontSize: 12, fontWeight: '700' },
+  perNight: { gap: 2 },
+  switchRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  switchText: { flex: 1, fontSize: 13, fontWeight: '600' },
   message: { fontSize: 13, fontWeight: '600' },
   summary: { gap: 2 },
   summaryTotal: { fontSize: 14, fontWeight: '800' },

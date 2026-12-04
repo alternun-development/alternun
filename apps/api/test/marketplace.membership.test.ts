@@ -111,7 +111,9 @@ function repositories(
   };
 }
 
-function grantInput(role: 'partner_operator' | 'sub_admin' | 'partner_readonly') {
+function grantInput(
+  role: 'partner_operator' | 'sub_admin' | 'partner_readonly' | 'project_moderator'
+) {
   return {
     member: { issuer: 'issuer', subject: 'other-subject' },
     enterpriseId: enterprise.id,
@@ -144,12 +146,28 @@ test('membership delegation allowlist is enforced in the API', async () => {
     expectApiError('ROLE_ESCALATION_DENIED', 403)
   );
 
-  for (const role of ['sub_admin', 'partner_readonly', 'moderator', 'project_moderator']) {
+  for (const role of ['partner_readonly', 'moderator', 'project_moderator']) {
     await assert.rejects(
       repositories().service.grant(principal(role), 'request-4', grantInput('sub_admin')),
       expectApiError('PERMISSION_DENIED', 403)
     );
   }
+
+  // A sub admin names project moderators of its scope, and nothing else.
+  const subAdmin = repositories();
+  await subAdmin.service.grant(
+    principal('sub_admin'),
+    'request-4b',
+    grantInput('project_moderator')
+  );
+  assert.equal(subAdmin.calls.grants.length, 1);
+  for (const role of ['partner_operator', 'sub_admin', 'partner_readonly'] as const) {
+    await assert.rejects(
+      subAdmin.service.grant(principal('sub_admin'), 'request-4c', grantInput(role)),
+      expectApiError('ROLE_ESCALATION_DENIED', 403)
+    );
+  }
+  assert.equal(subAdmin.calls.grants.length, 1);
 
   for (const role of ['platform_owner', 'internal_admin']) {
     const global = repositories();
@@ -237,6 +255,41 @@ test('PATCH fills the current role and revoke invokes one atomic change', async 
     membership.role,
     'revoked',
   ]);
+});
+
+test('a sub admin removes project moderators but never changes a peer or an operator', async () => {
+  const moderator = { ...membership, role: 'project_moderator' as const };
+  const removed = repositories({ current: moderator });
+  await removed.service.revoke(principal('sub_admin'), 'request-1', moderator.id, 'Left the team');
+  assert.deepEqual(removed.calls.changes[0].slice(0, 3), [
+    moderator.id,
+    'project_moderator',
+    'revoked',
+  ]);
+
+  for (const role of ['sub_admin', 'partner_operator', 'partner_readonly'] as const) {
+    const peer = repositories({ current: { ...membership, role } });
+    await assert.rejects(
+      peer.service.revoke(principal('sub_admin'), 'request-2', membership.id, 'Out'),
+      expectApiError('ROLE_ESCALATION_DENIED', 403)
+    );
+    // Turning a peer into a moderator would be a demotion: refused too.
+    await assert.rejects(
+      peer.service.change(principal('sub_admin'), 'request-3', membership.id, {
+        role: 'project_moderator',
+      }),
+      expectApiError('ROLE_ESCALATION_DENIED', 403)
+    );
+    assert.equal(peer.calls.changes.length, 0);
+  }
+  // A moderator cannot be promoted by a sub admin either.
+  const promoted = repositories({ current: moderator });
+  await assert.rejects(
+    promoted.service.change(principal('sub_admin'), 'request-4', moderator.id, {
+      role: 'sub_admin',
+    }),
+    expectApiError('ROLE_ESCALATION_DENIED', 403)
+  );
 });
 
 test('membership RPC reasonCode maps to the standard API error and is called once', async () => {

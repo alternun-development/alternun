@@ -85,16 +85,51 @@ export type HonorAwardRecipientInput =
   | { recipientType: 'user'; email: string; reference?: string; note?: string }
   | { recipientType: 'enterprise'; enterpriseId: string; note?: string };
 
-/** An ally gives one of its own honor awards to a person, e.g. a hotel medal for a stay. */
+/**
+ * An ally gives one of its own honor awards to a person, e.g. a hotel medal for a stay. With a
+ * product, the product says the award and the Airs per night; without one, the award is chosen
+ * and the Airs are typed (only by those who can send Airs reports).
+ */
 export interface EnterpriseHonorAwardGrantInput {
-  recipeId: string;
+  /** A desk product of the ally: gives its honor award and its Airs per unit (night). */
+  productId?: string;
+  /** The award, when there is no product. */
+  recipeId?: string;
   email: string;
   /** Needed when the email has no Airs account yet: the Airs wait for them to sign up. */
   recipientName?: string;
   reference?: string;
   /** Nights of a stay (1 to 30): the Airs are given per night, the medal once. Default 1. */
   nights?: number;
+  /** Airs typed at the desk, without a product. Without it, the award's Airs per night. */
+  airsAmount?: number;
+  /**
+   * Only the Airs, without the award (the person already holds it, or it is not given): the
+   * award still says the mission and the Airs per night. Without a product only.
+   */
+  withoutAward?: boolean;
   note?: string;
+}
+
+/** A product the ally desk can give: its honor award and the Airs one unit (night) gives. */
+export interface HonorAwardDeskProduct {
+  id: string;
+  enterpriseId: string;
+  name: string;
+  /** The award's Airs: one night gives what the award's card shows. */
+  airsPerUnit: number;
+  recipeId: string;
+}
+
+/** What the ally desk offers to the signed-in team member. */
+export interface HonorAwardDesk {
+  products: HonorAwardDeskProduct[];
+  /** Whether they may give an award without a product, typing the Airs (and use claim codes). */
+  manualAirs: boolean;
+  /** The awards the desk gives, with their project and ally: the card the person will see. */
+  awards: HonorAwardCatalogItem[];
+  /** Whether they may change an award's Airs per night (Alternun's admins); others only see it. */
+  canEditAirs: boolean;
 }
 
 /**

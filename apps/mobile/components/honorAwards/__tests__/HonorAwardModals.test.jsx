@@ -483,18 +483,20 @@ describe('Swing Golf cards (V4 designs)', () => {
     }
   });
 
-  it('a finished design back writes the award Airs and the obtained date on it', () => {
+  it('a finished design back writes the Airs per night and the obtained date on it', () => {
     const gaira = {
       ...torneo,
       awardedAt: '2026-11-30T15:00:00Z',
       claimedAt: '2026-11-30T15:00:00Z',
-      recipe: { ...torneo.recipe, artPreset: 'gaira_villa_roca', airsAmount: 15, eventDates: null },
+      recipe: { ...torneo.recipe, artPreset: 'gaira_villa_roca', airsAmount: 1, eventDates: null },
     };
     const tree = render(gaira, 'back');
     expect(
       tree.root.findAll((node) => node.props.testID === 'honor-card-back-art').length
     ).toBeGreaterThan(0);
-    expect(allText(tree)).toMatch(/\+15 Airs/);
+    // One chip only: the design file's own chip was erased from the image.
+    expect(allText(tree).match(/Airs por noche/g)).toHaveLength(1);
+    expect(allText(tree)).toMatch(/\+1 Airs por noche/);
     expect(allText(tree)).toMatch(/Obtenida:/);
     act(() => tree.unmount());
   });
