@@ -1,4 +1,5 @@
 import type { HonorAward, HonorAwardCatalogItem, HonorAwardTier } from '../../utils/honorAwards';
+import { presetArt } from './honorAwardArt';
 import type { HonorSlot, HonorTierPalette, Translate } from './honorAwards.types';
 
 export const HONOR_TIER_PALETTES: Record<HonorAwardTier, HonorTierPalette> = {
@@ -85,6 +86,24 @@ export function honorText(
     String(params?.[name] ?? '')
   );
   return t(key, params, interpolated);
+}
+
+/** "+5 Airs", or "+1 Airs por noche" for a mission that gives its Airs per night of a stay. */
+export function honorAirsText(t: Translate, amount: number, perNight = false): string {
+  return perNight
+    ? honorText(t, 'profile.honorAwards.airsPerNight', '+{{amount}} Airs por noche', { amount })
+    : honorText(t, 'profile.honorAwards.airsAmount', '+{{amount}} Airs', { amount });
+}
+
+/**
+ * The Airs of an award as every view writes them (card, medal view, catalog, desk): its own
+ * amount, per night when its mission gives them per night of a stay.
+ */
+export function recipeAirsText(
+  t: Translate,
+  recipe: { airsAmount: number; artPreset?: string | null }
+): string {
+  return honorAirsText(t, recipe.airsAmount, presetArt(recipe.artPreset)?.airsPerNight === true);
 }
 
 /** Colors of the card templates (Propuesta Badges V3): frame and title per tier. */

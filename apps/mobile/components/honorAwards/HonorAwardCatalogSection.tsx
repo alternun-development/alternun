@@ -5,7 +5,7 @@ import { fetchPublicHonorCatalog, type HonorAwardCatalogItem } from '../../utils
 import { useAppTranslation } from '../i18n/useAppTranslation';
 import HonorAwardEmblem from './HonorAwardEmblem';
 import HonorAwardInspectModal from './HonorAwardInspectModal';
-import { honorHowToEarn, honorText, lockedHonorAward } from './honorAwardTheme';
+import { honorHowToEarn, honorText, lockedHonorAward, recipeAirsText } from './honorAwardTheme';
 import type { HonorAwardCatalogSectionProps } from './honorAwards.types';
 
 /**
@@ -83,9 +83,7 @@ export default function HonorAwardCatalogSection({
               ) : null}
               {recipe.airsAmount > 0 ? (
                 <Text style={[styles.airs, { color: c.accent ?? '#0b5a5f' }]}>
-                  {honorText(t, 'profile.honorAwards.airsAmount', '+{{amount}} Airs', {
-                    amount: recipe.airsAmount,
-                  })}
+                  {recipeAirsText(t, recipe)}
                 </Text>
               ) : null}
             </Pressable>
