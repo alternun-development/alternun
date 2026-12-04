@@ -230,9 +230,10 @@ export function createManageClient(
 export function assignableRoles(roles: readonly string[], isGlobalAdmin: boolean): ManageRole[] {
   if (isGlobalAdmin)
     return ['partner_operator', 'sub_admin', 'project_moderator', 'partner_readonly'];
-  return roles.includes('partner_operator')
-    ? ['sub_admin', 'project_moderator', 'partner_readonly']
-    : [];
+  if (roles.includes('partner_operator'))
+    return ['sub_admin', 'project_moderator', 'partner_readonly'];
+  // Sub admins name and remove the project moderators, nothing else.
+  return roles.includes('sub_admin') ? ['project_moderator'] : [];
 }
 
 /** Opens the browser file picker (web only) and resolves the chosen file, or null if cancelled. */

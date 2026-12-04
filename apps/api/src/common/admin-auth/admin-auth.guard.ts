@@ -48,6 +48,8 @@ export type AdminPermission =
   | 'medals:manage'
   | 'project_access:read'
   | 'airs_reports:submit'
+  /** Give the ally's honor awards from its desk with a product (Airs come from the product). */
+  | 'honor_awards:grant'
   | 'audit:read'
   /** Activity report of the whole marketplace; Alternun admins only. */
   | 'reports:send'
@@ -154,6 +156,9 @@ const permissionsByRole: Readonly<Record<string, readonly AdminPermission[]>> = 
     'project_media:write',
     'project_media:moderate',
     'project_memberships:read',
+    // Only project moderators (see MarketplaceMembershipService.canManageRole).
+    'project_memberships:assign',
+    'project_memberships:revoke',
     'activities:read',
     'activities:write',
     'completions:read',
@@ -164,6 +169,7 @@ const permissionsByRole: Readonly<Record<string, readonly AdminPermission[]>> = 
     'participants:read',
     'participants:manage',
     'airs_reports:submit',
+    'honor_awards:grant',
   ],
   partner_operator: [
     'allowances:read',
@@ -193,6 +199,7 @@ const permissionsByRole: Readonly<Record<string, readonly AdminPermission[]>> = 
     'participants:read',
     'participants:manage',
     'airs_reports:submit',
+    'honor_awards:grant',
     'audit:read',
     'own_reports:send',
   ],
@@ -208,6 +215,7 @@ const permissionsByRole: Readonly<Record<string, readonly AdminPermission[]>> = 
     'comments:read',
     'comments:moderate',
     'participants:read',
+    'honor_awards:grant',
   ],
   moderator: [
     'enterprises:read',
@@ -262,6 +270,7 @@ const permissionsByRole: Readonly<Record<string, readonly AdminPermission[]>> = 
     'participants:read',
     'participants:manage',
     'airs_reports:submit',
+    'honor_awards:grant',
     'audit:read',
     'own_reports:send',
     'reports:send',
@@ -306,6 +315,7 @@ const permissionsByRole: Readonly<Record<string, readonly AdminPermission[]>> = 
     'participants:read',
     'participants:manage',
     'airs_reports:submit',
+    'honor_awards:grant',
     'audit:read',
     'own_reports:send',
     'reports:send',

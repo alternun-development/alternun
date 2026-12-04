@@ -43,10 +43,13 @@ function canManageRole(principal: AdminPrincipal, role: string): boolean {
   if (!PERSISTED_ROLES.includes(role as ProjectMembershipRecord['role'])) return false;
   if (principal.roles.some((item) => ['platform_owner', 'internal_admin'].includes(item)))
     return true;
-  return (
+  if (
     principal.roles.includes('partner_operator') &&
     ['sub_admin', 'partner_readonly', 'project_moderator'].includes(role)
-  );
+  )
+    return true;
+  // Sub admins name and remove the project moderators of their scope, nothing else.
+  return principal.roles.includes('sub_admin') && role === 'project_moderator';
 }
 
 @Injectable()
@@ -348,7 +351,8 @@ export class MarketplaceMembershipService {
         membership.enterpriseId,
         membership.projectId ?? undefined
       );
-    if (!canManageRole(principal, role))
+    // Both the role held and the one asked for must be manageable: nobody demotes a peer.
+    if (!canManageRole(principal, membership.role) || !canManageRole(principal, role))
       await this.deny(
         principal,
         requestId,

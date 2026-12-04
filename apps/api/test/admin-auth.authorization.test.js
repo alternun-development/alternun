@@ -269,13 +269,25 @@ test('marketplace permission matrix preserves role-specific enterprise, project,
   }
   for (const role of EXPECTED_ADMIN_ROLES) {
     assert.equal(can(role, 'project_memberships:read'), true);
+    // Sub admins assign and revoke only project moderators (enforced by the membership rules).
     assert.equal(
       can(role, 'project_memberships:assign'),
-      ['platform_owner', 'internal_admin', 'partner_operator'].includes(role)
+      ['platform_owner', 'internal_admin', 'partner_operator', 'sub_admin'].includes(role)
     );
     assert.equal(
       can(role, 'project_memberships:revoke'),
-      ['platform_owner', 'internal_admin', 'partner_operator'].includes(role)
+      ['platform_owner', 'internal_admin', 'partner_operator', 'sub_admin'].includes(role)
+    );
+    // The ally desk: project moderators give honor awards with a product, never typed Airs.
+    assert.equal(
+      can(role, 'honor_awards:grant'),
+      [
+        'platform_owner',
+        'internal_admin',
+        'partner_operator',
+        'sub_admin',
+        'project_moderator',
+      ].includes(role)
     );
   }
 });

@@ -124,7 +124,8 @@ test('capabilities follow the role and team-only fields stay hidden from project
   const subAdmin = manageOverview(principal(['sub_admin']), project, false);
   assert.equal(subAdmin.can.editContent, true);
   assert.equal(subAdmin.can.editProfile, false);
-  assert.equal(subAdmin.can.team, false);
+  // The team tab: a sub admin names and removes the project moderators.
+  assert.equal(subAdmin.can.team, true);
   assert.equal(subAdmin.can.editClients, true);
   assert.equal(subAdmin.can.assignAirs, true);
   // Helpers do not send the project's report; its admins and Alternun's do.

@@ -127,13 +127,15 @@ describe('helpers', () => {
     expect(uploadProblem({ type: 'image/png', size: 6 * 1024 * 1024 })).toBe('size');
   });
 
-  it('only lets project admins hand out the delegated roles', () => {
+  it('lets project admins hand out the delegated roles and sub admins only moderators', () => {
     expect(assignableRoles(['partner_operator'], false)).toEqual([
       'sub_admin',
       'project_moderator',
       'partner_readonly',
     ]);
-    expect(assignableRoles(['sub_admin', 'project_moderator'], false)).toEqual([]);
+    expect(assignableRoles(['sub_admin'], false)).toEqual(['project_moderator']);
+    expect(assignableRoles(['project_moderator'], false)).toEqual([]);
+    expect(assignableRoles(['partner_readonly'], false)).toEqual([]);
     expect(assignableRoles(['platform_owner'], true)).toContain('partner_operator');
   });
 
