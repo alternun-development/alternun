@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Switch, Text, View } from 'react-native';
-import { Eye, Pencil } from 'lucide-react-native';
+import { Eye, Lock, LockOpen, Pencil } from 'lucide-react-native';
 import {
   HonorAwardRequestError,
   type HonorAward,
@@ -160,6 +160,10 @@ export default function HonorAwardsAllyDesk({
     null
   );
   const [savingPerNight, setSavingPerNight] = useState(false);
+  /** The award whose Airs per night an admin unlocked; every other one stays locked. */
+  const [unlockedPerNight, setUnlockedPerNight] = useState<string | null>(null);
+  /** Confirmations given for the change: it is saved only after the second one. */
+  const [perNightConfirmations, setPerNightConfirmations] = useState(0);
   /** The card the person will get, open as a preview before sending. */
   const [cardPreview, setCardPreview] = useState<HonorAward | null>(null);
 
@@ -268,7 +272,7 @@ export default function HonorAwardsAllyDesk({
             : entry
         ),
       }));
-      setPerNightDraft(null);
+      relockPerNight();
       setMessage({
         tone: 'ok',
         text: text(
@@ -282,6 +286,13 @@ export default function HonorAwardsAllyDesk({
     } finally {
       setSavingPerNight(false);
     }
+  }
+
+  /** Locks the Airs per night again and drops the typed number and its confirmations. */
+  function relockPerNight(): void {
+    setUnlockedPerNight(null);
+    setPerNightConfirmations(0);
+    setPerNightDraft(null);
   }
 
   function fail(textValue: string): void {
@@ -514,52 +525,137 @@ export default function HonorAwardsAllyDesk({
                 ) : null}
               </>
             ) : null}
-            {/* The award's Airs per night: only Alternun's admins change it, the rest see it. */}
-            {recipe && choosing ? (
-              <View style={styles.perNight}>
-                <FormField
-                  testID='honor-desk-per-night'
-                  label={text('perNight', 'Airs por noche del galardón')}
-                  value={
-                    perNightDraft?.recipeId === recipe.id
-                      ? perNightDraft.value
-                      : String(recipe.airsAmount)
-                  }
-                  onChangeText={(value) =>
-                    setPerNightDraft({ recipeId: recipe.id, value: value.replace(/[^\d]/g, '') })
-                  }
-                  editable={options.canEditAirs === true && !savingPerNight}
-                  keyboardType='number-pad'
-                  maxLength={7}
-                  hint={
-                    options.canEditAirs
-                      ? text(
-                          'perNightEditHint',
-                          'Cambia los Airs por noche del galardón para todos: su tarjeta, sus productos y cada mostrador.'
-                        )
-                      : text(
-                          'perNightHint',
-                          'Lo define Alternun en el galardón: es el mismo número de su tarjeta.'
-                        )
-                  }
-                />
-                {options.canEditAirs &&
-                perNightDraft?.recipeId === recipe.id &&
-                perNightDraft.value !== String(recipe.airsAmount) ? (
-                  <Pressable
-                    testID='honor-desk-per-night-save'
-                    accessibilityRole='button'
-                    disabled={savingPerNight}
-                    onPress={() => void savePerNight(recipe, perNightDraft.value)}
-                    style={[styles.seeCard, { borderColor: MINT }]}
-                  >
-                    <Text style={[styles.seeCardText, { color: c.text }]}>
-                      {text('savePerNight', 'Guardar Airs por noche')}
-                    </Text>
-                  </Pressable>
-                ) : null}
-              </View>
-            ) : null}
+            {/* The award's Airs per night: locked; only Alternun's admins unlock and change it. */}
+            {recipe && choosing
+              ? (() => {
+                  const unlocked = options.canEditAirs === true && unlockedPerNight === recipe.id;
+                  const draft =
+                    perNightDraft?.recipeId === recipe.id ? perNightDraft.value : undefined;
+                  const changed = draft !== undefined && draft !== String(recipe.airsAmount);
+                  const LockIcon = unlocked ? LockOpen : Lock;
+                  const pill = (
+                    testID: string,
+                    label: string,
+                    onPress: () => void,
+                    color = MINT
+                  ): React.JSX.Element => (
+                    <Pressable
+                      testID={testID}
+                      accessibilityRole='button'
+                      disabled={savingPerNight}
+                      onPress={onPress}
+                      style={[styles.seeCard, { borderColor: color }]}
+                    >
+                      <Text style={[styles.seeCardText, { color: c.text }]}>{label}</Text>
+                    </Pressable>
+                  );
+                  const change = { from: recipe.airsAmount, to: draft ?? '' };
+                  return (
+                    <View style={styles.perNight}>
+                      <FormField
+                        testID='honor-desk-per-night'
+                        label={text('perNight', 'Airs por noche del galardón')}
+                        value={draft ?? String(recipe.airsAmount)}
+                        onChangeText={(value) => {
+                          setPerNightConfirmations(0);
+                          setPerNightDraft({
+                            recipeId: recipe.id,
+                            value: value.replace(/[^\d]/g, ''),
+                          });
+                        }}
+                        editable={unlocked && !savingPerNight}
+                        keyboardType='number-pad'
+                        maxLength={7}
+                        hint={
+                          !options.canEditAirs
+                            ? text(
+                                'perNightHint',
+                                'Lo define Alternun en el galardón: es el mismo número de su tarjeta.'
+                              )
+                            : unlocked
+                            ? text(
+                                'perNightEditHint',
+                                'Cambia los Airs por noche del galardón para todos: su tarjeta, sus productos y cada mostrador.'
+                              )
+                            : text(
+                                'perNightLockedHint',
+                                'Bloqueado para evitar cambios por error. Desbloquéalo para cambiar la recompensa.'
+                              )
+                        }
+                      />
+                      <View style={styles.lockRow}>
+                        <LockIcon
+                          size={14}
+                          color={unlocked ? MINT : c.muted}
+                          accessibilityLabel={
+                            unlocked
+                              ? text('perNightUnlocked', 'Desbloqueado')
+                              : text('perNightLocked', 'Bloqueado')
+                          }
+                        />
+                        {options.canEditAirs && !unlocked
+                          ? pill(
+                              'honor-desk-per-night-unlock',
+                              text('unlockPerNight', 'Desbloquear'),
+                              () => setUnlockedPerNight(recipe.id)
+                            )
+                          : null}
+                        {unlocked
+                          ? pill(
+                              'honor-desk-per-night-lock',
+                              text('lockPerNight', 'Bloquear'),
+                              relockPerNight,
+                              c.border ?? 'rgba(255,255,255,0.3)'
+                            )
+                          : null}
+                      </View>
+                      {unlocked && changed && perNightConfirmations === 0
+                        ? pill(
+                            'honor-desk-per-night-save',
+                            text('savePerNight', 'Guardar Airs por noche'),
+                            () => setPerNightConfirmations(1)
+                          )
+                        : null}
+                      {unlocked && changed && perNightConfirmations > 0 ? (
+                        <View style={styles.confirmBox}>
+                          <Text style={[styles.confirmText, { color: c.text }]}>
+                            {perNightConfirmations === 1
+                              ? text(
+                                  'confirmPerNight',
+                                  '¿Seguro que quieres cambiar las recompensas? El galardón pasa de {{from}} a {{to}} Airs por noche.',
+                                  change
+                                )
+                              : text(
+                                  'confirmPerNightAgain',
+                                  'Confírmalo otra vez: {{from}} → {{to}} Airs por noche en su tarjeta, sus productos y cada mostrador.',
+                                  change
+                                )}
+                          </Text>
+                          <View style={styles.lockRow}>
+                            {perNightConfirmations === 1
+                              ? pill(
+                                  'honor-desk-per-night-confirm',
+                                  text('confirmPerNightAction', 'Sí, cambiar'),
+                                  () => setPerNightConfirmations(2)
+                                )
+                              : pill(
+                                  'honor-desk-per-night-confirm-again',
+                                  text('confirmPerNightAgainAction', 'Confirmar el cambio'),
+                                  () => void savePerNight(recipe, draft ?? '')
+                                )}
+                            {pill(
+                              'honor-desk-per-night-cancel',
+                              text('cancelPerNight', 'Cancelar'),
+                              relockPerNight,
+                              c.border ?? 'rgba(255,255,255,0.3)'
+                            )}
+                          </View>
+                        </View>
+                      ) : null}
+                    </View>
+                  );
+                })()
+              : null}
             {choosing && byNights ? (
               <FormField
                 testID='honor-desk-nights'
@@ -706,6 +802,17 @@ const styles = StyleSheet.create({
   },
   seeCardText: { fontSize: 12, fontWeight: '700' },
   perNight: { gap: 2 },
+  lockRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 8 },
+  confirmBox: {
+    gap: 6,
+    marginTop: 6,
+    padding: 10,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: 'rgba(255,183,77,0.6)',
+    backgroundColor: 'rgba(255,183,77,0.08)',
+  },
+  confirmText: { fontSize: 13, fontWeight: '700' },
   switchRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   switchText: { flex: 1, fontSize: 13, fontWeight: '600' },
   message: { fontSize: 13, fontWeight: '600' },

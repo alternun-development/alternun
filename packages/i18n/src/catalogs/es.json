@@ -1210,7 +1210,17 @@
           "airsOnlyReleased": "Se enviaron +{{amount}} Airs, sin galardón. La persona recibió un correo.",
           "airsOnlyPending": "Quedó en revisión: los +{{amount}} Airs se entregan cuando un aprobador lo confirme.",
           "airsOnlyAwaitingAccount": "La persona aún no tiene cuenta: le enviamos un correo para crearla y recibir los +{{amount}} Airs.",
-          "airsOnlySwitch": "Solo los Airs: la persona ya tiene el galardón"
+          "airsOnlySwitch": "Solo los Airs: la persona ya tiene el galardón",
+          "perNightLockedHint": "Bloqueado para evitar cambios por error. Desbloquéalo para cambiar la recompensa.",
+          "perNightLocked": "Bloqueado",
+          "perNightUnlocked": "Desbloqueado",
+          "unlockPerNight": "Desbloquear",
+          "lockPerNight": "Bloquear",
+          "confirmPerNight": "¿Seguro que quieres cambiar las recompensas? El galardón pasa de {{from}} a {{to}} Airs por noche.",
+          "confirmPerNightAction": "Sí, cambiar",
+          "confirmPerNightAgain": "Confírmalo otra vez: {{from}} → {{to}} Airs por noche en su tarjeta, sus productos y cada mostrador.",
+          "confirmPerNightAgainAction": "Confirmar el cambio",
+          "cancelPerNight": "Cancelar"
         },
         "card": {
           "stamp": "• Proyecto Airs {{year}} • Impacto positivo ambiental",

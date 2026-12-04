@@ -284,7 +284,7 @@ it('without products anyone picks the medal, and each night gives its Airs', asy
   });
 });
 
-it("shows the medal's Airs per night; only Alternun's admins change it", async () => {
+it("shows the medal's Airs per night locked; only Alternun's admins unlock it", async () => {
   const team = await render(
     makeDesk({ options: jest.fn(() => Promise.resolve({ products, manualAirs: true })) })
   );
@@ -294,16 +294,35 @@ it("shows the medal's Airs per night; only Alternun's admins change it", async (
   expect(texts(team)).toContain(
     'Lo define Alternun en el galardón: es el mismo número de su tarjeta.'
   );
+  expect(byTestID(team, 'honor-desk-per-night-unlock')).toBeUndefined();
 
   const desk = makeDesk({
     options: jest.fn(() => Promise.resolve({ products, manualAirs: true, canEditAirs: true })),
   });
   const tree = await render(desk);
   await act(async () => byTestID(tree, 'honor-desk-product-p2').props.onPress());
+  // Locked by default, even for an admin.
+  expect(input(tree, 'Airs por noche del galardón').props.editable).toBe(false);
+  expect(texts(tree)).toContain(
+    'Bloqueado para evitar cambios por error. Desbloquéalo para cambiar la recompensa.'
+  );
+  await act(async () => byTestID(tree, 'honor-desk-per-night-unlock').props.onPress());
   expect(input(tree, 'Airs por noche del galardón').props.editable).toBe(true);
   expect(byTestID(tree, 'honor-desk-per-night-save')).toBeUndefined();
   await act(async () => input(tree, 'Airs por noche del galardón').props.onChangeText('3'));
+
+  // Two confirmations before anything is saved.
   await act(async () => byTestID(tree, 'honor-desk-per-night-save').props.onPress());
+  expect(texts(tree)).toContain(
+    '¿Seguro que quieres cambiar las recompensas? El galardón pasa de 2 a 3 Airs por noche.'
+  );
+  expect(desk.updateRecipeAirs).not.toHaveBeenCalled();
+  await act(async () => byTestID(tree, 'honor-desk-per-night-confirm').props.onPress());
+  expect(texts(tree)).toContain(
+    'Confírmalo otra vez: 2 → 3 Airs por noche en su tarjeta, sus productos y cada mostrador.'
+  );
+  expect(desk.updateRecipeAirs).not.toHaveBeenCalled();
+  await act(async () => byTestID(tree, 'honor-desk-per-night-confirm-again').props.onPress());
   expect(desk.updateRecipeAirs).toHaveBeenCalledWith('h2', 3);
   // The medal, its product card and what the person gets follow the new number.
   expect(texts(tree)).toEqual(
@@ -313,12 +332,44 @@ it("shows the medal's Airs per night; only Alternun's admins change it", async (
       '3 Airs y una sola medalla.',
     ])
   );
+  // Saved: locked again.
+  expect(input(tree, 'Airs por noche del galardón').props.editable).toBe(false);
   expect(byTestID(tree, 'honor-desk-per-night-save')).toBeUndefined();
 
+  // An empty number never reaches the API.
+  await act(async () => byTestID(tree, 'honor-desk-per-night-unlock').props.onPress());
   await act(async () => input(tree, 'Airs por noche del galardón').props.onChangeText(''));
   await act(async () => byTestID(tree, 'honor-desk-per-night-save').props.onPress());
+  await act(async () => byTestID(tree, 'honor-desk-per-night-confirm').props.onPress());
+  await act(async () => byTestID(tree, 'honor-desk-per-night-confirm-again').props.onPress());
   expect(desk.updateRecipeAirs).toHaveBeenCalledTimes(1);
   expect(texts(tree)).toContain('Los Airs deben ser un número entero.');
+});
+
+it('cancelling or locking the Airs per night drops the change', async () => {
+  const desk = makeDesk({
+    options: jest.fn(() => Promise.resolve({ products, manualAirs: true, canEditAirs: true })),
+  });
+  const tree = await render(desk);
+  await act(async () => byTestID(tree, 'honor-desk-product-p2').props.onPress());
+  await act(async () => byTestID(tree, 'honor-desk-per-night-unlock').props.onPress());
+  await act(async () => input(tree, 'Airs por noche del galardón').props.onChangeText('4'));
+  await act(async () => byTestID(tree, 'honor-desk-per-night-save').props.onPress());
+  await act(async () => byTestID(tree, 'honor-desk-per-night-cancel').props.onPress());
+  expect(input(tree, 'Airs por noche del galardón').props.value).toBe('2');
+  expect(input(tree, 'Airs por noche del galardón').props.editable).toBe(false);
+
+  await act(async () => byTestID(tree, 'honor-desk-per-night-unlock').props.onPress());
+  await act(async () => input(tree, 'Airs por noche del galardón').props.onChangeText('5'));
+  await act(async () => byTestID(tree, 'honor-desk-per-night-save').props.onPress());
+  // Typing again asks for both confirmations again.
+  await act(async () => input(tree, 'Airs por noche del galardón').props.onChangeText('6'));
+  expect(byTestID(tree, 'honor-desk-per-night-confirm')).toBeUndefined();
+  expect(byTestID(tree, 'honor-desk-per-night-save')).toBeDefined();
+  await act(async () => byTestID(tree, 'honor-desk-per-night-lock').props.onPress());
+  expect(input(tree, 'Airs por noche del galardón').props.value).toBe('2');
+  expect(byTestID(tree, 'honor-desk-per-night-unlock')).toBeDefined();
+  expect(desk.updateRecipeAirs).not.toHaveBeenCalled();
 });
 
 it('shows the card the person will get before sending it', async () => {
