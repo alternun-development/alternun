@@ -274,6 +274,14 @@ export class EnterpriseGrantHonorAwardDto {
   @Max(1_000_000)
   airsAmount?: number;
 
+  @ApiPropertyOptional({
+    description:
+      'Only the Airs, without the award (the person holds it, or it is not given). Without a product; needs the Airs report permission.',
+  })
+  @IsOptional()
+  @IsBoolean()
+  withoutAward?: boolean;
+
   @ApiProperty({ description: 'Account email of the person.' })
   @IsString()
   @MaxLength(320)

@@ -85,6 +85,8 @@ export interface HonorAwardGrantInput {
   recipeId?: string;
   /** Airs typed at the desk, without a product (Admin and Sub admin only). */
   airsAmount?: number;
+  /** Only the Airs, without the award (Admin and Sub admin, without a product). */
+  withoutAward?: boolean;
   email: string;
   /** Needed when the email has no Airs account yet. */
   recipientName?: string;
@@ -258,6 +260,7 @@ export function createHonorAwardClient(
                 ...(input.productId ? { productId: input.productId } : {}),
                 ...(input.recipeId ? { recipeId: input.recipeId } : {}),
                 ...(input.airsAmount !== undefined ? { airsAmount: input.airsAmount } : {}),
+                ...(input.withoutAward ? { withoutAward: true } : {}),
                 email: input.email.trim().toLowerCase(),
                 ...(recipientName ? { recipientName } : {}),
                 ...(reference ? { reference } : {}),

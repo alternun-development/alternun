@@ -73,8 +73,31 @@ function parseAirs(value: string): number | null | undefined {
 /** The confirmation after a send: what happened with the award and its Airs. */
 function sentMessage(
   result: HonorAwardSendResult | undefined,
-  text: (name: string, fallback: string, params?: Record<string, string | number>) => string
+  text: (name: string, fallback: string, params?: Record<string, string | number>) => string,
+  airsOnly = false
 ): string {
+  if (airsOnly && result?.kind === 'airs_report') {
+    const params = { amount: result.airsAmount };
+    if (result.reportStatus === 'pending_approval') {
+      return text(
+        'airsOnlyPending',
+        'Quedó en revisión: los +{{amount}} Airs se entregan cuando un aprobador lo confirme.',
+        params
+      );
+    }
+    if (result.reportStatus === 'awaiting_claim') {
+      return text(
+        'airsOnlyAwaitingAccount',
+        'La persona aún no tiene cuenta: le enviamos un correo para crearla y recibir los +{{amount}} Airs.',
+        params
+      );
+    }
+    return text(
+      'airsOnlyReleased',
+      'Se enviaron +{{amount}} Airs, sin galardón. La persona recibió un correo.',
+      params
+    );
+  }
   if (!result || result.kind === 'grant') {
     return text('granted', 'Galardón otorgado. La persona lo verá por reclamar en su perfil.');
   }
@@ -120,6 +143,8 @@ export default function HonorAwardsAllyDesk({
   /** The product chosen, or MANUAL to choose the award. */
   const [choice, setChoice] = useState<string | null>(null);
   const [recipeId, setRecipeId] = useState<string | null>(null);
+  /** Without a product, an Admin may send only the Airs (the person already holds the award). */
+  const [withAward, setWithAward] = useState(true);
   const [airs, setAirs] = useState('');
   const [nights, setNights] = useState('1');
   const [email, setEmail] = useState('');
@@ -183,6 +208,9 @@ export default function HonorAwardsAllyDesk({
   /** Another amount typed by an Admin replaces the nights. */
   const otherAirs = manual && options.manualAirs ? typedAirs : undefined;
   const byNights = perNight > 0 && otherAirs === undefined;
+  /** Only the Airs: the award says the mission and its Airs per night, but is not given. */
+  const airsOnly = manual && options.manualAirs && !withAward;
+  const total = byNights ? perNight * (stay ?? 1) : otherAirs ?? 0;
   const emblem = (item: HonorAwardRecipe, size: number) => (
     <HonorAwardEmblem
       tier={item.tier}
@@ -277,22 +305,31 @@ export default function HonorAwardsAllyDesk({
       fail(text('invalidAirs', 'Los Airs deben ser un número entero.'));
       return;
     }
+    if (airsOnly && total <= 0) {
+      fail(text('airsOnlyEmpty', 'Para enviar solo Airs, la cantidad debe ser mayor que 0.'));
+      return;
+    }
     const person = { email, recipientName, reference };
     const input: HonorAwardGrantInput = product
       ? { ...person, productId: product.id, nights: nightsToSend }
-      : otherAirs !== undefined
-      ? { ...person, recipeId: recipeId ?? undefined, airsAmount: otherAirs }
-      : { ...person, recipeId: recipeId ?? undefined, nights: nightsToSend };
+      : {
+          ...person,
+          recipeId: recipeId ?? undefined,
+          ...(otherAirs !== undefined ? { airsAmount: otherAirs } : { nights: nightsToSend }),
+          ...(airsOnly ? { withoutAward: true } : {}),
+        };
     setBusy(true);
     setMessage(null);
     try {
       const result = await desk.grant(input);
-      setMessage({ tone: 'ok', text: sentMessage(result, text) });
+      setMessage({ tone: 'ok', text: sentMessage(result, text, airsOnly) });
       setEmail('');
       setRecipientName('');
       setReference('');
       setNights('1');
       setAirs('');
+      // The next person gets the award unless an Admin says otherwise again.
+      setWithAward(true);
     } catch (error) {
       fail(errorText(error));
     } finally {
@@ -350,7 +387,9 @@ export default function HonorAwardsAllyDesk({
     );
   }
 
-  const airsLine = byNights
+  const airsLine = airsOnly
+    ? text('previewAirsOnly', '{{total}} Airs, sin galardón.', { total })
+    : byNights
     ? text('nightsHint', '{{total}} Airs y una sola medalla.', {
         nights: stay ?? 1,
         perNight,
@@ -436,6 +475,27 @@ export default function HonorAwardsAllyDesk({
                     icon: emblem(item, 40),
                   }))}
                 />
+                {/* Admins and Sub admins only: the award may stay out (the person holds it). */}
+                {options.manualAirs ? (
+                  <FormChoiceGroup
+                    testID='honor-desk-deliver'
+                    label={text('deliver', 'Qué recibe la persona')}
+                    selected={withAward ? 'award' : 'airs'}
+                    onSelect={(id) => setWithAward(id === 'award')}
+                    options={[
+                      {
+                        id: 'award',
+                        title: text('deliverAward', 'Galardón y Airs'),
+                        icon: recipe ? emblem(recipe, 32) : undefined,
+                      },
+                      {
+                        id: 'airs',
+                        title: text('deliverAirs', 'Solo los Airs'),
+                        subtitle: text('deliverAirsHint', 'Ya tiene el galardón, o no se entrega'),
+                      },
+                    ]}
+                  />
+                ) : null}
                 {/* Admins and Sub admins only: another amount than the award's per night. */}
                 {options.manualAirs ? (
                   <FormField
@@ -511,7 +571,7 @@ export default function HonorAwardsAllyDesk({
             ) : null}
             {choosing ? (
               <View testID='honor-desk-preview' style={[styles.preview, { borderColor: MINT }]}>
-                {recipe ? emblem(recipe, 52) : null}
+                {recipe && !airsOnly ? emblem(recipe, 52) : null}
                 <View style={styles.previewText}>
                   <Text style={[styles.previewLabel, { color: c.muted }]}>
                     {text('previewTitle', 'La persona recibe')}
@@ -522,7 +582,7 @@ export default function HonorAwardsAllyDesk({
                       : product?.name ?? ''}
                   </Text>
                   <Text style={[styles.previewAirs, { color: MINT }]}>{airsLine}</Text>
-                  {recipe ? (
+                  {recipe && !airsOnly ? (
                     <Pressable
                       testID='honor-desk-see-card'
                       accessibilityRole='button'

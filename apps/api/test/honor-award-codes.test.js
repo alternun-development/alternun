@@ -380,6 +380,53 @@ test("only Alternun's admins change an award's Airs per night; the rest only see
   assert.equal(gaira.airsAmount, 2);
 });
 
+test('admins send only the Airs, without the award, to someone who already holds it', async () => {
+  const { service, calls } = build({ holds: true });
+  const subAdmin = operator({ roles: ['sub_admin'] });
+  const result = await service.grantFromEnterprise(subAdmin, 'req', ENTERPRISE_ID, {
+    recipeId: GAIRA.id,
+    withoutAward: true,
+    email: 'guest@example.com',
+    nights: 3,
+  });
+  // No medal and no "already holds it" check: the award only says the mission and its Airs.
+  assert.equal(calls.submits[0].input.medalId, undefined);
+  assert.equal(calls.submits[0].input.amount, 3);
+  assert.equal(calls.submits[0].projectId, PROJECT_ID);
+  assert.match(calls.submits[0].input.concept, /^Airs Viajero del Gaira/);
+  assert.equal(result.airsAmount, 3);
+  assert.ok(calls.audits.some((entry) => entry.action === 'honor_award.airs_sent'));
+  await service.grantFromEnterprise(subAdmin, 'req', ENTERPRISE_ID, {
+    recipeId: GAIRA.id,
+    withoutAward: true,
+    airsAmount: 7,
+    email: 'guest@example.com',
+  });
+  assert.equal(calls.submits[1].input.amount, 7);
+
+  // A product always gives its award; zero Airs would send nothing.
+  for (const extra of [{ productId: STAY.id }, { recipeId: GAIRA.id, airsAmount: 0 }]) {
+    await assert.rejects(
+      service.grantFromEnterprise(subAdmin, 'req', ENTERPRISE_ID, {
+        recipeId: GAIRA.id,
+        withoutAward: true,
+        email: 'guest@example.com',
+        ...extra,
+      }),
+      code('HONOR_AWARD_INPUT_INVALID')
+    );
+  }
+  await assert.rejects(
+    service.grantFromEnterprise(operator({ roles: ['project_moderator'] }), 'req', ENTERPRISE_ID, {
+      recipeId: GAIRA.id,
+      withoutAward: true,
+      email: 'guest@example.com',
+    }),
+    code('PERMISSION_DENIED')
+  );
+  assert.equal(calls.submits.length, 2);
+});
+
 test('without a product, admins type the Airs of the award', async () => {
   const { service, calls } = build();
   const subAdmin = operator({ roles: ['sub_admin'] });

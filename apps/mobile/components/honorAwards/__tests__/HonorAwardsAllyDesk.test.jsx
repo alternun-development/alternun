@@ -204,6 +204,51 @@ it('without a product, admins may type another amount than the medal per night',
   expect(texts(tree)).toContain('Los Airs deben ser un número entero.');
 });
 
+it('admins may send only the Airs, without the medal, to someone who holds it', async () => {
+  const desk = makeDesk({
+    options: jest.fn(() => Promise.resolve({ products, manualAirs: true })),
+    grant: jest.fn(() =>
+      Promise.resolve({
+        kind: 'airs_report',
+        reportId: 'r',
+        reportStatus: 'released',
+        airsAmount: 3,
+      })
+    ),
+  });
+  const tree = await render(desk);
+  await act(async () => byTestID(tree, 'honor-desk-product-manual').props.onPress());
+  await act(async () => byTestID(tree, 'honor-desk-deliver-airs').props.onPress());
+  await act(async () => input(tree, 'Noches de la estadía (o cantidad)').props.onChangeText('3'));
+  expect(texts(tree)).toContain('3 Airs, sin galardón.');
+  // No medal to preview.
+  expect(byTestID(tree, 'honor-desk-see-card')).toBeUndefined();
+  await act(async () =>
+    input(tree, 'Correo de la cuenta de Airs').props.onChangeText('guest@example.com')
+  );
+  await act(async () => press(tree, 'Otorgar galardón').props.onPress());
+  expect(desk.grant).toHaveBeenCalledWith({
+    recipeId: 'h1',
+    nights: 3,
+    withoutAward: true,
+    email: 'guest@example.com',
+    recipientName: '',
+    reference: '',
+  });
+  expect(texts(tree)).toContain('Se enviaron +3 Airs, sin galardón. La persona recibió un correo.');
+  // The next person gets the medal again by default.
+  expect(texts(tree)).toContain('1 Airs y una sola medalla.');
+
+  await act(async () => byTestID(tree, 'honor-desk-deliver-airs').props.onPress());
+  await act(async () => input(tree, 'Otra cantidad de Airs (opcional)').props.onChangeText('0'));
+  await act(async () =>
+    input(tree, 'Correo de la cuenta de Airs').props.onChangeText('guest@example.com')
+  );
+  await act(async () => press(tree, 'Otorgar galardón').props.onPress());
+  expect(desk.grant).toHaveBeenCalledTimes(1);
+  expect(texts(tree)).toContain('Para enviar solo Airs, la cantidad debe ser mayor que 0.');
+});
+
 it('without products anyone picks the medal, and each night gives its Airs', async () => {
   const desk = makeDesk({
     options: jest.fn(() => Promise.resolve({ products: [], manualAirs: false })),
@@ -216,8 +261,9 @@ it('without products anyone picks the medal, and each night gives its Airs', asy
       '+2 Airs por noche',
     ])
   );
-  // A moderator cannot type another amount.
+  // A moderator cannot type another amount nor leave the medal out.
   expect(input(tree, 'Otra cantidad de Airs (opcional)')).toBeUndefined();
+  expect(byTestID(tree, 'honor-desk-deliver-airs')).toBeUndefined();
   await act(async () => byTestID(tree, 'honor-desk-recipe-h2').props.onPress());
   await act(async () => input(tree, 'Noches de la estadía (o cantidad)').props.onChangeText('3'));
   expect(texts(tree)).toContain('6 Airs y una sola medalla.');

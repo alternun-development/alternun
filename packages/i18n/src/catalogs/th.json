@@ -1205,7 +1205,16 @@
           "perNightHint": "Alternun กำหนดไว้ที่เกียรติยศ เป็นตัวเลขเดียวกับบนการ์ด",
           "perNightEditHint": "เปลี่ยน Airs ต่อคืนของเกียรติยศสำหรับทุกคน: การ์ด สินค้า และทุกเคาน์เตอร์",
           "savePerNight": "บันทึก Airs ต่อคืน",
-          "perNightSaved": "เรียบร้อย: เกียรติยศให้ {{amount}} Airs ต่อคืน บนการ์ด สินค้า และทุกเคาน์เตอร์"
+          "perNightSaved": "เรียบร้อย: เกียรติยศให้ {{amount}} Airs ต่อคืน บนการ์ด สินค้า และทุกเคาน์เตอร์",
+          "deliver": "ผู้รับจะได้อะไร",
+          "deliverAward": "เกียรติยศและ Airs",
+          "deliverAirs": "เฉพาะ Airs",
+          "deliverAirsHint": "มีเกียรติยศนี้แล้ว หรือไม่มอบเกียรติยศ",
+          "previewAirsOnly": "{{total}} Airs ไม่มีเกียรติยศ",
+          "airsOnlyEmpty": "หากส่งเฉพาะ Airs จำนวนต้องมากกว่า 0",
+          "airsOnlyReleased": "ส่ง +{{amount}} Airs แล้ว ไม่มีเกียรติยศ ผู้รับได้รับอีเมลแล้ว",
+          "airsOnlyPending": "อยู่ระหว่างตรวจสอบ: +{{amount}} Airs จะส่งเมื่อผู้อนุมัติยืนยัน",
+          "airsOnlyAwaitingAccount": "ผู้รับยังไม่มีบัญชี: เราส่งอีเมลให้สร้างบัญชีและรับ +{{amount}} Airs"
         },
         "card": {
           "stamp": "• โครงการ Airs {{year}} • ผลกระทบเชิงบวกต่อสิ่งแวดล้อม",

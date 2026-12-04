@@ -387,6 +387,62 @@ export class HonorAwardService {
   }
 
   /**
+   * Sends only the Airs of a desk send, without the award: for a person who already holds it, or
+   * when it is not given. The award says the mission (its project) and the Airs per night. Only
+   * those who send Airs reports may, and never with a product (a product always gives its award).
+   */
+  private async sendAirsOnly(
+    principal: AdminPrincipal,
+    requestId: string,
+    enterpriseId: string,
+    input: EnterpriseHonorAwardGrantInput,
+    send: {
+      recipe: HonorAwardRecipeRecord;
+      amount: number;
+      nights: number;
+      email: string;
+      userId: string | null;
+      recipientName: string | undefined;
+      reference: string | null;
+    }
+  ): Promise<HonorAwardSendResult> {
+    const { recipe, amount, nights, email, userId, recipientName, reference } = send;
+    if (input.productId !== undefined || amount <= 0) invalid();
+    await this.requireAllyGranter(principal, requestId, enterpriseId, 'airs_reports:submit');
+    if (!recipe.projectId || !this.airsReports) marketplaceError('HONOR_AWARD_AIRS_NOT_CONFIGURED');
+    const response = await this.airsReports.submit(principal, requestId, recipe.projectId, {
+      recipientEmail: email,
+      recipientName,
+      amount,
+      concept: honorAwardConcept(recipe, nights, 'Airs'),
+      documentNumber: reference ?? `AIRS-${recipe.id.slice(0, 8).toUpperCase()}`,
+    });
+    await this.adminRepository.audit({
+      actor: actorFromPrincipal(principal),
+      action: 'honor_award.airs_sent',
+      targetType: 'airs_report',
+      targetId: response.report.id,
+      enterpriseId,
+      requestId,
+      result: 'allowed',
+      afterState: {
+        recipeId: recipe.id,
+        withoutAward: true,
+        nights,
+        amount,
+        reportStatus: response.report.status,
+      },
+    });
+    await this.recordDeskClient(recipe, enterpriseId, email, userId, recipientName);
+    return {
+      kind: 'airs_report',
+      reportId: response.report.id,
+      reportStatus: response.report.status,
+      airsAmount: amount,
+    };
+  }
+
+  /**
    * Changes the Airs per night of one of the ally's awards from its desk. Only Alternun's admins
    * (who edit awards in the console) may; the award is the one place that number lives, so its
    * card, the products linked to it and every desk follow.
@@ -492,6 +548,18 @@ export class HonorAwardService {
       nights
     );
     const userId = await this.repository.findUserIdByEmail(email);
+
+    if (input.withoutAward) {
+      return this.sendAirsOnly(principal, requestId, enterpriseId, input, {
+        recipe,
+        amount,
+        nights,
+        email,
+        userId,
+        recipientName,
+        reference,
+      });
+    }
 
     if (amount > 0) {
       const medal = recipe.projectId
@@ -839,10 +907,12 @@ export class HonorAwardService {
 /** "Galardón Manglar Verde · Tour Callaway Colombia": the reason on the Airs report. */
 export function honorAwardConcept(
   recipe: Pick<HonorAwardRecipeRecord, 'title' | 'eventName'>,
-  nights = 1
+  nights = 1,
+  /** "Airs" when only the Airs are sent, without the award. */
+  prefix = 'Galardón'
 ): string {
   return (
-    ['Galardón', recipe.title].join(' ') +
+    [prefix, recipe.title].join(' ') +
     (recipe.eventName ? ` · ${recipe.eventName}` : '') +
     (nights > 1 ? ` · ${nights} noches` : '')
   );

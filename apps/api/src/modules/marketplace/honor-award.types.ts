@@ -103,6 +103,11 @@ export interface EnterpriseHonorAwardGrantInput {
   nights?: number;
   /** Airs typed at the desk, without a product. Without it, the award's Airs per night. */
   airsAmount?: number;
+  /**
+   * Only the Airs, without the award (the person already holds it, or it is not given): the
+   * award still says the mission and the Airs per night. Without a product only.
+   */
+  withoutAward?: boolean;
   note?: string;
 }
 
