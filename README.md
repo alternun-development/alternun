@@ -120,28 +120,22 @@ Routine production releases must use `pnpm release:patch` followed by `pnpm rele
 The root README is kept aligned with the current release state by the local README maintenance hook. `pnpm version:validate` now includes the README guard, and the release flow refreshes the version line, latest changes block, and support contact automatically.
 The CI test job now generates `apps/mobile/coverage/lcov.info` and uploads it to Codecov.
 
-Current version: **1.2.38**
+Current version: **1.2.39**
 
-## 📋 Latest Changes (v1.2.38)
-
-### Bug Fixes
-
-- **repo:** chore(repo): reentry for the desk products release
-- **repo:** fix(desk): one list of available awards, "Airs only" as a switch
-- **repo:** feat(desk): send only the Airs when the person already holds the award
-- **repo:** style(admin): form labels sit above each field and light up while typing
-- **repo:** feat(desk): give awards by product, with the award's Airs per night
+## 📋 Latest Changes (v1.2.39)
 
 ### Bug Fixes
 
-- **desk:** one list of available awards, "Airs only" as a switch ([da6e42c](https://github.com/alternun-development/alternun/commit/da6e42c37e2b01e6f609fccc4daf1370149f67ff))
-- **medals:** Taybo hotels give 1 Airs per night, shown once on the card ([bd4528b](https://github.com/alternun-development/alternun/commit/bd4528bf8fd65e2292bf21d7e1107c6f4e37a75f))
+- **repo:** chore(repo): reentry for the moderators in the panel release
+- **repo:** feat(profile): tap the role badge to see where you have access
+- **repo:** feat(desk): Airs per night locked; unlock and confirm twice to change it
+- **repo:** feat(admin): moderators enter the panel, see their tabs and send awards
 
 ### Features
 
-- **desk:** give awards by product, with the award's Airs per night ([d0c40df](https://github.com/alternun-development/alternun/commit/d0c40df8dcf58488653e9783c48533b8a40187eb))
-- **desk:** send only the Airs when the person already holds the award ([e38aa85](https://github.com/alternun-development/alternun/commit/e38aa85ed894bb661fe8713f1c9d2d5e64f09e17))
-- **team:** sub admins add and remove project moderators; moderators give awards ([401745e](https://github.com/alternun-development/alternun/commit/401745e3fe45aedb2d98c7177f9f5062c99cc4bd))
+- **admin:** moderators enter the panel, see their tabs and send awards ([2eeaa93](https://github.com/alternun-development/alternun/commit/2eeaa93f33cb5acabb7266c9a12267ae5642fcef))
+- **desk:** Airs per night locked; unlock and confirm twice to change it ([d9e83f4](https://github.com/alternun-development/alternun/commit/d9e83f43ae75439cf92dc34452e833758b0e54ad))
+- **profile:** tap the role badge to see where you have access ([f09ae27](https://github.com/alternun-development/alternun/commit/f09ae278200a87ee539e255bfbea6ed836a33808))
 
 For full version history, see [CHANGELOG.md](./CHANGELOG.md) and [GitHub releases](https://github.com/alternun-development/alternun/releases)
 

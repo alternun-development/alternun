@@ -1,3 +1,18 @@
+## [1.2.39](https://github.com/alternun-development/alternun/compare/v1.2.38-dev.0...v1.2.39) (2026-12-04)
+
+### Bug Fixes
+
+- **repo:** chore(repo): reentry for the moderators in the panel release
+- **repo:** feat(profile): tap the role badge to see where you have access
+- **repo:** feat(desk): Airs per night locked; unlock and confirm twice to change it
+- **repo:** feat(admin): moderators enter the panel, see their tabs and send awards
+
+### Features
+
+- **admin:** moderators enter the panel, see their tabs and send awards ([2eeaa93](https://github.com/alternun-development/alternun/commit/2eeaa93f33cb5acabb7266c9a12267ae5642fcef))
+- **desk:** Airs per night locked; unlock and confirm twice to change it ([d9e83f4](https://github.com/alternun-development/alternun/commit/d9e83f43ae75439cf92dc34452e833758b0e54ad))
+- **profile:** tap the role badge to see where you have access ([f09ae27](https://github.com/alternun-development/alternun/commit/f09ae278200a87ee539e255bfbea6ed836a33808))
+
 ## [1.2.38](https://github.com/alternun-development/alternun/compare/v1.2.37...v1.2.38) (2026-12-04)
 
 ### Bug Fixes
