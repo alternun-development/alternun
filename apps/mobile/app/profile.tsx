@@ -93,6 +93,7 @@ import { TierJourney } from '../components/profile/TierJourney';
 import { STATUS_BADGES } from '../components/profile/badgeAssets';
 import { ReferralCard } from '../components/profile/ReferralCard';
 import { RoleChips, sortRoles } from '../components/profile/RoleChips';
+import { RoleAccessModal } from '../components/profile/RoleAccessModal';
 import { useAdminAccess } from '../hooks/useAdminAccess';
 import type { ResolvedAdminAccess } from '../utils/adminAccess';
 import type {
@@ -353,6 +354,7 @@ function ProfileHeader({
   floatAnim1,
   floatAnim2,
   getToken,
+  onRolesPress,
 }: {
   displayName: string;
   score: number | null;
@@ -366,6 +368,8 @@ function ProfileHeader({
   floatAnim2?: Animated.Value;
   /** Session token for the avatar picker; without it the avatar cannot be changed. */
   getToken?: () => Promise<string | null>;
+  /** Opens where the person has each role. */
+  onRolesPress?: () => void;
 }): React.JSX.Element {
   const { t, locale } = useAppTranslation('mobile');
   const hasScore = score !== null;
@@ -654,9 +658,20 @@ function ProfileHeader({
 
         {/* Roles */}
         {sortRoles(roles).length > 0 ? (
-          <View testID='profile-header-roles' style={{ marginBottom: 14, paddingHorizontal: 12 }}>
+          <Pressable
+            testID='profile-header-roles'
+            accessibilityRole='button'
+            accessibilityHint={t(
+              'profile.roles.accessHint',
+              undefined,
+              'Shows the projects and companies where you have this role'
+            )}
+            disabled={!onRolesPress}
+            onPress={onRolesPress}
+            style={{ marginBottom: 14, paddingHorizontal: 12 }}
+          >
             <RoleChips roles={roles} accent={c.accent} muted={c.muted} />
-          </View>
+          </Pressable>
         ) : null}
 
         {/* Location chip */}
@@ -2571,6 +2586,7 @@ function PerfilTab({
     }
   }, [authMethodDescriptor, t]);
   const [showAccountInfoModal, setShowAccountInfoModal] = useState(false);
+  const [showRolesModal, setShowRolesModal] = useState(false);
   const adminAccess = useAdminAccess();
   const topRole = sortRoles(adminAccess?.roles ?? [])[0];
   const rolesSummary = topRole
@@ -2709,6 +2725,7 @@ function PerfilTab({
           floatAnim1={floatAnim1}
           floatAnim2={floatAnim2}
           getToken={user?.id ? getHonorAwardToken : undefined}
+          onRolesPress={() => setShowRolesModal(true)}
         />
 
         {/* Tier Journey */}
@@ -2947,6 +2964,21 @@ function PerfilTab({
         isDark={isDark}
         c={c}
         onClose={() => setShowAccountInfoModal(false)}
+      />
+
+      {/* Where the person has each role */}
+      <RoleAccessModal
+        visible={showRolesModal}
+        roles={adminAccess?.roles ?? []}
+        scopes={adminAccess?.scopes ?? []}
+        colors={{
+          accent: c.accent,
+          muted: c.muted,
+          text: c.text,
+          card: isDark ? '#0f1a1c' : '#ffffff',
+          border: c.cardBorder,
+        }}
+        onClose={() => setShowRolesModal(false)}
       />
 
       {/* Personal Info Modal */}

@@ -21,6 +21,13 @@ export function memberIssuer(env: Record<string, string | undefined>): string {
   return (env.ADMIN_AUTH_ISSUER ?? '').trim() || 'airs-app';
 }
 
+/** The project's title: Spanish first, then any language it has. */
+function projectTitle(content: unknown): string | null {
+  const blocks = content && typeof content === 'object' ? (content as Record<string, Row>) : {};
+  const titles = [blocks.es, ...Object.values(blocks)].map((block) => text(block?.title));
+  return titles.find((title): title is string => !!title) ?? null;
+}
+
 function single(value: unknown): Row {
   const row = Array.isArray(value) ? (value[0] as unknown) : value;
   return row && typeof row === 'object' ? (row as Row) : {};
@@ -73,7 +80,7 @@ export class AdminAccessRepository implements AdminAccessRepositoryPort {
     // looked up separately; enterprises can be embedded.
     const { data, error } = await this.client
       .from('project_memberships')
-      .select('role, enterprise_id, project_id, enterprises(slug)')
+      .select('role, enterprise_id, project_id, enterprises(slug, display_name)')
       .eq('member_user_id', userId)
       .eq('status', 'active');
     if (error) this.unavailable();
@@ -82,23 +89,32 @@ export class AdminAccessRepository implements AdminAccessRepositoryPort {
       ...new Set(rows.map((row) => text(row.project_id)).filter((id): id is string => !!id)),
     ];
     const projectSlugs = new Map<string, string>();
+    const projectNames = new Map<string, string>();
     if (projectIds.length > 0) {
-      const projects = await this.client.from('projects').select('id, slug').in('id', projectIds);
+      const projects = await this.client
+        .from('projects')
+        .select('id, slug, content')
+        .in('id', projectIds);
       if (projects.error) this.unavailable();
       for (const project of (projects.data ?? []) as Row[]) {
         const id = text(project.id);
         const slug = text(project.slug);
         if (id && slug) projectSlugs.set(id, slug);
+        const name = projectTitle(project.content);
+        if (id && name) projectNames.set(id, name);
       }
     }
     return rows.map((row) => {
       const projectId = text(row.project_id);
+      const enterprise = single(row.enterprises);
       return {
         role: text(row.role) ?? '',
         enterpriseId: text(row.enterprise_id) ?? '',
-        enterpriseSlug: text(single(row.enterprises).slug),
+        enterpriseSlug: text(enterprise.slug),
         projectId,
         projectSlug: projectId ? projectSlugs.get(projectId) ?? null : null,
+        enterpriseName: text(enterprise.display_name),
+        projectName: projectId ? projectNames.get(projectId) ?? null : null,
       };
     });
   }

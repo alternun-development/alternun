@@ -831,7 +831,15 @@
           "sub_admin": "Sub admin",
           "project_moderator": "Project moderator",
           "partner_readonly": "Read only"
-        }
+        },
+        "accessTitle": "Where you have access",
+        "accessHint": "Shows the projects and companies where you have this role",
+        "close": "Close",
+        "globalAccess": "Every project and company",
+        "globalAccessDetail": "Alternun-wide role",
+        "noScopes": "No projects assigned yet",
+        "noScopesDetail": "A project or company admin assigns them.",
+        "wholeEnterprise": "The whole company and its projects"
       },
       "screenTitle": "My Profile",
       "signInPrompt": "Sign in to view your profile",

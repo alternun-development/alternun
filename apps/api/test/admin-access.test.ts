@@ -113,7 +113,7 @@ test('memberships resolve project slugs without embedding projects (no foreign k
         role: 'project_moderator',
         enterprise_id: 'e1',
         project_id: 'p1',
-        enterprises: { slug: 'taybo' },
+        enterprises: { slug: 'taybo', display_name: 'Hoteles Taybo' },
       },
       {
         role: 'partner_operator',
@@ -122,7 +122,13 @@ test('memberships resolve project slugs without embedding projects (no foreign k
         enterprises: [{ slug: 'taybo' }],
       },
     ],
-    projects: [{ id: 'p1', slug: 'fundacion-rio-gaira' }],
+    projects: [
+      {
+        id: 'p1',
+        slug: 'fundacion-rio-gaira',
+        content: { en: { title: 'Gaira River' }, es: { title: 'Fundación Río Gaira' } },
+      },
+    ],
   };
   const client = {
     from(table: string) {
@@ -151,6 +157,8 @@ test('memberships resolve project slugs without embedding projects (no foreign k
       enterpriseSlug: 'taybo',
       projectId: 'p1',
       projectSlug: 'fundacion-rio-gaira',
+      enterpriseName: 'Hoteles Taybo',
+      projectName: 'Fundación Río Gaira',
     },
     {
       role: 'partner_operator',
@@ -158,6 +166,8 @@ test('memberships resolve project slugs without embedding projects (no foreign k
       enterpriseSlug: 'taybo',
       projectId: null,
       projectSlug: null,
+      enterpriseName: null,
+      projectName: null,
     },
   ]);
   assert.ok(selects.every((select) => !select.includes('projects(')));

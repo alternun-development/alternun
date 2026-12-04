@@ -831,7 +831,15 @@
           "sub_admin": "Sub admin",
           "project_moderator": "Moderador de proyecto",
           "partner_readonly": "Solo lectura"
-        }
+        },
+        "accessTitle": "Dónde tienes acceso",
+        "accessHint": "Muestra los proyectos y empresas donde tienes este rol",
+        "close": "Cerrar",
+        "globalAccess": "Todos los proyectos y empresas",
+        "globalAccessDetail": "Rol de Alternun para toda la plataforma",
+        "noScopes": "Aún no tienes proyectos asignados",
+        "noScopesDetail": "Un administrador del proyecto o de la empresa te los asigna.",
+        "wholeEnterprise": "Toda la empresa y sus proyectos"
       },
       "screenTitle": "Mi perfil",
       "signInPrompt": "Inicia sesión para ver tu perfil",
