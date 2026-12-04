@@ -437,6 +437,49 @@ export class HonorAwardAdminController {
   }
 }
 
+/** The ally desk in the admin panel: the same rules as the app's, for people with the grant right. */
+@ApiTags('admin honor awards')
+@ApiBearerAuth()
+@ApiBadRequestResponse({ type: ApiErrorDto })
+@ApiUnauthorizedResponse({ type: ApiErrorDto })
+@ApiForbiddenResponse({ type: ApiErrorDto })
+@ApiNotFoundResponse({ type: ApiErrorDto })
+@Controller({ path: 'admin/enterprises/:enterpriseId/honor-awards', version: '1' })
+@UseGuards(MarketplaceAdminGuard)
+@UseFilters(MarketplaceExceptionFilter)
+export class HonorAwardAdminDeskController {
+  constructor(private readonly service: HonorAwardService) {}
+
+  @Get('desk')
+  @RequireMarketplacePermission('honor_awards:grant', 'enterprise')
+  @ApiOkResponse({ description: 'Desk products and awards of this ally.' })
+  desk(
+    @Req() request: FastifyAdminRequest,
+    @Param('enterpriseId', new ParseUUIDPipe({ version: '4' })) enterpriseId: string
+  ) {
+    return this.service.deskForEnterprise(
+      request.adminPrincipal!,
+      requestId(request),
+      enterpriseId
+    );
+  }
+
+  @Post('grants')
+  @RequireMarketplacePermission('honor_awards:grant', 'enterprise')
+  grant(
+    @Req() request: FastifyAdminRequest,
+    @Param('enterpriseId', new ParseUUIDPipe({ version: '4' })) enterpriseId: string,
+    @Body() body: EnterpriseGrantHonorAwardDto
+  ) {
+    return this.service.grantFromEnterprise(
+      request.adminPrincipal!,
+      requestId(request),
+      enterpriseId,
+      body
+    );
+  }
+}
+
 /** The signed-in person's honor awards: pending ones to claim and the ones already claimed. */
 @ApiTags('me')
 @ApiBearerAuth()

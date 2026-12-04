@@ -120,3 +120,10 @@ void test('only global admins and partner operators see logo and cover controls'
   );
   assert.match(marketplaceCopy.mediaEditor.brandRestricted, /logo and cover/);
 });
+
+void test('only a person who is just a project moderator gets the moderator project tabs', () => {
+  assert.equal(client.isProjectModeratorOnly(['project_moderator']), true);
+  assert.equal(client.isProjectModeratorOnly(['project_moderator', 'sub_admin']), false);
+  assert.equal(client.isProjectModeratorOnly(['partner_operator']), false);
+  assert.equal(client.isProjectModeratorOnly([]), false);
+});

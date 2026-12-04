@@ -57,6 +57,10 @@ const MARKETPLACE_ONLY_RESOURCES = [
   'marketplace-projects',
   'marketplace-notifications',
 ] as const;
+// Sub admins also give their allies' awards from the panel.
+const SUB_ADMIN_RESOURCES = [...MARKETPLACE_ONLY_RESOURCES, 'marketplace-honor-desk'] as const;
+// Project moderators see only what they act on: their projects and the ally desk.
+const PROJECT_MODERATOR_RESOURCES = ['marketplace-projects', 'marketplace-honor-desk'] as const;
 
 function createSettings(): UserManagerSettings {
   const origin = typeof window === 'undefined' ? 'http://localhost:4173' : window.location.origin;
@@ -191,7 +195,11 @@ export function resolveAdminAccessProfile(
 
   return {
     allowedResources:
-      primaryRole === 'moderator' || primaryRole === 'sub_admin'
+      primaryRole === 'project_moderator'
+        ? copyResourceNames(PROJECT_MODERATOR_RESOURCES)
+        : primaryRole === 'sub_admin'
+        ? copyResourceNames(SUB_ADMIN_RESOURCES)
+        : primaryRole === 'moderator'
         ? copyResourceNames(MARKETPLACE_ONLY_RESOURCES)
         : surface === 'internal'
         ? copyResourceNames(internalAdminResourceNames)

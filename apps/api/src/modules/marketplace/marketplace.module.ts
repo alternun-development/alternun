@@ -66,6 +66,7 @@ import {
   EnterpriseHonorAwardController,
   EnterpriseHonorAwardPublicController,
   HonorAwardAdminController,
+  HonorAwardAdminDeskController,
   HonorAwardMeController,
   ProjectHonorAwardPublicController,
 } from './honor-award.controller';
@@ -121,6 +122,7 @@ import { AdminAccessRepository, AdminAccessService } from './admin-access.servic
     ActivityReportController,
     MedalAdminController,
     HonorAwardAdminController,
+    HonorAwardAdminDeskController,
     HonorAwardMeController,
     EnterpriseHonorAwardController,
     EnterpriseHonorAwardPublicController,

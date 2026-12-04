@@ -498,6 +498,53 @@ export class MarketplaceAdminRepository {
     }
   }
 
+  /**
+   * The subject of the memberships held by the app account with this verified email, when the
+   * panel login holds none of its own. People named from the app before they had an Authentik
+   * account keep their memberships under the app's id; this lets the panel find them.
+   */
+  async linkedMemberSubject(
+    issuer: string,
+    subject: string,
+    email: string
+  ): Promise<string | null> {
+    const own = await this.client
+      .from('project_memberships')
+      .select('id')
+      .eq('member_issuer', issuer)
+      .eq('member_subject', subject)
+      .eq('status', 'active')
+      .limit(1);
+    if (own.error) failDatabase(own.error);
+    if (rowArray(own.data).length > 0) return null;
+
+    const users = await this.client
+      .from('users')
+      .select('id')
+      .eq('email_verified', true)
+      .ilike(
+        'email',
+        email.trim().replace(/[\\%_]/g, (match) => `\\${match}`)
+      )
+      .limit(5);
+    if (users.error) failDatabase(users.error);
+    const userIds = rowArray(users.data)
+      .map((row) => text(row.id))
+      .filter(Boolean);
+    if (userIds.length === 0) return null;
+
+    const linked = await this.client
+      .from('project_memberships')
+      .select('member_subject')
+      .eq('member_issuer', issuer)
+      .eq('status', 'active')
+      .in('member_user_id', userIds)
+      .order('created_at')
+      .limit(1);
+    if (linked.error) failDatabase(linked.error);
+    return text(rowArray(linked.data)[0]?.member_subject) || null;
+  }
+
   async listActorMemberships(actor: AdminActor): Promise<ProjectMembershipScope[]> {
     if (actor.roles.length === 0) return [];
     const { data, error } = await this.client
