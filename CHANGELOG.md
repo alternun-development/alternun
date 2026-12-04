@@ -1,3 +1,24 @@
+## [1.2.38](https://github.com/alternun-development/alternun/compare/v1.2.37...v1.2.38) (2026-12-04)
+
+### Bug Fixes
+
+- **repo:** chore(repo): reentry for the desk products release
+- **repo:** fix(desk): one list of available awards, "Airs only" as a switch
+- **repo:** feat(desk): send only the Airs when the person already holds the award
+- **repo:** style(admin): form labels sit above each field and light up while typing
+- **repo:** feat(desk): give awards by product, with the award's Airs per night
+
+### Bug Fixes
+
+- **desk:** one list of available awards, "Airs only" as a switch ([da6e42c](https://github.com/alternun-development/alternun/commit/da6e42c37e2b01e6f609fccc4daf1370149f67ff))
+- **medals:** Taybo hotels give 1 Airs per night, shown once on the card ([bd4528b](https://github.com/alternun-development/alternun/commit/bd4528bf8fd65e2292bf21d7e1107c6f4e37a75f))
+
+### Features
+
+- **desk:** give awards by product, with the award's Airs per night ([d0c40df](https://github.com/alternun-development/alternun/commit/d0c40df8dcf58488653e9783c48533b8a40187eb))
+- **desk:** send only the Airs when the person already holds the award ([e38aa85](https://github.com/alternun-development/alternun/commit/e38aa85ed894bb661fe8713f1c9d2d5e64f09e17))
+- **team:** sub admins add and remove project moderators; moderators give awards ([401745e](https://github.com/alternun-development/alternun/commit/401745e3fe45aedb2d98c7177f9f5062c99cc4bd))
+
 ## [1.2.37](https://github.com/alternun-development/alternun/compare/v1.2.36...v1.2.37) (2026-12-02)
 
 ### Features
