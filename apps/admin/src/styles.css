@@ -646,6 +646,49 @@ select {
   color: var(--text-muted);
 }
 
+/*
+ * Field labels, as in the app's forms: always above the field, small and spaced, and in the
+ * accent color (with the field border) while the field has focus. Every console form uses it.
+ */
+.marketplace-form-grid label > span,
+.marketplace-inline-form label > span,
+.marketplace-confirmation label > span,
+.marketplace-search > span,
+.project-type-editor label > span,
+.metric-card label > span {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: color 120ms ease;
+}
+
+.marketplace-form-grid label:focus-within > span,
+.marketplace-inline-form label:focus-within > span,
+.marketplace-confirmation label:focus-within > span,
+.marketplace-search:focus-within > span,
+.project-type-editor label:focus-within > span,
+.metric-card label:focus-within > span {
+  color: var(--accent);
+}
+
+.marketplace-form-grid :is(input, select, textarea),
+.marketplace-inline-form :is(input, select, textarea),
+.marketplace-confirmation :is(input, select, textarea),
+.marketplace-search input,
+.project-type-editor select,
+.metric-card select {
+  transition: border-color 120ms ease;
+}
+
+.marketplace-form-grid :is(input, select, textarea):focus,
+.marketplace-inline-form :is(input, select, textarea):focus,
+.marketplace-confirmation :is(input, select, textarea):focus,
+.marketplace-search input:focus,
+.project-type-editor select:focus,
+.metric-card select:focus {
+  border-color: var(--accent);
+}
+
 .marketplace-inline-form,
 .marketplace-confirmation {
   padding: 1rem;
