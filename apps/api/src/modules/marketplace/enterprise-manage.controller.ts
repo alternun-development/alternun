@@ -23,6 +23,7 @@ import {
   UpdateEnterpriseProductDto,
 } from './marketplace.dto';
 import { SendOwnReportDto } from './activity-report.controller';
+import { ActivityHistoryService } from './activity-history.service';
 import { ActivityReportService } from './activity-report.service';
 import { MarketplaceExceptionFilter, marketplaceError } from './marketplace.errors';
 import { MarketplaceAdminService } from './marketplace.service';
@@ -54,7 +55,8 @@ export class EnterpriseManageController {
     private readonly marketplace: MarketplaceAdminService,
     private readonly memberships: MarketplaceMembershipService,
     private readonly clients: ProjectClientService,
-    private readonly reports: ActivityReportService
+    private readonly reports: ActivityReportService,
+    private readonly history: ActivityHistoryService
   ) {}
 
   @Get()
@@ -223,6 +225,31 @@ export class EnterpriseManageController {
   ) {
     const { principal } = await this.access.resolveEnterprise(bearer(authorization), enterpriseId);
     return this.reports.ownReport(principal, { enterpriseId }, days);
+  }
+
+  @Get('report/history')
+  @ApiOperation({
+    summary: 'What happened in the enterprise, its sub-brands and the projects it owns.',
+  })
+  async reportHistory(
+    @Headers('authorization') authorization: string | undefined,
+    @Param('enterpriseId', new ParseUUIDPipe({ version: '4' })) enterpriseId: string,
+    @Query('offset') offset?: string,
+    @Query('limit') limit?: string
+  ) {
+    const { principal } = await this.access.resolveEnterprise(bearer(authorization), enterpriseId);
+    return this.history.list(principal, { enterpriseId }, offset, limit);
+  }
+
+  @Get('report/history/:entryId')
+  @ApiOperation({ summary: 'Full detail of one entry of the enterprise history.' })
+  async reportHistoryEntry(
+    @Headers('authorization') authorization: string | undefined,
+    @Param('enterpriseId', new ParseUUIDPipe({ version: '4' })) enterpriseId: string,
+    @Param('entryId', new ParseUUIDPipe({ version: '4' })) entryId: string
+  ) {
+    const { principal } = await this.access.resolveEnterprise(bearer(authorization), enterpriseId);
+    return this.history.detail(principal, { enterpriseId }, entryId);
   }
 
   @Post('report/send')

@@ -1628,6 +1628,95 @@
         }
       },
       "report": {
+        "subtabs": {
+          "summary": "สรุป",
+          "history": "ประวัติ"
+        },
+        "history": {
+          "intro": {
+            "enterprise": "ทุกการดำเนินการของบริษัท แบรนด์ย่อย และโครงการที่เป็นเจ้าของ: Airs และรางวัลที่ส่ง การตัดสินใจ รหัส แตะรายการเพื่อดูรายละเอียด",
+            "project": "ทุกการดำเนินการของโครงการ: Airs และรางวัลที่ส่ง การตัดสินใจ รหัส แตะรายการเพื่อดูรายละเอียด"
+          },
+          "loading": "กำลังโหลด…",
+          "empty": "ยังไม่มีการดำเนินการที่บันทึกไว้",
+          "more": "ดูเพิ่มเติม",
+          "retry": "ลองอีกครั้ง",
+          "back": "กลับไปที่ประวัติ",
+          "system": "ระบบ Airs",
+          "unknownActor": "ไม่ทราบตัวบุคคล",
+          "amount": "{{amount}} Airs",
+          "by": "โดย {{actor}}",
+          "to": "ถึง {{recipient}}",
+          "kinds": {
+            "airs_sent": "ส่ง Airs แล้ว",
+            "honor_award_sent": "ส่งรางวัลแล้ว",
+            "airs_approved": "อนุมัติ Airs แล้ว",
+            "airs_rejected": "ปฏิเสธ Airs แล้ว",
+            "airs_cancelled": "ยกเลิก Airs แล้ว",
+            "airs_reversed": "ย้อนรายการ Airs แล้ว",
+            "honor_award_granted": "มอบรางวัลแล้ว",
+            "honor_award_revoked": "เพิกถอนรางวัลแล้ว",
+            "code_created": "สร้างรหัสรางวัลแล้ว",
+            "code_revoked": "เพิกถอนรหัสรางวัลแล้ว"
+          },
+          "errors": {
+            "load": "ไม่สามารถโหลดประวัติได้ ลองอีกครั้ง",
+            "detail": "ไม่สามารถโหลดรายละเอียดได้ ลองอีกครั้ง"
+          },
+          "status": {
+            "pending": "รอรับสิทธิ์",
+            "claimed": "รับสิทธิ์แล้ว",
+            "revoked": "เพิกถอนแล้ว",
+            "expired": "หมดอายุ",
+            "active": "ใช้งานอยู่"
+          },
+          "sentBy": "ส่งโดย",
+          "recipient": "ผู้รับ",
+          "noAccount": "ยังไม่มีบัญชี Airs",
+          "referredBy": "แนะนำโดย",
+          "noReferrer": "ไม่มีผู้แนะนำ",
+          "airs": "Airs",
+          "document": "เอกสาร: {{number}}",
+          "decision": {
+            "auto": "อนุมัติอัตโนมัติตามกฎ",
+            "manual": "ตัดสินใจโดยเจ้าหน้าที่"
+          },
+          "reason": "เหตุผล: {{reason}}",
+          "releasedAt": "เครดิตเมื่อ {{date}}",
+          "award": "รางวัล",
+          "nights": "จำนวนคืน: {{count}}",
+          "grant": "การมอบรางวัล",
+          "source": {
+            "manual": "มอบด้วยตนเอง",
+            "project_medal": "มอบพร้อมกับ Airs"
+          },
+          "reference": "อ้างอิง: {{reference}}",
+          "awardedAt": "มอบเมื่อ {{date}}",
+          "claimedAt": "รับสิทธิ์เมื่อ {{date}}",
+          "revokedAt": "เพิกถอนเมื่อ {{date}}",
+          "code": "รหัสรางวัล",
+          "redemptions": "ใช้แล้ว {{used}} จาก {{max}}",
+          "expiresAt": "หมดอายุเมื่อ {{date}}",
+          "createdBy": "สร้างโดย {{email}}",
+          "steps": "ขั้นตอนทีละขั้น",
+          "stepActions": {
+            "airs_report_submitted": "ส่ง Airs",
+            "airs_report_auto_approved": "อนุมัติตามกฎ",
+            "airs_report_approved": "อนุมัติ",
+            "airs_report_rejected": "ปฏิเสธ",
+            "airs_report_awaiting_claim": "รอให้ผู้รับลงทะเบียน",
+            "airs_report_claimed": "ผู้รับรับสิทธิ์แล้ว",
+            "airs_report_released": "เครดิตแล้ว",
+            "airs_report_reward_unlocked": "ปลดล็อกรางวัล",
+            "airs_report_cancelled": "ยกเลิก",
+            "airs_report_reversed": "ย้อนรายการ",
+            "airs_report_recipient_lookup": "ค้นหาผู้รับ",
+            "honor_award_granted": "มอบรางวัล",
+            "honor_award_revoked": "เพิกถอนรางวัล",
+            "honor_award_code_created": "สร้างรหัส",
+            "honor_award_code_revoked": "เพิกถอนรหัส"
+          }
+        },
         "intro": {
           "enterprise": "ส่งอีเมลกิจกรรมของบริษัท แบรนด์ย่อย และโครงการที่บริษัทเป็นเจ้าของ มีเฉพาะตัวเลข ไม่มีข้อมูลส่วนบุคคล",
           "project": "ส่งอีเมลกิจกรรมของโครงการ มีเฉพาะตัวเลข ไม่มีข้อมูลส่วนบุคคล"
@@ -1653,6 +1742,11 @@
         "sendTitle": "ส่งทางอีเมล",
         "team": "ทีมของคุณ",
         "noTeam": "ทีมของคุณยังไม่มีอีเมล",
+        "teamPagination": "หน้าของทีม",
+        "teamPager": {
+          "range_one": "{{count}} คน",
+          "range_other": "แสดง {{from}}–{{to}} จาก {{count}} คน"
+        },
         "extra": "อีเมลอื่น ๆ",
         "extraHint": "คั่นอีเมลด้วยเครื่องหมายจุลภาคหรือขึ้นบรรทัดใหม่",
         "invalid": "ตรวจสอบอีเมลเหล่านี้: {{emails}}",

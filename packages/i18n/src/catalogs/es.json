@@ -1628,6 +1628,95 @@
         }
       },
       "report": {
+        "subtabs": {
+          "summary": "Resumen",
+          "history": "Histórico"
+        },
+        "history": {
+          "intro": {
+            "enterprise": "Cada acción de la empresa, sus sub-marcas y los proyectos de los que es titular: Airs y galardones enviados, decisiones, códigos. Toca una para ver el detalle.",
+            "project": "Cada acción del proyecto: Airs y galardones enviados, decisiones, códigos. Toca una para ver el detalle."
+          },
+          "loading": "Cargando…",
+          "empty": "Aún no hay acciones registradas.",
+          "more": "Ver más",
+          "retry": "Reintentar",
+          "back": "Volver al histórico",
+          "system": "Sistema Airs",
+          "unknownActor": "Persona no identificada",
+          "amount": "{{amount}} Airs",
+          "by": "Por {{actor}}",
+          "to": "Para {{recipient}}",
+          "kinds": {
+            "airs_sent": "Airs enviados",
+            "honor_award_sent": "Galardón enviado",
+            "airs_approved": "Airs aprobados",
+            "airs_rejected": "Airs rechazados",
+            "airs_cancelled": "Airs cancelados",
+            "airs_reversed": "Airs revertidos",
+            "honor_award_granted": "Galardón otorgado",
+            "honor_award_revoked": "Galardón revocado",
+            "code_created": "Código de galardón creado",
+            "code_revoked": "Código de galardón revocado"
+          },
+          "errors": {
+            "load": "No pudimos cargar el histórico. Intenta de nuevo.",
+            "detail": "No pudimos cargar el detalle. Intenta de nuevo."
+          },
+          "status": {
+            "pending": "Pendiente de reclamar",
+            "claimed": "Reclamado",
+            "revoked": "Revocado",
+            "expired": "Vencido",
+            "active": "Activo"
+          },
+          "sentBy": "Enviado por",
+          "recipient": "Destinatario",
+          "noAccount": "Aún sin cuenta en Airs",
+          "referredBy": "Referido por",
+          "noReferrer": "Sin referente",
+          "airs": "Airs",
+          "document": "Documento: {{number}}",
+          "decision": {
+            "auto": "Aprobado automáticamente por las reglas",
+            "manual": "Decidido por una persona"
+          },
+          "reason": "Motivo: {{reason}}",
+          "releasedAt": "Acreditados el {{date}}",
+          "award": "Galardón",
+          "nights": "Noches: {{count}}",
+          "grant": "Entrega del galardón",
+          "source": {
+            "manual": "Entregado a mano",
+            "project_medal": "Entregado junto con Airs"
+          },
+          "reference": "Referencia: {{reference}}",
+          "awardedAt": "Otorgado el {{date}}",
+          "claimedAt": "Reclamado el {{date}}",
+          "revokedAt": "Revocado el {{date}}",
+          "code": "Código de galardón",
+          "redemptions": "{{used}} de {{max}} canjes",
+          "expiresAt": "Vence el {{date}}",
+          "createdBy": "Creado por {{email}}",
+          "steps": "Paso a paso",
+          "stepActions": {
+            "airs_report_submitted": "Airs enviados",
+            "airs_report_auto_approved": "Aprobados por las reglas",
+            "airs_report_approved": "Aprobados",
+            "airs_report_rejected": "Rechazados",
+            "airs_report_awaiting_claim": "A la espera de que la persona se registre",
+            "airs_report_claimed": "Reclamados por la persona",
+            "airs_report_released": "Acreditados",
+            "airs_report_reward_unlocked": "Recompensa desbloqueada",
+            "airs_report_cancelled": "Cancelados",
+            "airs_report_reversed": "Revertidos",
+            "airs_report_recipient_lookup": "Destinatario consultado",
+            "honor_award_granted": "Galardón otorgado",
+            "honor_award_revoked": "Galardón revocado",
+            "honor_award_code_created": "Código creado",
+            "honor_award_code_revoked": "Código revocado"
+          }
+        },
         "intro": {
           "enterprise": "Envía por correo la actividad de la empresa, sus sub-marcas y los proyectos de los que es titular. Solo cifras, sin datos personales.",
           "project": "Envía por correo la actividad del proyecto. Solo cifras, sin datos personales."
@@ -1653,6 +1742,11 @@
         "sendTitle": "Enviar por correo",
         "team": "Tu equipo",
         "noTeam": "Tu equipo aún no tiene correos registrados.",
+        "teamPagination": "Páginas del equipo",
+        "teamPager": {
+          "range_one": "{{count}} persona",
+          "range_other": "Mostrando {{from}}–{{to}} de {{count}} personas"
+        },
         "extra": "Otros correos",
         "extraHint": "Separa los correos con comas o saltos de línea.",
         "invalid": "Revisa estos correos: {{emails}}",

@@ -83,7 +83,7 @@ export function activityReportScope(
 }
 
 /** Only the enterprise's or project's own admins (and global admins) read and send its report. */
-function assertOwnReport(principal: AdminPrincipal, scope: OwnReportScope): void {
+export function assertOwnReport(principal: AdminPrincipal, scope: OwnReportScope): void {
   if (hasPermission(principal, 'own_reports:send')) return;
   marketplaceError('projectId' in scope ? 'PROJECT_SCOPE_DENIED' : 'ENTERPRISE_SCOPE_DENIED');
 }

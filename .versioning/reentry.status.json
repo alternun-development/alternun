@@ -15,7 +15,7 @@
   },
   "currentPhase": "building",
   "dependencies": [],
-  "lastUpdated": "2026-12-04T04:49:17.691Z",
+  "lastUpdated": "2026-12-05T16:54:27.239Z",
   "milestone": {
     "id": "wallet-system",
     "title": "Alternun Wallet System (non-custodial, multi-chain)"
@@ -23,7 +23,7 @@
   "milestones": [],
   "nextSteps": [
     {
-      "description": "Verify v1.2.38 on prod: dash-prod pipeline + /health; link prod Taybo products to their medals; refi moderator signs in to testnet panel (Authentik group)",
+      "description": "Review and commit the Report > History sub-tab (migration 20261205_0001, API routes report/history, mobile list + detail, paged team emails), then release",
       "id": "next",
       "priority": 1
     }
