@@ -263,6 +263,12 @@ test('the detail of a grant and of a claim code carries what each one has', () =
     },
   });
   assert.equal(code.recipient, null);
+  // A claim code has no recipient even when the database hands back a JSON null merged into an array.
+  assert.equal(
+    mapActivityHistoryDetail({ item: rawItem({ kind: 'code_created' }), recipient: [null, {}] })
+      .recipient,
+    null
+  );
   assert.equal(code.code.hint, 'AB12');
   assert.deepEqual(code.code.redemptions, [
     { redeemedAt: 'y', person: { email: 'guest@x.co', name: null, username: 'gus' } },

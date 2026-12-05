@@ -95,7 +95,8 @@ function mapItem(value: unknown): ActivityHistoryItem {
 }
 
 function mapRecipient(value: unknown): ActivityHistoryRecipient | null {
-  if (!value) return null;
+  // Only an object is a recipient: a JSON null or an array from the database is nobody.
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
   const row = obj(value);
   return {
     ...mapPerson(row),

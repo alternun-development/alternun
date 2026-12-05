@@ -156,6 +156,9 @@ scoped as (
           select g.id from public.honor_award_grants g
           join public.honor_award_recipes recipe on recipe.id = g.recipe_id
           where recipe.project_id in (select id from scope_projects)
+            -- The award itself belongs to the enterprise: a revocation, or a grant by a global
+            -- admin, carries no enterprise on its entry, and the award may have no project.
+            or recipe.partner_enterprise_id in (select id from scope_enterprises)
         )
       )
       or (
@@ -353,7 +356,8 @@ begin
     select * into v_recipe from public.honor_award_recipes where id = v_recipe_id;
   end if;
 
-  v_recipient := v_item -> 'recipient';
+  -- A claim code has no single recipient: the item holds a JSON null, which is not SQL null.
+  v_recipient := nullif(v_item -> 'recipient', 'null'::jsonb);
   if v_user_id is not null then
     select true, u.referred_by_user_id into v_has_account, v_referrer_id
     from public.users u where u.id::text = v_user_id;

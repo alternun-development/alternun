@@ -286,6 +286,139 @@ describe('ManageHistorySection', () => {
     expect(has(r, 'manage.report.history.steps')).toBe(false);
   });
 
+  it('leaves out what an entry does not have instead of showing empty fields', async () => {
+    const nobody = { email: null, name: null, username: null };
+    const client = setup({
+      getHistoryItem: jest.fn(async () =>
+        detail({
+          item: item('e1', {
+            title: null,
+            projectName: null,
+            enterpriseName: null,
+            actor: actor({ ...nobody, roles: [] }),
+          }),
+          recipient: { ...nobody, hasAccount: true, referredBy: null },
+          report: {
+            id: 'r1',
+            status: 'pending',
+            amount: 5,
+            concept: '',
+            documentNumber: null,
+            submittedAt: '2026-12-04T10:00:00Z',
+            decisionKind: null,
+            decisionReason: null,
+            releasedAt: null,
+          },
+          award: { title: 'Medalla', eventName: null, nights: null },
+          grant: {
+            status: 'pending',
+            source: 'project_medal',
+            reference: null,
+            note: null,
+            awardedAt: '2026-12-01T10:00:00Z',
+            claimedAt: null,
+            revokedAt: null,
+          },
+          code: {
+            hint: 'K7P2',
+            label: null,
+            maxRedemptions: 1,
+            redemptionCount: 0,
+            expiresAt: '2026-12-31T10:00:00Z',
+            revokedAt: null,
+            createdByEmail: null,
+            redemptions: [],
+          },
+          steps: [
+            {
+              action: 'airs_report.submitted',
+              occurredAt: '2026-12-04T10:00:00Z',
+              actor: actor({ ...nobody, roles: [] }),
+              reason: null,
+            },
+          ],
+        })
+      ),
+    });
+    const r = await render(client);
+    await act(async () => byId(r, 'manage-history-item-e1')[0].props.onPress());
+    expect(has(r, 'manage.report.history.unknownActor')).toBe(true);
+    expect(has(r, 'manage.report.history.noReferrer')).toBe(true);
+    expect(byId(r, 'manage-history-actor-roles')).toHaveLength(0);
+    expect(has(r, 'manage.report.history.document')).toBe(false);
+    expect(has(r, 'manage.report.history.decision')).toBe(false);
+    expect(has(r, 'manage.report.history.reason')).toBe(false);
+    expect(has(r, 'manage.report.history.releasedAt')).toBe(false);
+    expect(has(r, 'manage.report.history.nights')).toBe(false);
+    expect(has(r, 'manage.report.history.reference')).toBe(false);
+    expect(has(r, 'manage.report.history.claimedAt')).toBe(false);
+    expect(has(r, 'manage.report.history.revokedAt')).toBe(false);
+    expect(has(r, 'manage.report.history.createdBy')).toBe(false);
+    expect(has(r, 'manage.report.history.source.project_medal')).toBe(true);
+    expect(has(r, 'manage.report.history.stepActions.airs_report_submitted')).toBe(true);
+  });
+
+  it('gives the reason, the document and the release of an Airs report, and who took each step', async () => {
+    const client = setup({
+      getHistoryItem: jest.fn(async () =>
+        detail({
+          award: { title: 'Medalla', eventName: 'Golf', nights: 2 },
+          report: {
+            ...detail().report,
+            decisionKind: 'manual',
+            decisionReason: 'duplicado',
+          },
+          steps: [
+            {
+              action: 'airs_report.rejected',
+              occurredAt: '2026-12-04T10:01:00Z',
+              actor: actor(),
+              reason: 'duplicado',
+            },
+          ],
+        })
+      ),
+    });
+    const r = await render(client);
+    await act(async () => byId(r, 'manage-history-item-e1')[0].props.onPress());
+    expect(has(r, 'manage.report.history.decision.manual')).toBe(true);
+    expect(has(r, 'manage.report.history.document')).toBe(true);
+    expect(has(r, 'manage.report.history.releasedAt')).toBe(true);
+    expect(has(r, 'manage.report.history.nights')).toBe(true);
+    expect(has(r, 'Golf')).toBe(true);
+    expect(has(r, 'duplicado')).toBe(true);
+    // A step names who took it and with which role.
+    expect(has(r, 'Mo Moderator · mo@taybo.co · @mo')).toBe(true);
+    expect(has(r, ' (Role project_moderator)')).toBe(true);
+  });
+
+  it('ignores a detail that answers after the person went back to the list', async () => {
+    let answer;
+    const client = setup({
+      getHistoryItem: jest.fn(() => new Promise((resolve) => (answer = resolve))),
+    });
+    const r = await render(client);
+    await act(async () => byId(r, 'manage-history-item-e1')[0].props.onPress());
+    expect(has(r, 'manage.report.history.loading')).toBe(true);
+    await act(async () => byId(r, 'manage-history-back')[0].props.onPress());
+    await act(async () => answer(detail()));
+    expect(byId(r, 'manage-history-item-e1')).toHaveLength(1);
+    expect(has(r, 'manage.report.history.sentBy')).toBe(false);
+  });
+
+  it('ignores a failure that arrives after the person went back to the list', async () => {
+    let fail;
+    const client = setup({
+      getHistoryItem: jest.fn(() => new Promise((_, reject) => (fail = reject))),
+    });
+    const r = await render(client);
+    await act(async () => byId(r, 'manage-history-item-e1')[0].props.onPress());
+    await act(async () => byId(r, 'manage-history-back')[0].props.onPress());
+    await act(async () => fail(new Error('late')));
+    expect(has(r, 'manage.report.history.errors.detail')).toBe(false);
+    expect(byId(r, 'manage-history-item-e1')).toHaveLength(1);
+  });
+
   it('says when the detail cannot load', async () => {
     const client = setup({ getHistoryItem: jest.fn(async () => Promise.reject(new Error('x'))) });
     const r = await render(client);
