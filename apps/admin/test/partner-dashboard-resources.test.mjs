@@ -61,8 +61,36 @@ void test('moderator and sub-admin profiles expose only marketplace resources an
       'marketplace-enterprises',
       'marketplace-projects',
       'marketplace-notifications',
+      ...(role === 'sub_admin' ? ['marketplace-honor-desk'] : []),
     ]);
   }
+});
+
+void test('a project moderator sees only their projects and the ally desk', () => {
+  const access = resolveAdminAccessProfile(['project_moderator']);
+  assert.ok(access);
+  assert.equal(access.surface, 'partner');
+  assert.equal(access.primaryRole, 'project_moderator');
+  assert.deepEqual(access.allowedResources, ['marketplace-projects', 'marketplace-honor-desk']);
+
+  // A higher role held next to it keeps that role's sections.
+  const subAdmin = resolveAdminAccessProfile(['project_moderator', 'sub_admin']);
+  assert.equal(subAdmin?.primaryRole, 'sub_admin');
+  assert.ok(subAdmin?.allowedResources.includes('marketplace-enterprises'));
+});
+
+void test('partners and internal admins also reach the ally desk', () => {
+  assert.ok(
+    resolveAdminAccessProfile(['partner_operator'])?.allowedResources.includes(
+      'marketplace-honor-desk'
+    )
+  );
+  assert.ok(
+    resolveAdminAccessProfile(['internal_admin'])?.allowedResources.includes(
+      'marketplace-honor-desk'
+    )
+  );
+  assert.equal(partnerCanUseAdminAction('marketplace-honor-desk', 'list'), true);
 });
 
 void test('partner write access is limited to marketplace enterprise and project resources', () => {

@@ -1,6 +1,13 @@
 import { Injectable, Logger } from '@nestjs/common';
 import type { AuthentikWebhookPayload, AuthentikWebhookUserBody } from './dto/authentik-event.dto';
 import { upsertOidcUserViaSupabase } from './supabase-sync';
+import { createAuthentikGroupSync } from '../marketplace/authentik-group-sync';
+import type {
+  AuthentikGroupRole,
+  AuthentikGroupSync,
+} from '../marketplace/authentik-group-sync.types';
+import { createMarketplaceSupabaseClient } from '../marketplace/marketplace.repository';
+import { addMembershipGroups, membershipRolesForEmail } from './membership-groups';
 
 const USER_EVENTS = new Set(['model_created', 'model_updated']);
 const USER_MODEL = 'authentik_core.user';
@@ -8,6 +15,14 @@ const USER_MODEL = 'authentik_core.user';
 @Injectable()
 export class AuthentikService {
   private readonly logger = new Logger(AuthentikService.name);
+  /** Admin group changes in Authentik; replaceable in tests. */
+  groupSync: AuthentikGroupSync = createAuthentikGroupSync({
+    env: process.env,
+    fetch: (url, init) => fetch(url, init as RequestInit),
+  });
+  /** Roles of the memberships an email already holds; replaceable in tests. */
+  rolesForEmail = (email: string): Promise<AuthentikGroupRole[]> =>
+    membershipRolesForEmail(createMarketplaceSupabaseClient(), email);
 
   private getAuthentikIssuer(): string {
     return process.env.AUTHENTIK_ISSUER ?? '';
@@ -28,12 +43,32 @@ export class AuthentikService {
       return;
     }
 
+    if (action === 'model_created' && body.email && body.type !== 'service_account') {
+      await this.joinMembershipGroups(body.email);
+    }
+
     // Skip internal/service accounts — only sync external (social + email) users.
     if (body.type === 'internal' || body.type === 'service_account') {
       return;
     }
 
     await this.upsertUser(body);
+  }
+
+  // Best effort: a failure leaves the account as Authentik created it.
+  private async joinMembershipGroups(email: string): Promise<void> {
+    try {
+      const results = await addMembershipGroups(
+        { rolesForEmail: this.rolesForEmail, groupSync: this.groupSync },
+        email
+      );
+      if (results.includes('failed')) {
+        this.logger.warn('Some admin groups of a new Authentik account could not be added.');
+      }
+    } catch (error) {
+      const text = error instanceof Error ? error.message : String(error);
+      this.logger.error(`Failed to add the admin groups of a new Authentik account: ${text}`);
+    }
   }
 
   private async upsertUser(user: AuthentikWebhookUserBody): Promise<void> {

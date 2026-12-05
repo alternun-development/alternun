@@ -677,6 +677,42 @@ export const marketplaceCopy = {
       imageUrl: 'Enter a valid https image address.',
     },
   },
+  honorDesk: {
+    navigation: {
+      title: 'Send honor awards',
+      description: 'Give an ally award and its Airs to a guest.',
+    },
+    heading: 'Send honor awards',
+    intro:
+      "Pick the ally, then its product (or award) and the guest's email. Each night gives the award's Airs; the medal is given once.",
+    enterprise: 'Ally',
+    chooseEnterprise: 'Choose an ally',
+    noEnterprises: 'You have no allies to send awards for.',
+    choiceProduct: 'Product',
+    choiceAward: 'Award',
+    chooseOne: 'Choose one',
+    perNight: (airs: number) => `+${airs} Airs per night`,
+    nights: 'Nights',
+    email: "Guest's email",
+    recipientName: 'Name (if they have no Airs account yet)',
+    reference: 'Reference (optional, e.g. the booking number)',
+    total: (airs: number) => `${airs} Airs and one medal.`,
+    send: 'Send award',
+    sending: 'Sending...',
+    empty: 'This ally has no awards to give yet.',
+    errors: {
+      choice: 'Choose a product or an award.',
+      nights: 'Nights go from 1 to 30.',
+      email: 'Write a valid email.',
+    } as Record<string, string>,
+    sent: {
+      grant: 'Award sent. The guest claims it in the app.',
+      released: (airs: number) =>
+        `Award sent: ${airs} Airs credited. The guest claims the medal in the app.`,
+      pending_approval: 'Award sent. Its Airs wait for an approver.',
+      awaiting_claim: 'Award sent. It waits for the guest to create their Airs account.',
+    },
+  },
   honorAwards: {
     navigation: {
       title: 'Honor awards',

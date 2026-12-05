@@ -117,6 +117,55 @@ test('the support email lists who issued what, to whom and in which state', () =
   );
 });
 
+test('the support email names the issuer by email and username, or a dash when unknown', () => {
+  const known = renderAirsReportSupportEmail(
+    context({ issuer: { email: 'admin@example.test', username: 'ada.admin' } })
+  );
+  assert.match(known.text, /Emisor \(correo\): admin@example\.test/);
+  assert.match(known.text, /Emisor \(usuario\): ada\.admin/);
+  assert.match(known.html, /admin@example\.test/);
+
+  const unknown = renderAirsReportSupportEmail(context());
+  assert.match(unknown.text, /Emisor \(correo\): -/);
+  assert.match(unknown.text, /Emisor \(usuario\): -/);
+});
+
+test('the notifier looks up the issuer once and tells support, not the recipient', async () => {
+  const bodies = [];
+  const lookups = [];
+  const notify = createAirsReportNotifier({
+    send: async ({ to, email }) => (bodies.push({ to, text: email.text }), { sent: true }),
+    env: ENV,
+    projectName: async () => null,
+    submitterProfile: async (issuer, subject) => {
+      lookups.push([issuer, subject]);
+      return { email: 'admin@example.test', username: 'ada.admin' };
+    },
+  });
+
+  await notify(report());
+
+  assert.deepEqual(lookups, [['https://sso.example.test/', 'admin-1']]);
+  for (const entry of bodies) {
+    const isSupport = entry.to !== 'guest@example.test';
+    assert.equal(/ada\.admin/.test(entry.text), isSupport, entry.to);
+  }
+});
+
+test('a failing issuer lookup never blocks the emails', async () => {
+  const mail = recorder();
+  const notify = createAirsReportNotifier({
+    send: mail.send,
+    env: ENV,
+    projectName: async () => null,
+    submitterProfile: async () => {
+      throw new Error('db down');
+    },
+  });
+
+  assert.deepEqual(await notify(report()), { recipientSent: true, supportSent: 2 });
+});
+
 test('support addresses come from configuration, lowercased, deduplicated and validated', () => {
   assert.deepEqual(resolveAirsReportSupportEmails({}), []);
   assert.deepEqual(

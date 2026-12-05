@@ -27,6 +27,9 @@ export interface AdminAccessScope {
   enterpriseSlug: string | null;
   projectId: string | null;
   projectSlug: string | null;
+  /** Names to show where the person has access; older APIs leave them out. */
+  enterpriseName?: string | null;
+  projectName?: string | null;
 }
 
 /** GET /v1/me/admin-access: global role from the Alternun admin list plus scoped memberships. */

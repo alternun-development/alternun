@@ -831,7 +831,15 @@
           "sub_admin": "Sub admin",
           "project_moderator": "Project moderator",
           "partner_readonly": "Read only"
-        }
+        },
+        "accessTitle": "Where you have access",
+        "accessHint": "Shows the projects and companies where you have this role",
+        "close": "Close",
+        "globalAccess": "Every project and company",
+        "globalAccessDetail": "Alternun-wide role",
+        "noScopes": "No projects assigned yet",
+        "noScopesDetail": "A project or company admin assigns them.",
+        "wholeEnterprise": "The whole company and its projects"
       },
       "screenTitle": "My Profile",
       "signInPrompt": "Sign in to view your profile",
@@ -1210,7 +1218,17 @@
           "airsOnlyReleased": "+{{amount}} Airs sent, without the award. The person got an email.",
           "airsOnlyPending": "In review: the +{{amount}} Airs are given once an approver confirms.",
           "airsOnlyAwaitingAccount": "The person has no account yet: we emailed them to create one and get the +{{amount}} Airs.",
-          "airsOnlySwitch": "Airs only: the person already holds the award"
+          "airsOnlySwitch": "Airs only: the person already holds the award",
+          "perNightLockedHint": "Locked to avoid changes by mistake. Unlock it to change the reward.",
+          "perNightLocked": "Locked",
+          "perNightUnlocked": "Unlocked",
+          "unlockPerNight": "Unlock",
+          "lockPerNight": "Lock",
+          "confirmPerNight": "Are you sure you want to change the rewards? The award goes from {{from}} to {{to}} Airs per night.",
+          "confirmPerNightAction": "Yes, change it",
+          "confirmPerNightAgain": "Confirm once more: {{from}} → {{to}} Airs per night on its card, its products and every desk.",
+          "confirmPerNightAgainAction": "Confirm the change",
+          "cancelPerNight": "Cancel"
         },
         "card": {
           "stamp": "• Airs project {{year}} • Positive environmental impact",

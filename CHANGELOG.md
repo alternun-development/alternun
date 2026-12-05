@@ -1,3 +1,56 @@
+## [1.2.41](https://github.com/alternun-development/alternun/compare/v1.2.39...v1.2.41) (2026-12-04)
+
+### Bug Fixes
+
+- **repo:** artifact, graph.db ([53a0094](https://github.com/alternun-development/alternun/commit/53a0094949a93cc04a0aea863c94be97dc9f6495))
+- **repo:** artifact, graph.db ([b5bcc9e](https://github.com/alternun-development/alternun/commit/b5bcc9e48c3021c4e6480d265ac73d050edd0fc4))
+
+### Changes
+
+- **repo:** run the builds in parallel with the checks and build the docs one locale per job ([a9a713e](https://github.com/alternun-development/alternun/commit/a9a713e54a235a179b89c152dff9dd0d83ec32fc))
+
+### Features
+
+- **airs:** the tracking email names who issued the Airs by email and username ([36f48d0](https://github.com/alternun-development/alternun/commit/36f48d0758fd80356f981610da985df6cd8e756e))
+
+## [1.2.40](https://github.com/alternun-development/alternun/compare/v1.2.39...v1.2.40) (2026-12-05)
+
+### Bug Fixes
+
+- **repo:** fix(repo): artifact, graph.db
+- **repo:** feat(airs): the tracking email names who issued the Airs by email and username
+
+### Bug Fixes
+
+- **repo:** artifact, graph.db ([b5bcc9e](https://github.com/alternun-development/alternun/commit/b5bcc9e48c3021c4e6480d265ac73d050edd0fc4))
+
+### Features
+
+- **airs:** the tracking email names who issued the Airs by email and username ([36f48d0](https://github.com/alternun-development/alternun/commit/36f48d0758fd80356f981610da985df6cd8e756e))
+
+## [1.2.39](https://github.com/alternun-development/alternun/compare/v1.2.37...v1.2.39) (2026-12-03)
+
+### Bug Fixes
+
+- **taybo:** desk products give each hotel's medal in every environment ([12762cd](https://github.com/alternun-development/alternun/commit/12762cd7a6f67f2060d3e8f9eaa26800f5ba89e4))
+- **desk:** one list of available awards, "Airs only" as a switch ([da6e42c](https://github.com/alternun-development/alternun/commit/da6e42c37e2b01e6f609fccc4daf1370149f67ff))
+- **medals:** Taybo hotels give 1 Airs per night, shown once on the card ([bd4528b](https://github.com/alternun-development/alternun/commit/bd4528bf8fd65e2292bf21d7e1107c6f4e37a75f))
+
+### Changes
+
+- **repo:** reentry for the moderators in the panel release ([f55f601](https://github.com/alternun-development/alternun/commit/f55f6011ac174c7b9a79e38d1983ae1a69032357))
+- **repo:** reentry for the desk products release ([46d6b3c](https://github.com/alternun-development/alternun/commit/46d6b3c9797b8ddd4ac9a06e161e4904056cab95))
+- **admin:** form labels sit above each field and light up while typing ([f172e6a](https://github.com/alternun-development/alternun/commit/f172e6ac42737aefcd2f7342595b546d02470693))
+
+### Features
+
+- **profile:** tap the role badge to see where you have access ([f09ae27](https://github.com/alternun-development/alternun/commit/f09ae278200a87ee539e255bfbea6ed836a33808))
+- **desk:** Airs per night locked; unlock and confirm twice to change it ([d9e83f4](https://github.com/alternun-development/alternun/commit/d9e83f43ae75439cf92dc34452e833758b0e54ad))
+- **admin:** moderators enter the panel, see their tabs and send awards ([2eeaa93](https://github.com/alternun-development/alternun/commit/2eeaa93f33cb5acabb7266c9a12267ae5642fcef))
+- **desk:** send only the Airs when the person already holds the award ([e38aa85](https://github.com/alternun-development/alternun/commit/e38aa85ed894bb661fe8713f1c9d2d5e64f09e17))
+- **desk:** give awards by product, with the award's Airs per night ([d0c40df](https://github.com/alternun-development/alternun/commit/d0c40df8dcf58488653e9783c48533b8a40187eb))
+- **team:** sub admins add and remove project moderators; moderators give awards ([401745e](https://github.com/alternun-development/alternun/commit/401745e3fe45aedb2d98c7177f9f5062c99cc4bd))
+
 ## [1.2.38](https://github.com/alternun-development/alternun/compare/v1.2.37...v1.2.38) (2026-12-04)
 
 ### Bug Fixes

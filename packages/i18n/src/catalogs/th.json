@@ -831,7 +831,15 @@
           "sub_admin": "ผู้ช่วยผู้ดูแล",
           "project_moderator": "ผู้ตรวจสอบโครงการ",
           "partner_readonly": "อ่านอย่างเดียว"
-        }
+        },
+        "accessTitle": "ที่ที่คุณมีสิทธิ์เข้าถึง",
+        "accessHint": "แสดงโครงการและบริษัทที่คุณมีบทบาทนี้",
+        "close": "ปิด",
+        "globalAccess": "ทุกโครงการและทุกบริษัท",
+        "globalAccessDetail": "บทบาทของ Alternun ทั้งแพลตฟอร์ม",
+        "noScopes": "ยังไม่มีโครงการที่ได้รับมอบหมาย",
+        "noScopesDetail": "ผู้ดูแลโครงการหรือบริษัทเป็นผู้มอบหมาย",
+        "wholeEnterprise": "ทั้งบริษัทและโครงการทั้งหมด"
       },
       "screenTitle": "โปรไฟล์ของฉัน",
       "signInPrompt": "เข้าสู่ระบบเพื่อดูโปรไฟล์ของคุณ",
@@ -1210,7 +1218,17 @@
           "airsOnlyReleased": "ส่ง +{{amount}} Airs แล้ว ไม่มีเกียรติยศ ผู้รับได้รับอีเมลแล้ว",
           "airsOnlyPending": "อยู่ระหว่างตรวจสอบ: +{{amount}} Airs จะส่งเมื่อผู้อนุมัติยืนยัน",
           "airsOnlyAwaitingAccount": "ผู้รับยังไม่มีบัญชี: เราส่งอีเมลให้สร้างบัญชีและรับ +{{amount}} Airs",
-          "airsOnlySwitch": "เฉพาะ Airs: ผู้รับมีเกียรติยศนี้แล้ว"
+          "airsOnlySwitch": "เฉพาะ Airs: ผู้รับมีเกียรติยศนี้แล้ว",
+          "perNightLockedHint": "ล็อกไว้เพื่อป้องกันการเปลี่ยนแปลงโดยไม่ตั้งใจ ปลดล็อกเพื่อเปลี่ยนรางวัล",
+          "perNightLocked": "ล็อกอยู่",
+          "perNightUnlocked": "ปลดล็อกแล้ว",
+          "unlockPerNight": "ปลดล็อก",
+          "lockPerNight": "ล็อก",
+          "confirmPerNight": "แน่ใจหรือไม่ว่าต้องการเปลี่ยนรางวัล? รางวัลจะเปลี่ยนจาก {{from}} เป็น {{to}} Airs ต่อคืน",
+          "confirmPerNightAction": "ใช่ เปลี่ยน",
+          "confirmPerNightAgain": "ยืนยันอีกครั้ง: {{from}} → {{to}} Airs ต่อคืน บนการ์ด สินค้า และทุกเคาน์เตอร์",
+          "confirmPerNightAgainAction": "ยืนยันการเปลี่ยนแปลง",
+          "cancelPerNight": "ยกเลิก"
         },
         "card": {
           "stamp": "• โครงการ Airs {{year}} • ผลกระทบเชิงบวกต่อสิ่งแวดล้อม",

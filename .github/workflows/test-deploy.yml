@@ -13,8 +13,12 @@ permissions:
 
 jobs:
   test-deploy:
-    name: Test deployment
+    name: Test deployment (${{ matrix.locale }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        locale: [en, es, th]
     defaults:
       run:
         working-directory: ./apps/docs
@@ -36,7 +40,10 @@ jobs:
       - name: Install dependencies
         run: pnpm install
 
-      - name: Test build website
+      # One locale per job: the locales build in parallel instead of one after another.
+      - name: Test build website (${{ matrix.locale }})
         env:
           DOCS_CMS_USE_TESTNET_API_FALLBACK: 'true'
-        run: pnpm build
+        run: |
+          node ../../scripts/sync-docs-changelog.mjs
+          pnpm exec docusaurus build --locale ${{ matrix.locale }}

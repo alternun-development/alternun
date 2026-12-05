@@ -154,6 +154,11 @@ export function hasMarketplacePermission(
   return roles.some((role) => permissionsByRole[role].includes(permission));
 }
 
+/** A project moderator and nothing more: they only see the project tabs they moderate. */
+export function isProjectModeratorOnly(roles: readonly AdminRole[]): boolean {
+  return roles.length > 0 && roles.every((role) => role === 'project_moderator');
+}
+
 export const brandMediaKinds: ReadonlySet<MediaKind> = new Set<MediaKind>(['logo', 'cover']);
 
 // Mirrors the API: only global admins and the project's partner_operator change brand media.

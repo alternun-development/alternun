@@ -411,4 +411,39 @@ export class AirsReportRepository {
     const email = (data as { email?: string | null } | null)?.email;
     return typeof email === 'string' && email.trim() ? email.trim() : null;
   }
+
+  /**
+   * Email and username of whoever submitted a report, for the tracking email only (nothing is
+   * authorized from it, so the email need not be verified). The username is the Authentik one
+   * kept in raw_claims, falling back to the account name.
+   */
+  async findSubmitterProfile(
+    issuer: string,
+    subject: string
+  ): Promise<{ email: string | null; username: string | null } | null> {
+    const safe = /^[A-Za-z0-9._:@/-]+$/;
+    if (!safe.test(issuer) || !safe.test(subject)) return null;
+    const { data, error } = await this.client
+      .from('users')
+      .select('email, name, raw_claims')
+      .or(`and(iss.eq."${issuer}",sub.eq."${subject}"),raw_claims->>uuid.eq."${subject}"`)
+      .limit(1)
+      .maybeSingle();
+    if (error) failDatabase();
+    if (!data) return null;
+    const row = data as {
+      email?: string | null;
+      name?: string | null;
+      raw_claims?: Record<string, unknown> | null;
+    };
+    const text = (value: unknown): string | null =>
+      typeof value === 'string' && value.trim() ? value.trim() : null;
+    return {
+      email: text(row.email),
+      username:
+        text(row.raw_claims?.username) ??
+        text(row.raw_claims?.preferred_username) ??
+        text(row.name),
+    };
+  }
 }

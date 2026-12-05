@@ -150,7 +150,7 @@ export function renderAirsReportRecipientEmail(
 export function renderAirsReportSupportEmail(
   context: AirsReportEmailContext
 ): AirsReportEmailContent {
-  const { report, projectName } = context;
+  const { report, projectName, issuer } = context;
   const state = report.status === 'awaiting_claim' ? 'esperando reclamo' : 'acreditado';
   const subject = `Seguimiento de Airs: ${airsLabel(report.amount)} a ${
     report.recipientEmail
@@ -165,6 +165,8 @@ export function renderAirsReportSupportEmail(
     ['Documento', report.documentNumber ?? '-'],
     ['Proyecto', projectName ?? report.projectId],
     ['Emitido por', `${report.submittedBy.issuer} / ${report.submittedBy.subject}`],
+    ['Emisor (correo)', issuer?.email ?? '-'],
+    ['Emisor (usuario)', issuer?.username ?? '-'],
   ];
 
   return {

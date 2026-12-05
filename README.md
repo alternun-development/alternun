@@ -120,28 +120,22 @@ Routine production releases must use `pnpm release:patch` followed by `pnpm rele
 The root README is kept aligned with the current release state by the local README maintenance hook. `pnpm version:validate` now includes the README guard, and the release flow refreshes the version line, latest changes block, and support contact automatically.
 The CI test job now generates `apps/mobile/coverage/lcov.info` and uploads it to Codecov.
 
-Current version: **1.2.38**
+Current version: **1.2.41**
 
-## 📋 Latest Changes (v1.2.38)
-
-### Bug Fixes
-
-- **repo:** chore(repo): reentry for the desk products release
-- **repo:** fix(desk): one list of available awards, "Airs only" as a switch
-- **repo:** feat(desk): send only the Airs when the person already holds the award
-- **repo:** style(admin): form labels sit above each field and light up while typing
-- **repo:** feat(desk): give awards by product, with the award's Airs per night
+## 📋 Latest Changes (v1.2.41)
 
 ### Bug Fixes
 
-- **desk:** one list of available awards, "Airs only" as a switch ([da6e42c](https://github.com/alternun-development/alternun/commit/da6e42c37e2b01e6f609fccc4daf1370149f67ff))
-- **medals:** Taybo hotels give 1 Airs per night, shown once on the card ([bd4528b](https://github.com/alternun-development/alternun/commit/bd4528bf8fd65e2292bf21d7e1107c6f4e37a75f))
+- **repo:** artifact, graph.db ([53a0094](https://github.com/alternun-development/alternun/commit/53a0094949a93cc04a0aea863c94be97dc9f6495))
+- **repo:** artifact, graph.db ([b5bcc9e](https://github.com/alternun-development/alternun/commit/b5bcc9e48c3021c4e6480d265ac73d050edd0fc4))
+
+### Changes
+
+- **repo:** run the builds in parallel with the checks and build the docs one locale per job ([a9a713e](https://github.com/alternun-development/alternun/commit/a9a713e54a235a179b89c152dff9dd0d83ec32fc))
 
 ### Features
 
-- **desk:** give awards by product, with the award's Airs per night ([d0c40df](https://github.com/alternun-development/alternun/commit/d0c40df8dcf58488653e9783c48533b8a40187eb))
-- **desk:** send only the Airs when the person already holds the award ([e38aa85](https://github.com/alternun-development/alternun/commit/e38aa85ed894bb661fe8713f1c9d2d5e64f09e17))
-- **team:** sub admins add and remove project moderators; moderators give awards ([401745e](https://github.com/alternun-development/alternun/commit/401745e3fe45aedb2d98c7177f9f5062c99cc4bd))
+- **airs:** the tracking email names who issued the Airs by email and username ([36f48d0](https://github.com/alternun-development/alternun/commit/36f48d0758fd80356f981610da985df6cd8e756e))
 
 For full version history, see [CHANGELOG.md](./CHANGELOG.md) and [GitHub releases](https://github.com/alternun-development/alternun/releases)
 

@@ -18,6 +18,7 @@ import { ProjectAccessPage } from './pages/marketplace/project-access-page';
 import { ProjectTypesPage } from './pages/marketplace/project-types-page';
 import { ReportsPage } from './pages/marketplace/reports-page';
 import { HonorAwardsPage } from './pages/marketplace/honor-awards-page';
+import { HonorDeskPage } from './pages/marketplace/honor-desk-page';
 import { MarketplaceEnterpriseDetailPage } from './pages/marketplace/enterprise-detail-page';
 import { MarketplaceEnterprisesPage } from './pages/marketplace/enterprises-page';
 import { MarketplaceProjectDetailPage } from './pages/marketplace/project-detail-page';
@@ -164,6 +165,19 @@ export function AdminRouter() {
                 fallback={<ForbiddenPage />}
               >
                 <HonorAwardsPage />
+              </CanAccess>
+            }
+          />
+
+          <Route
+            path='/honor-desk'
+            element={
+              <CanAccess
+                resource='marketplace-honor-desk'
+                action='list'
+                fallback={<ForbiddenPage />}
+              >
+                <HonorDeskPage />
               </CanAccess>
             }
           />

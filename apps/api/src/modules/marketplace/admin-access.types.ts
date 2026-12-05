@@ -6,6 +6,9 @@ export interface AdminAccessScope {
   enterpriseSlug: string | null;
   projectId: string | null;
   projectSlug: string | null;
+  /** Names to show the person where they have access (e.g. on their profile). */
+  enterpriseName: string | null;
+  projectName: string | null;
 }
 
 /** What the signed-in Airs user may open in the admin panel; used only to show entry points. */

@@ -2,7 +2,11 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { localizedProjectContent, requestMarketplace } from '../../marketplace/api';
 import { marketplaceCopy, marketplaceErrorMessage } from '../../marketplace/copy';
-import { hasMarketplacePermission, useMarketplaceRoles } from '../../marketplace/permissions';
+import {
+  hasMarketplacePermission,
+  isProjectModeratorOnly,
+  useMarketplaceRoles,
+} from '../../marketplace/permissions';
 import {
   isProjectLocaleComplete,
   loadProjectDetail,
@@ -44,6 +48,8 @@ const tabs: ProjectDetailTab[] = [
   'team',
   'history',
 ];
+// What a project moderator acts on.
+const moderatorTabs: ProjectDetailTab[] = ['media', 'comments'];
 const locales = ['es', 'en', 'th'] as const;
 
 function SectionState<T>({ result, empty, onRetry, children }: SectionStateProps<T>): JSX.Element {
@@ -342,13 +348,16 @@ export function MarketplaceProjectDetailPage(): JSX.Element {
 
   const title =
     localizedProjectContent(snapshot.project)?.title ?? marketplaceCopy.common.notAvailable;
-  const visibleTabs = tabs.filter(
-    (item) =>
-      (item !== 'comments' || hasMarketplacePermission(roles, 'comments:read')) &&
-      (item !== 'participants' || hasMarketplacePermission(roles, 'participants:read')) &&
-      (item !== 'airsReports' || hasMarketplacePermission(roles, 'airs_reports:submit')) &&
-      (item !== 'history' || hasMarketplacePermission(roles, 'audit:read'))
-  );
+  const visibleTabs = isProjectModeratorOnly(roles)
+    ? moderatorTabs
+    : tabs.filter(
+        (item) =>
+          (item !== 'comments' || hasMarketplacePermission(roles, 'comments:read')) &&
+          (item !== 'participants' || hasMarketplacePermission(roles, 'participants:read')) &&
+          (item !== 'airsReports' || hasMarketplacePermission(roles, 'airs_reports:submit')) &&
+          (item !== 'history' || hasMarketplacePermission(roles, 'audit:read'))
+      );
+  const activeTab = visibleTabs.includes(tab) ? tab : visibleTabs[0];
   return (
     <div className='page-grid'>
       <section className='panel hero-panel marketplace-detail-heading'>
@@ -375,8 +384,8 @@ export function MarketplaceProjectDetailPage(): JSX.Element {
       >
         {visibleTabs.map((item) => (
           <button
-            aria-selected={tab === item}
-            className={tab === item ? 'is-active' : ''}
+            aria-selected={activeTab === item}
+            className={activeTab === item ? 'is-active' : ''}
             key={item}
             onClick={() => setTab(item)}
             role='tab'
@@ -396,7 +405,7 @@ export function MarketplaceProjectDetailPage(): JSX.Element {
       </div>
 
       <div role='tabpanel'>
-        {tab === 'overview' ? (
+        {activeTab === 'overview' ? (
           <OverviewTab
             snapshot={snapshot}
             roles={roles}
@@ -406,7 +415,7 @@ export function MarketplaceProjectDetailPage(): JSX.Element {
             }}
           />
         ) : null}
-        {tab === 'content' ? (
+        {activeTab === 'content' ? (
           <div className='page-grid'>
             <ContentEditor
               project={snapshot.project}
@@ -426,7 +435,7 @@ export function MarketplaceProjectDetailPage(): JSX.Element {
             />
           </div>
         ) : null}
-        {tab === 'media' ? (
+        {activeTab === 'media' ? (
           <SectionState result={snapshot.media} empty={() => false} onRetry={load}>
             {(media) => (
               <MediaEditor
@@ -441,7 +450,7 @@ export function MarketplaceProjectDetailPage(): JSX.Element {
             )}
           </SectionState>
         ) : null}
-        {tab === 'activities' ? (
+        {activeTab === 'activities' ? (
           <SectionState result={snapshot.activities} empty={() => false} onRetry={load}>
             {(activities) => (
               <div className='page-grid'>
@@ -472,7 +481,7 @@ export function MarketplaceProjectDetailPage(): JSX.Element {
             )}
           </SectionState>
         ) : null}
-        {tab === 'team' ? (
+        {activeTab === 'team' ? (
           <SectionState result={snapshot.memberships} empty={() => false} onRetry={load}>
             {(memberships) => (
               <TeamEditor
@@ -487,7 +496,7 @@ export function MarketplaceProjectDetailPage(): JSX.Element {
             )}
           </SectionState>
         ) : null}
-        {tab === 'participants' ? (
+        {activeTab === 'participants' ? (
           <SectionState result={snapshot.participants} empty={() => false} onRetry={load}>
             {(participants) => (
               <ParticipantEditor
@@ -503,10 +512,10 @@ export function MarketplaceProjectDetailPage(): JSX.Element {
             )}
           </SectionState>
         ) : null}
-        {tab === 'airsReports' ? (
+        {activeTab === 'airsReports' ? (
           <AirsReportEditor project={snapshot.project} roles={roles} />
         ) : null}
-        {tab === 'comments' ? (
+        {activeTab === 'comments' ? (
           <CommentModerationQueue
             project={snapshot.project}
             initialPending={snapshot.comments}
@@ -517,7 +526,7 @@ export function MarketplaceProjectDetailPage(): JSX.Element {
             }}
           />
         ) : null}
-        {tab === 'history' ? <AuditHistory project={snapshot.project} roles={roles} /> : null}
+        {activeTab === 'history' ? <AuditHistory project={snapshot.project} roles={roles} /> : null}
       </div>
     </div>
   );

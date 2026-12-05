@@ -151,6 +151,8 @@ function adminRepository(scopedProjects: string[] = [projectA.id]) {
     audits,
     findProject: async (id: string) =>
       [projectA, projectB].find((project) => project.id === id) ?? null,
+    // Panel logins here hold their own memberships.
+    linkedMemberSubject: async () => null,
     actorHasScope: async (
       _actor: unknown,
       _roles: unknown,

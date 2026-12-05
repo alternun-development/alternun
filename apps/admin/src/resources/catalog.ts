@@ -95,6 +95,17 @@ export const adminResources: AdminResourceDefinition[] = [
     },
   },
   {
+    name: 'marketplace-honor-desk',
+    list: '/honor-desk',
+    surfaces: ['internal', 'partner'],
+    meta: {
+      title: marketplaceCopy.honorDesk.navigation.title,
+      description: marketplaceCopy.honorDesk.navigation.description,
+      endpoint: '/v1/admin/enterprises/:enterpriseId/honor-awards/desk',
+      emptyState: marketplaceCopy.honorDesk.empty,
+    },
+  },
+  {
     name: 'marketplace-airs-reports',
     list: '/airs-reports',
     surfaces: ['internal'],

@@ -258,6 +258,95 @@ test('guard checks project scope when moderator is combined with a scoped role',
   assert.equal(await guard.canActivate(guardContext(['platform_owner']) as never), true);
 });
 
+function moderatorContext(overrides: Partial<AdminPrincipal>) {
+  const context = guardContext(['project_moderator']);
+  const request = context.switchToHttp().getRequest();
+  request.adminPrincipal = { ...request.adminPrincipal, ...overrides };
+  Reflect.defineMetadata(
+    'marketplace:authorization',
+    { permission: 'comments:moderate', scope: 'project' },
+    context.getHandler()
+  );
+  return { context, request };
+}
+
+test('a panel login with a verified email acts as the app account that holds the memberships', async () => {
+  const links: unknown[][] = [];
+  const scopeSubjects: string[] = [];
+  const guard = new MarketplaceAdminGuard(
+    { canActivate: async () => true } as never,
+    {
+      findProject: async () => project,
+      linkedMemberSubject: async (...args: unknown[]) => {
+        links.push(args);
+        return 'app-user-1';
+      },
+      actorHasScope: async (actor: { subject: string }) => {
+        scopeSubjects.push(actor.subject);
+        return actor.subject === 'app-user-1';
+      },
+      audit: async () => undefined,
+    } as never
+  );
+
+  const { context, request } = moderatorContext({
+    sub: 'authentik-uuid',
+    email: 'mod@example.test',
+    emailVerified: true,
+  });
+  assert.equal(await guard.canActivate(context as never), true);
+  assert.deepEqual(links, [['issuer', 'authentik-uuid', 'mod@example.test']]);
+  assert.deepEqual(scopeSubjects, ['app-user-1']);
+  assert.equal(request.adminPrincipal.sub, 'app-user-1');
+});
+
+test('the panel login keeps its own id without a verified email or with a global role', async () => {
+  let links = 0;
+  const guard = new MarketplaceAdminGuard(
+    { canActivate: async () => true } as never,
+    {
+      findProject: async () => project,
+      linkedMemberSubject: async () => {
+        links += 1;
+        return 'app-user-1';
+      },
+      actorHasScope: async () => true,
+      audit: async () => undefined,
+    } as never
+  );
+
+  const unverified = moderatorContext({ email: 'mod@example.test', emailVerified: false });
+  assert.equal(await guard.canActivate(unverified.context as never), true);
+  assert.equal(unverified.request.adminPrincipal.sub, 'project_moderator-subject');
+
+  const global = moderatorContext({
+    roles: ['platform_owner'],
+    email: 'owner@example.test',
+    emailVerified: true,
+  });
+  assert.equal(await guard.canActivate(global.context as never), true);
+  assert.equal(global.request.adminPrincipal.sub, 'project_moderator-subject');
+  assert.equal(links, 0);
+});
+
+test('a panel login that holds memberships of its own or matches no app account is unchanged', async () => {
+  const guard = new MarketplaceAdminGuard(
+    { canActivate: async () => true } as never,
+    {
+      findProject: async () => project,
+      linkedMemberSubject: async () => null,
+      actorHasScope: async () => true,
+      audit: async () => undefined,
+    } as never
+  );
+  const { context, request } = moderatorContext({
+    email: 'mod@example.test',
+    emailVerified: true,
+  });
+  assert.equal(await guard.canActivate(context as never), true);
+  assert.equal(request.adminPrincipal.sub, 'project_moderator-subject');
+});
+
 function mediaRecord(
   kind: string,
   overrides: Partial<ProjectMediaRecord> = {}

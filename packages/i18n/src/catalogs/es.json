@@ -831,7 +831,15 @@
           "sub_admin": "Sub admin",
           "project_moderator": "Moderador de proyecto",
           "partner_readonly": "Solo lectura"
-        }
+        },
+        "accessTitle": "Dónde tienes acceso",
+        "accessHint": "Muestra los proyectos y empresas donde tienes este rol",
+        "close": "Cerrar",
+        "globalAccess": "Todos los proyectos y empresas",
+        "globalAccessDetail": "Rol de Alternun para toda la plataforma",
+        "noScopes": "Aún no tienes proyectos asignados",
+        "noScopesDetail": "Un administrador del proyecto o de la empresa te los asigna.",
+        "wholeEnterprise": "Toda la empresa y sus proyectos"
       },
       "screenTitle": "Mi perfil",
       "signInPrompt": "Inicia sesión para ver tu perfil",
@@ -1210,7 +1218,17 @@
           "airsOnlyReleased": "Se enviaron +{{amount}} Airs, sin galardón. La persona recibió un correo.",
           "airsOnlyPending": "Quedó en revisión: los +{{amount}} Airs se entregan cuando un aprobador lo confirme.",
           "airsOnlyAwaitingAccount": "La persona aún no tiene cuenta: le enviamos un correo para crearla y recibir los +{{amount}} Airs.",
-          "airsOnlySwitch": "Solo los Airs: la persona ya tiene el galardón"
+          "airsOnlySwitch": "Solo los Airs: la persona ya tiene el galardón",
+          "perNightLockedHint": "Bloqueado para evitar cambios por error. Desbloquéalo para cambiar la recompensa.",
+          "perNightLocked": "Bloqueado",
+          "perNightUnlocked": "Desbloqueado",
+          "unlockPerNight": "Desbloquear",
+          "lockPerNight": "Bloquear",
+          "confirmPerNight": "¿Seguro que quieres cambiar las recompensas? El galardón pasa de {{from}} a {{to}} Airs por noche.",
+          "confirmPerNightAction": "Sí, cambiar",
+          "confirmPerNightAgain": "Confírmalo otra vez: {{from}} → {{to}} Airs por noche en su tarjeta, sus productos y cada mostrador.",
+          "confirmPerNightAgainAction": "Confirmar el cambio",
+          "cancelPerNight": "Cancelar"
         },
         "card": {
           "stamp": "• Proyecto Airs {{year}} • Impacto positivo ambiental",

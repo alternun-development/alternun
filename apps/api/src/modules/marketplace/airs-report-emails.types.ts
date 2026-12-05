@@ -14,6 +14,13 @@ export interface AirsReportEmailContext {
   appUrl: string;
   /** The honor award (galardón) that comes with the report's medal, shown with its art. */
   honorAward?: AirsReportHonorAward | null;
+  /** Who issued the Airs, when their account can be resolved. */
+  issuer?: AirsReportIssuer | null;
+}
+
+export interface AirsReportIssuer {
+  email: string | null;
+  username: string | null;
 }
 
 export interface AirsReportHonorAward {
@@ -45,4 +52,6 @@ export interface AirsReportNotifierDependencies {
   honorAward?: (medalId: string) => Promise<AirsReportHonorAward | null>;
   /** Verified email of whoever submitted a report, or null when unknown. */
   submitterEmail?: (issuer: string, subject: string) => Promise<string | null>;
+  /** Email and username of whoever submitted a report, or null when unknown. */
+  submitterProfile?: (issuer: string, subject: string) => Promise<AirsReportIssuer | null>;
 }
