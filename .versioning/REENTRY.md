@@ -4,7 +4,7 @@ Schema: 1.1
 Version: 1.0.294
 Phase: building
 
-Next micro-step: Review and commit the Report > History sub-tab (migration 20261205_0001, API routes report/history, mobile list + detail, paged team emails), then release
+Next micro-step: Merge the v1.2.42 develop→master PR once approved (applies migrations 20261205_0001/0002 in prod), then run Sync Master To Develop; next: Codex P2 desk scope for project-only moderators
 
 Milestone: Alternun Wallet System (non-custodial, multi-chain) (id: wallet-system)
 Roadmap: .versioning/ROADMAP.md

@@ -15,7 +15,7 @@
   },
   "currentPhase": "building",
   "dependencies": [],
-  "lastUpdated": "2026-12-05T16:54:27.239Z",
+  "lastUpdated": "2026-12-05T17:13:29.171Z",
   "milestone": {
     "id": "wallet-system",
     "title": "Alternun Wallet System (non-custodial, multi-chain)"
@@ -23,7 +23,7 @@
   "milestones": [],
   "nextSteps": [
     {
-      "description": "Review and commit the Report > History sub-tab (migration 20261205_0001, API routes report/history, mobile list + detail, paged team emails), then release",
+      "description": "Merge the v1.2.42 develop→master PR once approved (applies migrations 20261205_0001/0002 in prod), then run Sync Master To Develop; next: Codex P2 desk scope for project-only moderators",
       "id": "next",
       "priority": 1
     }
