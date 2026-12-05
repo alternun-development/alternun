@@ -78,6 +78,7 @@ export class AirsReportService {
       },
       approverEmails: () => this.repository.listApproverEmails(),
       submitterEmail: (issuer, subject) => this.repository.findSubmitterEmail(issuer, subject),
+      submitterProfile: (issuer, subject) => this.repository.findSubmitterProfile(issuer, subject),
       honorAward: (medalId) => this.repository.findHonorAwardForMedal(medalId),
     };
     this.notifyIssued = notifyIssued ?? createAirsReportNotifier(dependencies);

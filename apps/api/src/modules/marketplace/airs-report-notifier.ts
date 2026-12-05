@@ -105,11 +105,16 @@ export function createAirsReportNotifier(
       report.medalId && dependencies.honorAward
         ? await dependencies.honorAward(report.medalId).catch(() => null)
         : null;
+    const issuer = await (
+      dependencies.submitterProfile?.(report.submittedBy.issuer, report.submittedBy.subject) ??
+      Promise.resolve(null)
+    ).catch(() => null);
     const context = {
       report,
       projectName,
       appUrl: resolveAirsReportAppUrl(dependencies.env),
       honorAward,
+      issuer,
     };
 
     // A caller that writes to the recipient itself (e.g. the client invitation) skips this one.

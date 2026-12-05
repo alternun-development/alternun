@@ -39,3 +39,43 @@ test('an identity that cannot be a filter value is never queried', async () => {
   assert.equal(await repository.findSubmitterEmail(ISSUER, 'x"),sub.neq.('), null);
   assert.deepEqual(calls, []);
 });
+
+test('the submitter profile gives the email and the Authentik username', async () => {
+  const { client, calls } = fakeClient({
+    email: ' Ada@Example.test ',
+    name: 'Ada Lovelace',
+    raw_claims: { uuid: AUTHENTIK_UUID, username: 'ada.admin' },
+  });
+  const repository = new AirsReportRepository(client);
+
+  assert.deepEqual(await repository.findSubmitterProfile(ISSUER, AUTHENTIK_UUID), {
+    email: 'Ada@Example.test',
+    username: 'ada.admin',
+  });
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0][0], 'or');
+});
+
+test('the submitter username falls back to preferred_username, then the account name', async () => {
+  const preferred = new AirsReportRepository(
+    fakeClient({ email: 'a@example.test', name: 'Ada', raw_claims: { preferred_username: 'ada_p' } })
+      .client
+  );
+  assert.equal((await preferred.findSubmitterProfile(ISSUER, 'admin-1')).username, 'ada_p');
+
+  const named = new AirsReportRepository(
+    fakeClient({ email: 'a@example.test', name: 'Ada', raw_claims: {} }).client
+  );
+  assert.equal((await named.findSubmitterProfile(ISSUER, 'admin-1')).username, 'Ada');
+
+  const none = new AirsReportRepository(fakeClient(null).client);
+  assert.equal(await none.findSubmitterProfile(ISSUER, 'admin-1'), null);
+});
+
+test('a profile lookup with an unsafe identity is never queried', async () => {
+  const { client, calls } = fakeClient({ email: 'ada@example.test' });
+  const repository = new AirsReportRepository(client);
+
+  assert.equal(await repository.findSubmitterProfile(ISSUER, 'x"),sub.neq.('), null);
+  assert.deepEqual(calls, []);
+});
