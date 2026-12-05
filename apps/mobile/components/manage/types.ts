@@ -1,4 +1,5 @@
 import type React from 'react';
+import type { ActivityHistoryClient } from '../../utils/activityHistory.types';
 import type { HonorAwardClient } from '../../utils/honorAwards';
 import type { DetailPalette, Translate } from '../marketplace/types';
 import type {
@@ -99,6 +100,8 @@ export interface ClientPageSummaryProps {
   page: number;
   pageSize: number;
   onPageSize: (size: number) => void;
+  /** Catalog key of the "Showing 11–20 of 37" line, for lists of something other than clients. */
+  rangeKey?: string;
   palette: DetailPalette;
   t: Translate;
 }
@@ -113,9 +116,28 @@ export interface EnterpriseClientListProps {
 export interface ManageReportSectionProps {
   /** Whose report: an enterprise (with its sub-brands and owned projects) or a project. */
   kind: 'enterprise' | 'project';
-  client: Pick<EnterpriseManageClient, 'getReport' | 'sendReport'> & {
+  client: Pick<
+    EnterpriseManageClient,
+    'getReport' | 'sendReport' | 'listHistory' | 'getHistoryItem'
+  > & {
     listTeam(): Promise<Array<{ status: string; memberEmail?: string | null }>>;
   };
+  palette: DetailPalette;
+  t: Translate;
+}
+
+export interface ManageHistorySectionProps {
+  /** Whose history: an enterprise (with its sub-brands and owned projects) or a project. */
+  kind: 'enterprise' | 'project';
+  client: Pick<ActivityHistoryClient, 'listHistory' | 'getHistoryItem'>;
+  palette: DetailPalette;
+  t: Translate;
+}
+
+export interface ManageHistoryDetailProps {
+  entryId: string;
+  client: Pick<ActivityHistoryClient, 'getHistoryItem'>;
+  onBack: () => void;
   palette: DetailPalette;
   t: Translate;
 }

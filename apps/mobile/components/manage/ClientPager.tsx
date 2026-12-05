@@ -28,6 +28,7 @@ export function ClientPageSummary({
   page,
   pageSize,
   onPageSize,
+  rangeKey = 'manage.clients.pager.range',
   palette,
   t,
 }: ClientPageSummaryProps): React.JSX.Element | null {
@@ -41,7 +42,7 @@ export function ClientPageSummary({
         accessibilityLiveRegion='polite'
         style={[styles.range, { color: palette.text }]}
       >
-        {t(pluralKey('manage.clients.pager.range', total), { count: total, from, to })}
+        {t(pluralKey(rangeKey, total), { count: total, from, to })}
       </Text>
       <View accessibilityRole='radiogroup' style={styles.sizes}>
         <Text style={[styles.label, { color: palette.muted }]}>

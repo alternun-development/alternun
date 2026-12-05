@@ -51,6 +51,8 @@ function setup(overrides = {}) {
   const client = {
     getReport: jest.fn(async () => report()),
     sendReport: jest.fn(async (_days, emails) => ({ sent: emails, failed: [] })),
+    listHistory: jest.fn(async () => ({ items: [], hasMore: false, nextOffset: 0 })),
+    getHistoryItem: jest.fn(),
     listTeam: jest.fn(async () => [
       { id: 'm1', role: 'partner_operator', status: 'active', memberEmail: 'Gloria@Taybo.co' },
       { id: 'm2', role: 'sub_admin', status: 'revoked', memberEmail: 'old@taybo.co' },
@@ -165,7 +167,9 @@ describe('ManageReportSection', () => {
     const json = JSON.stringify(r.toJSON());
     expect(json).toContain('manage.report.intro.project');
     expect(json).toContain('manage.report.detail.project');
-    expect(r.root.findAll((node) => node.props.testID === 'enterprise-report-kpi-codes')).toHaveLength(0);
+    expect(
+      r.root.findAll((node) => node.props.testID === 'enterprise-report-kpi-codes')
+    ).toHaveLength(0);
   });
 
   it('keeps the numbers of the period chosen last when an earlier answer arrives late', async () => {
@@ -184,7 +188,9 @@ describe('ManageReportSection', () => {
     expect(byId(r, 'enterprise-report-send')[0].props.disabled).toBe(true);
 
     await act(async () => byId(r, 'enterprise-report-period-7')[0].props.onPress());
-    await act(async () => answers[7](report({ periodDays: 7, totals: { ...report().totals, airsIssued: 70 } })));
+    await act(async () =>
+      answers[7](report({ periodDays: 7, totals: { ...report().totals, airsIssued: 70 } }))
+    );
     await act(async () => answers[30](report()));
     expect(textOf(r, 'enterprise-report-kpi-airs')).toBe('70 (+300)');
     expect(byId(r, 'enterprise-report-send')[0].props.disabled).toBe(false);
@@ -211,5 +217,49 @@ describe('ManageReportSection', () => {
     client.sendReport.mockRejectedValueOnce(new Error('offline'));
     await act(async () => byId(r, 'enterprise-report-send')[0].props.onPress());
     expect(JSON.stringify(r.toJSON())).toContain('manage.report.errors.send');
+  });
+  it('opens the history from its sub-tab and goes back to the summary', async () => {
+    const client = setup();
+    const r = await render(client);
+    expect(client.listHistory).not.toHaveBeenCalled();
+    await act(async () => byId(r, 'enterprise-report-subtab-history')[0].props.onPress());
+    expect(client.listHistory).toHaveBeenCalledWith(0);
+    expect(JSON.stringify(r.toJSON())).toContain('manage.report.history.empty');
+    expect(byId(r, 'enterprise-report-send')).toHaveLength(0);
+    await act(async () => byId(r, 'enterprise-report-subtab-summary')[0].props.onPress());
+    expect(byId(r, 'enterprise-report-send')).toHaveLength(1);
+  });
+
+  it('pages a long team and keeps who was chosen on other pages', async () => {
+    const members = Array.from({ length: 14 }, (_, index) => ({
+      id: `m${index}`,
+      role: 'sub_admin',
+      status: 'active',
+      memberEmail: `p${String(index).padStart(2, '0')}@taybo.co`,
+    }));
+    const client = setup({ listTeam: jest.fn(async () => members) });
+    const r = await render(client);
+    // Ten per page: the first page ends at p09.
+    expect(byId(r, 'enterprise-report-team-p09@taybo.co')).toHaveLength(1);
+    expect(byId(r, 'enterprise-report-team-p10@taybo.co')).toHaveLength(0);
+    expect(JSON.stringify(r.toJSON())).toContain('manage.report.teamPager.range_other');
+
+    await act(async () => byId(r, 'enterprise-report-team-p03@taybo.co')[0].props.onPress());
+    await act(async () => byId(r, 'enterprise-report-team-page-next')[0].props.onPress());
+    expect(byId(r, 'enterprise-report-team-p03@taybo.co')).toHaveLength(0);
+    expect(byId(r, 'enterprise-report-team-p13@taybo.co')).toHaveLength(1);
+    await act(async () => byId(r, 'enterprise-report-team-p13@taybo.co')[0].props.onPress());
+
+    // A bigger page shows everybody and the pager has nothing left to turn.
+    await act(async () => byId(r, 'enterprise-report-team-page-size-25')[0].props.onPress());
+    expect(byId(r, 'enterprise-report-team-p00@taybo.co')).toHaveLength(1);
+    expect(byId(r, 'enterprise-report-team-page-next')).toHaveLength(0);
+    await act(async () => byId(r, 'enterprise-report-send')[0].props.onPress());
+    expect(client.sendReport).toHaveBeenCalledWith(30, ['p03@taybo.co', 'p13@taybo.co']);
+  });
+
+  it('does not page a short team', async () => {
+    const r = await render(setup());
+    expect(byId(r, 'enterprise-report-team-page-size-10')).toHaveLength(0);
   });
 });

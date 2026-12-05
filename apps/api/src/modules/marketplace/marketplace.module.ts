@@ -77,6 +77,8 @@ import { MedalService } from './medal.service';
 import { ACTIVITY_REPORT_EMAIL_SENDER, ActivityReportService } from './activity-report.service';
 import { ActivityReportController } from './activity-report.controller';
 import { ActivityReportRepository } from './activity-report.repository';
+import { ActivityHistoryRepository } from './activity-history.repository';
+import { ActivityHistoryService } from './activity-history.service';
 import { AdminNotificationController } from './admin-notification.controller';
 import { AdminNotificationRepository } from './admin-notification.repository';
 import { AdminNotificationService } from './admin-notification.service';
@@ -162,6 +164,8 @@ import { AdminAccessRepository, AdminAccessService } from './admin-access.servic
     AdminNotificationService,
     ActivityReportRepository,
     ActivityReportService,
+    ActivityHistoryRepository,
+    ActivityHistoryService,
     MedalRepository,
     MedalService,
     HonorAwardRepository,

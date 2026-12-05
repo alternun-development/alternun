@@ -1,5 +1,6 @@
 import { resolveMobileApiBaseUrl } from './runtimeConfig';
 import { imageBlurhash } from './imageBlurhash';
+import type { ActivityHistoryDetail, ActivityHistoryPage } from './activityHistory.types';
 import type {
   EnterpriseReport,
   EnterpriseReportPeriod,
@@ -118,6 +119,10 @@ export interface ManageClient {
   /** The project's activity report, same shape as an enterprise's. */
   getReport(days: EnterpriseReportPeriod): Promise<EnterpriseReport>;
   sendReport(days: EnterpriseReportPeriod, emails: string[]): Promise<EnterpriseReportSendResult>;
+  /** What happened, newest first, a page from `offset`. */
+  listHistory(offset?: number): Promise<ActivityHistoryPage>;
+  /** Full detail of one history entry: who sent it, who received it, who referred them. */
+  getHistoryItem(entryId: string): Promise<ActivityHistoryDetail>;
 }
 
 export const UPLOAD_TYPES = ['image/jpeg', 'image/png', 'image/webp'] as const;
@@ -223,6 +228,9 @@ export function createManageClient(
         method: 'POST',
         body: { days, emails },
       }),
+    listHistory: (offset = 0) => request<ActivityHistoryPage>(`/report/history?offset=${offset}`),
+    getHistoryItem: (entryId) =>
+      request<ActivityHistoryDetail>(`/report/history/${encodeURIComponent(entryId)}`),
   };
 }
 

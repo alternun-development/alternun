@@ -57,6 +57,25 @@ describe('createEnterpriseManageClient', () => {
     expect(fetcher.mock.calls[0][1].headers.Authorization).toBe('Bearer tok');
   });
 
+  it('reads the history a page at a time and the detail of one entry', async () => {
+    const fetcher = jest.fn().mockResolvedValue(response({}));
+    const client = createEnterpriseManageClient(
+      'e1',
+      async () => 'tok',
+      fetcher,
+      'http://api.test'
+    );
+    await client.listHistory();
+    await client.listHistory(30);
+    await client.getHistoryItem('3f1c/9');
+    const calls = fetcher.mock.calls.map(([url, init]) => [url, init.method]);
+    expect(calls).toEqual([
+      [`${base}/report/history?offset=0`, 'GET'],
+      [`${base}/report/history?offset=30`, 'GET'],
+      [`${base}/report/history/3f1c%2F9`, 'GET'],
+    ]);
+  });
+
   it('reads the report for a period and emails it to the chosen people', async () => {
     const fetcher = jest.fn().mockResolvedValue(response({ sent: ['a@b.test'], failed: [] }));
     const client = createEnterpriseManageClient(

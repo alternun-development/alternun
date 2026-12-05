@@ -63,6 +63,20 @@ describe('createManageClient', () => {
     ]);
   });
 
+  it('reads the history a page at a time and the detail of one entry', async () => {
+    const fetcher = jest.fn().mockResolvedValue(response({}));
+    const client = createManageClient('p1', async () => 'tok', fetcher, 'http://api.test');
+    await client.listHistory();
+    await client.listHistory(60);
+    await client.getHistoryItem('3f1c/9');
+    const calls = fetcher.mock.calls.map(([url, init]) => [url, init.method]);
+    expect(calls).toEqual([
+      [`${base}/report/history?offset=0`, 'GET'],
+      [`${base}/report/history?offset=60`, 'GET'],
+      [`${base}/report/history/3f1c%2F9`, 'GET'],
+    ]);
+  });
+
   it('uploads to the signed URL and then saves the image as project media', async () => {
     const fetcher = jest
       .fn()

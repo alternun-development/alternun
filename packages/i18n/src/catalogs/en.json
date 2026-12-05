@@ -1628,6 +1628,95 @@
         }
       },
       "report": {
+        "subtabs": {
+          "summary": "Summary",
+          "history": "History"
+        },
+        "history": {
+          "intro": {
+            "enterprise": "Every action of the company, its sub-brands and the projects it owns: Airs and awards sent, decisions, codes. Tap one to see the detail.",
+            "project": "Every action of the project: Airs and awards sent, decisions, codes. Tap one to see the detail."
+          },
+          "loading": "Loading…",
+          "empty": "No actions recorded yet.",
+          "more": "Show more",
+          "retry": "Try again",
+          "back": "Back to history",
+          "system": "Airs system",
+          "unknownActor": "Person not identified",
+          "amount": "{{amount}} Airs",
+          "by": "By {{actor}}",
+          "to": "To {{recipient}}",
+          "kinds": {
+            "airs_sent": "Airs sent",
+            "honor_award_sent": "Award sent",
+            "airs_approved": "Airs approved",
+            "airs_rejected": "Airs rejected",
+            "airs_cancelled": "Airs cancelled",
+            "airs_reversed": "Airs reversed",
+            "honor_award_granted": "Award granted",
+            "honor_award_revoked": "Award revoked",
+            "code_created": "Award code created",
+            "code_revoked": "Award code revoked"
+          },
+          "errors": {
+            "load": "We couldn't load the history. Try again.",
+            "detail": "We couldn't load the detail. Try again."
+          },
+          "status": {
+            "pending": "Waiting to be claimed",
+            "claimed": "Claimed",
+            "revoked": "Revoked",
+            "expired": "Expired",
+            "active": "Active"
+          },
+          "sentBy": "Sent by",
+          "recipient": "Recipient",
+          "noAccount": "No Airs account yet",
+          "referredBy": "Referred by",
+          "noReferrer": "No referrer",
+          "airs": "Airs",
+          "document": "Document: {{number}}",
+          "decision": {
+            "auto": "Approved automatically by the rules",
+            "manual": "Decided by a person"
+          },
+          "reason": "Reason: {{reason}}",
+          "releasedAt": "Credited on {{date}}",
+          "award": "Award",
+          "nights": "Nights: {{count}}",
+          "grant": "Award delivery",
+          "source": {
+            "manual": "Given by hand",
+            "project_medal": "Given along with Airs"
+          },
+          "reference": "Reference: {{reference}}",
+          "awardedAt": "Granted on {{date}}",
+          "claimedAt": "Claimed on {{date}}",
+          "revokedAt": "Revoked on {{date}}",
+          "code": "Award code",
+          "redemptions": "{{used}} of {{max}} redeemed",
+          "expiresAt": "Expires on {{date}}",
+          "createdBy": "Created by {{email}}",
+          "steps": "Step by step",
+          "stepActions": {
+            "airs_report_submitted": "Airs sent",
+            "airs_report_auto_approved": "Approved by the rules",
+            "airs_report_approved": "Approved",
+            "airs_report_rejected": "Rejected",
+            "airs_report_awaiting_claim": "Waiting for the person to sign up",
+            "airs_report_claimed": "Claimed by the person",
+            "airs_report_released": "Credited",
+            "airs_report_reward_unlocked": "Reward unlocked",
+            "airs_report_cancelled": "Cancelled",
+            "airs_report_reversed": "Reversed",
+            "airs_report_recipient_lookup": "Recipient looked up",
+            "honor_award_granted": "Award granted",
+            "honor_award_revoked": "Award revoked",
+            "honor_award_code_created": "Code created",
+            "honor_award_code_revoked": "Code revoked"
+          }
+        },
         "intro": {
           "enterprise": "Email the activity of the enterprise, its sub-brands and the projects it owns. Numbers only, no personal data.",
           "project": "Email the project's activity. Numbers only, no personal data."
@@ -1653,6 +1742,11 @@
         "sendTitle": "Send by email",
         "team": "Your team",
         "noTeam": "Your team has no emails yet.",
+        "teamPagination": "Team pages",
+        "teamPager": {
+          "range_one": "{{count}} person",
+          "range_other": "Showing {{from}}–{{to}} of {{count}} people"
+        },
         "extra": "Other emails",
         "extraHint": "Separate emails with commas or new lines.",
         "invalid": "Check these emails: {{emails}}",

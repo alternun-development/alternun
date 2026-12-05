@@ -1,3 +1,23 @@
+## [1.2.43](https://github.com/alternun-development/alternun/compare/v1.2.42...v1.2.43) (2026-12-05)
+
+### Bug Fixes
+
+- **history:** enterprise awards in scope, claim codes have no recipient, cover the detail view ([461f237](https://github.com/alternun-development/alternun/commit/461f2379842c086b046fd2791f0ba9e36c938cb7))
+
+## [1.2.42](https://github.com/alternun-development/alternun/compare/v1.2.41...v1.2.42) (2026-12-05)
+
+### Changes
+
+- **reentry:** next step after v1.2.42 promotion ([8a8a7de](https://github.com/alternun-development/alternun/commit/8a8a7ded61295c81dc927612900ecf010c506024))
+
+### Bug Fixes
+
+- **repo:** artifact, graph.db ([839fff2](https://github.com/alternun-development/alternun/commit/839fff2ee4ac38709f43b10d98ed63372f6abf5b))
+
+### Features
+
+- **manage:** report history sub-tab, paginated team emails, Agrosilicium on La Matilde ([e10cfd6](https://github.com/alternun-development/alternun/commit/e10cfd6a6d811bf6bba7f7d1fb8fe1bd794a3da9))
+
 ## [1.2.41](https://github.com/alternun-development/alternun/compare/v1.2.39...v1.2.41) (2026-12-04)
 
 ### Bug Fixes

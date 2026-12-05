@@ -1,5 +1,6 @@
 import { resolveMobileApiBaseUrl } from './runtimeConfig';
 import { imageBlurhash } from './imageBlurhash';
+import type { ActivityHistoryDetail, ActivityHistoryPage } from './activityHistory.types';
 import {
   ManageRequestError,
   mergeEdited,
@@ -185,6 +186,10 @@ export interface EnterpriseManageClient {
   getReport(days: EnterpriseReportPeriod): Promise<EnterpriseReport>;
   /** Emails the report to each address, one email per person. */
   sendReport(days: EnterpriseReportPeriod, emails: string[]): Promise<EnterpriseReportSendResult>;
+  /** What happened, newest first, a page from `offset`. */
+  listHistory(offset?: number): Promise<ActivityHistoryPage>;
+  /** Full detail of one history entry: who sent it, who received it, who referred them. */
+  getHistoryItem(entryId: string): Promise<ActivityHistoryDetail>;
 }
 
 export function createEnterpriseManageClient(
@@ -313,6 +318,9 @@ export function createEnterpriseManageClient(
         method: 'POST',
         body: { days, emails },
       }),
+    listHistory: (offset = 0) => request<ActivityHistoryPage>(`/report/history?offset=${offset}`),
+    getHistoryItem: (entryId) =>
+      request<ActivityHistoryDetail>(`/report/history/${encodeURIComponent(entryId)}`),
   };
 }
 

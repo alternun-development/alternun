@@ -18,6 +18,7 @@ import {
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 import { SendOwnReportDto } from './activity-report.controller';
+import { ActivityHistoryService } from './activity-history.service';
 import { ActivityReportService } from './activity-report.service';
 import { CreateProjectMediaDto, CreateUploadUrlDto, UpdateProjectDto } from './marketplace.dto';
 import { MarketplaceExceptionFilter, marketplaceError } from './marketplace.errors';
@@ -68,7 +69,8 @@ export class ProjectManageController {
     private readonly comments: MarketplaceCommentService,
     private readonly clients: ProjectClientService,
     private readonly reports: AirsReportService,
-    private readonly activityReports: ActivityReportService
+    private readonly activityReports: ActivityReportService,
+    private readonly history: ActivityHistoryService
   ) {}
 
   @Get()
@@ -371,6 +373,29 @@ export class ProjectManageController {
   ) {
     const { principal } = await this.access.resolve(bearer(authorization), projectId);
     return this.activityReports.ownReport(principal, { projectId }, days);
+  }
+
+  @Get('report/history')
+  @ApiOperation({ summary: 'What happened in the project.' })
+  async reportHistory(
+    @Headers('authorization') authorization: string | undefined,
+    @Param('projectId', new ParseUUIDPipe({ version: '4' })) projectId: string,
+    @Query('offset') offset?: string,
+    @Query('limit') limit?: string
+  ) {
+    const { principal } = await this.access.resolve(bearer(authorization), projectId);
+    return this.history.list(principal, { projectId }, offset, limit);
+  }
+
+  @Get('report/history/:entryId')
+  @ApiOperation({ summary: 'Full detail of one entry of the project history.' })
+  async reportHistoryEntry(
+    @Headers('authorization') authorization: string | undefined,
+    @Param('projectId', new ParseUUIDPipe({ version: '4' })) projectId: string,
+    @Param('entryId', new ParseUUIDPipe({ version: '4' })) entryId: string
+  ) {
+    const { principal } = await this.access.resolve(bearer(authorization), projectId);
+    return this.history.detail(principal, { projectId }, entryId);
   }
 
   @Post('report/send')

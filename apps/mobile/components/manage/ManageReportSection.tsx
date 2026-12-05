@@ -1,14 +1,19 @@
 import React, { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { CLIENT_PAGE_SIZES, ClientPageSummary, pageOf } from './ClientPager';
 import { ManageField } from './ManageField';
+import { ManageHistorySection } from './ManageHistorySection';
 import { manageStyles } from './styles';
 import type { ManageReportSectionProps } from './types';
 import type { EnterpriseReport, EnterpriseReportPeriod } from '../../utils/enterpriseManage';
+import { DirectoryPagination } from '../marketplace/DirectoryControls';
 import { pluralKey } from '../marketplace/publicDisplay';
 
 export const REPORT_PERIODS: readonly EnterpriseReportPeriod[] = [7, 30, 90];
 /** Same cap as the API. */
 export const REPORT_MAX_RECIPIENTS = 20;
+
+const SUBTABS = ['summary', 'history'] as const;
 
 const EMAIL_PATTERN = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const KNOWN_ERRORS = new Set([
@@ -74,9 +79,9 @@ function errorKey(error: unknown): string {
 }
 
 /**
- * "Report" tab of an enterprise (with its sub-brands and the projects it owns) or of a project:
- * its activity and a form to email it to its team or to other people. Counts only, no personal
- * data.
+ * "Report" tab of an enterprise (with its sub-brands and the projects it owns) or of a project.
+ * "Summary" has its activity as counts and a form to email it to its team or to other people;
+ * "History" lists each action done, with who did it and who got it.
  */
 export function ManageReportSection({
   kind,
@@ -84,11 +89,14 @@ export function ManageReportSection({
   palette,
   t,
 }: ManageReportSectionProps): React.JSX.Element {
+  const [subtab, setSubtab] = useState<(typeof SUBTABS)[number]>('summary');
   const [days, setDays] = useState<EnterpriseReportPeriod>(30);
   const [report, setReport] = useState<EnterpriseReport | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [team, setTeam] = useState<string[]>([]);
   const [chosen, setChosen] = useState<string[]>([]);
+  const [teamPage, setTeamPage] = useState(1);
+  const [teamPageSize, setTeamPageSize] = useState<number>(CLIENT_PAGE_SIZES[0]);
   const [extraText, setExtraText] = useState('');
   const [sending, setSending] = useState(false);
   const [result, setResult] = useState<{ sent: string[]; failed: string[] } | null>(null);
@@ -129,6 +137,12 @@ export function ManageReportSection({
       .catch(() => setTeam([]));
   }, [client]);
 
+  // What is chosen stays chosen across pages; the pages only keep a long team from stretching the card.
+  const {
+    pageItems: teamItems,
+    pageCount: teamPageCount,
+    currentPage,
+  } = pageOf(team, teamPage, teamPageSize);
   const extra = parseEmails(extraText);
   const recipients = Array.from(new Set<string>([...chosen, ...extra.emails]));
   const tooMany = recipients.length > REPORT_MAX_RECIPIENTS;
@@ -155,8 +169,44 @@ export function ManageReportSection({
     }
   }
 
+  const tabs = (
+    <View accessibilityRole='tablist' style={manageStyles.row}>
+      {SUBTABS.map((key) => {
+        const selected = key === subtab;
+        return (
+          <Pressable
+            key={key}
+            testID={`enterprise-report-subtab-${key}`}
+            accessibilityRole='tab'
+            accessibilityState={{ selected }}
+            onPress={() => setSubtab(key)}
+            style={[
+              styles.chip,
+              { borderColor: selected ? palette.primary : palette.border },
+              selected && { backgroundColor: palette.mist },
+            ]}
+          >
+            <Text style={{ color: selected ? palette.primaryDeep : palette.muted }}>
+              {t(`manage.report.subtabs.${key}`)}
+            </Text>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+
+  if (subtab === 'history') {
+    return (
+      <View style={styles.root}>
+        {tabs}
+        <ManageHistorySection kind={kind} client={client} palette={palette} t={t} />
+      </View>
+    );
+  }
+
   return (
     <View style={styles.root}>
+      {tabs}
       <Text style={[manageStyles.muted, { color: palette.muted }]}>
         {t(`manage.report.intro.${kind}`)}
       </Text>
@@ -235,7 +285,7 @@ export function ManageReportSection({
             {t('manage.report.noTeam')}
           </Text>
         ) : (
-          team.map((email) => {
+          teamItems.map((email) => {
             const checked = chosen.includes(email);
             return (
               <Pressable
@@ -259,6 +309,32 @@ export function ManageReportSection({
             );
           })
         )}
+        {team.length > CLIENT_PAGE_SIZES[0] ? (
+          <>
+            <ClientPageSummary
+              idPrefix='enterprise-report-team'
+              total={team.length}
+              page={currentPage}
+              pageSize={teamPageSize}
+              onPageSize={(size) => {
+                setTeamPageSize(size);
+                setTeamPage(1);
+              }}
+              rangeKey='manage.report.teamPager.range'
+              palette={palette}
+              t={t}
+            />
+            <DirectoryPagination
+              idPrefix='enterprise-report-team'
+              label={t('manage.report.teamPagination')}
+              page={currentPage}
+              pageCount={teamPageCount}
+              palette={palette}
+              t={t}
+              onChange={setTeamPage}
+            />
+          </>
+        ) : null}
         <ManageField
           label={t('manage.report.extra')}
           value={extraText}

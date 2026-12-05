@@ -89,6 +89,8 @@ function client(extra: Partial<EnterpriseManageClient> = {}): EnterpriseManageCl
     listClientList: jest.fn(async () => []),
     getReport: jest.fn(),
     sendReport: jest.fn(async () => ({ sent: [], failed: [] })),
+    listHistory: jest.fn(async () => ({ items: [], hasMore: false, nextOffset: 0 })),
+    getHistoryItem: jest.fn(),
     ...extra,
   };
 }

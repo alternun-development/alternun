@@ -124,6 +124,8 @@ function client(over: ManageOverview, extra: Partial<ManageClient> = {}): Manage
       },
     })),
     sendReport: jest.fn(async (_days, emails) => ({ sent: emails, failed: [] })),
+    listHistory: jest.fn(async () => ({ items: [], hasMore: false, nextOffset: 0 })),
+    getHistoryItem: jest.fn(),
     ...extra,
   } as ManageClient;
 }
