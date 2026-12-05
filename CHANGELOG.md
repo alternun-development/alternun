@@ -1,3 +1,14 @@
+## [1.2.41](https://github.com/alternun-development/alternun/compare/v1.2.40-dev.0...v1.2.41) (2026-12-05)
+
+### Bug Fixes
+
+- **repo:** fix(repo): artifact, graph.db
+- **repo:** ci: run the builds in parallel with the checks and build the docs one locale per job
+
+### Bug Fixes
+
+- **repo:** artifact, graph.db ([53a0094](https://github.com/alternun-development/alternun/commit/53a0094949a93cc04a0aea863c94be97dc9f6495))
+
 ## [1.2.40](https://github.com/alternun-development/alternun/compare/v1.2.39...v1.2.40) (2026-12-05)
 
 ### Bug Fixes

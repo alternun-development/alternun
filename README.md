@@ -120,22 +120,18 @@ Routine production releases must use `pnpm release:patch` followed by `pnpm rele
 The root README is kept aligned with the current release state by the local README maintenance hook. `pnpm version:validate` now includes the README guard, and the release flow refreshes the version line, latest changes block, and support contact automatically.
 The CI test job now generates `apps/mobile/coverage/lcov.info` and uploads it to Codecov.
 
-Current version: **1.2.40**
+Current version: **1.2.41**
 
-## 📋 Latest Changes (v1.2.40)
+## 📋 Latest Changes (v1.2.41)
 
 ### Bug Fixes
 
 - **repo:** fix(repo): artifact, graph.db
-- **repo:** feat(airs): the tracking email names who issued the Airs by email and username
+- **repo:** ci: run the builds in parallel with the checks and build the docs one locale per job
 
 ### Bug Fixes
 
-- **repo:** artifact, graph.db ([b5bcc9e](https://github.com/alternun-development/alternun/commit/b5bcc9e48c3021c4e6480d265ac73d050edd0fc4))
-
-### Features
-
-- **airs:** the tracking email names who issued the Airs by email and username ([36f48d0](https://github.com/alternun-development/alternun/commit/36f48d0758fd80356f981610da985df6cd8e756e))
+- **repo:** artifact, graph.db ([53a0094](https://github.com/alternun-development/alternun/commit/53a0094949a93cc04a0aea863c94be97dc9f6495))
 
 For full version history, see [CHANGELOG.md](./CHANGELOG.md) and [GitHub releases](https://github.com/alternun-development/alternun/releases)
 
