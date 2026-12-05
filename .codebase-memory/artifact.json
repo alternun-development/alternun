@@ -1,11 +1,11 @@
 {
     "schema_version": 1,
-    "commit": "36f48d0758fd80356f981610da985df6cd8e756e",
-    "indexed_at": "2026-12-05T01:38:43Z",
+    "commit": "a9a713e54a235a179b89c152dff9dd0d83ec32fc",
+    "indexed_at": "2026-12-05T02:28:30Z",
     "project": "home-ed-Documents-Alternun-alternun",
     "nodes": 23489,
-    "edges": 52220,
+    "edges": 52219,
     "original_size": 52822016,
-    "compressed_size": 8996095,
+    "compressed_size": 8996654,
     "compression_level": 3
 }
