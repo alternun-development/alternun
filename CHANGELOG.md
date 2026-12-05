@@ -2,10 +2,6 @@
 
 ### Bug Fixes
 
-- **repo:** fix(history): enterprise awards in scope, claim codes have no recipient, cover the detail view
-
-### Bug Fixes
-
 - **history:** enterprise awards in scope, claim codes have no recipient, cover the detail view ([461f237](https://github.com/alternun-development/alternun/commit/461f2379842c086b046fd2791f0ba9e36c938cb7))
 
 ## [1.2.42](https://github.com/alternun-development/alternun/compare/v1.2.41...v1.2.42) (2026-12-05)

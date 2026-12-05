@@ -126,10 +126,6 @@ Current version: **1.2.43**
 
 ### Bug Fixes
 
-- **repo:** fix(history): enterprise awards in scope, claim codes have no recipient, cover the detail view
-
-### Bug Fixes
-
 - **history:** enterprise awards in scope, claim codes have no recipient, cover the detail view ([461f237](https://github.com/alternun-development/alternun/commit/461f2379842c086b046fd2791f0ba9e36c938cb7))
 
 For full version history, see [CHANGELOG.md](./CHANGELOG.md) and [GitHub releases](https://github.com/alternun-development/alternun/releases)
