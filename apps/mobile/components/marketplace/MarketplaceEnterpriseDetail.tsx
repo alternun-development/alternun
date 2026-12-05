@@ -321,25 +321,7 @@ export function MarketplaceEnterpriseDetailView({
                 <ChevronRight size={15} color={palette.primaryDeep} />
               </Pressable>
             ) : null}
-            {/* The website link sits next to the name and wraps below it on narrow screens. */}
-            <View testID='enterprise-detail-title-row' style={styles.titleRow}>
-              <Text style={[styles.title, { color: palette.text }]}>{enterprise.displayName}</Text>
-              {enterprise.websiteUrl ? (
-                <Pressable
-                  testID='enterprise-detail-website'
-                  accessibilityRole='link'
-                  accessibilityLabel={t('explorer.enterprises.detail.website')}
-                  onPress={() => void openUrl(enterprise.websiteUrl!)}
-                  hitSlop={8}
-                  style={[styles.websiteLink, { borderColor: palette.border }]}
-                >
-                  <ExternalLink size={14} color={palette.primaryDeep} />
-                  <Text style={[styles.websiteText, { color: palette.primaryDeep }]}>
-                    {t('explorer.enterprises.detail.website')}
-                  </Text>
-                </Pressable>
-              ) : null}
-            </View>
+            <Text style={[styles.title, { color: palette.text }]}>{enterprise.displayName}</Text>
             {enterprise.sector ? (
               <Text testID='enterprise-detail-sector' style={{ color: palette.muted }}>
                 {enterprise.sector}
@@ -351,6 +333,22 @@ export function MarketplaceEnterpriseDetailView({
                 <MapPin size={16} color={palette.muted} />
                 <Text style={{ color: palette.muted }}>{place}</Text>
               </View>
+            ) : null}
+            {/* The website link closes the header, on its own line under what describes the company. */}
+            {enterprise.websiteUrl ? (
+              <Pressable
+                testID='enterprise-detail-website'
+                accessibilityRole='link'
+                accessibilityLabel={t('explorer.enterprises.detail.website')}
+                onPress={() => void openUrl(enterprise.websiteUrl!)}
+                hitSlop={8}
+                style={[styles.websiteLink, { borderColor: palette.border }]}
+              >
+                <ExternalLink size={14} color={palette.primaryDeep} />
+                <Text style={[styles.websiteText, { color: palette.primaryDeep }]}>
+                  {t('explorer.enterprises.detail.website')}
+                </Text>
+              </Pressable>
             ) : null}
           </View>
 
@@ -519,23 +517,16 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   title: { fontFamily: 'Sculpin-Bold', fontSize: 30, textAlign: 'center', flexShrink: 1 },
-  titleRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    justifyContent: 'center',
-    columnGap: 10,
-    rowGap: 6,
-  },
   metaRow: { flexDirection: 'row', alignItems: 'center', gap: 7 },
   websiteLink: {
-    minHeight: 32,
+    minHeight: 36,
     borderWidth: 1,
     borderRadius: 999,
-    paddingHorizontal: 10,
+    paddingHorizontal: 14,
+    marginTop: 4,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 5,
+    gap: 6,
   },
   websiteText: { fontSize: 13, fontWeight: '800' },
   parentLink: { flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 28 },
