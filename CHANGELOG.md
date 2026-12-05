@@ -1,9 +1,8 @@
 ## [1.2.42](https://github.com/alternun-development/alternun/compare/v1.2.41...v1.2.42) (2026-12-05)
 
-### Bug Fixes
+### Changes
 
-- **repo:** fix(repo): artifact, graph.db
-- **repo:** feat(manage): report history sub-tab, paginated team emails, Agrosilicium on La Matilde
+- **reentry:** next step after v1.2.42 promotion ([8a8a7de](https://github.com/alternun-development/alternun/commit/8a8a7ded61295c81dc927612900ecf010c506024))
 
 ### Bug Fixes
 
