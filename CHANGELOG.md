@@ -1,13 +1,17 @@
-## [1.2.41](https://github.com/alternun-development/alternun/compare/v1.2.40-dev.0...v1.2.41) (2026-12-05)
-
-### Bug Fixes
-
-- **repo:** fix(repo): artifact, graph.db
-- **repo:** ci: run the builds in parallel with the checks and build the docs one locale per job
+## [1.2.41](https://github.com/alternun-development/alternun/compare/v1.2.39...v1.2.41) (2026-12-04)
 
 ### Bug Fixes
 
 - **repo:** artifact, graph.db ([53a0094](https://github.com/alternun-development/alternun/commit/53a0094949a93cc04a0aea863c94be97dc9f6495))
+- **repo:** artifact, graph.db ([b5bcc9e](https://github.com/alternun-development/alternun/commit/b5bcc9e48c3021c4e6480d265ac73d050edd0fc4))
+
+### Changes
+
+- **repo:** run the builds in parallel with the checks and build the docs one locale per job ([a9a713e](https://github.com/alternun-development/alternun/commit/a9a713e54a235a179b89c152dff9dd0d83ec32fc))
+
+### Features
+
+- **airs:** the tracking email names who issued the Airs by email and username ([36f48d0](https://github.com/alternun-development/alternun/commit/36f48d0758fd80356f981610da985df6cd8e756e))
 
 ## [1.2.40](https://github.com/alternun-development/alternun/compare/v1.2.39...v1.2.40) (2026-12-05)
 
