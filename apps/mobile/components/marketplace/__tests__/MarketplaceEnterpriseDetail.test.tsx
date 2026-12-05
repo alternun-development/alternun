@@ -144,15 +144,26 @@ function textOf(node: { children: unknown[] }): string {
 }
 
 describe('Enterprise page header', () => {
-  it('puts the website link on the name row, as an accessible link', async () => {
+  it('closes the header with the website link, under the name, status and place', async () => {
     const openUrl = jest.fn(() => Promise.resolve());
     const renderer = await renderDetail(
-      { ...detail, websiteUrl: 'https://swinggolf.example' },
+      {
+        ...detail,
+        websiteUrl: 'https://swinggolf.example',
+        partnershipStatus: 'in_conversation',
+        location: { municipality: 'Sabaneta' },
+      },
       { openUrl }
     );
-    const row = renderer.root.findByProps({ testID: 'enterprise-detail-title-row' });
-    expect(textOf(row)).toContain('Swing Golf Colombia');
-    const link = row.findByProps({ testID: 'enterprise-detail-website' });
+    const order = (testID: string): number =>
+      JSON.stringify(renderer.toJSON()).indexOf(`"testID":"${testID}"`);
+    const name = JSON.stringify(renderer.toJSON()).indexOf('Swing Golf Colombia');
+    expect(name).toBeGreaterThan(-1);
+    expect(order('profile-partnership')).toBeGreaterThan(name);
+    expect(order('enterprise-detail-place')).toBeGreaterThan(order('profile-partnership'));
+    expect(order('enterprise-detail-website')).toBeGreaterThan(order('enterprise-detail-place'));
+    expect(renderer.root.findAllByProps({ testID: 'enterprise-detail-title-row' })).toHaveLength(0);
+    const link = renderer.root.findByProps({ testID: 'enterprise-detail-website' });
     expect(link.props.accessibilityRole).toBe('link');
     expect(link.props.accessibilityLabel).toBe('explorer.enterprises.detail.website');
     expect(textOf(link)).toBe('explorer.enterprises.detail.website');
