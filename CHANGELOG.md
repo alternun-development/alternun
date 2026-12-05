@@ -1,3 +1,19 @@
+## [1.2.44](https://github.com/alternun-development/alternun/compare/v1.2.43...v1.2.44) (2026-12-05)
+
+### Bug Fixes
+
+- **repo:** chore(reentry): next step after v1.2.43 promotion
+- **repo:** feat(explore): Agrosilicium is a signed partner
+- **repo:** fix(explore): close the enterprise header with the website link
+
+### Bug Fixes
+
+- **explore:** close the enterprise header with the website link ([f3c8ecb](https://github.com/alternun-development/alternun/commit/f3c8ecb6d51fa3bf033257f8debfd6ac3aa0966b))
+
+### Features
+
+- **explore:** Agrosilicium is a signed partner ([9e4c50a](https://github.com/alternun-development/alternun/commit/9e4c50a58c66d6b5ede5c2482146c92c87b73a68))
+
 ## [1.2.43](https://github.com/alternun-development/alternun/compare/v1.2.42...v1.2.43) (2026-12-05)
 
 ### Bug Fixes
