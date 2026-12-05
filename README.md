@@ -120,21 +120,17 @@ Routine production releases must use `pnpm release:patch` followed by `pnpm rele
 The root README is kept aligned with the current release state by the local README maintenance hook. `pnpm version:validate` now includes the README guard, and the release flow refreshes the version line, latest changes block, and support contact automatically.
 The CI test job now generates `apps/mobile/coverage/lcov.info` and uploads it to Codecov.
 
-Current version: **1.2.42**
+Current version: **1.2.43**
 
-## 📋 Latest Changes (v1.2.42)
-
-### Changes
-
-- **reentry:** next step after v1.2.42 promotion ([8a8a7de](https://github.com/alternun-development/alternun/commit/8a8a7ded61295c81dc927612900ecf010c506024))
+## 📋 Latest Changes (v1.2.43)
 
 ### Bug Fixes
 
-- **repo:** artifact, graph.db ([839fff2](https://github.com/alternun-development/alternun/commit/839fff2ee4ac38709f43b10d98ed63372f6abf5b))
+- **repo:** fix(history): enterprise awards in scope, claim codes have no recipient, cover the detail view
 
-### Features
+### Bug Fixes
 
-- **manage:** report history sub-tab, paginated team emails, Agrosilicium on La Matilde ([e10cfd6](https://github.com/alternun-development/alternun/commit/e10cfd6a6d811bf6bba7f7d1fb8fe1bd794a3da9))
+- **history:** enterprise awards in scope, claim codes have no recipient, cover the detail view ([461f237](https://github.com/alternun-development/alternun/commit/461f2379842c086b046fd2791f0ba9e36c938cb7))
 
 For full version history, see [CHANGELOG.md](./CHANGELOG.md) and [GitHub releases](https://github.com/alternun-development/alternun/releases)
 
