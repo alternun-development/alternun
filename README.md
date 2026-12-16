@@ -126,11 +126,7 @@ Current version: **1.2.47**
 
 ### Bug Fixes
 
-- **repo:** fix(i18n): translated logo label and badge text without "verified" (#336)
-
-### Bug Fixes
-
-- **i18n:** translated logo label and badge text without "verified" ([#336](https://github.com/alternun-development/alternun/issues/336)) ([02e85ea](https://github.com/alternun-development/alternun/commit/02e85eaaf2bfb2ffb5d340045f0d2407f9a98783))
+- **i18n:** translated logo label and badge text without "verified" (#336) ([02e85ea](https://github.com/alternun-development/alternun/commit/02e85eaaf2bfb2ffb5d340045f0d2407f9a98783))
 
 For full version history, see [CHANGELOG.md](./CHANGELOG.md) and [GitHub releases](https://github.com/alternun-development/alternun/releases)
 
