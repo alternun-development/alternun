@@ -564,7 +564,9 @@
       }
     },
     "navigation": {
-      "moreSettings": "การตั้งค่าเพิ่มเติม"
+      "moreSettings": "การตั้งค่าเพิ่มเติม",
+      "logoDashboard": "Airs: ไปที่แดชบอร์ดของฉัน",
+      "logoHome": "Airs: ไปที่หน้าแรก"
     },
     "onboarding": {
       "dontShowIntroAgain": "ไม่ต้องแสดงบทนำอีก"
@@ -1014,7 +1016,7 @@
         "reached": "คุณบรรลุเป้าหมาย {{amount}} Airs แล้ว ร่วมฉลองความก้าวหน้าในระบบนิเวศ Alternun",
         "remaining": "อีก {{amount}} Airs เพื่อบรรลุเป้าหมายนี้",
         "unavailable": "ยอด Airs ของคุณยังไม่พร้อมใช้งาน",
-        "accountInfo": "ตรานี้ยืนยันการมีส่วนร่วมของคุณในชุมชน Airs",
+        "accountInfo": "ตรานี้แสดงถึงการมีส่วนร่วมของคุณในชุมชน Airs",
         "shareTitle": "แบ่งปันความสำเร็จ",
         "shareHint": "แชร์ภาพผ่านอุปกรณ์ หรือใช้ลิงก์ตัวอย่างสาธารณะบน X, Facebook และ LinkedIn สำหรับ Instagram ให้แนบภาพที่บันทึกและวางข้อความ",
         "share": "แชร์ภาพ…",

@@ -7,7 +7,7 @@ owner: edcalderon
 area: [mobile, api, data]
 created: 2026-12-15
 issue: https://github.com/alternun-development/alternun/issues/336
-release: next patch after v1.2.44
+release: v1.2.45 / v1.2.46 (1, 4 and side findings); production waits on release PR #337
 depends_on: []
 ---
 
@@ -19,6 +19,11 @@ Partner names, agreement status and logo permissions are tracked internally, nev
 
 Legend: `[x]` done and committed, `[~]` code done but needs a commit, deploy, content or decision,
 `[ ]` todo.
+
+**Status (2026-12-16, checked against the code and the deployed APIs):** 1, 4 and the side
+findings are committed on `develop` (e936a968, 374dda33, 69ad3282) and run on testnet (API 1.2.46).
+Production still runs v1.2.44: release PR #337 (v1.2.46) has every CI check green and waits for the
+merge. 2 and 3 have not started; they wait on the decisions below.
 
 Suggested order: 1 and 4 together (small, both lead to the explorer), then 2 (needs logos and
 written permission), then 3 (data-model change).
@@ -44,15 +49,15 @@ written permission), then 3 (data-model change).
 
 ## 1. Dashboard → explorer button ("Quiero sumar Airs hoy")
 
-- [~] Primary button right under the balance (`HeroStats`), visible without scrolling on a phone
-  (`components/dashboard/EarnAirsCta.tsx`).
-- [~] Animated: a glass capsule that condenses into the official Airs symbol (asset 9 dark /
-  asset 11 light, never redrawn or rotated) on hover or focus and blooms on press before opening
-  the explorer; static with the system's reduced motion or the app's motion level below "full".
-- [~] Opens `/explore?tab=enterprises`; the Projects tab stays one tap away.
-- [~] Zero-Airs state: title + text with the same button as the only action.
-- [~] Explorer reads `?tab=projects|enterprises` (also usable from the landing and emails).
-- [~] Tests for the button, the zero state and the `tab` param.
+- [x] Primary button right under the balance (`HeroStats`), visible without scrolling on a phone
+      (`components/dashboard/EarnAirsCta.tsx`).
+- [x] Animated: a glass capsule that condenses into the official Airs symbol (asset 9 dark /
+      asset 11 light, never redrawn or rotated) on hover or focus and blooms on press before opening
+      the explorer; static with the system's reduced motion or the app's motion level below "full".
+- [x] Opens `/explore?tab=enterprises`; the Projects tab stays one tap away.
+- [x] Zero-Airs state: title + text with the same button as the only action.
+- [x] Explorer reads `?tab=projects|enterprises` (also usable from the landing and emails).
+- [x] Tests for the button, the zero state and the `tab` param.
 - [ ] Tap event for the funnel — **blocked on choosing an analytics tool** (see Decisions).
 
 | Place                 | es                                                                   | en                                                                |
@@ -124,16 +129,16 @@ Revised several times on 2026-12-15 from product feedback: a small "Discover" bu
 to the search instead of the long hero text, the landing's "How to build your Airs Score" cards
 rebuilt as a real search over the catalog, and a dedicated public page.
 
-- [~] Hero: a small "Descubre / Discover" button under "How it works" and "Join now"
-  (`components/onboarding/HeroDiscoverButton.tsx`). At rest a glass circle with a magnifier and a
-  soft pulsing ring; hover or focus opens it into a pill with the label and an arrow. A tap smooth
-  scrolls to the landing's discovery section, then focuses its search with a mint ring that closes
-  onto the field. The scroll is measured on screen at the tap (`scrollToMeasured`), not from stored
-  offsets, and corrects once on arrival. No motion with reduced motion or the app's motion level
-  below "full" (shared `components/common/useFullMotion.ts`, also used by the Dashboard button).
-- [~] Header nav: the fourth item is "Dónde sumar Airs" and scrolls to the discovery section.
-- [~] Landing section "Descubre dónde sumar Airs" replaces the four static benefit cards
-  (`components/discover/DiscoverBrowser.tsx`):
+- [x] Hero: a small "Descubre / Discover" button under "How it works" and "Join now"
+      (`components/onboarding/HeroDiscoverButton.tsx`). At rest a glass circle with a magnifier and a
+      soft pulsing ring; hover or focus opens it into a pill with the label and an arrow. A tap smooth
+      scrolls to the landing's discovery section, then focuses its search with a mint ring that closes
+      onto the field. The scroll is measured on screen at the tap (`scrollToMeasured`), not from stored
+      offsets, and corrects once on arrival. No motion with reduced motion or the app's motion level
+      below "full" (shared `components/common/useFullMotion.ts`, also used by the Dashboard button).
+- [x] Header nav: the fourth item is "Dónde sumar Airs" and scrolls to the discovery section.
+- [x] Landing section "Descubre dónde sumar Airs" replaces the four static benefit cards
+      (`components/discover/DiscoverBrowser.tsx`):
   - search over title, place, region, sector and summary (accent-insensitive);
   - a filters icon inside the field opens a drawer (`DiscoverFiltersDrawer.tsx`; side panel on
     wide screens, bottom sheet on phones) with type, region (department), project category,
@@ -144,26 +149,31 @@ rebuilt as a real search over the catalog, and a dedicated public page.
   - pagination with the explorer's page sizes: grid 2 × 2, list 3, compact 6;
   - one summary row, stacked on phones: an "Explorar todo" card with the number of published
     profiles, beside the global Airs counter in the same card style.
-- [~] Public page `/discover` (`app/discover.tsx`): its own light header with the landing's
-  actions (`PublicHeaderActions`: "Ingresar / Crear cuenta" pill, "Iniciar sesión" on
-  phones, or "Ir a mi Dashboard"; settings button with the same theme / language / more-settings
-  menu), the same search, filters, views and pagination, a sign-up card, footer. Content uses the
-  centred 1200 px column on wide screens. `?q=` and `?kind=project|enterprise` open a search
-  directly.
-- [~] Data: the projects loader now also carries `region` from `locationDetails.department`;
-  companies use `location.department`.
-- [~] Explorer signed out: thin banner at the top inviting to create the account (`/auth`, returning
-  to the explorer).
-- [~] Membership marquee: the symbol rows run edge to edge and fade into the section colour at both
-  ends instead of being cut off.
-- [~] Fixes found on the way:
+- [x] Public page `/discover` (`app/discover.tsx`): its own light header with the landing's
+      actions (`PublicHeaderActions`: "Ingresar / Crear cuenta" pill, "Iniciar sesión" on
+      phones, or "Ir a mi Dashboard"; settings button with the same theme / language / more-settings
+      menu), the same search, filters, views and pagination, a sign-up card, footer. Content uses the
+      centred 1200 px column on wide screens. `?q=` and `?kind=project|enterprise` open a search
+      directly.
+- [x] Data: the projects loader now also carries `region` from `locationDetails.department`;
+      companies use `location.department`.
+- [x] Explorer signed out: thin banner at the top inviting to create the account (`/auth`, returning
+      to the explorer).
+- [x] The Airs logo in the top bar was announced as "Return to dashboard" in fixed English (the
+      proposal read it as a floating button). Its label is now translated and follows where it leads:
+      "Ir a mi Dashboard" signed in, "Ir al inicio" signed out (`navigation.logoDashboard|logoHome`).
+- [x] Discovery and the explorer load every page of the public catalog (the API caps a page at
+      50), so search, filters and counts see every published profile (69ad3282).
+- [x] Membership marquee: the symbol rows run edge to edge and fade into the section colour at both
+      ends instead of being cut off.
+- [x] Fixes found on the way:
   - on phones the landing sections overlap the bottom of the hero while still invisible and were
     catching its taps (Discover button, scroll cue); they take taps only once the page scrolls;
   - on web a section reports its layout only when its own size changes, so the stored section
     offsets went stale; they are now chained from the section heights (the nav lands right).
-- [~] Tests: catalog and filter helpers, data hook, browser (drawer, views, pagination, focus,
-  summary row), filters drawer, hero button, page, `/_sitemap`, route allowlist (`discover`),
-  explorer banner and loader `region`. Checked in the browser on desktop, laptop, tablet and phone.
+- [x] Tests: catalog and filter helpers, data hook, browser (drawer, views, pagination, focus,
+      summary row), filters drawer, hero button, page, `/_sitemap`, route allowlist (`discover`),
+      explorer banner and loader `region`. Checked in the browser on desktop, laptop, tablet and phone.
 - [ ] Design pass on the hero button, the discovery section, the drawer and `/discover` (brand team).
 - [ ] Funnel events landing → discover → sign-up — **blocked on the analytics decision**.
 - [ ] Let search engines index `/discover` and the profiles (meta tags / sitemap) — follow-up.
@@ -188,12 +198,15 @@ the public sees there, so publishing stays a team decision per profile.
 
 ## 5. Side findings
 
-- [~] Landing copy no longer says "verified/verifiable" (en/es/th): rewritten in terms of positive
-  impact and track record; the "AIRS-to-CO₂" tooltip now reads "Airs-to-CO₂". <!-- brand-guard-ignore -->
+- [x] Landing copy no longer says "verified/verifiable" (en/es/th): rewritten in terms of positive
+      impact and track record; the "AIRS-to-CO₂" tooltip now reads "Airs-to-CO₂". <!-- brand-guard-ignore -->
 - [ ] Mixed English/Spanish in cards: the UI is translated, but several profiles only have Spanish
       content, so an English visitor sees Spanish summaries. Content task (translations per profile),
       overlaps testnet-review §6.
-- [~] `/_sitemap` overridden by `app/_sitemap.tsx`, which redirects home.
+- [x] `/_sitemap` overridden by `app/_sitemap.tsx`, which redirects home.
+- [ ] Thai strings added for this work were written by Claude: native review pending.
+- [x] The badge detail `mobile.profile.milestoneDetails.accountInfo` no longer says "verified
+      participation" (en/es/th). The "verificado" strings about confirming the email or account stay.
 
 ## Decisions
 
@@ -203,6 +216,9 @@ the public sees there, so publishing stays a team decision per profile.
   explorer (intents, proposal forms) and `/discover` is the public, search-first entry.
 - Open: which product analytics tool (none today) for the funnel events in 1 and 4.
 - Open: foundation entity vs. organization field (3), and who may create foundation profiles.
+- Open: logo permission for 2 — a column on enterprises and projects toggled from the admin panel
+  — and whether the section shows with fewer than six logos per row.
+- Pending: merge release PR #337 (v1.2.46) to take 1 and 4 to production.
 - Leadership (not engineering): direct contributions to foundations.
 
 ## Evidence

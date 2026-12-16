@@ -86,3 +86,20 @@ it('opens notifications under the pill, at the same place as the menu', () => {
   expect(StyleSheet.flatten(menu.props.style).top).toBe(anchor().top);
   act(() => tree.unmount());
 });
+
+it('names the logo after where it leads: the Dashboard signed in, home signed out', () => {
+  const logoLabels = (tree) =>
+    tree.root
+      .findAll((node) => node.props.accessibilityRole === 'button' && node.props.accessibilityLabel)
+      .map((node) => node.props.accessibilityLabel);
+  let tree;
+  act(() => {
+    tree = renderer.create(<TopNav {...props} activeSection='dashboard' />);
+  });
+  expect(logoLabels(tree)).toContain('navigation.logoDashboard');
+  expect(logoLabels(tree)).not.toContain('Return to dashboard');
+  act(() => tree.update(<TopNav {...props} signedIn={false} activeSection='dashboard' />));
+  expect(logoLabels(tree)).toContain('navigation.logoHome');
+  expect(logoLabels(tree)).not.toContain('navigation.logoDashboard');
+  act(() => tree.unmount());
+});

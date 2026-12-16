@@ -564,7 +564,9 @@
       }
     },
     "navigation": {
-      "moreSettings": "More Settings"
+      "moreSettings": "More Settings",
+      "logoDashboard": "Airs: go to my Dashboard",
+      "logoHome": "Airs: go to the home page"
     },
     "onboarding": {
       "dontShowIntroAgain": "Don't show intro again"
@@ -1014,7 +1016,7 @@
         "reached": "You reached the {{amount}} Airs milestone. Celebrate your progress in the Alternun ecosystem.",
         "remaining": "{{amount}} more Airs to reach this milestone.",
         "unavailable": "Your Airs balance is currently unavailable.",
-        "accountInfo": "This badge recognizes your verified participation in the Airs community.",
+        "accountInfo": "This badge recognizes your participation in the Airs community.",
         "shareTitle": "Share your milestone",
         "shareHint": "Share the personalized image through your device, or use its public preview link on X, Facebook and LinkedIn. For Instagram, attach the saved image and paste your caption.",
         "share": "Share image…",

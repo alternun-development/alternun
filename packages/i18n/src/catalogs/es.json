@@ -564,7 +564,9 @@
       }
     },
     "navigation": {
-      "moreSettings": "Más configuración"
+      "moreSettings": "Más configuración",
+      "logoDashboard": "Airs: ir a mi Dashboard",
+      "logoHome": "Airs: ir al inicio"
     },
     "onboarding": {
       "dontShowIntroAgain": "No mostrar la introducción otra vez"
@@ -1014,7 +1016,7 @@
         "reached": "Alcanzaste el hito de {{amount}} Airs. Celebra tu progreso en el ecosistema Alternun.",
         "remaining": "Te faltan {{amount}} Airs para alcanzar este hito.",
         "unavailable": "Tu saldo Airs no está disponible en este momento.",
-        "accountInfo": "Esta insignia reconoce tu participación verificada en la comunidad Airs.",
+        "accountInfo": "Esta insignia reconoce tu participación en la comunidad Airs.",
         "shareTitle": "Comparte tu logro",
         "shareHint": "Comparte la imagen personalizada desde tu dispositivo o usa su enlace público en X, Facebook y LinkedIn. En Instagram, adjunta la imagen guardada y pega tu texto.",
         "share": "Compartir imagen…",
