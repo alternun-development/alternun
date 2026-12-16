@@ -17,6 +17,7 @@ export function ViewModeTray<T extends string>({
   inactiveIconColor,
   borderColor,
   backgroundColor,
+  height,
 }: ViewModeTrayProps<T>): React.JSX.Element {
   const optionRefs = useRef<Partial<Record<T, View | null>>>({});
 
@@ -35,13 +36,19 @@ export function ViewModeTray<T extends string>({
     optionRefs.current[next]?.focus?.();
   };
   const keyboardProps = Platform.OS === 'web' ? { onKeyDown } : {};
+  // Border (1) and padding (5) on each side leave the rest for round options.
+  const optionSize = height ? height - 12 : undefined;
 
   return (
     <View
       testID={`${idPrefix}-view-switcher`}
       accessibilityRole='radiogroup'
       accessibilityLabel={label}
-      style={[styles.tray, { borderColor, backgroundColor }]}
+      style={[
+        styles.tray,
+        { borderColor, backgroundColor },
+        height ? { height, borderRadius: height / 2 } : null,
+      ]}
       {...keyboardProps}
     >
       {options.map((option) => {
@@ -64,7 +71,13 @@ export function ViewModeTray<T extends string>({
             onPress={() => {
               if (!selected) onChange(option.key);
             }}
-            style={[styles.option, selected && { backgroundColor: activeColor }]}
+            style={[
+              styles.option,
+              optionSize
+                ? { width: optionSize, minHeight: optionSize, borderRadius: optionSize / 2 }
+                : null,
+              selected && { backgroundColor: activeColor },
+            ]}
           >
             <Icon size={16} color={selected ? activeIconColor : inactiveIconColor} />
           </Pressable>

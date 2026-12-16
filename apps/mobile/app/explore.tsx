@@ -52,7 +52,7 @@ import {
   rememberDirectoryView,
 } from '../components/marketplace/directoryPaging';
 import type { DirectoryView } from '../components/marketplace/types';
-import { pluralKey } from '../components/marketplace/publicDisplay';
+import { pluralKey, publicValue } from '../components/marketplace/publicDisplay';
 import {
   canvaEmbedUrl,
   isDirectVideoUrl,
@@ -70,6 +70,7 @@ import type {
 } from './explore.types';
 import { resolveMobileApiBaseUrl } from '../utils/runtimeConfig';
 import { resolveAdminPanelUrl } from '../utils/adminAccess';
+import { useAuth } from '../components/auth/AppAuthProvider';
 import { useAdminAccess } from '../hooks/useAdminAccess';
 import { useAirsReviewAccess } from '../hooks/useAirsReviewAccess';
 import { ExpandableCtaCard } from '../components/explore/ExpandableCtaCard';
@@ -211,6 +212,7 @@ export const loadMarketplaceProjects: LoadMarketplaceProjects = async (locale, s
       theme: project.theme,
       description: project.description,
       waysToContribute: project.waysToContribute,
+      region: publicValue(project.locationDetails?.department) ?? null,
       imageUrl: image?.url ?? null,
       logoUrl: logo?.url ?? null,
       ...(image?.blurhash ? { imageBlurhash: image.blurhash } : {}),
@@ -1167,6 +1169,9 @@ export default function ExplorarScreen(): React.JSX.Element {
   const isGlobalAdmin = useAdminAccess()?.isGlobalAdmin === true;
   // Approvers review Airs in review from the app (GET /v1/me/airs-reports/access).
   const canReviewAirs = useAirsReviewAccess();
+  // The explorer is public; a signed-out visitor gets an invitation to create the account.
+  const { user, loading: authLoading } = useAuth();
+  const showSignUpBanner = !authLoading && !user;
   // Bumped by the header reload button; the directories reload when it changes.
   const [refreshKey, setRefreshKey] = useState(0);
   const isDark = themeMode === 'dark';
@@ -1176,10 +1181,14 @@ export default function ExplorarScreen(): React.JSX.Element {
     (projects: MarketProject[]) => setShowcase(buildShowcase(projects)),
     []
   );
-  const [directory, setDirectory] = useState<'projects' | 'enterprises'>('projects');
-  // `/explore?intent=propose` opens that guide directly, so it can be shared as a link.
-  const params = useLocalSearchParams<{ intent?: string | string[] }>();
+  // `/explore?intent=propose` opens that guide directly, so it can be shared as a link;
+  // `/explore?tab=enterprises` opens that directory (Dashboard and landing buttons).
+  const params = useLocalSearchParams<{ intent?: string | string[]; tab?: string | string[] }>();
   const linkedIntent = Array.isArray(params.intent) ? params.intent[0] : params.intent;
+  const linkedTab = Array.isArray(params.tab) ? params.tab[0] : params.tab;
+  const [directory, setDirectory] = useState<'projects' | 'enterprises'>(() =>
+    linkedTab === 'enterprises' ? 'enterprises' : 'projects'
+  );
   const [intent, setIntent] = useState<IntentKey | null>(() =>
     isIntentKey(linkedIntent) ? linkedIntent : null
   );
@@ -1378,6 +1387,30 @@ export default function ExplorarScreen(): React.JSX.Element {
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
         >
+          {showSignUpBanner ? (
+            <View
+              testID='explorer-signup-banner'
+              style={[
+                styles.signUpBanner,
+                { backgroundColor: palette.mist, borderColor: palette.border },
+              ]}
+            >
+              <Text style={[styles.signUpBannerText, { color: palette.text }]}>
+                {t('explorer.signUpBanner.text')}
+              </Text>
+              <Pressable
+                testID='explorer-signup-banner-cta'
+                accessibilityRole='button'
+                onPress={() => router.push({ pathname: '/auth', params: { next: '/explore' } })}
+                style={({ pressed }) => [
+                  styles.signUpBannerButton,
+                  { backgroundColor: palette.fill, opacity: pressed ? 0.85 : 1 },
+                ]}
+              >
+                <Text style={styles.signUpBannerButtonText}>{t('explorer.signUpBanner.cta')}</Text>
+              </Pressable>
+            </View>
+          ) : null}
           <PageHeader
             testID='explorer-heading'
             title={t('explorer.title')}
@@ -1663,6 +1696,20 @@ const styles = StyleSheet.create({
   cardShadow: CARD_SHADOW,
   intentCard: { borderWidth: 1, borderRadius: 19, padding: 15 },
   intentEmbedded: { borderTopWidth: 1, paddingTop: 14, paddingHorizontal: 4 },
+  signUpBanner: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 10,
+    borderWidth: 1,
+    borderRadius: 14,
+    paddingHorizontal: 14,
+    paddingVertical: 9,
+  },
+  signUpBannerText: { flexShrink: 1, fontSize: 13.5, lineHeight: 19, fontWeight: '600' },
+  signUpBannerButton: { borderRadius: 999, paddingHorizontal: 14, paddingVertical: 7 },
+  signUpBannerButtonText: { color: '#ffffff', fontSize: 13, fontWeight: '800' },
   headerIconButton: {
     width: HEADER_BUTTON_SIZE,
     height: HEADER_BUTTON_SIZE,

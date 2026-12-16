@@ -13,9 +13,11 @@ import {
   UIManager,
   useWindowDimensions,
   type ImageSourcePropType,
+  type StyleProp,
+  type ViewStyle,
 } from 'react-native';
 import { Image as ExpoImage, type ImageContentPosition } from 'expo-image';
-import ProgressiveImage from '../common/ProgressiveImage';
+import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import Animated_Reanimated, {
   cancelAnimation,
   Easing,
@@ -32,12 +34,7 @@ import {
   Star,
   Award,
   Coins,
-  ChevronLeft,
-  ChevronRight,
-  ArrowRight,
   Info,
-  CheckCircle2,
-  X,
   Wallet,
   User,
   Gift,
@@ -65,7 +62,8 @@ import {
   getMembershipMarqueeRepeatCount,
   scaleMembershipMarqueeDuration,
 } from './membershipMarquee';
-import { getBenefitCardDefaultDetailsExpanded } from './benefitCard';
+import type { OpenDiscover } from './PublicLandingPage.types';
+import DiscoverBrowser from '../discover/DiscoverBrowser';
 import { getTokenCardDefaultExpanded } from './tokenCard';
 import DynamicMessageBar, { type DynamicMessageContent } from './DynamicMessageBar';
 import { fetchCommunityAirsTotal, getEligibleSpendReference } from './communityAirsTotal';
@@ -78,12 +76,7 @@ const ShoppingBagIcon = ShoppingBag as React.FC<LucideProps>;
 const StarIcon = Star as React.FC<LucideProps>;
 const AwardIcon = Award as React.FC<LucideProps>;
 const CoinsIcon = Coins as React.FC<LucideProps>;
-const ChevronLeftIcon = ChevronLeft as React.FC<LucideProps>;
-const ChevronRightIcon = ChevronRight as React.FC<LucideProps>;
-const ArrowRightIcon = ArrowRight as React.FC<LucideProps>;
 const InfoIcon = Info as React.FC<LucideProps>;
-const CheckCircle2Icon = CheckCircle2 as React.FC<LucideProps>;
-const CloseIcon = X as React.FC<LucideProps>;
 const WalletIcon = Wallet as React.FC<LucideProps>;
 const UserIcon = User as React.FC<LucideProps>;
 const GiftIcon = Gift as React.FC<LucideProps>;
@@ -107,42 +100,6 @@ const MEMBERSHIP_LOGOS: ImageSourcePropType[] = [
   require('../../assets/SVGs/asset-11simbolo-airs.svg') as ImageSourcePropType,
 ];
 
-const BENEFIT_IMAGES: Record<'eco' | 'experiencias' | 'premium' | 'cursos', ImageSourcePropType[]> =
-  {
-    eco: [
-      {
-        uri: 'https://images.unsplash.com/photo-1464226184884-fa280b87c399?q=80&w=2070&auto=format&fit=crop',
-      },
-      {
-        uri: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=2070&auto=format&fit=crop',
-      },
-    ],
-    experiencias: [
-      {
-        uri: 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?q=80&w=2070&auto=format&fit=crop',
-      },
-      {
-        uri: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=2070&auto=format&fit=crop',
-      },
-    ],
-    premium: [
-      {
-        uri: 'https://images.unsplash.com/photo-1540979388789-6cee28a1cdc9?q=80&w=1974&auto=format&fit=crop',
-      },
-      {
-        uri: 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?q=80&w=2069&auto=format&fit=crop',
-      },
-    ],
-    cursos: [
-      {
-        uri: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=2070&auto=format&fit=crop',
-      },
-      {
-        uri: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?q=80&w=2070&auto=format&fit=crop',
-      },
-    ],
-  };
-
 const TOKEN_IMAGE_FOCI: Record<
   'airs' | 'rbi' | 'atn',
   { contentPosition: ImageContentPosition; zoom: number }
@@ -157,21 +114,26 @@ const STEP_LOOP_INTERVAL = 3200;
 const COMMUNITY_TOTAL_REFRESH_INTERVAL_MS = 30_000;
 interface PublicLandingPageProps {
   onSignIn: () => void;
+  /** Opens the public discovery page, optionally with a search. */
+  onDiscover?: OpenDiscover;
   /** Optional handler for "continue to dashboard" with dontShowAgain flag */
   onContinueToDashboard?: (dontShowAgain: boolean) => void;
   onOpenSettings?: () => void;
 }
 
 const NAV_ITEM_IDS = ['inicio', 'el-proyecto', 'como-funciona', 'beneficios'];
+// The landing sections below the hero, top to bottom.
+const SECTION_ORDER = ['el-proyecto', 'como-funciona', 'membresia', 'beneficios'];
 const NAV_ITEM_LABEL_KEYS = [
   'landing.nav.start',
   'landing.nav.project',
   'landing.nav.howItWorks',
-  'landing.nav.benefits',
+  'landing.nav.whereToEarn',
 ];
 
 export default function PublicLandingPage({
   onSignIn,
+  onDiscover,
   onContinueToDashboard,
   onOpenSettings,
 }: PublicLandingPageProps): React.JSX.Element {
@@ -188,7 +150,28 @@ export default function PublicLandingPage({
 
   // Section offset tracking for anchor nav
   const sectionOffsetsRef = useRef<Map<string, number>>(new Map());
+  const discoverSectionRef = useRef<View>(null);
   const [activeSection, setActiveSection] = useState('inicio');
+  // On web a section reports its layout only when its own size changes, so a stored y goes stale
+  // when a section above it grows. Each section's offset is chained from the heights instead.
+  const sectionLayoutsRef = useRef<Map<string, { y: number; height: number }>>(new Map());
+  const recordSectionLayout = useCallback((id: string, layout: { y: number; height: number }) => {
+    sectionLayoutsRef.current.set(id, { y: layout.y, height: layout.height });
+    let next: number | null = null;
+    SECTION_ORDER.forEach((sectionId) => {
+      const entry = sectionLayoutsRef.current.get(sectionId);
+      if (!entry) {
+        next = null;
+        return;
+      }
+      const y = next ?? entry.y;
+      sectionOffsetsRef.current.set(sectionId, y);
+      next = y + entry.height;
+    });
+  }, []);
+  // Bumped when the hero's "Discover" lands on the discovery section: focuses its search.
+  const [searchFocusRequest, setSearchFocusRequest] = useState(0);
+  const focusDiscoverSearch = useCallback(() => setSearchFocusRequest((value) => value + 1), []);
 
   // Build nav items with translated labels
   const navItems = NAV_ITEM_IDS.map((id, idx) => ({
@@ -202,7 +185,7 @@ export default function PublicLandingPage({
         {/* El Proyecto */}
         <View
           onLayout={(e) => {
-            sectionOffsetsRef.current.set('el-proyecto', e.nativeEvent.layout.y);
+            recordSectionLayout('el-proyecto', e.nativeEvent.layout);
           }}
         >
           <ElProyectoSection
@@ -219,7 +202,7 @@ export default function PublicLandingPage({
         {/* Cómo funciona */}
         <View
           onLayout={(e) => {
-            sectionOffsetsRef.current.set('como-funciona', e.nativeEvent.layout.y);
+            recordSectionLayout('como-funciona', e.nativeEvent.layout);
           }}
         >
           <ComoFuncionaSection
@@ -233,7 +216,7 @@ export default function PublicLandingPage({
         {/* Membresía vitalicia */}
         <View
           onLayout={(e) => {
-            sectionOffsetsRef.current.set('membresia', e.nativeEvent.layout.y);
+            recordSectionLayout('membresia', e.nativeEvent.layout);
           }}
         >
           <MembresiaSection
@@ -244,35 +227,48 @@ export default function PublicLandingPage({
           />
         </View>
 
-        {/* Beneficios */}
+        {/* Descubre: where to earn Airs */}
         <View
+          ref={discoverSectionRef}
           onLayout={(e) => {
-            sectionOffsetsRef.current.set('beneficios', e.nativeEvent.layout.y);
+            recordSectionLayout('beneficios', e.nativeEvent.layout);
           }}
         >
-          <BeneficiosSection
+          <DescubreSection
             isDark={isDark}
             accentColor={accentColor}
             textColor={textColor}
-            cardBg={cardBg}
-            cardBorder={cardBorder}
             isMobile={isMobile}
-            onSignIn={onSignIn}
+            onDiscover={onDiscover}
+            searchFocusRequest={searchFocusRequest}
           />
         </View>
       </>
     ),
-    [accentColor, cardBg, cardBorder, isDark, isMobile, onSignIn, textColor]
+    [
+      accentColor,
+      cardBg,
+      cardBorder,
+      isDark,
+      isMobile,
+      onDiscover,
+      onSignIn,
+      searchFocusRequest,
+      textColor,
+    ]
   );
 
   return (
     <PublicLandingPageWrapper
       onSignIn={onSignIn}
+      onDiscover={onDiscover}
+      onFocusDiscoverSearch={focusDiscoverSearch}
       onContinueToDashboard={onContinueToDashboard}
       onOpenSettings={onOpenSettings}
       renderExtraSections={renderExtraSections}
       navItems={navItems}
       sectionOffsetsRef={sectionOffsetsRef}
+      discoverSectionRef={discoverSectionRef}
       activeSection={activeSection}
       setActiveSection={setActiveSection}
       isDark={isDark}
@@ -284,6 +280,8 @@ export default function PublicLandingPage({
 
 interface PublicLandingPageWrapperProps {
   onSignIn: () => void;
+  onDiscover?: OpenDiscover;
+  onFocusDiscoverSearch: () => void;
   onContinueToDashboard?: (dontShowAgain: boolean) => void;
   onOpenSettings?: () => void;
   renderExtraSections: (
@@ -291,6 +289,7 @@ interface PublicLandingPageWrapperProps {
   ) => React.ReactNode;
   navItems: Array<{ id: string; label: string }>;
   sectionOffsetsRef: React.MutableRefObject<Map<string, number>>;
+  discoverSectionRef: React.RefObject<View | null>;
   activeSection: string;
   setActiveSection: (section: string) => void;
   isDark: boolean;
@@ -299,16 +298,20 @@ interface PublicLandingPageWrapperProps {
 }
 
 interface AirsIntroExperienceHandle {
-  scrollToSection(offset: number): void;
+  scrollToSection(offset: number, onArrive?: () => void): void;
+  scrollToMeasured(measure: (done: (windowY: number) => void) => void, onArrive?: () => void): void;
 }
 
 function PublicLandingPageWrapper({
   onSignIn,
+  onDiscover,
+  onFocusDiscoverSearch,
   onContinueToDashboard,
   onOpenSettings,
   renderExtraSections,
   navItems,
   sectionOffsetsRef,
+  discoverSectionRef,
   activeSection,
   setActiveSection,
   isDark,
@@ -341,6 +344,22 @@ function PublicLandingPageWrapper({
     },
     [setActiveSection, sectionOffsetsRef]
   );
+
+  // Hero "Discover": smooth scroll to the discovery section, then focus its search on arrival.
+  // Measured on screen at the tap, since the sections above can change size after load.
+  // Before that section exists, open the discovery page instead.
+  const handleHeroDiscover = useCallback((): void => {
+    const section = discoverSectionRef.current;
+    if (!section || !airsIntroRef.current) {
+      onDiscover?.();
+      return;
+    }
+    setActiveSection('beneficios');
+    airsIntroRef.current.scrollToMeasured(
+      (done) => section.measureInWindow((_x, y) => done(y)),
+      onFocusDiscoverSearch
+    );
+  }, [discoverSectionRef, onDiscover, onFocusDiscoverSearch, setActiveSection]);
 
   const joinHereLabel = t('landing.messageCta.joinHere', 'Join here');
   const infoHereLabel = t('landing.messageCta.infoHere', 'Info here');
@@ -423,6 +442,7 @@ function PublicLandingPageWrapper({
         ref={airsIntroRef}
         onContinueToDashboard={onContinueToDashboard ?? handleContinueToDashboard}
         onSignIn={onSignIn}
+        onDiscover={handleHeroDiscover}
         onOpenSettings={onOpenSettings}
         renderExtraSections={renderExtraSections}
         headerNavLinks={headerNavLinks}
@@ -446,6 +466,8 @@ interface SectionProps {
   cardBg?: string;
   cardBorder?: string;
   onSignIn?: () => void;
+  onDiscover?: OpenDiscover;
+  searchFocusRequest?: number;
   isMobile: boolean;
   introProgress?: Animated.AnimatedInterpolation<number>;
 }
@@ -1390,7 +1412,10 @@ function ComoFuncionaSection({
 function CommunityAirsCounter({
   isDark,
   accentColor,
-}: Pick<SectionProps, 'isDark' | 'accentColor'>): React.JSX.Element {
+  style,
+}: Pick<SectionProps, 'isDark' | 'accentColor'> & {
+  style?: StyleProp<ViewStyle>;
+}): React.JSX.Element {
   const { t, locale } = useAppTranslation('mobile');
   const [totalAirs, setTotalAirs] = useState<number | null>(null);
   const [isInfoVisible, setIsInfoVisible] = useState(false);
@@ -1442,7 +1467,7 @@ function CommunityAirsCounter({
     <>
       <View
         testID='community-airs-total'
-        style={[styles.communityAirsCounter, { backgroundColor: surfaceColor, borderColor }]}
+        style={[styles.communityAirsCounter, { backgroundColor: surfaceColor, borderColor }, style]}
       >
         <View
           style={[styles.communityAirsIcon, { backgroundColor: isDark ? '#0b4d47' : '#dff7f0' }]}
@@ -1659,521 +1684,55 @@ function MembresiaSection({
             )}
           </Animated_Reanimated.View>
         </View>
+
+        <MarqueeEdgeFade side='left' color={bgColor} />
+        <MarqueeEdgeFade side='right' color={bgColor} />
       </View>
     </Animated.View>
   );
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// PlaceCard — image carousel + press-scale + top-rated badge
-// ─────────────────────────────────────────────────────────────────────────────
-interface PlaceCardData {
-  images: ImageSourcePropType[];
-  tags: string[];
-  title: string;
-  meta: string;
-  isTopRated?: boolean;
-  description: string;
-  atnLabel: string;
-  atnUnit: string;
-  ctaLabel: string;
-  topRatedLabel: string;
-  accentColor: string;
-  isDark: boolean;
-  isMobile: boolean;
-  moreInfoLabel: string;
-  infoBody: string;
-  availableFromLabel: string;
-  redeemCtaLabel: string;
-  onPress?: () => void;
-  onInfoPress: () => void;
-}
-
-const CARD_AUTO_SLIDE_MS = 3000;
-const OVERLAY_HIDE_DELAY_MS = 2500;
-
-function PlaceCard({
-  images,
-  tags,
-  title,
-  meta,
-  isTopRated,
-  description,
-  atnLabel,
-  atnUnit,
-  ctaLabel,
-  topRatedLabel,
-  accentColor,
-  isDark,
-  isMobile,
-  moreInfoLabel,
-  onPress,
-  onInfoPress,
-}: PlaceCardData): React.JSX.Element {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [overlayVisible, setOverlayVisible] = useState(false);
-  const [detailsExpanded, setDetailsExpanded] = useState(() =>
-    getBenefitCardDefaultDetailsExpanded(isMobile)
-  );
-  const scaleAnim = useRef(new Animated.Value(1)).current;
-  const fadeInAnim = useRef(new Animated.Value(0)).current;
-  const overlayAnim = useRef(new Animated.Value(0)).current;
-  const autoSlideRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const hideTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  // Card mount fade-in
-  useEffect(() => {
-    Animated.timing(fadeInAnim, { toValue: 1, duration: 500, useNativeDriver: true }).start();
-  }, []);
-
-  // Auto-slide gallery
-  useEffect(() => {
-    if (images.length <= 1) return;
-    autoSlideRef.current = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % images.length);
-    }, CARD_AUTO_SLIDE_MS);
-    return () => {
-      if (autoSlideRef.current) clearInterval(autoSlideRef.current);
-    };
-  }, [images.length]);
-
-  // Overlay show/hide animation
-  const showOverlay = useCallback(() => {
-    if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
-    setOverlayVisible(true);
-    Animated.timing(overlayAnim, { toValue: 1, duration: 180, useNativeDriver: true }).start();
-    hideTimerRef.current = setTimeout(() => {
-      Animated.timing(overlayAnim, { toValue: 0, duration: 300, useNativeDriver: true }).start(() =>
-        setOverlayVisible(false)
-      );
-    }, OVERLAY_HIDE_DELAY_MS);
-  }, [overlayAnim]);
-
-  useEffect(
-    () => () => {
-      if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
-      if (autoSlideRef.current) clearInterval(autoSlideRef.current);
-    },
-    []
-  );
-
-  useEffect(() => {
-    setDetailsExpanded(getBenefitCardDefaultDetailsExpanded(isMobile));
-  }, [isMobile]);
-
-  const currentImage = images[currentIndex] || images[0] || TOKEN_IMAGES.rbi;
-
-  const cardBgColor = isDark ? '#141420' : '#ffffff';
-  const cardBorderColor = isDark ? 'rgba(255,255,255,0.10)' : 'rgba(15,23,42,0.10)';
-  const titleColor = isDark ? '#e8e8ff' : '#0f172a';
-  const descColor = isDark ? 'rgba(232,232,255,0.65)' : '#64748b';
-  const metaColor = isDark ? 'rgba(232,232,255,0.45)' : '#94a3b8';
-  const showDescription = detailsExpanded;
-
-  const toggleDetails = useCallback(() => {
-    if (Platform.OS !== 'web') {
-      LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
-    }
-    setDetailsExpanded((current) => !current);
-  }, []);
-
-  const manualChangeImage = useCallback(
-    (dir: number) => {
-      if (autoSlideRef.current) clearInterval(autoSlideRef.current);
-      setCurrentIndex((prev) => {
-        const next = prev + dir;
-        if (next < 0) return images.length - 1;
-        if (next >= images.length) return 0;
-        return next;
-      });
-      // restart auto-slide
-      autoSlideRef.current = setInterval(() => {
-        setCurrentIndex((prev) => (prev + 1) % images.length);
-      }, CARD_AUTO_SLIDE_MS);
-      showOverlay();
-    },
-    [images.length, showOverlay]
-  );
-
-  const handlePressIn = useCallback(() => {
-    Animated.spring(scaleAnim, {
-      toValue: 1.03,
-      useNativeDriver: true,
-      friction: 6,
-      tension: 200,
-    }).start();
-    showOverlay();
-  }, [scaleAnim, showOverlay]);
-
-  const handlePressOut = useCallback(() => {
-    Animated.spring(scaleAnim, {
-      toValue: 1,
-      useNativeDriver: true,
-      friction: 6,
-      tension: 200,
-    }).start();
-  }, [scaleAnim]);
-
+// The symbols fade into the section colour at both ends instead of being cut off.
+function MarqueeEdgeFade({
+  side,
+  color,
+}: {
+  side: 'left' | 'right';
+  color: string;
+}): React.JSX.Element {
+  const gradientId = `membership-marquee-fade-${side}`;
+  const edge = side === 'left' ? { left: 0 } : { right: 0 };
   return (
-    <Animated.View
-      style={[
-        styles.placeCard,
-        {
-          backgroundColor: cardBgColor,
-          borderColor: cardBorderColor,
-          transform: [{ scale: scaleAnim }],
-          opacity: fadeInAnim,
-        },
-      ]}
-    >
-      {/* Image area — tap toggles the inline details and shows overlay controls */}
-      <TouchableOpacity
-        accessibilityRole='button'
-        accessibilityLabel={title}
-        accessibilityHint='Tap the image to expand or collapse the details'
-        activeOpacity={1}
-        onPress={toggleDetails}
-        onPressIn={handlePressIn}
-        onPressOut={handlePressOut}
-        style={styles.placeCardTouchable}
-      >
-        {/* Image carousel */}
-        <View style={styles.placeCardImageWrap}>
-          <ProgressiveImage
-            source={currentImage}
-            style={styles.placeCardImage}
-            contentFit='cover'
-          />
-
-          {/* Overlay controls — visible only when user interacts */}
-          {overlayVisible && (
-            <Animated.View
-              style={[styles.imageOverlay, { opacity: overlayAnim }]}
-              pointerEvents='box-none'
-            >
-              {/* Tags top-left */}
-              <View style={styles.placeCardTagsRow} pointerEvents='none'>
-                {tags.map((tag) => (
-                  <View key={tag} style={styles.placeCardTag}>
-                    <Text style={styles.placeCardTagText}>{tag}</Text>
-                  </View>
-                ))}
-              </View>
-
-              {/* Prev/Next arrows */}
-              {images.length > 1 && (
-                <>
-                  <TouchableOpacity
-                    style={[styles.carouselArrow, styles.carouselArrowLeft]}
-                    onPress={() => manualChangeImage(-1)}
-                    hitSlop={{ top: 8, bottom: 8, left: 4, right: 4 }}
-                  >
-                    <ChevronLeftIcon size={18} color='#fff' strokeWidth={2.5} />
-                  </TouchableOpacity>
-                  <TouchableOpacity
-                    style={[styles.carouselArrow, styles.carouselArrowRight]}
-                    onPress={() => manualChangeImage(1)}
-                    hitSlop={{ top: 8, bottom: 8, left: 4, right: 4 }}
-                  >
-                    <ChevronRightIcon size={18} color='#fff' strokeWidth={2.5} />
-                  </TouchableOpacity>
-                </>
-              )}
-            </Animated.View>
-          )}
-
-          {/* Pagination dots — always visible, small */}
-          {images.length > 1 && (
-            <View style={styles.paginationDotsRow} pointerEvents='none'>
-              {images.map((_, idx) => (
-                <View
-                  key={idx}
-                  style={[
-                    styles.paginationDot,
-                    idx === currentIndex
-                      ? styles.paginationDotActive
-                      : styles.paginationDotInactive,
-                  ]}
-                />
-              ))}
-            </View>
-          )}
-        </View>
-      </TouchableOpacity>
-
-      {/* Body — description stays collapsed until the image toggles it open */}
-      <View style={[styles.placeCardBody, isMobile && styles.placeCardBodyMobile]}>
-        <View style={styles.placeCardTitleRow}>
-          <Text style={[styles.placeCardTitle, { color: titleColor }]} numberOfLines={1}>
-            {title}
-          </Text>
-          {isTopRated && (
-            <View style={[styles.topRatedBadge, { borderColor: accentColor }]}>
-              <Text style={[styles.topRatedText, { color: accentColor }]}>{topRatedLabel}</Text>
-            </View>
-          )}
-        </View>
-        <Text style={[styles.placeCardMeta, { color: metaColor }]}>{meta}</Text>
-        {showDescription && (
-          <Text style={[styles.placeCardDescription, { color: descColor }]} numberOfLines={3}>
-            {description}
-          </Text>
-        )}
-        <View style={styles.placeCardFooter}>
-          {/* ATN price with coin logo */}
-          <View style={styles.placeCardPriceRow}>
-            <AirsBrandMark
-              size={18}
-              fillColor={accentColor}
-              cutoutColor={isDark ? '#050510' : '#ffffff'}
-            />
-            <Text
-              style={[styles.placeCardPrice, { color: titleColor }]}
-              numberOfLines={1}
-              ellipsizeMode='tail'
-            >
-              {atnLabel}{' '}
-              <Text style={[styles.placeCardPriceSub, { color: metaColor }]}>{atnUnit}</Text>
-            </Text>
-          </View>
-          <View style={styles.placeCardFooterActions}>
-            <TouchableOpacity
-              accessibilityRole='button'
-              accessibilityLabel={moreInfoLabel}
-              onPress={onInfoPress}
-              hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-              style={[
-                styles.infoCircleButton,
-                { borderColor: `${accentColor}55`, backgroundColor: `${accentColor}14` },
-              ]}
-            >
-              <InfoIcon size={14} color={accentColor} strokeWidth={2.5} />
-            </TouchableOpacity>
-            <TouchableOpacity
-              accessibilityRole='button'
-              accessibilityLabel={ctaLabel}
-              style={[styles.placeCardButton, { backgroundColor: accentColor }]}
-              onPress={onPress}
-              activeOpacity={0.82}
-            >
-              <Text
-                style={[styles.placeCardButtonText, { color: isDark ? '#050510' : '#fff' }]}
-                numberOfLines={1}
-                ellipsizeMode='tail'
-              >
-                {ctaLabel}
-              </Text>
-              <ArrowRightIcon size={14} color={isDark ? '#050510' : '#fff'} strokeWidth={2.5} />
-            </TouchableOpacity>
-          </View>
-        </View>
-      </View>
-    </Animated.View>
+    <View pointerEvents='none' style={[styles.marqueeFade, edge]}>
+      <Svg width='100%' height='100%' preserveAspectRatio='none'>
+        <Defs>
+          <LinearGradient
+            id={gradientId}
+            x1={side === 'left' ? '0' : '1'}
+            y1='0'
+            x2={side === 'left' ? '1' : '0'}
+            y2='0'
+          >
+            <Stop offset='0' stopColor={color} stopOpacity={1} />
+            <Stop offset='0.25' stopColor={color} stopOpacity={0.9} />
+            <Stop offset='0.6' stopColor={color} stopOpacity={0.45} />
+            <Stop offset='1' stopColor={color} stopOpacity={0} />
+          </LinearGradient>
+        </Defs>
+        <Rect x='0' y='0' width='100%' height='100%' fill={`url(#${gradientId})`} />
+      </Svg>
+    </View>
   );
 }
 
-// ── BenefitInfoModal ──────────────────────────────────────────────────────────
-interface BenefitInfoModalProps {
-  visible: boolean;
-  onClose: () => void;
-  onRedeem: () => void;
-  title: string;
-  infoBody: string;
-  atnLabel: string;
-  atnUnit: string;
-  availableFromLabel: string;
-  redeemCtaLabel: string;
-  accentColor: string;
-  isDark: boolean;
-  image: ImageSourcePropType;
-}
-
-function BenefitInfoModal({
-  visible,
-  onClose,
-  onRedeem,
-  title,
-  infoBody,
-  atnLabel,
-  atnUnit,
-  availableFromLabel,
-  redeemCtaLabel,
-  accentColor,
-  isDark,
-  image,
-}: BenefitInfoModalProps): React.JSX.Element {
-  const bg = isDark ? '#0d0d1f' : '#ffffff';
-  const border = isDark ? 'rgba(255,255,255,0.10)' : 'rgba(15,23,42,0.08)';
-  const titleColor = isDark ? '#e8e8ff' : '#0f172a';
-  const bodyColor = isDark ? 'rgba(232,232,255,0.75)' : '#475569';
-  const badgeBg = isDark ? 'rgba(28,203,161,0.14)' : 'rgba(11,90,95,0.07)';
-  const closeBg = isDark ? 'rgba(0,0,0,0.55)' : 'rgba(255,255,255,0.85)';
-  const backdrop = isDark ? 'rgba(0,0,0,0.78)' : 'rgba(0,0,0,0.45)';
-  const availableText = `${availableFromLabel.replace('{{atn}}', atnLabel)} ${atnUnit}`;
-
-  return (
-    <Modal visible={visible} transparent animationType='fade' onRequestClose={onClose}>
-      {/* Backdrop */}
-      <Pressable
-        style={[infoModalStyles.backdrop, { backgroundColor: backdrop }]}
-        onPress={onClose}
-      />
-
-      {/* Centered card */}
-      <View style={infoModalStyles.centeredWrapper} pointerEvents='box-none'>
-        <View style={[infoModalStyles.card, { backgroundColor: bg, borderColor: border }]}>
-          {/* Hero image with close button overlay */}
-          <View style={infoModalStyles.imageWrap}>
-            <ProgressiveImage source={image} style={infoModalStyles.heroImage} contentFit='cover' />
-            {/* Gradient-like dark overlay at bottom of image */}
-            <View style={infoModalStyles.imageGradient} />
-            {/* Close button floating top-right */}
-            <TouchableOpacity
-              onPress={onClose}
-              style={[infoModalStyles.closeButton, { backgroundColor: closeBg }]}
-              hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
-            >
-              <CloseIcon size={16} color={isDark ? '#e8e8ff' : '#0f172a'} strokeWidth={2.5} />
-            </TouchableOpacity>
-          </View>
-
-          {/* Content */}
-          <View style={infoModalStyles.content}>
-            <Text style={[infoModalStyles.title, { color: titleColor }]}>{title}</Text>
-            <Text style={[infoModalStyles.body, { color: bodyColor }]}>{infoBody}</Text>
-
-            {/* ATN available badge */}
-            <View style={[infoModalStyles.availableBadge, { backgroundColor: badgeBg }]}>
-              <CheckCircle2Icon size={15} color={accentColor} strokeWidth={2.5} />
-              <Text style={[infoModalStyles.availableText, { color: accentColor }]}>
-                {availableText}
-              </Text>
-            </View>
-
-            {/* Redeem CTA */}
-            <TouchableOpacity
-              style={[infoModalStyles.redeemButton, { backgroundColor: accentColor }]}
-              onPress={onRedeem}
-              activeOpacity={0.82}
-            >
-              <Text
-                style={[infoModalStyles.redeemButtonText, { color: isDark ? '#050510' : '#fff' }]}
-              >
-                {redeemCtaLabel}
-              </Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-      </View>
-    </Modal>
-  );
-}
-
-const infoModalStyles = StyleSheet.create({
-  backdrop: {
-    ...StyleSheet.absoluteFill,
-  },
-  centeredWrapper: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingHorizontal: 24,
-  },
-  card: {
-    width: '100%',
-    maxWidth: 400,
-    borderRadius: 24,
-    borderWidth: 1,
-    overflow: 'hidden',
-    ...createShadowStyle({
-      color: '#000',
-      offsetX: 0,
-      offsetY: 16,
-      opacity: 0.35,
-      radius: 32,
-      elevation: 20,
-    }),
-  },
-  imageWrap: {
-    height: 200,
-    position: 'relative',
-  },
-  heroImage: {
-    width: '100%',
-    height: '100%',
-  },
-  imageGradient: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
-    height: 80,
-    backgroundImage: 'linear-gradient(to bottom, transparent, rgba(0,0,0,0.45))',
-  },
-  closeButton: {
-    position: 'absolute',
-    top: 12,
-    right: 12,
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    alignItems: 'center',
-    justifyContent: 'center',
-    ...createShadowStyle({
-      color: '#000',
-      offsetX: 0,
-      offsetY: 2,
-      opacity: 0.25,
-      radius: 6,
-      elevation: 4,
-    }),
-  },
-  content: {
-    padding: 22,
-    gap: 14,
-  },
-  title: {
-    fontSize: 19,
-    fontWeight: '700',
-    lineHeight: 26,
-  },
-  body: {
-    fontFamily: ANEK_EXPANDED_FAMILY,
-    fontSize: 14,
-    lineHeight: 22,
-  },
-  availableBadge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-    borderRadius: 12,
-  },
-  availableText: {
-    fontFamily: ANEK_EXPANDED_FAMILY,
-    fontSize: 13,
-    fontWeight: '600',
-  },
-  redeemButton: {
-    paddingVertical: 14,
-    borderRadius: 16,
-    alignItems: 'center',
-  },
-  redeemButtonText: {
-    fontFamily: ANEK_EXPANDED_FAMILY,
-    fontSize: 15,
-    fontWeight: '700',
-  },
-});
-
-// ── BeneficiosSection ─────────────────────────────────────────────────────────
-function BeneficiosSection({
+// ── DescubreSection ───────────────────────────────────────────────────────────
+// Public discovery: search the projects and enterprises where actions earn Airs, no account needed.
+function DescubreSection({
   isDark,
   accentColor,
   textColor,
-  isMobile,
-  onSignIn,
+  onDiscover,
+  searchFocusRequest,
 }: SectionProps): React.JSX.Element {
   const { t } = useAppTranslation('mobile');
 
@@ -2186,157 +1745,50 @@ function BeneficiosSection({
     ]).start();
   }, []);
 
-  const [openInfoKey, setOpenInfoKey] = useState<string | null>(null);
-  const closeInfo = useCallback(() => setOpenInfoKey(null), []);
-  const handleRedeem = useCallback(() => {
-    setOpenInfoKey(null);
-    onSignIn?.();
-  }, [onSignIn]);
-
-  const topRatedLabel = t('landing.beneficios.topRated');
-  const atnUnit = t('landing.beneficios.atnUnit');
-  const redeemCtaLabel = t('landing.beneficios.redeemCta', undefined, 'Start earning Airs');
-  const availableFromLabel = t(
-    'landing.beneficios.availableFrom',
-    undefined,
-    'Typical rate: {{atn}}'
-  );
-
-  const benefits = [
-    {
-      key: 'eco',
-      images: BENEFIT_IMAGES.eco,
-      tags: [t('landing.beneficios.cards.eco.tag1'), t('landing.beneficios.cards.eco.tag2')],
-      title: t('landing.beneficios.cards.eco.title'),
-      meta: t('landing.beneficios.cards.eco.meta'),
-      isTopRated: true,
-      description: t('landing.beneficios.cards.eco.description'),
-      infoBody: t('landing.beneficios.cards.eco.infoBody', undefined, ''),
-      atnLabel: t('landing.beneficios.cards.eco.atn'),
-      ctaLabel: t('landing.beneficios.cards.eco.cta'),
-    },
-    {
-      key: 'experiencias',
-      images: BENEFIT_IMAGES.experiencias,
-      tags: [
-        t('landing.beneficios.cards.experiencias.tag1'),
-        t('landing.beneficios.cards.experiencias.tag2'),
-      ],
-      title: t('landing.beneficios.cards.experiencias.title'),
-      meta: t('landing.beneficios.cards.experiencias.meta'),
-      isTopRated: false,
-      description: t('landing.beneficios.cards.experiencias.description'),
-      infoBody: t('landing.beneficios.cards.experiencias.infoBody', undefined, ''),
-      atnLabel: t('landing.beneficios.cards.experiencias.atn'),
-      ctaLabel: t('landing.beneficios.cards.experiencias.cta'),
-    },
-    {
-      key: 'premium',
-      images: BENEFIT_IMAGES.premium,
-      tags: [
-        t('landing.beneficios.cards.premium.tag1'),
-        t('landing.beneficios.cards.premium.tag2'),
-      ],
-      title: t('landing.beneficios.cards.premium.title'),
-      meta: t('landing.beneficios.cards.premium.meta'),
-      isTopRated: false,
-      description: t('landing.beneficios.cards.premium.description'),
-      infoBody: t('landing.beneficios.cards.premium.infoBody', undefined, ''),
-      atnLabel: t('landing.beneficios.cards.premium.atn'),
-      ctaLabel: t('landing.beneficios.cards.premium.cta'),
-    },
-    {
-      key: 'cursos',
-      images: BENEFIT_IMAGES.cursos,
-      tags: [t('landing.beneficios.cards.cursos.tag1'), t('landing.beneficios.cards.cursos.tag2')],
-      title: t('landing.beneficios.cards.cursos.title'),
-      meta: t('landing.beneficios.cards.cursos.meta'),
-      isTopRated: false,
-      description: t('landing.beneficios.cards.cursos.description'),
-      infoBody: t('landing.beneficios.cards.cursos.infoBody', undefined, ''),
-      atnLabel: t('landing.beneficios.cards.cursos.atn'),
-      ctaLabel: t('landing.beneficios.cards.cursos.cta'),
-    },
-  ];
-
-  const openBenefit = benefits.find((b) => b.key === openInfoKey);
-
   return (
-    <>
-      <Animated.View
-        style={[
-          styles.section,
-          {
-            backgroundColor: isDark ? '#050510' : '#f6f8fc',
-            opacity: fadeAnim,
-            transform: [{ translateY: slideAnim }],
-          },
-        ]}
+    <Animated.View
+      style={[
+        styles.section,
+        {
+          backgroundColor: isDark ? '#050510' : '#f6f8fc',
+          opacity: fadeAnim,
+          transform: [{ translateY: slideAnim }],
+        },
+      ]}
+    >
+      <Text style={[styles.sectionTitle, { color: textColor }]}>{t('discover.title')}</Text>
+      <Text
+        style={[styles.beneficiosSubtitle, { color: isDark ? 'rgba(232,232,255,0.7)' : '#64748b' }]}
       >
-        <Text style={[styles.sectionTitle, { color: textColor }]}>
-          {t('landing.beneficios.sectionTitle')}
-        </Text>
-        <Text
-          style={[
-            styles.beneficiosSubtitle,
-            { color: isDark ? 'rgba(232,232,255,0.7)' : '#64748b' },
-          ]}
-        >
-          {t('landing.beneficios.subtitle')}
-        </Text>
-        <View
-          style={[styles.benefitsCardsContainer, isMobile && styles.benefitsCardsContainerMobile]}
-        >
-          {benefits.map((benefit) => (
-            <PlaceCard
-              key={benefit.key}
-              images={benefit.images}
-              tags={benefit.tags}
-              title={benefit.title}
-              meta={benefit.meta}
-              isTopRated={benefit.isTopRated}
-              description={benefit.description}
-              infoBody={benefit.infoBody}
-              atnLabel={benefit.atnLabel}
-              atnUnit={atnUnit}
-              ctaLabel={benefit.ctaLabel}
-              availableFromLabel={availableFromLabel}
-              redeemCtaLabel={redeemCtaLabel}
-              topRatedLabel={topRatedLabel}
-              accentColor={accentColor}
-              isDark={isDark}
-              isMobile={isMobile}
-              moreInfoLabel={t('landing.beneficios.moreInfo', undefined, 'More info')}
-              onPress={onSignIn}
-              onInfoPress={() => setOpenInfoKey(benefit.key)}
-            />
-          ))}
-        </View>
-        <CommunityAirsCounter isDark={isDark} accentColor={accentColor} />
-      </Animated.View>
-
-      {openBenefit && (
-        <BenefitInfoModal
-          visible={!!openInfoKey}
-          onClose={closeInfo}
-          onRedeem={handleRedeem}
-          title={openBenefit.title}
-          infoBody={openBenefit.infoBody}
-          atnLabel={openBenefit.atnLabel}
-          atnUnit={atnUnit}
-          availableFromLabel={availableFromLabel}
-          redeemCtaLabel={redeemCtaLabel}
-          accentColor={accentColor}
+        {t('discover.subtitle')}
+      </Text>
+      <View style={styles.discoverBrowser}>
+        <DiscoverBrowser
           isDark={isDark}
-          image={openBenefit.images[0] ?? openBenefit.images[0]}
+          focusRequest={searchFocusRequest}
+          onSeeAll={onDiscover ? (query) => onDiscover(query) : undefined}
+          aside={
+            <CommunityAirsCounter
+              isDark={isDark}
+              accentColor={accentColor}
+              style={styles.communityAirsCounterInRow}
+            />
+          }
         />
-      )}
-    </>
+      </View>
+    </Animated.View>
   );
 }
 
 // ── Styles ────────────────────────────────────────────────────────────────────
 const styles = createTypographyStyles({
+  discoverBrowser: {
+    width: '100%',
+    maxWidth: 1080,
+    alignSelf: 'center',
+    marginTop: 8,
+    marginBottom: 12,
+  },
   publicLandingContainer: {
     flex: 1,
   },
@@ -2577,6 +2029,12 @@ const styles = createTypographyStyles({
     paddingVertical: 12,
     paddingHorizontal: 16,
   },
+  // Beside the "Explore all" card in the discovery section: same width and height as it.
+  communityAirsCounterInRow: {
+    flex: 1,
+    maxWidth: '100%',
+    marginTop: 0,
+  },
   communityAirsInfoButton: {
     width: TOOLTIP_MODAL.iconSize,
     height: TOOLTIP_MODAL.iconSize,
@@ -2702,8 +2160,17 @@ const styles = createTypographyStyles({
   membresiaScrollContainer: {
     gap: 20,
     marginVertical: 12,
-    width: '100%',
+    // Full bleed past the section padding, so the rows run to the screen edges under the fades.
+    marginHorizontal: -20,
     alignSelf: 'stretch',
+  },
+  marqueeFade: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    width: '18%',
+    minWidth: 64,
+    maxWidth: 220,
   },
   membresiaRow: {
     height: 80,
@@ -2899,112 +2366,6 @@ const styles = createTypographyStyles({
     lineHeight: 22,
     marginTop: -12,
   },
-  benefitsCardsContainer: {
-    flexDirection: 'row',
-    gap: 16,
-    flexWrap: 'wrap',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  benefitsCardsContainerMobile: {
-    flexDirection: 'column',
-    alignItems: 'center',
-  },
-  placeCard: {
-    width: '100%',
-    maxWidth: 400,
-    minWidth: 240,
-    borderRadius: 20,
-    borderWidth: 1,
-    overflow: 'hidden',
-    ...createShadowStyle({
-      color: '#000',
-      offsetX: 0,
-      offsetY: 6,
-      opacity: 0.22,
-      radius: 14,
-      elevation: 8,
-    }),
-  },
-  placeCardTouchable: {
-    width: '100%',
-  },
-  placeCardImageWrap: {
-    height: 200,
-    position: 'relative',
-    overflow: 'hidden',
-  },
-  placeCardImage: {
-    width: '100%',
-    height: '100%',
-  },
-  imageOverlay: {
-    ...StyleSheet.absoluteFill,
-    zIndex: 2,
-  },
-  carouselArrow: {
-    position: 'absolute',
-    top: '50%',
-    marginTop: -18,
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: 'rgba(0,0,0,0.35)',
-    justifyContent: 'center',
-    alignItems: 'center',
-    zIndex: 2,
-  },
-  carouselArrowLeft: { left: 8 },
-  carouselArrowRight: { right: 8 },
-  placeCardTagsRow: {
-    position: 'absolute',
-    top: 10,
-    left: 10,
-    flexDirection: 'row',
-    gap: 6,
-    zIndex: 3,
-  },
-  placeCardTag: {
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: 20,
-    backgroundColor: 'rgba(15,15,30,0.6)',
-  },
-  placeCardTagText: {
-    fontSize: 10,
-    fontWeight: '600',
-    color: '#fff',
-  },
-  paginationDotsRow: {
-    position: 'absolute',
-    bottom: 10,
-    left: 0,
-    right: 0,
-    flexDirection: 'row',
-    justifyContent: 'center',
-    gap: 5,
-    zIndex: 3,
-  },
-  paginationDot: {
-    height: 5,
-    borderRadius: 3,
-  },
-  paginationDotActive: { width: 14, backgroundColor: '#fff' },
-  paginationDotInactive: { width: 5, backgroundColor: 'rgba(255,255,255,0.45)' },
-  placeCardBody: {
-    padding: 16,
-    gap: 8,
-  },
-  placeCardBodyMobile: {
-    padding: 14,
-    gap: 6,
-  },
-  placeCardTitleRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 8,
-  },
   placeCardTitleActions: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -3012,92 +2373,5 @@ const styles = createTypographyStyles({
   },
   infoIconButton: {
     padding: 2,
-  },
-  infoCircleButton: {
-    width: 24,
-    height: 24,
-    flexShrink: 0,
-    borderRadius: 12,
-    borderWidth: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  placeCardFooterActions: {
-    flexShrink: 0,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  placeCardTitle: {
-    flex: 1,
-    fontSize: 16,
-    fontWeight: '700',
-    fontFamily: 'Sculpin-Bold',
-  },
-  topRatedBadge: {
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: 20,
-    borderWidth: 1,
-  },
-  topRatedText: {
-    fontSize: 10,
-    fontWeight: '600',
-  },
-  placeCardMeta: {
-    fontFamily: ANEK_EXPANDED_FAMILY,
-    fontSize: 12,
-    fontWeight: '400',
-  },
-  placeCardDescription: {
-    fontFamily: ANEK_EXPANDED_FAMILY,
-    fontSize: 12,
-    fontWeight: '400',
-    lineHeight: 18,
-  },
-  placeCardFooter: {
-    gap: 8,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginTop: 4,
-  },
-  placeCardPriceRow: {
-    flex: 1,
-    minWidth: 0,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-  },
-  placeCardPrice: {
-    flexShrink: 1,
-    minWidth: 0,
-    fontFamily: ANEK_EXPANDED_FAMILY,
-    fontSize: 15,
-    fontWeight: '700',
-  },
-  placeCardPriceSub: {
-    fontFamily: ANEK_EXPANDED_FAMILY,
-    fontSize: 12,
-    fontWeight: '400',
-  },
-  placeCardButton: {
-    width: 148,
-    height: 40,
-    flexShrink: 0,
-    justifyContent: 'center',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-    borderRadius: 20,
-  },
-  placeCardButtonText: {
-    flexShrink: 1,
-    minWidth: 0,
-    fontFamily: ANEK_EXPANDED_FAMILY,
-    fontSize: 13,
-    fontWeight: '600',
   },
 });

@@ -35,6 +35,8 @@ export interface MarketProject {
   /** Blurhash of the card image and the logo, shown blurred while they load. */
   imageBlurhash?: string | null;
   logoBlurhash?: string | null;
+  /** Department/state from the structured location, when the profile has one (discovery filter). */
+  region?: string | null;
   /** Direct playable video URL from the project's active video media, when present. */
   videoUrl: string | null;
   /** Validated Canva embed URL from the project's active canva media, when present. */
@@ -60,6 +62,7 @@ export interface MarketplaceProjectResponse {
   description: string;
   waysToContribute: string[];
   media: MarketplaceMedia[];
+  locationDetails?: { department?: string | null } | null;
 }
 
 export type LoadMarketplaceProjects = (

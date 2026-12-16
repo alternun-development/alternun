@@ -21,6 +21,8 @@ export interface ViewModeTrayProps<T extends string> {
   inactiveIconColor: string;
   borderColor: string;
   backgroundColor: string;
+  /** Outer height, to line up with a neighbouring field; the tray and options become round. */
+  height?: number;
 }
 
 /** The subset of a web keyboard event the tray reacts to. */

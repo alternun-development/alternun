@@ -244,6 +244,38 @@ describe('Explorer admin entry point', () => {
     });
     expect((global.fetch as jest.Mock).mock.calls.length).toBeGreaterThan(calls);
   });
+
+  it('invites a signed-out visitor to create the account and come back to the explorer', async () => {
+    let screen = await renderExplorerScreen();
+    const [cta] = screen.root.findAllByProps({ testID: 'explorer-signup-banner-cta' });
+    mockPush.mockClear();
+    void act(() => cta.props.onPress());
+    expect(mockPush).toHaveBeenCalledWith({ pathname: '/auth', params: { next: '/explore' } });
+    void act(() => screen.unmount());
+
+    mockUser = { metadata: {} };
+    screen = await renderExplorerScreen();
+    expect(screen.root.findAllByProps({ testID: 'explorer-signup-banner' })).toHaveLength(0);
+  });
+
+  it('opens the directory named in the tab link', async () => {
+    const selected = (screen: ReactTestRenderer, tab: string): boolean =>
+      screen.root.findAllByProps({ testID: `explorer-directory-${tab}` })[0].props
+        .accessibilityState.selected;
+
+    let screen = await renderExplorerScreen();
+    expect(selected(screen, 'projects')).toBe(true);
+    void act(() => screen.unmount());
+
+    mockParams = { tab: 'enterprises' };
+    try {
+      screen = await renderExplorerScreen();
+    } finally {
+      mockParams = {};
+    }
+    expect(selected(screen, 'enterprises')).toBe(true);
+    expect(selected(screen, 'projects')).toBe(false);
+  });
 });
 
 describe('Explorer hero showcase', () => {
@@ -283,9 +315,29 @@ describe('Explorer marketplace projects', () => {
     } as Response);
 
     await expect(loadMarketplaceProjects('en')).resolves.toEqual([
-      { ...productiveProject, imageUrl: 'https://cdn.example/gallery.png', logoUrl: null },
+      {
+        ...productiveProject,
+        imageUrl: 'https://cdn.example/gallery.png',
+        logoUrl: null,
+        region: null,
+      },
     ]);
     expect(fetchMock.mock.calls[0]?.[0]).toContain('/v1/projects?locale=en');
+  });
+
+  it('keeps the department of the structured location as the region, ignoring placeholders', async () => {
+    jest.spyOn(globalThis, 'fetch').mockResolvedValue({
+      ok: true,
+      json: () =>
+        Promise.resolve({
+          data: [
+            { ...publishedProject, locationDetails: { department: 'Antioquia' } },
+            { ...publishedProject, id: 'p2', locationDetails: { department: 'POR CONFIRMAR' } },
+          ],
+        }),
+    } as Response);
+    const loaded = await loadMarketplaceProjects('en');
+    expect(loaded.map((project) => project.region)).toEqual(['Antioquia', null]);
   });
 
   it('puts the project logo in the card mark, never as the card image', async () => {
@@ -323,6 +375,7 @@ describe('Explorer marketplace projects', () => {
         ...productiveProject,
         imageUrl: 'https://cdn.example/gallery.png',
         logoUrl: null,
+        region: null,
         canvaUrl: 'https://www.canva.com/design/abc/view?embed',
         videoUrl: 'https://cdn.example/promo.mp4',
       },

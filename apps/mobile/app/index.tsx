@@ -68,6 +68,13 @@ export default function HomeScreen(): React.JSX.Element {
     }, [refreshAirsSnapshot])
   );
 
+  // Discovery is public: the landing opens it without asking for an account.
+  const openDiscover = useCallback(
+    (query?: string) =>
+      router.push(query ? { pathname: '/discover', params: { q: query } } : '/discover'),
+    [router]
+  );
+
   if (webAuthCallbackRedirectPath) {
     return (
       <View style={styles.loadingScreen}>
@@ -92,6 +99,7 @@ export default function HomeScreen(): React.JSX.Element {
     return (
       <PublicLandingPage
         onSignIn={() => router.push({ pathname: '/auth', params: { next: '/' } })}
+        onDiscover={openDiscover}
         onOpenSettings={() => router.push('/settings')}
         onContinueToDashboard={(dontShowAgain) => {
           if (dontShowAgain) {
@@ -107,6 +115,7 @@ export default function HomeScreen(): React.JSX.Element {
     return (
       <PublicLandingPage
         onSignIn={() => router.push({ pathname: '/auth', params: { next: '/' } })}
+        onDiscover={openDiscover}
         onOpenSettings={() => router.push('/settings')}
       />
     );

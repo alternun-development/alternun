@@ -332,6 +332,12 @@
           "primaryWalletMeta": "Interna",
           "redeemAction": "Redimir y operar"
         }
+      },
+      "earnCta": {
+        "button": "Quiero sumar Airs hoy",
+        "hint": "Encuentra los aliados y proyectos donde tu próxima acción suma Airs.",
+        "emptyTitle": "Tu trayectoria empieza con tu primera acción",
+        "emptyText": "Todavía no tienes Airs. Mira dónde sumar los primeros."
       }
     },
     "footer": {
@@ -432,7 +438,7 @@
       "message": {
         "regenerative": "Únete a Airs By Alternun: Capitalismo regenerativo en acción",
         "welcome": "Bienvenido a Airs: Donde tus acciones cuentan",
-        "earn": "Construye tu Airs Score: Convierte acciones verificables en una trayectoria",
+        "earn": "Construye tu Airs Score: Convierte tus acciones de impacto positivo en una trayectoria",
         "community": "Únete al Green Circle: Personas, empresas y proyectos construyendo una economía más regenerativa",
         "impact": "Haz que tus acciones cuenten: Del impacto individual al valor compartido"
       },
@@ -444,14 +450,15 @@
       "hero": {
         "presentedBy": "Alternun presenta",
         "scrollCue": "Desliza",
-        "scrollToInteract": "Desplázate para interactuar"
+        "scrollToInteract": "Desplázate para interactuar",
+        "discover": "Descubre"
       },
       "info": {
         "scoreLine": "Airs — Alternun Impact & Reputation Score",
-        "summaryLine": "Airs convierte acciones verificables en una reputación que crece contigo. Hace visible tu contribución y puede abrir acceso a beneficios, proyectos, oportunidades y nuevas formas de participar en el valor que el ecosistema ayuda a crear."
+        "summaryLine": "Airs convierte tus acciones de impacto positivo en una reputación que crece contigo. Hace visible tu contribución y puede abrir acceso a beneficios, proyectos, oportunidades y nuevas formas de participar en el valor que el ecosistema ayuda a crear."
       },
       "media": {
-        "subtitle": "Tus acciones ya pueden crear impacto. Airs lo hace visible, construye una trayectoria verificable y convierte tu participación en reputación.",
+        "subtitle": "Tus acciones ya pueden crear impacto. Airs lo hace visible, construye la trayectoria de tu impacto positivo y convierte tu participación en reputación.",
         "title": "Impacto que se convierte en reputación"
       },
       "nav": {
@@ -460,16 +467,17 @@
         "project": "El proyecto",
         "joinNow": "Únete ahora",
         "signInCta": "Ingresar / Crear cuenta",
-        "start": "Inicio"
+        "start": "Inicio",
+        "whereToEarn": "Dónde sumar Airs"
       },
       "elProyecto": {
         "sectionTitle": "Tus acciones pueden construir algo que permanece",
         "sectionDescriptionPart1": "Muchas de las acciones que realizamos generan impacto, pero ese impacto suele desaparecer después de cada acción. En ",
         "sectionDescriptionHighlight": "Alternun",
-        "sectionDescriptionPart2": " convertimos esas acciones en una trayectoria verificable. Airs hace visible tu contribución, construye reputación a lo largo del tiempo y conecta esa reputación con nuevas oportunidades dentro de una economía regenerativa.",
+        "sectionDescriptionPart2": " convertimos esas acciones en una trayectoria. Airs hace visible tu contribución, construye reputación a lo largo del tiempo y conecta esa reputación con nuevas oportunidades dentro de una economía regenerativa.",
         "moreInfo": "Más información",
         "airs": {
-          "overview": "es tu puntuación de impacto y reputación. Se construye con acciones verificadas dentro del ecosistema y conserva la memoria de tu contribución a lo largo del tiempo. No se compra ni se transfiere: se construye participando.",
+          "overview": "es tu puntuación de impacto y reputación. Se construye con acciones de impacto positivo dentro del ecosistema y conserva la memoria de tu contribución a lo largo del tiempo. No se compra ni se transfiere: se construye participando.",
           "subtitle": "Tu trayectoria hecha visible",
           "title": "Airs"
         },
@@ -486,20 +494,20 @@
       },
       "comoFunciona": {
         "sectionTitle": "Cómo Airs convierte tus acciones en una trayectoria",
-        "subtitle": "Actúa. Verifica. Construye reputación. Abre nuevas posibilidades.",
+        "subtitle": "Actúa. Deja huella. Construye reputación. Abre nuevas posibilidades.",
         "steps": {
           "s1": {
             "b1": "Crea tu perfil",
             "b2": "Elige cómo quieres participar",
             "b3": "Comienza a construir tu trayectoria",
-            "description": "Crea tu cuenta y entra a una comunidad donde tu contribución puede empezar a dejar una huella verificable.",
+            "description": "Crea tu cuenta y entra a una comunidad donde tu contribución puede empezar a dejar huella.",
             "title": "Únete a Airs"
           },
           "s2": {
-            "b1": "Participa en acciones y misiones verificadas",
+            "b1": "Participa en acciones y misiones de impacto positivo",
             "b2": "Aporta con tus decisiones, tu tiempo o tus recursos",
             "b3": "Haz visible tu contribución",
-            "description": "Cada acción elegible y verificada suma a tu Airs Score y pasa a formar parte de la trayectoria que estás construyendo.",
+            "description": "Cada acción elegible suma a tu Airs Score y pasa a formar parte de la trayectoria que estás construyendo.",
             "title": "Haz que tus acciones cuenten"
           },
           "s3": {
@@ -521,11 +529,11 @@
       "membresia": {
         "sectionTitle": "Tu trayectoria comienza desde el Día 1",
         "descriptionPart1": "No necesitas pagar una membresía para comenzar a construirla.",
-        "descriptionPart2Bold": "Cada acción verificada puede convertirse en parte de tu historia dentro de Airs.",
+        "descriptionPart2Bold": "Cada acción de impacto positivo puede convertirse en parte de tu historia dentro de Airs.",
         "descriptionPart3": "Tu Airs Score es acumulativo y acompaña tu participación a lo largo del tiempo.",
         "descriptionPart4": "Mientras tu puntuación permanece, tu nivel de participación y acceso evoluciona con la forma en que sigues contribuyendo.",
         "descriptionLine1": "No necesitas pagar cuotas mensuales ni renovaciones.",
-        "descriptionLine2Bold": "Tu trayectoria comienza desde tu primera acción verificada.",
+        "descriptionLine2Bold": "Tu trayectoria comienza desde tu primera acción.",
         "descriptionLine3Prefix": "Desde ese momento, cada acción elegible puede sumar a tu ",
         "descriptionLine3BrandBold": "Airs Score",
         "descriptionLine3Mid": " y fortalecer la ",
@@ -533,62 +541,6 @@
         "descriptionLine3Suffix": " que construyes dentro del ecosistema. Tu puntuación es acumulativa y el acceso a beneficios y oportunidades depende de tu participación y de las reglas vigentes."
       },
       "beneficios": {
-        "atnUnit": "Airs / USD",
-        "cards": {
-          "eco": {
-            "tag1": "Verificado",
-            "tag2": "Aliado",
-            "description": "Haz que decisiones cotidianas elegibles formen parte de tu trayectoria Airs.",
-            "atn": "variable",
-            "meta": "Impacto cotidiano",
-            "title": "Acciones cotidianas",
-            "cta": "Acumular Airs",
-            "infoBody": "Productos, servicios y comercios aliados pueden convertir decisiones cotidianas elegibles en acciones verificadas dentro de Airs. Así, acciones que antes terminaban en una transacción pasan a formar parte de tu trayectoria."
-          },
-          "experiencias": {
-            "tag1": "Misiones",
-            "tag2": "Servicios",
-            "description": "Participa en misiones que protegen, restauran o fortalecen territorios y comunidades, y haz que tu contribución forme parte de tu trayectoria Airs.",
-            "atn": "Variable",
-            "meta": "Construye tu legado",
-            "title": "Misiones de conservación y regeneración",
-            "cta": "Unirme",
-            "infoBody": "Puedes contribuir con tiempo, recursos o participación directa. Cada misión establece desde el inicio qué acciones son verificables, cómo contribuyen al objetivo y cómo se reconocen dentro de Airs."
-          },
-          "marketplace": {
-            "description": "Accede a un mercado de productos y servicios regenerativos.",
-            "meta": "Mercado",
-            "title": "Mercado"
-          },
-          "premium": {
-            "tag1": "Compensación",
-            "tag2": "Validado",
-            "description": "Reconoce parte de la huella que generas y apoya iniciativas verificadas que ayudan a compensarla.",
-            "atn": "Variable",
-            "meta": "Mitiga tu huella ecológica",
-            "title": "Misiones de compensación",
-            "cta": "Compensar ahora",
-            "infoBody": "No todas nuestras actividades pueden evitar un impacto. Airs te permite participar voluntariamente en iniciativas verificadas de compensación y registrar esa acción como parte de tu trayectoria."
-          },
-          "cursos": {
-            "tag1": "Tarjeta",
-            "tag2": "Impulso",
-            "description": "Usa la tarjeta Airs para conectar compras elegibles con tu identidad y registrar automáticamente acciones verificables.",
-            "atn": "Impulso",
-            "meta": "Tarjeta Airs",
-            "title": "Tarjeta Airs",
-            "cta": "Próximamente",
-            "infoBody": "La tarjeta Airs conecta gasto elegible, comercios aliados e impacto en una misma experiencia, haciendo que determinadas decisiones cotidianas puedan incorporarse automáticamente a tu trayectoria."
-          },
-          "services": {
-            "description": "Servicios verificados que contribuyen al impacto positivo.",
-            "meta": "Servicios",
-            "title": "Servicios"
-          }
-        },
-        "cta": "Ver formas de participar",
-        "sectionTitle": "Cómo construir tu Airs Score",
-        "subtitle": "Tu reputación crece a través de acciones verificables: compensando tu huella, eligiendo productos y servicios elegibles, aportando tiempo o recursos a misiones y participando en proyectos regenerativos.",
         "communityTotal": {
           "label": "Airs acumulados en la plataforma",
           "loading": "Cargando el total en vivo…",
@@ -596,15 +548,11 @@
           "infoLabel": "Qué significan los Airs",
           "closeLabel": "Cerrar explicación de Airs",
           "tooltipTitle": "Cómo leer este total",
-          "tooltipMeaning": "Airs es la puntuación de impacto y reputación de Alternun. No es dinero, no se compra y no es un saldo canjeable: representa una trayectoria construida mediante acciones verificadas.",
+          "tooltipMeaning": "Airs es la puntuación de impacto y reputación de Alternun. No es dinero, no se compra y no es un saldo canjeable: representa una trayectoria construida mediante acciones de impacto positivo.",
           "tooltipMoneyLoading": "En comercio aliado, la referencia de acumulación es 5 Airs por cada US$1 elegible. Cargamos el total para mostrarte esa referencia.",
           "tooltipMoney": "En comercio aliado, {{amount}} es la referencia de compra elegible para acumular este total a una tasa de 5 Airs por US$1. El total también puede incluir otras actividades.",
           "tooltipImpact": "No existe una conversión fija de Airs a CO₂: cada acción o bono depende de una reducción o compensación que haya sido medida y validada."
-        },
-        "topRated": "Verificado",
-        "moreInfo": "Más información",
-        "redeemCta": "Comenzar mi trayectoria",
-        "availableFrom": "Tasa típica: {{atn}}"
+        }
       },
       "video": {
         "loadingIntro": "Cargando video introductorio de Airs",
@@ -2105,6 +2053,10 @@
         "validationError": "Revisa los campos e inténtalo de nuevo.",
         "submitError": "No pudimos enviar tu propuesta. Inténtalo de nuevo.",
         "finePrint": "Guardaremos tu propuesta para que el equipo de Alternun pueda revisarla."
+      },
+      "signUpBanner": {
+        "text": "Crea tu cuenta gratis para que tus acciones sumen Airs.",
+        "cta": "Crear mi cuenta"
       }
     },
     "airsReview": {
@@ -2164,6 +2116,55 @@
         "downloadError": "No pudimos guardar la imagen.",
         "instagramHint": "Instagram no publica desde un enlace: guardamos la imagen para que la subas a tu historia o publicación.",
         "imageUnavailable": "La imagen no está disponible; puedes compartir el enlace."
+      }
+    },
+    "discover": {
+      "title": "Descubre dónde sumar Airs",
+      "subtitle": "Explora proyectos de impacto positivo y las empresas donde tus acciones suman Airs. La cuenta la creas cuando vayas a sumar.",
+      "searchLabel": "Buscar proyectos y empresas",
+      "searchPlaceholder": "Busca un proyecto, una empresa o una ciudad",
+      "clear": "Borrar búsqueda",
+      "filter": {
+        "all": "Todo",
+        "project": "Proyectos",
+        "enterprise": "Empresas"
+      },
+      "kind": {
+        "project": "Proyecto",
+        "enterprise": "Empresa"
+      },
+      "empty": "Todavía nada coincide con \"{{query}}\". Prueba con otra palabra.",
+      "none": "Aún no hay nada publicado. Vuelve pronto.",
+      "error": "No pudimos cargar los proyectos y las empresas.",
+      "retry": "Reintentar",
+      "seeAll": "Explorar todo",
+      "page": {
+        "home": "Inicio de Airs",
+        "dashboard": "Ir a mi Dashboard"
+      },
+      "filters": {
+        "open": "Filtros",
+        "openActive": "Filtros ({{count}} activos)",
+        "title": "Filtros",
+        "close": "Cerrar filtros",
+        "type": "Tipo",
+        "region": "Región",
+        "category": "Categoría del proyecto",
+        "sector": "Sector de la empresa",
+        "sort": "Ordenar por",
+        "sortOptions": {
+          "suggested": "Sugerido",
+          "az": "Nombre A–Z",
+          "za": "Nombre Z–A"
+        },
+        "clear": "Limpiar filtros",
+        "apply": "Ver resultados ({{count}})"
+      },
+      "emptyFilters": "Nada coincide con estos filtros. Prueba quitando alguno.",
+      "pagination": "Páginas de resultados",
+      "exploreCard": {
+        "label": "Proyectos y empresas en Airs",
+        "value": "{{count}} por descubrir"
       }
     }
   },
