@@ -1,3 +1,19 @@
+## [1.2.45](https://github.com/alternun-development/alternun/compare/v1.2.44...v1.2.45) (2026-12-16)
+
+### Bug Fixes
+
+- **repo:** fix(repo): artifact, graph.db
+- **repo:** chore(reentry): next step after discovery work (#336)
+- **repo:** feat(discover): public discovery, hero Discover and Dashboard earn button (#336)
+
+### Bug Fixes
+
+- **repo:** artifact, graph.db ([f274cef](https://github.com/alternun-development/alternun/commit/f274cef8b88aa115f698a4ef98d77846adc45bb0))
+
+### Features
+
+- **discover:** public discovery, hero Discover and Dashboard earn button ([#336](https://github.com/alternun-development/alternun/issues/336)) ([e936a96](https://github.com/alternun-development/alternun/commit/e936a9688a56d441fc7ece77e6437113df4aa7fb))
+
 ## [1.2.44](https://github.com/alternun-development/alternun/compare/v1.2.43...v1.2.44) (2026-12-05)
 
 ### Changes

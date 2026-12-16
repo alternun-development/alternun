@@ -120,21 +120,23 @@ Routine production releases must use `pnpm release:patch` followed by `pnpm rele
 The root README is kept aligned with the current release state by the local README maintenance hook. `pnpm version:validate` now includes the README guard, and the release flow refreshes the version line, latest changes block, and support contact automatically.
 The CI test job now generates `apps/mobile/coverage/lcov.info` and uploads it to Codecov.
 
-Current version: **1.2.44**
+Current version: **1.2.45**
 
-## 📋 Latest Changes (v1.2.44)
-
-### Changes
-
-- **reentry:** next step after v1.2.43 promotion ([d51a01a](https://github.com/alternun-development/alternun/commit/d51a01a85278e61a793eb6b3151374322d6aaa5b))
-
-### Features
-
-- **explore:** Agrosilicium is a signed partner ([9e4c50a](https://github.com/alternun-development/alternun/commit/9e4c50a58c66d6b5ede5c2482146c92c87b73a68))
+## 📋 Latest Changes (v1.2.45)
 
 ### Bug Fixes
 
-- **explore:** close the enterprise header with the website link ([f3c8ecb](https://github.com/alternun-development/alternun/commit/f3c8ecb6d51fa3bf033257f8debfd6ac3aa0966b))
+- **repo:** fix(repo): artifact, graph.db
+- **repo:** chore(reentry): next step after discovery work (#336)
+- **repo:** feat(discover): public discovery, hero Discover and Dashboard earn button (#336)
+
+### Bug Fixes
+
+- **repo:** artifact, graph.db ([f274cef](https://github.com/alternun-development/alternun/commit/f274cef8b88aa115f698a4ef98d77846adc45bb0))
+
+### Features
+
+- **discover:** public discovery, hero Discover and Dashboard earn button ([#336](https://github.com/alternun-development/alternun/issues/336)) ([e936a96](https://github.com/alternun-development/alternun/commit/e936a9688a56d441fc7ece77e6437113df4aa7fb))
 
 For full version history, see [CHANGELOG.md](./CHANGELOG.md) and [GitHub releases](https://github.com/alternun-development/alternun/releases)
 
