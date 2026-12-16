@@ -2,6 +2,7 @@ import React from 'react';
 import renderer, { act } from 'react-test-renderer';
 import DiscoverScreen from '../discover';
 import Sitemap from '../_sitemap';
+import PublicHeaderActions from '../../components/common/PublicHeaderActions';
 
 const mockPush = jest.fn();
 const mockReplace = jest.fn();
@@ -64,6 +65,11 @@ it('opens the search from the link and invites a visitor to create the account',
 
   act(() => byId(tree, 'discover-home')[0].props.onPress());
   expect(mockReplace).toHaveBeenCalledWith('/');
+
+  const header = tree.root.findByType(PublicHeaderActions);
+  expect(header.props.primaryLabel).toBe('landing.nav.signInCta');
+  act(() => header.props.onOpenSettings());
+  expect(mockPush).toHaveBeenCalledWith('/settings');
   act(() => tree.unmount());
 });
 

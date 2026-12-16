@@ -15,7 +15,7 @@
   },
   "currentPhase": "building",
   "dependencies": [],
-  "lastUpdated": "2026-12-16T01:29:59.362Z",
+  "lastUpdated": "2026-12-16T01:44:44.880Z",
   "milestone": {
     "id": "wallet-system",
     "title": "Alternun Wallet System (non-custodial, multi-chain)"
@@ -23,7 +23,7 @@
   "milestones": [],
   "nextSteps": [
     {
-      "description": "Issue #336: decide analytics tool (funnel events), logo-permission column for partner logos (2) and foundation model (3); design pass on discovery",
+      "description": "Issue #336: merge the v1.2.45 release PR and check prod; then decide analytics tool, logo-permission column for partner logos (2) and foundation model (3); design pass on discovery",
       "id": "next",
       "priority": 1
     }

@@ -5,6 +5,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Image as ExpoImage } from 'expo-image';
 import { useAuth } from '../components/auth/AppAuthProvider';
 import AppInfoFooter from '../components/common/AppInfoFooter';
+import PublicHeaderActions from '../components/common/PublicHeaderActions';
 import DiscoverBrowser from '../components/discover/DiscoverBrowser';
 import { isDiscoverFilter } from '../components/discover/discoverCatalog';
 import { useAppTranslation } from '../components/i18n/useAppTranslation';
@@ -35,6 +36,7 @@ export default function DiscoverScreen(): React.JSX.Element {
   const kind = firstParam(params.kind);
   const isDark = themeMode === 'dark';
   const gutter = Math.max(getContentGutter(width), 20);
+  const isPhone = width < 480;
 
   const accent = isDark ? '#1de4b4' : '#0d9488';
   const ink = isDark ? '#04241c' : '#ffffff';
@@ -62,19 +64,20 @@ export default function DiscoverScreen(): React.JSX.Element {
                 contentFit='contain'
               />
             </Pressable>
-            <Pressable
-              testID={user ? 'discover-dashboard' : 'discover-signup'}
-              accessibilityRole='link'
-              onPress={user ? () => router.replace('/') : signUp}
-              style={({ pressed }) => [
-                styles.headerButton,
-                { backgroundColor: accent, opacity: pressed ? 0.85 : 1 },
-              ]}
-            >
-              <Text style={[styles.headerButtonText, { color: ink }]}>
-                {user ? t('discover.page.dashboard') : t('explorer.signUpBanner.cta')}
-              </Text>
-            </Pressable>
+            <PublicHeaderActions
+              isDark={isDark}
+              compact={isPhone}
+              primaryTestID={user ? 'discover-dashboard' : 'discover-signup'}
+              primaryLabel={
+                user
+                  ? t('discover.page.dashboard')
+                  : isPhone
+                  ? t('labels.signIn')
+                  : t('landing.nav.signInCta')
+              }
+              onPrimary={user ? () => router.replace('/') : signUp}
+              onOpenSettings={() => router.push('/settings')}
+            />
           </View>
 
           <View style={styles.hero}>
@@ -146,10 +149,9 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
   },
   inner: {
+    // Full width: getContentGutter already centres the content within CONTENT_MAX_WIDTH.
     flex: 1,
     width: '100%',
-    maxWidth: 1200,
-    alignSelf: 'center',
     gap: 28,
     paddingTop: 18,
     paddingBottom: 48,
@@ -159,6 +161,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: 12,
+    // Above the hero and results, so the settings menu opens over them.
+    zIndex: 10,
   },
   logo: {
     // AIRS-logo viewBox is 526.73 × 183.4.

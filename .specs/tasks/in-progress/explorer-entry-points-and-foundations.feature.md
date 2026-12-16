@@ -144,9 +144,12 @@ rebuilt as a real search over the catalog, and a dedicated public page.
   - pagination with the explorer's page sizes: grid 2 × 2, list 3, compact 6;
   - one summary row, stacked on phones: an "Explorar todo" card with the number of published
     profiles, beside the global Airs counter in the same card style.
-- [~] Public page `/discover` (`app/discover.tsx`): its own light header (logo home, "Crear mi
-  cuenta" or "Ir a mi Dashboard"), the same search, filters, views and pagination, a sign-up card,
-  footer. `?q=` and `?kind=project|enterprise` open a search directly.
+- [~] Public page `/discover` (`app/discover.tsx`): its own light header with the landing's
+  actions (`PublicHeaderActions`: "Ingresar / Crear cuenta" pill, "Iniciar sesión" on
+  phones, or "Ir a mi Dashboard"; settings button with the same theme / language / more-settings
+  menu), the same search, filters, views and pagination, a sign-up card, footer. Content uses the
+  centred 1200 px column on wide screens. `?q=` and `?kind=project|enterprise` open a search
+  directly.
 - [~] Data: the projects loader now also carries `region` from `locationDetails.department`;
   companies use `location.department`.
 - [~] Explorer signed out: thin banner at the top inviting to create the account (`/auth`, returning
