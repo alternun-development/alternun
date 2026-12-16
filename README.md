@@ -120,22 +120,17 @@ Routine production releases must use `pnpm release:patch` followed by `pnpm rele
 The root README is kept aligned with the current release state by the local README maintenance hook. `pnpm version:validate` now includes the README guard, and the release flow refreshes the version line, latest changes block, and support contact automatically.
 The CI test job now generates `apps/mobile/coverage/lcov.info` and uploads it to Codecov.
 
-Current version: **1.2.45**
+Current version: **1.2.46**
 
-## 📋 Latest Changes (v1.2.45)
+## 📋 Latest Changes (v1.2.46)
 
 ### Bug Fixes
 
-- **discover:** full-width column on wide screens and landing header actions (#336) ([374dda3](https://github.com/alternun-development/alternun/commit/374dda3359d90477084205c8cc58ddecc511ea2c))
-- **repo:** artifact, graph.db ([f274cef](https://github.com/alternun-development/alternun/commit/f274cef8b88aa115f698a4ef98d77846adc45bb0))
+- **repo:** fix(discover): load every page of the public catalog; update i18n smoke test (#336)
 
-### Changes
+### Bug Fixes
 
-- **reentry:** next step after discovery work (#336) ([63129c1](https://github.com/alternun-development/alternun/commit/63129c17545a649f35dbbce01a0dfd5323c557b9))
-
-### Features
-
-- **discover:** public discovery, hero Discover and Dashboard earn button (#336) ([e936a96](https://github.com/alternun-development/alternun/commit/e936a9688a56d441fc7ece77e6437113df4aa7fb))
+- **discover:** load every page of the public catalog; update i18n smoke test ([#336](https://github.com/alternun-development/alternun/issues/336)) ([69ad328](https://github.com/alternun-development/alternun/commit/69ad3282fb5939d13e0a0800afa8371509ba954c))
 
 For full version history, see [CHANGELOG.md](./CHANGELOG.md) and [GitHub releases](https://github.com/alternun-development/alternun/releases)
 
