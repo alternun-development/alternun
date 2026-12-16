@@ -82,6 +82,7 @@ import type { IntentGuideAction, IntentKey } from '../components/explore/types';
 import { HEADER_BUTTON_SIZE, PageHeader, SectionHeading } from '../components/common/PageHeader';
 import type { Tip } from '../components/explore/types';
 import { getContentGutter } from '../utils/layout';
+import { fetchAllPublicPages } from '../utils/publicPages';
 import {
   resolveMarketplaceContactMailto,
   submitProjectProposal,
@@ -187,17 +188,11 @@ function isMarketplaceProject(value: unknown): value is MarketplaceProjectRespon
 }
 
 export const loadMarketplaceProjects: LoadMarketplaceProjects = async (locale, signal) => {
-  const url = `${resolveMobileApiBaseUrl()}/v1/projects?locale=${encodeURIComponent(locale)}`;
-  const response = await fetch(url, { signal });
-  if (!response.ok) throw new Error(`Marketplace request failed with ${response.status}.`);
-  const payload: unknown = await response.json();
-  if (
-    !payload ||
-    typeof payload !== 'object' ||
-    !Array.isArray((payload as { data?: unknown }).data)
-  )
-    throw new Error('Marketplace response is invalid.');
-  const projects = (payload as { data: unknown[] }).data;
+  const projects = await fetchAllPublicPages(
+    `${resolveMobileApiBaseUrl()}/v1/projects?locale=${encodeURIComponent(locale)}`,
+    'Marketplace',
+    signal
+  );
   if (!projects.every(isMarketplaceProject)) throw new Error('Marketplace response is invalid.');
   return projects.map((project) => {
     const image = safeImage(project.media);
