@@ -170,7 +170,7 @@ it('describes an earned account badge without presenting it as an Airs milestone
       />
     );
   });
-  expect(modalText()).toContain('verified participation');
+  expect(modalText()).toContain('recognizes your participation');
   expect(modalText()).not.toContain('more Airs');
   expect(publishMilestoneImage).not.toHaveBeenCalled();
 });

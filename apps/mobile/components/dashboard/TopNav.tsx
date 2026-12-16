@@ -618,7 +618,7 @@ export default function TopNav({
         <View style={styles.logoArea}>
           <Pressable
             accessibilityRole='button'
-            accessibilityLabel='Return to dashboard'
+            accessibilityLabel={signedIn ? t('navigation.logoDashboard') : t('navigation.logoHome')}
             onPress={handleBrandPress}
             style={({ pressed }) => [
               styles.logoButton,

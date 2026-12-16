@@ -15,7 +15,7 @@
   },
   "currentPhase": "building",
   "dependencies": [],
-  "lastUpdated": "2026-12-05T18:15:39.671Z",
+  "lastUpdated": "2026-12-16T16:05:17.670Z",
   "milestone": {
     "id": "wallet-system",
     "title": "Alternun Wallet System (non-custodial, multi-chain)"
@@ -23,7 +23,7 @@
   "milestones": [],
   "nextSteps": [
     {
-      "description": "Merge the v1.2.44 develop→master PR once approved (applies migration 20261205_0003: Agrosilicium signed), then run Sync Master To Develop; next: Codex P2 desk scope for project-only moderators",
+      "description": "Issue #336: merge release PR #337 (v1.2.46) and check prod /health; then decide analytics tool, logo-permission column for partner logos (2) and foundation model (3); translate the signed-out logo label; design pass on discovery",
       "id": "next",
       "priority": 1
     }

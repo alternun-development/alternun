@@ -4,7 +4,7 @@ Schema: 1.1
 Version: 1.0.294
 Phase: building
 
-Next micro-step: Merge the v1.2.44 develop→master PR once approved (applies migration 20261205_0003: Agrosilicium signed), then run Sync Master To Develop; next: Codex P2 desk scope for project-only moderators
+Next micro-step: Issue #336: merge release PR #337 (v1.2.46) and check prod /health; then decide analytics tool, logo-permission column for partner logos (2) and foundation model (3); translate the signed-out logo label; design pass on discovery
 
 Milestone: Alternun Wallet System (non-custodial, multi-chain) (id: wallet-system)
 Roadmap: .versioning/ROADMAP.md

@@ -15,6 +15,7 @@ const ALLOWED_ROUTE_SEGMENTS = new Set([
   'auth-relay',
   'callback',
   'delete-account',
+  'discover',
   'enterprise',
   'explore',
   'index',
@@ -34,7 +35,9 @@ const SKIPPED_DIRS = new Set(['__tests__', 'tempobook']);
 
 function isIgnored(segment: string): boolean {
   return (
+    // Framework files: _layout, and _sitemap (overridden so it is not public).
     segment.startsWith('_layout') ||
+    segment === '_sitemap' ||
     segment.startsWith('+') ||
     /^\(.*\)$/.test(segment) ||
     /^\[.*\]$/.test(segment)

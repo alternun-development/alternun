@@ -1,3 +1,30 @@
+## [1.2.47](https://github.com/alternun-development/alternun/compare/v1.2.46...v1.2.47) (2026-12-16)
+
+### Bug Fixes
+
+- **i18n:** translated logo label and badge text without "verified" (#336) ([02e85ea](https://github.com/alternun-development/alternun/commit/02e85eaaf2bfb2ffb5d340045f0d2407f9a98783))
+
+## [1.2.46](https://github.com/alternun-development/alternun/compare/v1.2.45...v1.2.46) (2026-12-15)
+
+### Bug Fixes
+
+- **discover:** load every page of the public catalog; update i18n smoke test (#336) ([69ad328](https://github.com/alternun-development/alternun/commit/69ad3282fb5939d13e0a0800afa8371509ba954c))
+
+## [1.2.45](https://github.com/alternun-development/alternun/compare/v1.2.44...v1.2.45) (2026-12-15)
+
+### Bug Fixes
+
+- **discover:** full-width column on wide screens and landing header actions (#336) ([374dda3](https://github.com/alternun-development/alternun/commit/374dda3359d90477084205c8cc58ddecc511ea2c))
+- **repo:** artifact, graph.db ([f274cef](https://github.com/alternun-development/alternun/commit/f274cef8b88aa115f698a4ef98d77846adc45bb0))
+
+### Changes
+
+- **reentry:** next step after discovery work (#336) ([63129c1](https://github.com/alternun-development/alternun/commit/63129c17545a649f35dbbce01a0dfd5323c557b9))
+
+### Features
+
+- **discover:** public discovery, hero Discover and Dashboard earn button (#336) ([e936a96](https://github.com/alternun-development/alternun/commit/e936a9688a56d441fc7ece77e6437113df4aa7fb))
+
 ## [1.2.44](https://github.com/alternun-development/alternun/compare/v1.2.43...v1.2.44) (2026-12-05)
 
 ### Changes

@@ -207,7 +207,7 @@ export default function AchievementDetailsModal({
                   : def.unlocked
                   ? copy(
                       'accountInfo',
-                      'This badge recognizes your verified participation in the Airs community.'
+                      'This badge recognizes your participation in the Airs community.'
                     )
                   : copy('unlockTitle', 'How to unlock')}
               </Text>

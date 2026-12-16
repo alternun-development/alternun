@@ -20,6 +20,7 @@ import { useAppTranslation } from '../i18n/useAppTranslation';
 
 import TopNav from './TopNav';
 import HeroStats from './HeroStats';
+import EarnAirsCta from './EarnAirsCta';
 import ActivityFeed from './ActivityFeed';
 import AIRSLeaderboard from './AIRSLeaderboard';
 import DashboardSummaryCards from './DashboardSummaryCards';
@@ -576,6 +577,12 @@ export default function Dashboard({
                   </Text>
                 </View>
               ) : null}
+
+              <EarnAirsCta
+                balance={user ? airsScore : null}
+                isLoading={isLoading || airsLoading}
+                isDark={isDark}
+              />
 
               {/* ── Recent Activity + Summary Cards ─────────────────────── */}
               <SectionDivider isDark={isDark} />

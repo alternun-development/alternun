@@ -44,11 +44,15 @@ import { resolveHeroWordmarkSource } from './heroWordmarkSource';
 import { getHeroLayoutMetrics } from './heroLayoutMetrics';
 import { useAppPreferences } from '../settings/AppPreferencesProvider';
 import { HeroVideoNative } from './HeroVideoNative';
+import HeroDiscoverButton from './HeroDiscoverButton';
 
 const HERO_EXPANSION_RANGE = 420;
 const HERO_SOLID_SWAP_SCROLL = 240;
 const AUTO_UNMUTE_SCROLL_Y = 88;
 const TOP_PAUSE_SCROLL_Y = 6;
+// A section scroll has arrived once the page stops moving for this long (or after the cap).
+const SCROLL_SETTLE_QUIET_MS = 140;
+const SCROLL_SETTLE_MAX_MS = 2000;
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const HERO_VIDEO_MOBILE = require('../../assets/videos/landing.mp4');
@@ -252,6 +256,8 @@ function HeroScrollCue({
 interface AirsIntroExperienceProps {
   onContinueToDashboard: (dontShowAgain: boolean) => void;
   onSignIn: () => void;
+  /** The hero's "Discover" button: the landing scrolls to its search, no account needed. */
+  onDiscover?: () => void;
   onOpenSettings?: () => void;
   renderExtraSections?: (
     heroTransitionProgress: Animated.AnimatedInterpolation<number>
@@ -267,13 +273,20 @@ interface AirsIntroExperienceProps {
 }
 
 const AirsIntroExperience = forwardRef<
-  { scrollToSection: (offset: number) => void },
+  {
+    scrollToSection: (offset: number, onArrive?: () => void) => void;
+    scrollToMeasured: (
+      measure: (done: (windowY: number) => void) => void,
+      onArrive?: () => void
+    ) => void;
+  },
   AirsIntroExperienceProps
 >(
   (
     {
       onContinueToDashboard: _onContinueToDashboard,
       onSignIn,
+      onDiscover,
       onOpenSettings: _onOpenSettings,
       renderExtraSections,
       headerNavLinks,
@@ -288,6 +301,7 @@ const AirsIntroExperience = forwardRef<
     ref
   ) => {
     const scrollRef = useRef<Animated.ScrollView>(null);
+    const scrollPositionRef = useRef(0);
 
     const { themeMode } = useAppPreferences();
     const { t } = useAppTranslation('mobile');
@@ -300,6 +314,7 @@ const AirsIntroExperience = forwardRef<
     const [hasAutoUnmuted, setHasAutoUnmuted] = useState(false);
     const [hasScrollActivatedPlayback, setHasScrollActivatedPlayback] = useState(false);
     const [showBackToTop, setShowBackToTop] = useState(false);
+    const [sectionsTouchable, setSectionsTouchable] = useState(false);
     const [showHeroScrollCue, setShowHeroScrollCue] = useState(true);
     const [logoAtTop, setLogoAtTop] = useState(true);
     const { width: screenWidth, height: screenHeight } = useWindowDimensions();
@@ -387,9 +402,13 @@ const AirsIntroExperience = forwardRef<
 
     useEffect(() => {
       const listenerId = scrollY.addListener(({ value }) => {
+        scrollPositionRef.current = value;
         maybeAutoUnmuteFromScroll(value);
         syncTopZoneState(value);
         setShowBackToTop(value > 400);
+        // The sections overlap the hero's bottom while still invisible; until the page scrolls,
+        // the hero's buttons there keep their taps.
+        setSectionsTouchable(value > 12);
         setLogoAtTop(value <= 50);
         const shouldShowHeroScrollCue = value < HERO_EXPANSION_RANGE * 0.65;
         if (isHeroScrollCueVisibleRef.current !== shouldShowHeroScrollCue) {
@@ -627,19 +646,78 @@ const AirsIntroExperience = forwardRef<
       [extraSectionsBaseOffset, sectionScrollRevealOffset]
     );
 
+    // Calls `done` once a smooth scroll has stopped moving; a newer scroll cancels the older wait.
+    const cancelScrollSettleRef = useRef<(() => void) | null>(null);
+    const waitForScrollToSettle = useCallback(
+      (done: () => void): void => {
+        cancelScrollSettleRef.current?.();
+        const wait: { quiet?: ReturnType<typeof setTimeout>; cap?: ReturnType<typeof setTimeout> } =
+          {};
+        const cancel = (): void => {
+          clearTimeout(wait.quiet);
+          clearTimeout(wait.cap);
+          scrollY.removeListener(listenerId);
+          cancelScrollSettleRef.current = null;
+        };
+        const finish = (): void => {
+          cancel();
+          done();
+        };
+        const listenerId = scrollY.addListener(() => {
+          clearTimeout(wait.quiet);
+          wait.quiet = setTimeout(finish, SCROLL_SETTLE_QUIET_MS);
+        });
+        // Nothing moved at all (already there): still arrive.
+        wait.quiet = setTimeout(finish, SCROLL_SETTLE_QUIET_MS * 2);
+        wait.cap = setTimeout(finish, SCROLL_SETTLE_MAX_MS);
+        cancelScrollSettleRef.current = cancel;
+      },
+      [scrollY]
+    );
+    useEffect(() => () => cancelScrollSettleRef.current?.(), []);
+
+    const smoothScrollTo = useCallback((targetY: number): void => {
+      if (scrollRef.current?.scrollTo) {
+        scrollRef.current.scrollTo({ y: targetY, animated: true });
+      } else if (scrollRef.current?.getNode?.()?.scrollTo) {
+        scrollRef.current.getNode().scrollTo({ y: targetY, animated: true });
+      }
+    }, []);
+
     useImperativeHandle(
       ref,
-      (): { scrollToSection: (offset: number) => void } => ({
-        scrollToSection: (offset: number): void => {
-          const targetY = resolveSectionScrollTarget(offset);
-          if (scrollRef.current?.scrollTo) {
-            scrollRef.current.scrollTo({ y: targetY, animated: true });
-          } else if (scrollRef.current?.getNode?.()?.scrollTo) {
-            scrollRef.current.getNode().scrollTo({ y: targetY, animated: true });
-          }
+      (): {
+        scrollToSection: (offset: number, onArrive?: () => void) => void;
+        scrollToMeasured: (
+          measure: (done: (windowY: number) => void) => void,
+          onArrive?: () => void
+        ) => void;
+      } => ({
+        scrollToSection: (offset: number, onArrive?: () => void): void => {
+          smoothScrollTo(resolveSectionScrollTarget(offset));
+          if (onArrive) waitForScrollToSettle(onArrive);
+        },
+        // Scrolls a view to the top using where it is on screen right now (not a stored offset),
+        // then measures once more on arrival and corrects if the page moved on the way.
+        scrollToMeasured: (measure, onArrive): void => {
+          const step = (attempt: number): void => {
+            measure((windowY) => {
+              const targetY = Math.max(
+                scrollPositionRef.current + windowY - sectionScrollRevealOffset,
+                0
+              );
+              if (attempt > 0 && Math.abs(targetY - scrollPositionRef.current) < 24) {
+                onArrive?.();
+                return;
+              }
+              smoothScrollTo(targetY);
+              waitForScrollToSettle(() => (attempt < 1 ? step(attempt + 1) : onArrive?.()));
+            });
+          };
+          step(0);
         },
       }),
-      [resolveSectionScrollTarget]
+      [resolveSectionScrollTarget, sectionScrollRevealOffset, smoothScrollTo, waitForScrollToSettle]
     );
 
     const handleScrollCuePress = useCallback((): void => {
@@ -1364,6 +1442,17 @@ const AirsIntroExperience = forwardRef<
                     borderWidth={heroButtonBorderWidth}
                   />
                 </View>
+                {onDiscover ? (
+                  <View style={{ marginTop: isMobile ? 14 : 18 }}>
+                    <HeroDiscoverButton
+                      label={t('landing.hero.discover')}
+                      onPress={onDiscover}
+                      isDark={isDark}
+                      size={isMobile ? 48 : 54}
+                      fontSize={Math.round(heroButtonFontSize * 0.85)}
+                    />
+                  </View>
+                ) : null}
                 {isMobile && showHeroScrollCue ? (
                   <Animated.View
                     pointerEvents='box-none'
@@ -1389,7 +1478,7 @@ const AirsIntroExperience = forwardRef<
 
           {renderExtraSections ? (
             <Animated.View
-              pointerEvents='box-none'
+              pointerEvents={sectionsTouchable ? 'box-none' : 'none'}
               style={[
                 styles.extraSectionsTransition,
                 {

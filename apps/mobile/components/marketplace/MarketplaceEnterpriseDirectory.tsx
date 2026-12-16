@@ -3,6 +3,7 @@ import { Building2, ChevronRight, MapPin, RotateCcw } from 'lucide-react-native'
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import ProgressiveImage from '../common/ProgressiveImage';
 import { resolveMobileApiBaseUrl } from '../../utils/runtimeConfig';
+import { fetchAllPublicPages } from '../../utils/publicPages';
 import { DirectoryControls, DirectoryPagination } from './DirectoryControls';
 import {
   directoryPageCount,
@@ -60,20 +61,11 @@ function normalizeEnterprise(enterprise: MarketplaceEnterprise): MarketplaceEnte
 }
 
 export const loadMarketplaceEnterprises: LoadMarketplaceEnterprises = async (locale, signal) => {
-  const response = await fetch(
-    `${resolveMobileApiBaseUrl()}/v1/enterprises?locale=${encodeURIComponent(locale)}&perPage=50`,
-    { signal }
+  const enterprises = await fetchAllPublicPages(
+    `${resolveMobileApiBaseUrl()}/v1/enterprises?locale=${encodeURIComponent(locale)}`,
+    'Enterprise directory',
+    signal
   );
-  if (!response.ok) throw new Error(`Enterprise directory request failed with ${response.status}.`);
-  const payload: unknown = await response.json();
-  if (
-    !payload ||
-    typeof payload !== 'object' ||
-    !Array.isArray((payload as { data?: unknown }).data)
-  ) {
-    throw new Error('Enterprise directory response is invalid.');
-  }
-  const enterprises = (payload as { data: unknown[] }).data;
   if (!enterprises.every(isMarketplaceEnterprise)) {
     throw new Error('Enterprise directory response is invalid.');
   }
