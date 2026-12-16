@@ -1,12 +1,8 @@
-## [1.2.46](https://github.com/alternun-development/alternun/compare/v1.2.45...v1.2.46) (2026-12-16)
+## [1.2.46](https://github.com/alternun-development/alternun/compare/v1.2.45...v1.2.46) (2026-12-15)
 
 ### Bug Fixes
 
-- **repo:** fix(discover): load every page of the public catalog; update i18n smoke test (#336)
-
-### Bug Fixes
-
-- **discover:** load every page of the public catalog; update i18n smoke test ([#336](https://github.com/alternun-development/alternun/issues/336)) ([69ad328](https://github.com/alternun-development/alternun/commit/69ad3282fb5939d13e0a0800afa8371509ba954c))
+- **discover:** load every page of the public catalog; update i18n smoke test (#336) ([69ad328](https://github.com/alternun-development/alternun/commit/69ad3282fb5939d13e0a0800afa8371509ba954c))
 
 ## [1.2.45](https://github.com/alternun-development/alternun/compare/v1.2.44...v1.2.45) (2026-12-15)
 

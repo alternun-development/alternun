@@ -126,11 +126,7 @@ Current version: **1.2.46**
 
 ### Bug Fixes
 
-- **repo:** fix(discover): load every page of the public catalog; update i18n smoke test (#336)
-
-### Bug Fixes
-
-- **discover:** load every page of the public catalog; update i18n smoke test ([#336](https://github.com/alternun-development/alternun/issues/336)) ([69ad328](https://github.com/alternun-development/alternun/commit/69ad3282fb5939d13e0a0800afa8371509ba954c))
+- **discover:** load every page of the public catalog; update i18n smoke test (#336) ([69ad328](https://github.com/alternun-development/alternun/commit/69ad3282fb5939d13e0a0800afa8371509ba954c))
 
 For full version history, see [CHANGELOG.md](./CHANGELOG.md) and [GitHub releases](https://github.com/alternun-development/alternun/releases)
 
